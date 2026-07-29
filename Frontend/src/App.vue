@@ -3,6 +3,8 @@ import Header from '@/components/Header.vue'
 import Side_nav from '@/components/Side_nav.vue'
 import Section1 from '@/components/First_games.vue'
 import Section2 from '@/components/Second_games.vue'
+
+
 </script>
 
 <template>
@@ -11,10 +13,10 @@ import Section2 from '@/components/Second_games.vue'
 
     <main class="content">
         <Header/>
-        <div class="first_games">
+        <div>
             <Section1/>
         </div>
-        <div class="second_games">
+        <div>
             <Section2/>
         </div>
     </main>
