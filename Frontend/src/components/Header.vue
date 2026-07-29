@@ -3,10 +3,10 @@
 
 <template>
 	<header>
-		<h1>Gambling adict</h1>
+		<h1>Gambling addict</h1>
 		<p>
-			if you are not a gambling adict, you should.<br>
-			there are only advantage, you lose money, faith and mental health.
+			if you are not a gambling addict, you should.<br>
+			there are only advantage, you loose money, faith and mental health.
 		</p>
 	</header>
 </template>
@@ -26,5 +26,6 @@
 
 	header p {
 		padding: 10px;
+		color: white;
 	}
 </style>

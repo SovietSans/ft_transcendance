@@ -13,9 +13,9 @@
 		</a>
 	</section>
 
-	<section class="Slot_Machin">
+	<section class="Slot_Machine">
 		<a href="">
-			<h3>Slot Machin</h3>
+			<h3>Slot Machine</h3>
 			<p>
 				Roll the slot, get a match and win
 			</p>
@@ -73,10 +73,10 @@
 
 
 
-	section.Slot_Machin {
+	section.Slot_Machine {
 		background-image:
 			linear-gradient(to right, #202020, #20202066),
-			url("../images/Slot_Machin.webp");
+			url("../images/Slot_Machine.webp");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -86,36 +86,36 @@
 		text-align: center;
 	}
 
-	section.Slot_Machin:hover {
+	section.Slot_Machine:hover {
 		background-image:
 			linear-gradient(to right, #202020, #202020aa),
-			url("../images/Slot_Machin.webp");
+			url("../images/Slot_Machine.webp");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 		transition: 0.5 all;
 	}
 
-	section.Slot_Machin a {
+	section.Slot_Machine a {
 		color: white;
 		text-decoration: none;
 	}
 
-	section.Slot_Machin h3 {
+	section.Slot_Machine h3 {
 		font-size: 30px;
 		transform: translateY(75px);
 	}
 
-	section.Slot_Machin:hover h3 {
+	section.Slot_Machine:hover h3 {
 		transform: translateY(-1px);
 		transition: 0.5s;
 	}
 
-	section.Slot_Machin p {
+	section.Slot_Machine p {
 		color: #FFFFFF00;
 	}
 
-	section.Slot_Machin:hover p{
+	section.Slot_Machine:hover p{
 		color: #FFFFFFFF;
 		transition: 0.5s;
 	}

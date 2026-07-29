@@ -6,17 +6,6 @@ import Section2 from '@/components/Second_games.vue'
 </script>
 
 <template>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gambling</title>
-	<link rel="stylesheet" href="style.css">
-</head>
-
-
-
 <body>
     <Side_nav/>
 
@@ -31,7 +20,6 @@ import Section2 from '@/components/Second_games.vue'
     </main>
 
 </body>
-</html>
 </template>
 
 <style scoped>
