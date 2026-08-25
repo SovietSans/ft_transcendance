@@ -1,0 +1,98 @@
+version: "3"
+
+services:
+  postgres:
+    image: postgres:17
+
+    container_name: postgres
+
+    ports:
+      - "5432:5432"
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: adonis
+
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+    restart: unless-stopped
+    
+    networks:
+      - transcendence
+      
+  backend:
+    build:
+      context: ./back
+
+    container_name: backend
+
+    ports:
+      - "3333:3333"
+
+    volumes:
+      - backend:/back
+      - postgres:/var/lib/postgresql/data
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE: adonis
+
+    depends_on:
+      - postgres
+
+    restart: unless-stopped
+    
+    networks:
+      - transcendence
+      
+  frontend:
+    build:
+      context: ./front
+
+    container_name: frontend
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - frontend:/app
+      - backend:/back
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+    
+    networks:
+      - transcendence
+
+volumes:
+  postgres:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/${USER}/data/postgres/'
+      
+  backend:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/${USER}/data/backend/'
+      
+  frontend:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/${USER}/data/frontend/'
+  
+networks:
+  transcendence:
+    driver: bridge
+    
