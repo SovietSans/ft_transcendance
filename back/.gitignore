@@ -4,10 +4,10 @@ build
 tmp
 
 # Secrets
-.env
-.env.local
-.env.production.local
-.env.development.local
+.env//remove
+.env.local//remove
+.env.production.local//remove
+.env.development.local//remove
 
 # Frontend assets compiled code
 public/assets
