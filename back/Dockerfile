@@ -1,10 +1,10 @@
 FROM node:lts-alpine
 
-RUN mkdir back
+RUN mkdir /back
 COPY . /back
 
 WORKDIR  /back
 
-RUN  chmod 777 config.sh
+RUN chmod +x config.sh
 
 ENTRYPOINT ["./config.sh"]
