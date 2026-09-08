@@ -1,0 +1,20 @@
+import { BaseModel, column } from '@adonisjs/lucid/orm'
+import { DateTime } from 'luxon'
+
+export default class ShopItem extends BaseModel
+{
+  @column({ isPrimary: true })
+  declare id: number
+
+  @column()
+  declare name: string
+
+  @column()
+  declare price: number
+
+  @column()
+  declare type: string
+
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+}

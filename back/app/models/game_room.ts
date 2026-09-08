@@ -1,0 +1,26 @@
+import { BaseModel, column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
+import { DateTime } from 'luxon'
+import User from '#models/user'
+import RoomParticipant from '#models/room_participant'
+
+export default class GameRoom extends BaseModel
+{
+  @column({ isPrimary: true })
+  declare id: number
+
+  @column()
+  declare hostId: number
+
+  @column()
+  declare status: string
+
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+
+  @belongsTo(() => User, { foreignKey: 'hostId' })
+  declare host: BelongsTo<typeof User>
+
+  @hasMany(() => RoomParticipant, { foreignKey: 'roomId' })
+  declare participants: HasMany<typeof RoomParticipant>
+}
