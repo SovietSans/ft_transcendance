@@ -2,17 +2,6 @@
 </script>
 
 <template>
-	<section class="Roulette">
-		<a href="">
-			<h3>Roulette</h3>
-			<p>
-				The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
-				and you have multiple bet options like the number it self, odd or even, 1-18 or 19-36, and so on,
-				the 0 is lonely and doesn't belongs in any groups.
-			</p>
-		</a>
-	</section>
-
 	<section class="Black_Jack">
 		<a href="">
 			<h3>Black Jack</h3>
@@ -23,58 +12,20 @@
 			</p>
 		</a>
 	</section>
+
+	<section class="Roulette">
+		<a href="">
+			<h3>Roulette</h3>
+			<p>
+				The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
+				and you have multiple bet options like the number it self, odd or even, 1-18 or 19-36, and so on,
+				the 0 is lonely and doesn't belongs in any groups.
+			</p>
+		</a>
+	</section>
 </template>
 
 <style scoped>
-	section.Roulette {
-		background-image:
-			linear-gradient(to right, #202020, #20202066),
-			url("../images/Roulette.jpeg");
-		background-size: cover;
-		background-position: center;
-		background-repeat: no-repeat;
-		width: 60%;
-		height: 250px;
-		padding: 10px;
-		text-align: center;
-	}
-
-	section.Roulette:hover {
-		background-image:
-			linear-gradient(to right, #202020, #202020aa),
-			url("../images/Roulette.jpeg");
-		background-size: cover;
-		background-position: center;
-		background-repeat: no-repeat;
-		transition: 0.5 all;
-	}
-
-	section.Roulette a {
-		color: white;
-		text-decoration: none;
-	}
-
-	section.Roulette h3 {
-		font-size: 30px;
-		transform: translateY(75px);
-	}
-
-	section.Roulette:hover h3 {
-		transform: translateY(-1px);
-		transition: 0.5s;
-	}
-
-	section.Roulette p {
-		color: #FFFFFF00;
-	}
-
-	section.Roulette:hover p{
-		color: #FFFFFFFF;
-		transition: 0.5s;
-	}
-
-
-
 	section.Black_Jack {
 		background-image:
 			linear-gradient(to right, #202020, #20202066),
@@ -118,6 +69,55 @@
 	}
 
 	section.Black_Jack:hover p{
+		color: #FFFFFFFF;
+		transition: 0.5s;
+	}
+
+
+
+	section.Roulette {
+		background-image:
+			linear-gradient(to right, #202020, #20202066),
+			url("../images/Roulette.jpeg");
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		width: 60%;
+		height: 250px;
+		padding: 10px;
+		text-align: center;
+	}
+
+	section.Roulette:hover {
+		background-image:
+			linear-gradient(to right, #202020, #202020aa),
+			url("../images/Roulette.jpeg");
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		transition: 0.5 all;
+	}
+
+	section.Roulette a {
+		color: white;
+		text-decoration: none;
+	}
+
+	section.Roulette h3 {
+		font-size: 30px;
+		transform: translateY(75px);
+	}
+
+	section.Roulette:hover h3 {
+		transform: translateY(-1px);
+		transition: 0.5s;
+	}
+
+	section.Roulette p {
+		color: #FFFFFF00;
+	}
+
+	section.Roulette:hover p{
 		color: #FFFFFFFF;
 		transition: 0.5s;
 	}

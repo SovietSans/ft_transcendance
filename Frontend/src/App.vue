@@ -2,7 +2,6 @@
 import Header from '@/components/Header.vue'
 import Side_nav from '@/components/Side_nav.vue'
 import Section1 from '@/components/First_games.vue'
-import Section2 from '@/components/Second_games.vue'
 
 
 </script>
@@ -15,9 +14,6 @@ import Section2 from '@/components/Second_games.vue'
         <Header/>
         <div>
             <Section1/>
-        </div>
-        <div>
-            <Section2/>
         </div>
     </main>
 
