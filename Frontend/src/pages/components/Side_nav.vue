@@ -110,7 +110,7 @@ nav a {
 	padding: 10px;
 }
 
-a:hover {
+nav a:hover {
 	background-color: #4c4c4c;
 	transition: 0.2s;
 }
