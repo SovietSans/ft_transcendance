@@ -3,7 +3,7 @@
 
 <template>
 	<section class="Black_Jack">
-		<a href="">
+		<a to="/black_jack">
 			<h3>Black Jack</h3>
 			<p>
 				The black Jack is a card game where the objective is to have a better score than the croupier,
@@ -14,7 +14,7 @@
 	</section>
 
 	<section class="Roulette">
-		<a href="">
+		<a to="/roulette">
 			<h3>Roulette</h3>
 			<p>
 				The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
@@ -29,7 +29,7 @@
 	section.Black_Jack {
 		background-image:
 			linear-gradient(to right, #202020, #20202066),
-			url("../images/Black_Jack.jpg");
+			url("../../images/Black_Jack.jpg");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -42,7 +42,7 @@
 	section.Black_Jack:hover {
 		background-image:
 			linear-gradient(to right, #202020, #202020aa),
-			url("../images/Black_Jack.jpg");
+			url("../../images/Black_Jack.jpg");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -78,7 +78,7 @@
 	section.Roulette {
 		background-image:
 			linear-gradient(to right, #202020, #20202066),
-			url("../images/Roulette.jpeg");
+			url("../../images/Roulette.jpeg");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -91,7 +91,7 @@
 	section.Roulette:hover {
 		background-image:
 			linear-gradient(to right, #202020, #202020aa),
-			url("../images/Roulette.jpeg");
+			url("../../images/Roulette.jpeg");
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;

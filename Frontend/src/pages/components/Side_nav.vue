@@ -1,30 +1,23 @@
 <script setup>
-	// const gamesButton = document.getElementById("games-button");
-	// const gamesMenu = document.querySelector(".games-menu");
-
-	// gamesButton.addEventListener("click", function(event) {
-	// 	event.preventDefault();
-	// 	gamesMenu.classList.toggle("open");
-	// });
 </script>
 
 <template>
 	<nav>
 		<ul>
-			<li class="side-nav"><a href="">home</a></li>
+			<li class="side-nav"><router-link to="/">home</router-link></li>
 
 			<li class="games-menu">
 				<a href="#" id="games-button">games</a>
 
 				<ul class="game-list">
-					<li><a href="">Black Jack</a></li>
-					<li><a href="">Roulette</a></li>
+					<li><router-link to="/black_jack">Black Jack</router-link></li>
+					<li><router-link to="/roulette">Roulette</router-link></li>
 				</ul>
 			</li>
 
-			<li class="side-nav"><a href="">friends</a></li>
-			<li class="side-nav"><a href="">discussion</a></li>
-			<li class="side-nav"><a href="">Button 5</a></li>
+			<li class="side-nav"><router-link to="/friends">friends</router-link></li>
+			<li class="side-nav"><router-link to="">discussion</router-link></li>
+			<li class="side-nav"><router-link to="">Button 5</router-link></li>
 		</ul>
 	</nav>
 </template>

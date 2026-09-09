@@ -1,36 +1,9 @@
 <script setup>
-import Header from '@/components/Header.vue'
-import Side_nav from '@/components/Side_nav.vue'
-import Section1 from '@/components/First_games.vue'
-
-
 </script>
 
 <template>
-<body>
-    <Side_nav/>
-
-    <main class="content">
-        <Header/>
-        <div>
-            <Section1/>
-        </div>
-    </main>
-
-</body>
+<router-view />
 </template>
 
 <style scoped>
-main.content {
-    margin-left: 115px;
-    margin-right: 10px;
-}
-
-div {
-    display: flex;
-    padding-left: 20px;
-    padding-right: 20px;
-    padding-bottom: 20px;
-    gap: 20px;
-}
 </style>
