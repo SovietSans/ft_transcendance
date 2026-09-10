@@ -9,6 +9,7 @@ export default class Users
 
     return response.ok(user_test)
   }
+
   async show({params, response}: HttpContext)
   {
 	  const user_test = await User.find(params.id)
@@ -18,6 +19,7 @@ export default class Users
     }
     return response.ok(user_test)
   }
+
   async store({request, response}: HttpContext)
   {
       const data = request.only(['username', 'email', 'passwordHash'])
@@ -25,11 +27,18 @@ export default class Users
 
       return response.ok(user_test)
   }
+
   async destroy({params, response}: HttpContext)
   {
-      const user_test = await User.find(params.id)
-      await user_test.delete()
+    const user_test = await User.find(params.id)
 
-      return response.ok({messages: "sup"})
+    if (!user_test)
+    {
+        return response.notFound({ message: 'not found' })
+    }
+
+    await user_test.delete()
+
+    return response.ok({ message: 'deleted' })
   }
 }
