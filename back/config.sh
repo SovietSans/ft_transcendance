@@ -13,7 +13,6 @@ done
 echo "PostgreSQL is ready and migrations are done."
 
 node ace build
-cp build
 cd build
 
 npm ci --omit="dev"

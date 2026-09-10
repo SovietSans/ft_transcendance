@@ -1,9 +1,12 @@
 FROM node:lts-alpine
 
-RUN mkdir /back
-COPY . /back
+WORKDIR /back
 
-WORKDIR  /back
+COPY package*.json ./
+
+RUN npm ci --include=dev
+
+COPY . .
 
 RUN chmod +x config.sh
 

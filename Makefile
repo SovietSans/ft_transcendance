@@ -8,8 +8,6 @@ all: build
 
 build:
 	@mkdir -p ${HOME}/data/
-	@mkdir -p ${HOME}/data/frontend
-	@mkdir -p ${HOME}/data/backend
 	@mkdir -p ${HOME}/data/postgres
 	@${DOCKER} compose -f ${COMPOSE_FILE} --env-file ${ENV} up -d
 	
@@ -30,8 +28,6 @@ clean:
 
 fclean:
 	@${DOCKER} compose down --rmi all -v
-	@rm -rf ${HOME}/data/frontend
-	@rm -rf ${HOME}/data/backend
 
 re: fclean build
 
