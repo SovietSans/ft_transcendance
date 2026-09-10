@@ -200,6 +200,7 @@ div.Friends {
 	background-color: #383838;
 	text-align: center;
 
+	padding: 10px;
 }
 
 div.Friends:hover {
