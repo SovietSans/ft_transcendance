@@ -120,14 +120,14 @@ div.play a {
 	color: white;
 	text-decoration: none;
 	text-align: center;
-	background-color: #202020;
+	background-color: #383838;
 	padding: 30px;
     width: 100%;
 
 }
 
 div.play a:hover {
-	background-color: #353535;
+	background-color: #4e4e4e;
 	transition: 0.2s;
 }
 
@@ -135,7 +135,7 @@ div.play button {
 	display: block;
 
 	color: white;
-	background-color: #202020;
+	background-color: #383838;
 	
 	padding: 30px;
     width: 100%;
@@ -151,7 +151,7 @@ div.play button {
 }
 
 div.play button:hover {
-	background-color: #353535;
+	background-color: #4e4e4e;
 	transition: 0.2s;
 }
 
