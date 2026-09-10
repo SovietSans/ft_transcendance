@@ -12,23 +12,19 @@
 
 <style scoped>
 	header {
-		/* background-color: #383838; */
-		margin-left: 4px;
-		margin-right: -6px;
-		margin-bottom: 20px;
+		text-align: center;
+		margin-bottom: 30px;
+		color: white;
 	}
 
 	header h1 {
 		margin: 20px 0 0 0;
 		font-size: 100px;
-		color: white;
 		padding-left: 20px;
 		padding-right: 20px;
 	}
 
 	header p {
 		margin: 0;
-		padding: 10px;
-		color: white;
 	}
 </style>

@@ -8,7 +8,7 @@ import Section1 from '@/pages/Home-comp/First_games.vue'
 <template>
     <Side_nav/>
 
-    <main class="content">
+    <main>
         <Header/>
         <div>
             <Section1/>
@@ -17,7 +17,7 @@ import Section1 from '@/pages/Home-comp/First_games.vue'
 </template>
 
 <style scoped>
-main.content {
+main {
     margin-left: 115px;
     margin-right: 10px;
 }

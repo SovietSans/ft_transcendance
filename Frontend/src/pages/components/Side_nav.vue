@@ -5,6 +5,7 @@
 	<nav>
 		<ul>
 			<li class="side-nav"><router-link to="/">home</router-link></li>
+			<li class="side-nav"><router-link to="/friends">friends</router-link></li>
 
 			<li class="games-menu">
 				<a href="#" id="games-button">games</a>
@@ -15,9 +16,6 @@
 				</ul>
 			</li>
 
-			<li class="side-nav"><router-link to="/friends">friends</router-link></li>
-			<li class="side-nav"><router-link to="">discussion</router-link></li>
-			<li class="side-nav"><router-link to="">Button 5</router-link></li>
 		</ul>
 	</nav>
 </template>
