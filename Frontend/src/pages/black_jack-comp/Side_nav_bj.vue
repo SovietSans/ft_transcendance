@@ -43,7 +43,7 @@ function closeRules() {
             </button>
             <h2>Tutorial</h2>
             <p>
-                mettre le Tutorial
+                mettre le Tutorial black jack
             </p>
         </div>
     </div>
@@ -55,7 +55,7 @@ function closeRules() {
             </button>
             <h2>Rules</h2>
             <p>
-                mettre les Rules
+                mettre les Rules black jack
             </p>
         </div>
     </div>
