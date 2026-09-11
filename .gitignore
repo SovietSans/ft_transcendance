@@ -1,4 +1,8 @@
+# debug
+.vscode
 
 # sensitive data
-
 .env
+
+# build
+node_module
