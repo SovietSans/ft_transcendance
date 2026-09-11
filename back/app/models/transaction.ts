@@ -23,6 +23,9 @@ export default class Transaction extends BaseModel
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+
   @belongsTo(() => Wallet, { foreignKey: 'walletId' })
   declare wallet: BelongsTo<typeof Wallet>
 

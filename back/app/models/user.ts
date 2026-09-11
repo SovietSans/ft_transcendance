@@ -14,7 +14,7 @@ export default class User extends BaseModel
   @column()
   declare email: string
 
-  @column()
+  @column({serializeAs: null})
   declare passwordHash: string
 
   @column()
