@@ -12,7 +12,7 @@ export default class extends BaseSchema
 
 			table.string('name').notNullable()
 			table.integer('price').notNullable()
-			table.string('type') //avatar, skin et autres plus tard
+			table.string('type')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())
 			table.timestamp('updated_at').nullable()

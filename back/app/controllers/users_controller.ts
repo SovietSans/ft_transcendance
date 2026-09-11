@@ -1,44 +1,62 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
+import hash from '@adonisjs/core/services/hash'
+import { createUserValidator } from '#validators/user'
 
-export default class Users
+export default class UsersController
 {
   async index({response}: HttpContext)
   {
-    const user_test = await User.all()
-
-    return response.ok(user_test)
+    const user = await User.all()
+    
+    return response.ok(user)
   }
 
   async show({params, response}: HttpContext)
   {
-	  const user_test = await User.find(params.id)
-    if (!user_test)
+	  const user = await User.find(params.id)
+    if (!user)
     {
-      return response.notFound({messages: "not found"})
+      return response.notFound("user not found")
     }
-    return response.ok(user_test)
+    return response.ok(user)
   }
 
-  async store({request, response}: HttpContext)
+  async store({ request, response }: HttpContext)
   {
-      const data = request.only(['username', 'email', 'passwordHash'])
-      const user_test = await User.create(data)
+    const data = await request.validateUsing(createUserValidator)
+    const passwordHash = await hash.make(data.password)
 
-      return response.ok(user_test)
+    const user = await User.create({username: data.username, email: data.email, passwordHash})
+    // await user.related('wallet').create({balance: 100})
+    return response.created(user)
+  }
+
+  async update({ params, request, response }: HttpContext)
+  {
+    const user = await User.find(params.id)
+    if (!user)
+    {
+      return response.notFound("user not found")
+    }
+
+    const data = request.only(['username', 'email', 'avatarUrl'])
+    user.merge(data)
+    await user.save()
+
+    return response.ok(user)
   }
 
   async destroy({params, response}: HttpContext)
   {
-    const user_test = await User.find(params.id)
+      const user = await User.find(params.id)
 
-    if (!user_test)
-    {
-        return response.notFound({ message: 'not found' })
-    }
+      if (!user)
+      {
+        return response.notFound("user not found")
+      }
 
-    await user_test.delete()
-
-    return response.ok({ message: 'deleted' })
+      await user.delete()
+      return response.ok("user destroy")
   }
 }

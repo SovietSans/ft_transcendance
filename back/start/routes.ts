@@ -10,6 +10,7 @@
 import router from '@adonisjs/core/services/router'
 
 import UserControllers from '#controllers/users_controller'
+import ShopItemsController from '#controllers/shop_items_controller'
 
 router.get('/', async () =>
 {
@@ -23,3 +24,11 @@ router.get('/users/:id', [UserControllers, 'show'])
 router.post('/users', [UserControllers, 'store'])
 
 router.delete('/users/:id', [UserControllers, 'destroy'])
+
+router.get('/items', [ShopItemsController, 'index'])
+
+router.get('/items/:id', [ShopItemsController, 'show'])
+
+router.post('/items', [ShopItemsController, 'store'])
+
+router.delete('/items/:id', [ShopItemsController, 'destroy'])
