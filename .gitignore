@@ -1,4 +1,8 @@
+# debug
+.vscode
 
 # sensitive data
 .env
-Frontend/.vscode/
+
+# build
+node_module
