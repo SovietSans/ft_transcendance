@@ -8,18 +8,20 @@ export default class UsersController
   async index({response}: HttpContext)
   {
     const user = await User.all()
-
+    
     return response.ok(user)
   }
+
   async show({params, response}: HttpContext)
   {
 	  const user = await User.find(params.id)
     if (!user)
     {
-      return response.notFound({message: "not found"})
+      return response.notFound("user not found")
     }
     return response.ok(user)
   }
+
   async store({ request, response }: HttpContext)
   {
     const data = await request.validateUsing(createUserValidator)
@@ -35,7 +37,7 @@ export default class UsersController
     const user = await User.find(params.id)
     if (!user)
     {
-      return response.notFound({ message: "not found" })
+      return response.notFound("user not found")
     }
 
     const data = request.only(['username', 'email', 'avatarUrl'])
@@ -51,10 +53,10 @@ export default class UsersController
 
       if (!user)
       {
-        return response.notFound({message: "not found"})
+        return response.notFound("user not found")
       }
 
       await user.delete()
-      return response.noContent()
+      return response.ok("user destroy")
   }
 }
