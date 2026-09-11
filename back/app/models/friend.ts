@@ -20,6 +20,9 @@ export default class Friend extends BaseModel
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
+  @column.dateTime({ autoCreate: true })
+  declare updateAt: DateTime
+
   @belongsTo(() => User, { foreignKey: 'userId' })
   declare user: BelongsTo<typeof User>
 

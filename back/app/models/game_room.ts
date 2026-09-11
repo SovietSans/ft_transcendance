@@ -18,6 +18,9 @@ export default class GameRoom extends BaseModel
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
+  @column.dateTime({ autoCreate: true })
+  declare updateAt: DateTime
+
   @belongsTo(() => User, { foreignKey: 'hostId' })
   declare host: BelongsTo<typeof User>
 
