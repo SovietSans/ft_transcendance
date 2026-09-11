@@ -24,9 +24,9 @@ export default class RoomInvite extends BaseModel
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
-  @column.dateTime({ autoCreate: true })
-  declare updateAt: DateTime
-  
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+
   @belongsTo(() => GameRoom, { foreignKey: 'roomId' })
   declare room: BelongsTo<typeof GameRoom>
 
