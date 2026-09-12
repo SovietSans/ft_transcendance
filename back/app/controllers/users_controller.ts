@@ -28,7 +28,7 @@ export default class UsersController
     const passwordHash = await hash.make(data.password)
 
     const user = await User.create({username: data.username, email: data.email, passwordHash})
-    // await user.related('wallet').create({balance: 100})
+    await user.related('wallet').create({balance: 100})
     return response.created(user)
   }
 
@@ -49,14 +49,15 @@ export default class UsersController
 
   async destroy({params, response}: HttpContext)
   {
-      const user = await User.find(params.id)
+    const user = await User.find(params.id)
+    if (!user)
+    {
+      return response.notFound("user not found")
+    }
+	  const wallet = user.wallet
 
-      if (!user)
-      {
-        return response.notFound("user not found")
-      }
-
-      await user.delete()
-      return response.ok("user destroy")
+    await user.delete()
+	  await wallet.delete()
+    return response.ok("user destroy")
   }
 }
