@@ -4,8 +4,9 @@
 <template>
 	<nav>
 		<ul>
-			<li class="side-nav"><router-link to="/">home</router-link></li>
-			<li class="side-nav"><router-link to="/friends">friends</router-link></li>
+			<li class="side-nav"><router-link to="/">home 🏠</router-link></li>
+			<li class="side-nav"><router-link to="/friends">friends 👯🏿‍♂️​</router-link></li>
+			<li class="side-nav"><router-link to="/login">login</router-link></li>
 
 			<li class="games-menu">
 				<a href="#" id="games-button">games</a>
@@ -106,6 +107,8 @@ nav a {
 	text-decoration: none;
 	background-color: #202020;
 	padding: 10px;
+
+    border-radius: 6px;
 }
 
 nav a:hover {

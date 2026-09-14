@@ -99,6 +99,8 @@ nav button {
 
     border: none;
     cursor: pointer;
+
+    border-radius: 6px;
 }
 
 nav button:hover {

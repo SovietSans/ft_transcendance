@@ -1,5 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import Title from '@/pages/components/Title.vue'
 
 </script>
 
@@ -7,12 +8,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
     <Side_nav/>
 
     <main>
-        <header>
-            <h1>Web site title</h1>
-            <p>
-                web site description if needed 
-            </p>
-        </header>
+        <Title/>
 
         <div class="main">
             <div class="container">
@@ -61,23 +57,6 @@ div.main {
     margin-top: 50px;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 30px;
-    color: white;
-}
-
-header h1 {
-    margin: 20px 0 0 0;
-    font-size: 100px;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-header p {
-    margin: 0;
-}
-
 
 
 div.container {
@@ -103,6 +82,8 @@ div.Black_Jack {
 	background-repeat: no-repeat;
 	padding: 10px;
 	text-align: center;
+
+    border-radius: 6px;
 }
 
 div.Black_Jack:hover {
@@ -154,6 +135,8 @@ div.Roulette {
 	background-repeat: no-repeat;
 	padding: 10px;
 	text-align: center;
+
+    border-radius: 6px;
 }
 
 div.Roulette:hover {
@@ -201,6 +184,8 @@ div.Friends {
 	text-align: center;
 
 	padding: 10px;
+
+    border-radius: 6px;
 }
 
 div.Friends:hover {

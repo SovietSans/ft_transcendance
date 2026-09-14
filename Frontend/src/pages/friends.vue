@@ -79,7 +79,6 @@ div.container {
 
 	width: 100%;
 	height: 685px;
-
 }
 
 div.friend_list {
@@ -91,6 +90,8 @@ div.friend_list {
 
 	grid-column: 1;
   	grid-row: 1 / 3;
+
+	border-radius: 6px;
 }
 
 div.add_friend {
@@ -102,6 +103,8 @@ div.add_friend {
 
 	grid-column: 2;
 	grid-row: 1;
+
+	border-radius: 6px;
 }
 
 div.invitation {
@@ -113,5 +116,7 @@ div.invitation {
 
 	grid-column: 2;
 	grid-row: 2;
+
+	border-radius: 6px;
 }
 </style>

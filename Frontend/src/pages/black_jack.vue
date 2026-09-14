@@ -33,14 +33,14 @@ function closeJoin() {
 	</header>
 
 	<div class="play">
-		<a href="">
+		<RouterLink to="/black_jack_game">
 			<h3>
 				Play
 			</h3>
 			<p>
 				quick launch, join a random public server
 			</p>
-		</a>
+		</RouterLink>
 		<button @click="openCreate">
 			<h3>
 				Create
@@ -107,23 +107,26 @@ header p {
 
 
 div.play {
-	margin: 115px;
-	padding-left: 40px;
-	padding-right: 40px;
-	padding-top: 300px;
+	margin-left: 155px;
+	margin-top: 415px;
+	margin-right: 155px;
 	display: flex;
     gap: 40px;
 }
 
 div.play a {
 	display: block;
+
 	color: white;
-	text-decoration: none;
-	text-align: center;
 	background-color: #383838;
+
 	padding: 30px;
     width: 100%;
 
+	text-decoration: none;
+	text-align: center;
+
+    border-radius: 6px;
 }
 
 div.play a:hover {
@@ -148,6 +151,8 @@ div.play button {
 
     border: none;
     cursor: pointer;
+
+    border-radius: 6px;
 }
 
 div.play button:hover {
