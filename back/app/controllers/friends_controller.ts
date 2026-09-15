@@ -1,5 +1,72 @@
-// import type { HttpContext } from '@adonisjs/core/http'
-// import Friend from '#models/friend'
+import type { HttpContext } from '@adonisjs/core/http'
+import Friend from '#models/friend'
+import User from '#models/user'
 
 export default class FriendsController {
+	async index({response}: HttpContext)
+	{
+		const friend = await Friend.all()
+
+		return response.ok(friend)
+	}
+
+	async show({params, response}: HttpContext)
+	{
+		const friend = await Friend.find(params.id)
+		if (!friend)
+		{
+			return response.notFound("friend not found")
+		}
+		return response.ok(friend)
+	}
+
+	async store({request, response}: HttpContext)
+	{
+		const data = await request.only(['userId', 'friendId'])
+		const user = await User.find(data.userId)
+		const user_friend = await User.find(data.friendId)
+
+		if (!user || !user_friend)
+		{
+			return response.notFound("users not found")
+		}
+		const friend = await Friend.create(data)
+	
+		return response.created(friend)
+	}
+  
+	async update({ params, request, response }: HttpContext)
+	{
+		const friend = await Friend.find(params.id)
+		if (!friend)
+		{
+			return response.notFound("friend not found")
+		}
+  
+		const data = request.only(['userId', 'friendId'])
+		const user = await User.find(data.userId)
+		const user_friend = await User.find(data.friendId)
+
+		if (!user || !user_friend)
+		{
+			return response.notFound("users not found")
+		}
+		friend.merge(data)
+		await friend.save()
+  
+		return response.ok(friend)
+	}
+
+	async destroy({params, response}: HttpContext)
+	{
+		const friend = await Friend.find(params.id)
+
+		if (!friend)
+		{
+			return response.notFound("friend not found")
+		}
+		await friend.delete()
+
+		return response.ok("friend destroy")
+	}
 }
