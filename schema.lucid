@@ -1,0 +1,119 @@
+Table users
+{
+  id integer [primary key]
+  username varchar [unique, not null]
+  email varchar [unique, not null]
+  password_hash varchar [not null]
+  avatar_url varchar
+  created_at timestamp [default: `now()`]
+}
+
+Table friend
+{
+  id integer [primary key]
+  user_id integer [not null]
+  friend_id integer [not null]
+  status varchar [note: "pending, accepted, refused"]
+  created_at timestamp [default: `now()`]
+}
+
+Table wallets
+{
+  id integer [primary key]
+  user_id integer [unique, not null]
+  balance integer [default: 100]
+  created_at timestamp [default: `now()`]
+}
+
+Table transactions
+{
+  id integer [primary key]
+  wallet_id integer [not null]
+  related_wallet_id integer
+  amount integer [not null]
+  type varchar [note: "bet, payout, purchase, gift"]
+  created_at timestamp [default: `now()`]
+}
+
+Table shop_items
+{
+  id integer [primary key]
+  name varchar [not null]
+  price integer [not null]
+  type varchar [note: "avatar, skin"]
+  created_at timestamp [default: `now()`]
+}
+
+Table user_inventory
+{
+  id integer [primary key]
+  user_id integer [not null]
+  item_id integer [not null]
+  acquired_at timestamp [default: `now()`]
+}
+
+Table game_rooms
+{
+  id integer [primary key]
+  host_id integer [not null]
+  status varchar [note: "waiting, in_progress, finished"]
+  created_at timestamp [default: `now()`]
+}
+
+Table room_participants
+{
+  id integer [primary key]
+  room_id integer [not null]
+  user_id integer [not null]
+  role varchar [note: "host, guest, spectator"]
+  joined_at timestamp [default: `now()`]
+}
+
+Table room_invites
+{
+  id integer [primary key]
+  room_id integer [not null]
+  from_user_id integer [not null]
+  to_user_id integer [not null]
+  status varchar [note: "pending, accepted, declined"]
+  created_at timestamp [default: `now()`]
+}
+
+Table matches
+{
+  id integer [primary key]
+  room_id integer
+  player1_id integer [not null]
+  player2_id integer [not null]
+  score_player1 integer [default: 0]
+  score_player2 integer [default: 0]
+  winner_id integer
+  status varchar [note: "ongoing, finished"]
+  started_at timestamp [default: `now()`]
+  ended_at timestamp
+}
+
+Ref: friend.user_id > users.id
+Ref: friend.friend_id > users.id
+
+Ref: wallets.user_id > users.id
+
+Ref: transactions.wallet_id > wallets.id
+Ref: transactions.related_wallet_id > wallets.id
+
+Ref: user_inventory.user_id > users.id
+Ref: user_inventory.item_id > shop_items.id
+
+Ref: game_rooms.host_id > users.id
+
+Ref: room_participants.room_id > game_rooms.id
+Ref: room_participants.user_id > users.id
+
+Ref: room_invites.room_id > game_rooms.id
+Ref: room_invites.from_user_id > users.id
+Ref: room_invites.to_user_id > users.id
+
+Ref: matches.room_id > game_rooms.id
+Ref: matches.player1_id > users.id
+Ref: matches.player2_id > users.id
+Ref: matches.winner_id > users.id
