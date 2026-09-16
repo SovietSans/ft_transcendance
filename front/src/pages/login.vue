@@ -1,5 +1,34 @@
 <script setup>
 import Title from '@/pages/components/Title.vue'
+import { ref } from 'vue'
+
+const users = ref([])
+const error = ref(null)
+
+async function login()
+{
+	try
+	{
+		const response = await fetch('http://localhost:3333/users',
+		{
+		method: 'GET'
+		})
+
+		if (!response.ok)
+		{
+			throw new Error(`Erreur HTTP: ${response.status}`)
+		}
+
+		const data = await response.json()
+		users.value = data
+		console.log('Users reçus:', data)
+	}
+	catch (err)
+	{
+		error.value = err.message
+		console.error('Erreur:', err)
+	}
+}
 
 </script>
 
@@ -15,7 +44,7 @@ import Title from '@/pages/components/Title.vue'
 				<label for="password">Password</label>
 				<input type="password" placeholder="Enter your password here.">
 
-				<router-link to="/" id="button">Log in</router-link>
+				<button @click.prevent="login" id="button">test in</button>
 			</form>
 	
 		</div>
