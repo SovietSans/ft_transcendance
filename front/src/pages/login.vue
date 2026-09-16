@@ -1,71 +1,126 @@
 <script setup>
 import Title from '@/pages/components/Title.vue'
+
 import { ref } from 'vue'
+
+const username = ref('')
+const password = ref('')
 
 const users = ref([])
 const error = ref(null)
 
-async function login()
+function login()
 {
+    alert("Tentative de connexion")
+
+    alert(username.value)
+    alert(password.value)
+}
+
+const susername = ref('')
+const semail = ref('')
+const spassword = ref('')
+const sconfirmpass = ref('')
+
+async function signup()
+{
+	error.value = null
+	if (spassword.value !== sconfirmpass.value)
+	{
+		error.value = 'password is not the same'
+		return
+	}
+
 	try
 	{
-		const response = await fetch('http://localhost:3333/users',
+		const response = await fetch('http://localhost:3333/users', 
 		{
-		method: 'GET'
+			method: 'POST', 
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(
+			{
+				'username': susername.value,
+				'email': semail.value,
+				'password': spassword.value
+			})
 		})
 
 		if (!response.ok)
 		{
 			throw new Error(`Erreur HTTP: ${response.status}`)
-		}
+    	}
 
 		const data = await response.json()
-		users.value = data
-		console.log('Users reçus:', data)
+    	console.log('Users create:', data)
+		alert('user created')
 	}
 	catch (err)
 	{
 		error.value = err.message
-		console.error('Erreur:', err)
+    	console.error('Erreur:', err)
 	}
 }
 
 </script>
 
 <template>
-	<Title/>
-	<div class="container">
-		<div class="login">
-			<h2>Log in</h2>
-			<form>
-				<label for="username">Username</label>
-				<input type="username" placeholder="Enter your username here.">
-			
-				<label for="password">Password</label>
-				<input type="password" placeholder="Enter your password here.">
+    <Title/>
+    <div class="container">
+        <div class="login">
+            <h2>Log in</h2>
+            <form @submit.prevent="login">
+                <label for="login-username">Username</label>
+                <input type="text"
+                       v-model="username"
+                       placeholder="Enter your username here."
+                       required>
+            
+                <label for="login-password">Password</label>
+                <input type="password"
+                       v-model="password"
+                       placeholder="Enter your password here."
+                       required>
 
-				<button @click.prevent="login" id="button">test in</button>
-			</form>
-	
-		</div>
-	
-		<div class="signup">
-			<h2>Sign up</h2>
-			<form>
-				<label for="username">Create your username</label>
-				<input type="username" placeholder="Enter your username here.">
-			
-				<label for="password">Create your Password</label>
-				<input type="password" placeholder="Enter your password here.">
-			
-				<label for="password">Confirm your password</label>
-				<input type="password" placeholder="Confirm your password here.">
-				
-				<router-link to="/" id="button">Sign up</router-link>
-			</form>
-	
-		</div>
-	</div>
+                <button type="submit">Log in</button>
+            </form>
+    
+        </div>
+
+        <div class="signup">
+            <h2>Sign up</h2>
+            <form @submit.prevent="signup">
+                <label for="signup-username">Create your username</label>
+                <input type="text"
+                       v-model="susername"
+                       placeholder="Enter your username here."
+                       required>
+            
+                <label for="signup-email">Enter a valid email</label>
+                <input type="email"
+                       v-model="semail"
+                       placeholder="Enter your email here."
+                       required>
+
+                <label for="signup-password">Create your password</label>
+                <input type="password"
+                       v-model="spassword"
+                       placeholder="Enter your password here."
+                       required>
+
+                <label for="signup-confirm-password">Confirm your password</label>
+                <input type="password"
+                       v-model="sconfirmpass"
+                       placeholder="Confirm your password here."
+                       required>
+
+                <button @click.prevent="signup" type="submit">Sign up</button>
+            </form>
+    
+        </div>
+    </div>
 </template>
 
 <style scoped>
