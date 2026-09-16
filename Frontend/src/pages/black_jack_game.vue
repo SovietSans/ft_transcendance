@@ -2,6 +2,40 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 
+import { ref } from 'vue'
+
+const card1 = ref(null)
+const drawPile = ref(null)
+const dealerDraw1 = ref(null)
+
+function animation() {
+	const pile = drawPile.value
+	const target = card1.value
+	const card = dealerDraw1.value
+
+	if (!pile || !target || !card) return
+
+	const pileRect = pile.getBoundingClientRect()
+	const targetRect = target.getBoundingClientRect()
+
+	const startX = pileRect.left
+	const startY = pileRect.top
+
+	const endX = targetRect.left
+	const endY = targetRect.top
+
+	card.style.left = `${startX}px`
+	card.style.top = `${startY}px`
+
+	card.getBoundingClientRect()
+
+	const deltaX = endX - startX
+	const deltaY = endY - startY
+
+	requestAnimationFrame(() => {
+		card.style.transform = `translate(${deltaX}px, ${deltaY}px)`
+	})
+}
 </script>
 
 <template>
@@ -14,8 +48,19 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 	</header>
 
 	<div class="board">
-		<div class="draw_pile">
+		<button @click="animation">start</button>
+
+		<div class="dealer">
+			<h3>dealer</h3>
+			<div class="dealer-cards">
+				<div ref="card1" class="card1"></div>
+				<div ref="card2" class="card2"></div>
+			</div>
 		</div>
+
+		<div ref="drawPile" class="draw_pile"></div>
+
+		<div ref="dealerDraw1" class="dealer-draw1"></div>
 
 	</div>
 	<div class="play">
@@ -68,18 +113,82 @@ div.board {
 	height: 520px;
 
     border-radius: 6px;
+
+	position: relative;
 }
 
-div.draw_pile {
+div.dealer {
+	position: absolute;
+
+	font-size: 20px;
+
+	top: 20px;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+div.dealer h3 {
+	color: white;
+	text-align: center;
+	margin: 0 0 15px 0;
+}
+
+div.dealer-cards {
+	display: flex;
+	gap: 10px;
+}
+
+div.dealer div.card1,
+div.dealer div.card2 {
 	background-image: url("../images/cards/Ace_of_Clubs.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	 height: 143px; /* 13*11 */
-	width: 110px; /* 10*11 */
+	height: 78px; /* 13*6 */
+	width: 60px; /* 10*6 */
 
     border-radius: 6px;
+}
+
+div.draw_pile {
+	background-image: url("../images/cards/back_card.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 78px; /* 13*6 */
+	width: 60px; /* 10*6 */
+
+    border-radius: 6px;
+
+	position: absolute;
+	top: 30px;
+	right: 30px;
+
+	transform: rotate(30deg);
+}
+
+div.dealer-draw1 {
+	background-image: url("../images/cards/back_card.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 60px;
+	height: 78px;
+	
+	border-radius: 6px;
+	
+	position: fixed;
+	top: 0;
+	left: 0;
+
+	transform: rotate(30deg);
+
+	transition: transform 1s ease;
+
+	pointer-events: none;
 }
 
 
