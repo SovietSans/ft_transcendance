@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
 import hash from '@adonisjs/core/services/hash'
-import { createUserValidator } from '#validators/user'
+import {createUserValidator} from '#validators/user'
 
 export default class UsersController
 {
@@ -49,15 +49,24 @@ export default class UsersController
 
   async destroy({params, response}: HttpContext)
   {
-    const user = await User.find(params.id)
+    const user = await User.query()
+    .where('id', params.id)
+    .preload('wallet')
+    .first()
+
     if (!user)
     {
       return response.notFound("user not found")
     }
+
 	  const wallet = user.wallet
 
+    if (wallet)
+    {
+      await wallet.delete()
+    }
+
     await user.delete()
-	  await wallet.delete()
-    return response.ok("user destroy")
+    return response.ok("user deleted")
   }
 }
