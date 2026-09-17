@@ -14,7 +14,7 @@ import ShopItemsController from '#controllers/shop_items_controller'
 import WalletController from '#controllers/wallets_controller'
 import FriendController from '#controllers/friends_controller'
 import GameRoomController from '#controllers/game_rooms_controller'
-import MatchController from '#controllers/matchs_controller'
+import MatchController from '#controllers/matches_controller'
 import RoomInviteController from '#controllers/room_invites_controller'
 import RoomParticipantController from '#controllers/rooms_participants_controller'
 
@@ -43,7 +43,7 @@ router.post('/friends', [FriendController, 'store'])
 
 router.delete('/friend/:id', [FriendController, 'destroy'])
 
-router.get('/room', [GameRoomController, 'index'])
+router.get('/rooms', [GameRoomController, 'index'])
 
 router.get('/room/:id', [GameRoomController, 'show'])
 

@@ -10,21 +10,21 @@ export default class extends BaseSchema
 		{
 			table.increments('id')
 
-			table.integer('roomd_id').unsigned()
+			table.integer('room_id').unsigned()
 			.references('id').inTable('game_rooms').onDelete('CASCADE')
-			table.integer('player1_id').notNullable().unsigned()
+			table.integer('player_1_id').notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
-			table.integer('player2_id').notNullable().unsigned()
+			table.integer('player_2_id').notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
-			table.integer('player3_id').notNullable().unsigned()
-			.references('id').inTable('users').onDelete('CASCADE')
-			table.integer('player4_id').notNullable().unsigned()
+			table.integer('score_player_1').notNullable()
+			table.integer('score_player_2').notNullable()
+			table.integer('winner_id').unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
 			table.enum('status', ['ongoing', 'finished']).notNullable().defaultTo('ongoing')
-			table.timestamp('end_at')
 
-			table.timestamp('created_at')
+			table.timestamp('started_at')
 			table.timestamp('updated_at')
+			table.timestamp('end_at')
 		})
 	}
 
