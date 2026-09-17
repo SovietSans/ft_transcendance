@@ -2,38 +2,59 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 
-const card1 = ref(null)
 const drawPile = ref(null)
-const dealerDraw1 = ref(null)
+const Draw = ref(null)
 
-function animation() {
-	const pile = drawPile.value
-	const target = card1.value
-	const card = dealerDraw1.value
+const dealerCards = ref([])
 
-	if (!pile || !target || !card) return
+const isAnimating = ref(false)
+async function animation() {
+	if (isAnimating.value) return
 
-	const pileRect = pile.getBoundingClientRect()
-	const targetRect = target.getBoundingClientRect()
+	isAnimating.value = true
+	dealerCards.value.push({})
 
-	const startX = pileRect.left
-	const startY = pileRect.top
+	await nextTick()
 
-	const endX = targetRect.left
-	const endY = targetRect.top
+	const pile = drawPile.value.getBoundingClientRect()
+	const pileCenterX = pile.left + pile.width / 2
+	const pileCenterY = pile.top + pile.height / 2
 
-	card.style.left = `${startX}px`
-	card.style.top = `${startY}px`
+	const container = document.querySelector('.dealer-cards').getBoundingClientRect()
 
-	card.getBoundingClientRect()
+	const targetCenterX = container.right - 30
+	const targetCenterY = container.top + 39
+	
+	const x = targetCenterX - pileCenterX
+	const y = targetCenterY - pileCenterY
+	
+	Draw.value.style.opacity = '1'
+	
+	Draw.value.animate
+	(
+		[
+			{
+				transform: 'translate(0, 0) rotate(210deg)'
+			},
+			{
+				transform: `translate(${x}px, ${y}px)`
+			}
+		],
+		{
+			duration: 800,
+			easing: 'ease-out',
+			fill: 'forwards'
+		}
+	).finished.then(() =>
+	{
+		dealerCards.value[dealerCards.value.length - 1].visible = true
 
-	const deltaX = endX - startX
-	const deltaY = endY - startY
-
-	requestAnimationFrame(() => {
-		card.style.transform = `translate(${deltaX}px, ${deltaY}px)`
+		Draw.value.style.opacity = '0'
+		Draw.value.style.transform = 'translate(0, 0)'
+		
+		isAnimating.value = false
 	})
 }
 </script>
@@ -52,15 +73,18 @@ function animation() {
 
 		<div class="dealer">
 			<h3>dealer</h3>
-			<div class="dealer-cards">
-				<div ref="card1" class="card1"></div>
-				<div ref="card2" class="card2"></div>
-			</div>
+			<TransitionGroup class="dealer-cards" tag="div" name="dealer-cards-anim">
+				<div
+					v-for="(card, index) in dealerCards"
+					:key="index"
+					class="dealer-card-list"
+					:class="{ 'card-hidden': !card.visible }"
+				></div>
+			</TransitionGroup>
 		</div>
 
 		<div ref="drawPile" class="draw_pile"></div>
-
-		<div ref="dealerDraw1" class="dealer-draw1"></div>
+		<div ref="Draw" class="draw"></div>
 
 	</div>
 	<div class="play">
@@ -104,6 +128,9 @@ header p {
 
 
 
+
+
+
 div.board {
 	background-color: blue;
 
@@ -127,7 +154,7 @@ div.dealer {
 	transform: translate(-50%, 0);
 }
 
-div.dealer h3 {
+h3 {
 	color: white;
 	text-align: center;
 	margin: 0 0 15px 0;
@@ -138,8 +165,7 @@ div.dealer-cards {
 	gap: 10px;
 }
 
-div.dealer div.card1,
-div.dealer div.card2 {
+div.dealer div.dealer-card-list {
 	background-image: url("../images/cards/Ace_of_Clubs.png");
 	background-size: cover;
 	background-position: center;
@@ -150,6 +176,16 @@ div.dealer div.card2 {
 
     border-radius: 6px;
 }
+
+div.dealer div.card-hidden {
+	visibility: hidden;
+}
+
+div.dealer-cards-anim-move {
+    transition: transform 0.6s ease-out;
+}
+
+
 
 div.draw_pile {
 	background-image: url("../images/cards/back_card.png");
@@ -169,27 +205,28 @@ div.draw_pile {
 	transform: rotate(30deg);
 }
 
-div.dealer-draw1 {
+div.draw {
 	background-image: url("../images/cards/back_card.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	width: 60px;
-	height: 78px;
-	
-	border-radius: 6px;
-	
-	position: fixed;
-	top: 0;
-	left: 0;
+	height: 78px; /* 13*6 */
+	width: 60px; /* 10*6 */
 
-	transform: rotate(30deg);
+    border-radius: 6px;
 
-	transition: transform 1s ease;
+	position: absolute;
+	top: 30px;
+	right: 30px;
 
+	opacity: 0;
 	pointer-events: none;
+	z-index: 10;
 }
+
+
+
 
 
 
