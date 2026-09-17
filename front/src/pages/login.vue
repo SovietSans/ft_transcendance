@@ -11,10 +11,9 @@ const error = ref(null)
 
 function login()
 {
-    alert("Tentative de connexion")
+    
 
-    alert(username.value)
-    alert(password.value)
+    alert("connected")
 }
 
 const susername = ref('')
