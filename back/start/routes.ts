@@ -13,6 +13,7 @@ import UserControllers from '#controllers/users_controller'
 import ShopItemsController from '#controllers/shop_items_controller'
 import UserInventoryController from '#controllers/users_inventory_controller'
 import WalletController from '#controllers/wallets_controller'
+import SessionController from '#controllers/sessionController'
 
 router.get('/', async () =>
 {
@@ -42,3 +43,5 @@ router.post('/shop_items/:id/buy', [ShopItemsController, 'buy'])
 router.delete('/shop_items/:id', [ShopItemsController, 'destroy'])
 
 router.get('/inventory', [UserInventoryController, 'index'])
+
+router.post('/login', [SessionController, 'store'])

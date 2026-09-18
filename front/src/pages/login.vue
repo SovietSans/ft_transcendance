@@ -1,19 +1,50 @@
 <script setup>
 import Title from '@/pages/components/Title.vue'
+import router from '@/router'
 
 import { ref } from 'vue'
 
 const username = ref('')
 const password = ref('')
 
-const users = ref([])
+// const users = ref([])
 const error = ref(null)
 
-function login()
+async function login()
 {
-    
+	error.value = null
 
-    alert("connected")
+	try
+	{
+		const response = await fetch('http://localhost:3333/login',
+		{
+			method: 'POST',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(
+			{
+				'username': username.value,
+				'password': password.value
+			})
+		})
+
+		if (!response.ok)
+		{
+			const errorData = await response.json()
+			throw new Error(errorData.message || 'conexion failed')
+		}
+		const data = await response.json()
+		console.log('connected', data)
+		router.push('/')
+	}
+	catch(err)
+	{
+		error.value = err.message
+		console.error('Erreur:', err)
+		return
+	}
 }
 
 const susername = ref('')
@@ -50,76 +81,76 @@ async function signup()
 		if (!response.ok)
 		{
 			throw new Error(`Erreur HTTP: ${response.status}`)
-    	}
+		}
 
 		const data = await response.json()
-    	console.log('Users create:', data)
-		alert('user created')
+		console.log('Users create:', data)
+		router.push('/')
 	}
 	catch (err)
 	{
 		error.value = err.message
-    	console.error('Erreur:', err)
+		console.error('Erreur:', err)
 	}
 }
 
 </script>
 
 <template>
-    <Title/>
-    <div class="container">
-        <div class="login">
-            <h2>Log in</h2>
-            <form @submit.prevent="login">
-                <label for="login-username">Username</label>
-                <input type="text"
-                       v-model="username"
-                       placeholder="Enter your username here."
-                       required>
-            
-                <label for="login-password">Password</label>
-                <input type="password"
-                       v-model="password"
-                       placeholder="Enter your password here."
-                       required>
+	<Title/>
+	<div class="container">
+		<div class="login">
+			<h2>Log in</h2>
+			<form @submit.prevent="login">
+				<label for="login-username">Username</label>
+				<input type="text"
+					   v-model="username"
+					   placeholder="Enter your username here."
+					   required>
+			
+				<label for="login-password">Password</label>
+				<input type="password"
+					   v-model="password"
+					   placeholder="Enter your password here."
+					   required>
 
-                <button type="submit">Log in</button>
-            </form>
-    
-        </div>
+				<button type="submit">Log in</button>
+			</form>
+		
+		</div>
 
-        <div class="signup">
-            <h2>Sign up</h2>
-            <form @submit.prevent="signup">
-                <label for="signup-username">Create your username</label>
-                <input type="text"
-                       v-model="susername"
-                       placeholder="Enter your username here."
-                       required>
-            
-                <label for="signup-email">Enter a valid email</label>
-                <input type="email"
-                       v-model="semail"
-                       placeholder="Enter your email here."
-                       required>
+		<div class="signup">
+			<h2>Sign up</h2>
+			<form @submit.prevent="signup">
+				<label for="signup-username">Create your username</label>
+				<input type="text"
+					   v-model="susername"
+					   placeholder="Enter your username here."
+					   required>
+			
+				<label for="signup-email">Enter a valid email</label>
+				<input type="email"
+					   v-model="semail"
+					   placeholder="Enter your email here."
+					   required>
 
-                <label for="signup-password">Create your password</label>
-                <input type="password"
-                       v-model="spassword"
-                       placeholder="Enter your password here."
-                       required>
+				<label for="signup-password">Create your password</label>
+				<input type="password"
+					   v-model="spassword"
+					   placeholder="Enter your password here."
+					   required>
 
-                <label for="signup-confirm-password">Confirm your password</label>
-                <input type="password"
-                       v-model="sconfirmpass"
-                       placeholder="Confirm your password here."
-                       required>
+				<label for="signup-confirm-password">Confirm your password</label>
+				<input type="password"
+					   v-model="sconfirmpass"
+					   placeholder="Confirm your password here."
+					   required>
 
-                <button @click.prevent="signup" type="submit">Sign up</button>
-            </form>
-    
-        </div>
-    </div>
+				<button type="submit">Sign up</button>
+			</form>
+		
+		</div>
+	</div>
 </template>
 
 <style scoped>
@@ -133,10 +164,10 @@ div.login {
 	padding: 20px;
 	padding-top: 0;
 	margin: 20px;
-    width: 100%;
+	width: 100%;
 	height: 100%;
 
-    border-radius: 6px;
+	border-radius: 6px;
 
 }
 
@@ -145,14 +176,14 @@ div.signup {
 	padding: 20px;
 	padding-top: 0;
 	margin: 20px;
-    width: 100%;
+	width: 100%;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 form {
 	display: flex;
-    flex-direction: column;
+	flex-direction: column;
 }
 
 h2 {
@@ -164,33 +195,33 @@ h2 {
 label {
 	color: white;
 	margin-bottom: 8px;
-    font-weight: bold;
+	font-weight: bold;
 	font-size: 20px;
 }
 
 input {
-    padding: 10px;
-    margin-bottom: 20px;
+	padding: 10px;
+	margin-bottom: 20px;
 
-    border: 1px solid #ffffff;
+	border: 1px solid #ffffff;
 	background-color: #a5a5a5;
-    border-radius: 6px;
+	border-radius: 6px;
 
-    font-size: 14px;
+	font-size: 14px;
 }
 
-a {
+button {
 	align-self: flex-end;
 
-    padding: 10px;
+	padding: 10px;
 
 	background-color: #202020;
-    color: white;
+	color: white;
 	text-decoration: none;
 
-    font-size: 16px;
-    cursor: pointer;
+	font-size: 16px;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 </style>
