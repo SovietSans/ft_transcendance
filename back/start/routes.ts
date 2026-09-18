@@ -77,8 +77,6 @@ router.post('/participants', [RoomParticipantController, 'store'])
 
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
 
-router.get('/items', [ShopItemsController, 'index'])
-
 router.get('/shop_items', [ShopItemsController, 'index'])
 
 router.get('/shop_items/:id', [ShopItemsController, 'show'])
