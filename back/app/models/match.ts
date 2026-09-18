@@ -34,7 +34,7 @@ export default class Match extends BaseModel
   declare startedAt: DateTime
 
   @column.dateTime({ autoCreate: true })
-  declare updateAt: DateTime
+  declare updatedAt: DateTime
   
   @column.dateTime()
   declare endedAt: DateTime | null

@@ -13,6 +13,11 @@ import UserControllers from '#controllers/users_controller'
 import ShopItemsController from '#controllers/shop_items_controller'
 import UserInventoryController from '#controllers/users_inventory_controller'
 import WalletController from '#controllers/wallets_controller'
+import FriendController from '#controllers/friends_controller'
+import GameRoomController from '#controllers/game_rooms_controller'
+import MatchController from '#controllers/matches_controller'
+import RoomInviteController from '#controllers/room_invites_controller'
+import RoomParticipantController from '#controllers/rooms_participants_controller'
 import SessionController from '#controllers/sessionController'
 
 router.get('/', async () =>
@@ -31,6 +36,48 @@ router.delete('/users/:id', [UserControllers, 'destroy'])
 router.get('/wallets', [WalletController, 'index'])
 
 router.get('/wallets/:id', [WalletController, 'show'])
+
+router.get('/friends', [FriendController, 'index'])
+
+router.get('/friend/:id', [FriendController, 'show'])
+
+router.post('/friends', [FriendController, 'store'])
+
+router.delete('/friend/:id', [FriendController, 'destroy'])
+
+router.get('/rooms', [GameRoomController, 'index'])
+
+router.get('/room/:id', [GameRoomController, 'show'])
+
+router.post('/rooms', [GameRoomController, 'store'])
+
+router.delete('/room/:id', [GameRoomController, 'destroy'])
+
+router.get('/matches', [MatchController, 'index'])
+
+router.get('/match/:id', [MatchController, 'show'])
+
+router.post('/matches', [MatchController, 'store'])
+
+router.delete('/match/:id', [MatchController, 'destroy'])
+
+router.get('/invites', [RoomInviteController, 'index'])
+
+router.get('/invite/:id', [RoomInviteController, 'show'])
+
+router.post('/invites', [RoomInviteController, 'store'])
+
+router.delete('/invite/:id', [RoomInviteController, 'destroy'])
+
+router.get('/participants', [RoomParticipantController, 'index'])
+
+router.get('/participant/:id', [RoomParticipantController, 'show'])
+
+router.post('/participants', [RoomParticipantController, 'store'])
+
+router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
+router.get('/items', [ShopItemsController, 'index'])
 
 router.get('/shop_items', [ShopItemsController, 'index'])
 

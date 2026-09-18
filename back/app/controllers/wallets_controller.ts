@@ -15,7 +15,7 @@ export default class WalletsController
 	  const wallet = await Wallet.find(params.id)
 		if (!wallet)
 		{
-	  		return response.notFound("wallet_id not found")
+	  	return response.notFound("wallet not found")
 		}
 		return response.ok(wallet)
 	}
@@ -27,6 +27,21 @@ export default class WalletsController
 	
 	 	return response.created(wallet)
 	}
+  
+  async update({ params, request, response }: HttpContext)
+    {
+      const wallet = await Wallet.find(params.id)
+      if (!wallet)
+      {
+        return response.notFound("wallet not found")
+      }
+  
+      const data = request.only(['balance'])
+      wallet.merge(data)
+      await wallet.save()
+  
+      return response.ok(wallet)
+    }
 
 	async destroy({params, response}: HttpContext)
 	{
@@ -38,6 +53,6 @@ export default class WalletsController
 		}
 		await wallet.delete()
 
-		return response.ok("wallets deleted")
+		return response.ok("wallet destroy")
 	}
 }

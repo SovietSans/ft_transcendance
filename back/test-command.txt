@@ -1,0 +1,49 @@
+Users:
+curl -X POST http://localhost:3333/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "password123"
+  }'
+
+Friends:
+curl -X POST http://localhost:3333/friends \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userId": 1,
+    "friendId": 2
+  }'
+
+Matchs: 
+curl -X POST http://localhost:3333/matchs \
+  -H "Content-Type: application/json" \
+  -d '{
+    "roomId": "",
+    "player1Id": 1,
+    "player2Id": 2,
+    "scorePlayer1": 0,
+    "scorePlayer2": 0
+  }'
+
+Games Room:
+curl -X POST http://localhost:3333/rooms \
+  -H "Content-Type: application/json" \
+  -d '{ "hostId": 1 }'
+
+Invites:
+curl -X POST http://localhost:3333/invites \
+  -H "Content-Type: application/json" \
+  -d '{
+    "roomId": 1,
+    "fromUserId": 1,
+    "toUserId": 2
+  }'
+
+Participants:
+curl -X POST http://localhost:3333/participants \
+  -H "Content-Type: application/json" \
+  -d '{
+    "roomId": 1,
+    "userId": 1
+  }'
