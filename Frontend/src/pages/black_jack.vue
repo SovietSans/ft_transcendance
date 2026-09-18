@@ -1,6 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import { ref } from 'vue'
 
@@ -26,11 +27,7 @@ function closeJoin() {
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-
-	<header>
-		<h1>Black Jack</h1>
-		<p>the goal is to beat the dealer, by getting as close as possible to 21 without busting.</p>
-	</header>
+	<Header/>
 
 	<div class="play">
 		<RouterLink to="/black_jack_game">

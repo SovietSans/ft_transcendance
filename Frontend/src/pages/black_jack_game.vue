@@ -1,16 +1,17 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import { ref, nextTick } from 'vue'
 
 const drawPile = ref(null)
 const Draw = ref(null)
+const isAnimating = ref(false)
 
 const dealerCards = ref([])
 
-const isAnimating = ref(false)
-async function animation() {
+async function Dealer_Draw() {
 	if (isAnimating.value) return
 
 	isAnimating.value = true
@@ -57,28 +58,90 @@ async function animation() {
 		isAnimating.value = false
 	})
 }
+
+const player1Cards = ref([])
+
+async function Player_Draw() {
+	if (isAnimating.value) return
+
+	isAnimating.value = true
+	player1Cards.value.push({})
+
+	await nextTick()
+
+	const pile = drawPile.value.getBoundingClientRect()
+	const pileCenterX = pile.left + pile.width / 2
+	const pileCenterY = pile.top + pile.height / 2
+
+	const container = document.querySelector('.player1-cards').getBoundingClientRect()
+
+	// const targetCenterX = container.left + 30 + Math.max(0, player1Cards.value.length - 1) * 10
+	const targetCenterX = container.left + container.width / 2 + (player1Cards.value.length - 1) * 5
+
+	const targetCenterY = container.top + 39 + (player1Cards.value.length - 1) * 15
+	
+	const x = targetCenterX - pileCenterX
+	const y = targetCenterY - pileCenterY
+	
+	Draw.value.style.opacity = '1'
+	
+	Draw.value.animate
+	(
+		[
+			{
+				transform: 'translate(0, 0) rotate(210deg)'
+			},
+			{
+				transform: `translate(${x}px, ${y}px)`
+			}
+		],
+		{
+			duration: 800,
+			easing: 'ease-out',
+			fill: 'forwards'
+		}
+	).finished.then(() =>
+	{
+		player1Cards.value[player1Cards.value.length - 1].visible = true
+
+		Draw.value.style.opacity = '0'
+		Draw.value.style.transform = 'translate(0, 0)'
+		
+		isAnimating.value = false
+	})
+}
 </script>
 
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-
-	<header>
-		<h1>Black Jack</h1>
-		<p>the goal is to beat the dealer, by getting as close as possible to 21 without busting.</p>
-	</header>
+	<Header/>
 
 	<div class="board">
-		<button @click="animation">start</button>
+		<button @click="Dealer_Draw">dealer</button>
+		<button @click="Player_Draw">player1</button>
 
 		<div class="dealer">
-			<h3>dealer</h3>
+			<h3>Dealer</h3>
 			<TransitionGroup class="dealer-cards" tag="div" name="dealer-cards-anim">
 				<div
 					v-for="(card, index) in dealerCards"
 					:key="index"
 					class="dealer-card-list"
 					:class="{ 'card-hidden': !card.visible }"
+				></div>
+			</TransitionGroup>
+		</div>
+
+		<div class="player1">
+			<h3>Player 1</h3>
+			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
+				<div
+					v-for="(card, index) in player1Cards"
+					:key="index"
+					class="player1-card-list"
+					:class="{ 'card-hidden': !card.visible }"
+					:style="{ left: `calc(50% - 30px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
 				></div>
 			</TransitionGroup>
 		</div>
@@ -107,30 +170,6 @@ async function animation() {
 </template>
 
 <style scoped>
-header {
-	text-align: center;
-	margin-left: 115px;
-	margin-right: 115px;
-	margin-bottom: 30px;
-	color: white;
-}
-
-header h1 {
-	margin: 20px 0 0 0;
-	font-size: 100px;
-	padding-left: 20px;
-	padding-right: 20px;
-}
-
-header p {
-	margin: 0;
-}
-
-
-
-
-
-
 div.board {
 	background-color: blue;
 
@@ -144,6 +183,17 @@ div.board {
 	position: relative;
 }
 
+h3 {
+	color: white;
+	text-align: center;
+	margin: 0 0 15px 0;
+}
+
+
+
+
+
+
 div.dealer {
 	position: absolute;
 
@@ -154,14 +204,10 @@ div.dealer {
 	transform: translate(-50%, 0);
 }
 
-h3 {
-	color: white;
-	text-align: center;
-	margin: 0 0 15px 0;
-}
 
 div.dealer-cards {
 	display: flex;
+	justify-content: center;
 	gap: 10px;
 }
 
@@ -175,6 +221,8 @@ div.dealer div.dealer-card-list {
 	width: 60px; /* 10*6 */
 
     border-radius: 6px;
+
+	padding: 0;
 }
 
 div.dealer div.card-hidden {
@@ -184,6 +232,50 @@ div.dealer div.card-hidden {
 div.dealer-cards-anim-move {
     transition: transform 0.6s ease-out;
 }
+
+
+
+
+
+
+div.player1 {
+	position: absolute;
+
+	font-size: 20px;
+
+	top: 300px;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+div.player1-cards {
+	position: relative;
+}
+
+div.player1 div.player1-card-list {
+	position: absolute;
+
+	background-image: url("../images/cards/Ace_of_Clubs.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 78px; /* 13*6 */
+	width: 60px; /* 10*6 */
+
+    border-radius: 6px;
+}
+
+div.player1 div.card-hidden {
+	visibility: hidden;
+}
+
+div.player1-cards-anim-move {
+    transition: transform 0.6s ease-out;
+}
+
+
+
 
 
 
