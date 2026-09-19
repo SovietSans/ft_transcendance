@@ -25,8 +25,8 @@ async function Dealer_Draw() {
 
 	const container = document.querySelector('.dealer-cards').getBoundingClientRect()
 
-	const targetCenterX = container.right - 30
-	const targetCenterY = container.top + 39
+	const targetCenterX = container.right - 31.5
+	const targetCenterY = container.top + 44
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
@@ -75,10 +75,8 @@ async function Player_Draw() {
 
 	const container = document.querySelector('.player1-cards').getBoundingClientRect()
 
-	// const targetCenterX = container.left + 30 + Math.max(0, player1Cards.value.length - 1) * 10
 	const targetCenterX = container.left + container.width / 2 + (player1Cards.value.length - 1) * 5
-
-	const targetCenterY = container.top + 39 + (player1Cards.value.length - 1) * 15
+	const targetCenterY = container.top + 44 + (player1Cards.value.length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
@@ -141,14 +139,24 @@ async function Player_Draw() {
 					:key="index"
 					class="player1-card-list"
 					:class="{ 'card-hidden': !card.visible }"
-					:style="{ left: `calc(50% - 30px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+					:style="{ left: `calc(50% - 31.5px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
 				></div>
 			</TransitionGroup>
+			<div class="player1-bet"></div>
 		</div>
 
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
-
+		
+		<div class="bet">
+			<button>1</button>
+			<button>2</button>
+			<button>5</button>
+			<button>10</button>
+			<button>20</button>
+			<button>50</button>
+			<button>100</button>
+		</div>
 	</div>
 	<div class="play">
 		<button>Double</button>
@@ -156,17 +164,6 @@ async function Player_Draw() {
 		<button>Stay</button>
 		<button>Split</button>
 	</div>
-
-	<div class="bet">
-		<button>1</button>
-		<button>2</button>
-		<button>5</button>
-		<button>10</button>
-		<button>20</button>
-		<button>50</button>
-		<button>100</button>
-	</div>
-
 </template>
 
 <style scoped>
@@ -176,7 +173,7 @@ div.board {
 	margin-left: 115px;
 	margin-right: 115px;
 
-	height: 520px;
+	height: 610px;
 
     border-radius: 6px;
 
@@ -212,13 +209,13 @@ div.dealer-cards {
 }
 
 div.dealer div.dealer-card-list {
-	background-image: url("../images/cards/Ace_of_Clubs.png");
+	background-image: url("../images/cards/Clubs/Ace_of_Clubs.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	height: 78px; /* 13*6 */
-	width: 60px; /* 10*6 */
+	height: 88px; /* 63 x 5 */
+	width: 63px; /* 88 x 5 */
 
     border-radius: 6px;
 
@@ -243,9 +240,11 @@ div.player1 {
 
 	font-size: 20px;
 
-	top: 300px;
+	top: 240px;
 	left: 50%;
 	transform: translate(-50%, 0);
+
+	height: 270px;
 }
 
 div.player1-cards {
@@ -255,13 +254,13 @@ div.player1-cards {
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	background-image: url("../images/cards/Ace_of_Clubs.png");
+	background-image: url("../images/cards/Spades/Queen_of_Spades.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	height: 78px; /* 13*6 */
-	width: 60px; /* 10*6 */
+	height: 88px;
+	width: 63px;
 
     border-radius: 6px;
 }
@@ -274,19 +273,36 @@ div.player1-cards-anim-move {
     transition: transform 0.6s ease-out;
 }
 
+div.player1 div.player1-bet {
+	position: absolute;
+
+	bottom: 0;
+	left: 50%;
+	transform: translate(-50%, 0);
+
+	width: 85px;
+	height: 65px;
+
+	border-radius: 6px;
+
+	border-style: solid;
+	border-width: 3px;
+	border-color: white;
+}
+
 
 
 
 
 
 div.draw_pile {
-	background-image: url("../images/cards/back_card.png");
+	background-image: url("../images/cards/Card_Back.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	height: 78px; /* 13*6 */
-	width: 60px; /* 10*6 */
+	height: 88px;
+	width: 63px;
 
     border-radius: 6px;
 
@@ -298,13 +314,13 @@ div.draw_pile {
 }
 
 div.draw {
-	background-image: url("../images/cards/back_card.png");
+	background-image: url("../images/cards/Card_Back.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
 
-	height: 78px; /* 13*6 */
-	width: 60px; /* 10*6 */
+	height: 88px;
+	width: 63px;
 
     border-radius: 6px;
 
@@ -315,6 +331,41 @@ div.draw {
 	opacity: 0;
 	pointer-events: none;
 	z-index: 10;
+}
+
+
+
+div.bet {
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+
+	top: 520px;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+div.bet button {
+	width: 80px;
+	max-width: 80px;
+	aspect-ratio: 1 / 1;
+
+	color: white;
+	background-color: #383838;
+
+	text-align: center;
+	font-family: inherit;
+	font-size: 20px;
+
+	cursor: pointer;
+	border: none;
+	border-radius: 50%;
+}
+
+div.bet button:hover {
+	background-color: #4e4e4e;
+	transition: 0.2s;
 }
 
 
@@ -352,40 +403,6 @@ div.play button {
 }
 
 div.play button:hover {
-	background-color: #4e4e4e;
-	transition: 0.2s;
-}
-
-
-
-div.bet {
-	margin-left: 135px;
-	margin-right: 135px;
-	margin-top: 10px;
-
-	display: flex;
-	justify-content: center;
-	gap: 20px;
-}
-
-div.bet button {
-	width: 80px;
-	max-width: 80px;
-	aspect-ratio: 1 / 1;
-
-	color: white;
-	background-color: #383838;
-
-	text-align: center;
-	font-family: inherit;
-	font-size: 20px;
-
-	cursor: pointer;
-	border: none;
-	border-radius: 50%;
-}
-
-div.bet button:hover {
 	background-color: #4e4e4e;
 	transition: 0.2s;
 }
