@@ -59,6 +59,11 @@ async function Dealer_Draw() {
 	})
 }
 
+
+
+
+
+
 const player1Cards = ref([])
 
 async function Player_Draw() {
@@ -108,6 +113,58 @@ async function Player_Draw() {
 		isAnimating.value = false
 	})
 }
+
+
+
+
+
+
+const playerbet = ref(0)
+
+const PutBet = ref (null)
+
+function AddtoBet(value, event)
+{
+	playerbet.value += value;
+
+	const start = event.currentTarget.getBoundingClientRect()
+	const startCenterX = start.left + start.width / 2
+	const startCenterY = start.top + start.height / 2
+
+	const end = document.querySelector('.player1-bet').getBoundingClientRect()
+	const endCenterX = end.left + end.width / 2
+	const endCenterY = end.top + end.height / 2
+
+	const x = endCenterX - startCenterX
+	const y = endCenterY - startCenterY
+
+	PutBet.value.style.left = `${startCenterX}px`
+	PutBet.value.style.top = `${startCenterY}px`
+	PutBet.value.style.backgroundImage = getComputedStyle(event.currentTarget).backgroundImage
+	PutBet.value.style.opacity = '1'
+
+	PutBet.value.animate
+	(
+		[
+			{
+				transform: 'translate(-50%, -50%)'
+			},
+			{
+				transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
+			}
+		],
+		{
+			duration: 400,
+			easing: 'ease-out',
+			fill: 'forwards'
+		}
+	).finished.then(() =>
+	{
+		PutBet.value.style.opacity = '0'
+
+		PutBet.value.style.transform = 'translate(-50%, -50%)'
+	})
+}
 </script>
 
 <template>
@@ -142,21 +199,25 @@ async function Player_Draw() {
 					:style="{ left: `calc(50% - 31.5px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
 				></div>
 			</TransitionGroup>
-			<div class="player1-bet"></div>
+			<div class="player1-bet">
+				<p>{{ playerbet }}</p>
+			</div>
 		</div>
 
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
 		
 		<div class="bet">
-			<button>1</button>
-			<button>2</button>
-			<button>5</button>
-			<button>10</button>
-			<button>20</button>
-			<button>50</button>
-			<button>100</button>
+			<button class="value1" @click="AddtoBet(1, $event)"></button>
+			<button class="value2" @click="AddtoBet(2, $event)"></button>
+			<button class="value5" @click="AddtoBet(5, $event)"></button>
+			<button class="value10" @click="AddtoBet(10, $event)"></button>
+			<button class="value20" @click="AddtoBet(20, $event)"></button>
+			<button class="value50" @click="AddtoBet(50, $event)"></button>
+			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
+
+		<div ref="PutBet" class="put_bet"></div>
 	</div>
 	<div class="play">
 		<button>Double</button>
@@ -184,6 +245,12 @@ h3 {
 	color: white;
 	text-align: center;
 	margin: 0 0 15px 0;
+
+	font-size: 20px;
+}
+
+p {
+	color: white;
 }
 
 
@@ -193,8 +260,6 @@ h3 {
 
 div.dealer {
 	position: absolute;
-
-	font-size: 20px;
 
 	top: 20px;
 	left: 50%;
@@ -238,13 +303,11 @@ div.dealer-cards-anim-move {
 div.player1 {
 	position: absolute;
 
-	font-size: 20px;
-
 	top: 240px;
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	height: 270px;
+	height: 290px;
 }
 
 div.player1-cards {
@@ -280,14 +343,23 @@ div.player1 div.player1-bet {
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	width: 85px;
-	height: 65px;
+	width: 75px;
+	height: 85px;
 
 	border-radius: 6px;
 
 	border-style: solid;
 	border-width: 3px;
 	border-color: white;
+}
+
+div.player1 div.player1-bet p {
+	margin: 0;
+	padding: 2px;
+}
+
+div.player1 div.player1-bet button {
+	color: red;
 }
 
 
@@ -330,8 +402,10 @@ div.draw {
 
 	opacity: 0;
 	pointer-events: none;
-	z-index: 10;
 }
+
+
+
 
 
 
@@ -341,18 +415,17 @@ div.bet {
 	justify-content: center;
 	gap: 20px;
 
-	top: 520px;
+	top: 540px;
 	left: 50%;
 	transform: translate(-50%, 0);
 }
 
 div.bet button {
-	width: 80px;
-	max-width: 80px;
+	width: 60px;
+	max-width: 60px;
 	aspect-ratio: 1 / 1;
 
 	color: white;
-	background-color: #383838;
 
 	text-align: center;
 	font-family: inherit;
@@ -363,9 +436,76 @@ div.bet button {
 	border-radius: 50%;
 }
 
-div.bet button:hover {
-	background-color: #4e4e4e;
-	transition: 0.2s;
+div.put_bet {
+	position: fixed;
+	
+	width: 60px;
+	max-width: 60px;
+	aspect-ratio: 1 / 1;
+	
+	border-radius: 50%;
+	
+	pointer-events: none;
+
+	opacity: 0;
+
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+
+
+
+
+
+div.bet button.value1 {
+	background-image: url("../images/coins/Coins_of_1.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value2 {
+	background-image: url("../images/coins/Coins_of_2.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value5 {
+	background-image: url("../images/coins/Coins_of_5.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value10 {
+	background-image: url("../images/coins/Coins_of_10.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value20 {
+	background-image: url("../images/coins/Coins_of_20.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value50 {
+	background-image: url("../images/coins/Coins_of_50.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+div.bet button.value100 {
+	background-image: url("../images/coins/Coins_of_100.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 
