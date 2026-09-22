@@ -233,7 +233,7 @@ function Reset()
 		</div>
 
 		<div class="player1">
-			<h3>Player 1</h3>
+			<h3>Player 1 have a big name</h3>
 
 			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
 				<div
@@ -447,8 +447,6 @@ div.player1 div.coins {
 
     left: 50%;
     top: 50%;
-
-	background-color: yellow;
 }
 
 div.player1 div.player1-bet-list {
