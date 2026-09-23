@@ -30,6 +30,7 @@ function signup() {
 
 <template>
 	<Title/>
+	
 	<div class="container">
 		<div class="login">
 			<h2>Log in</h2>

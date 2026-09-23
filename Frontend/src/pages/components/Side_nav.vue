@@ -6,6 +6,7 @@
 		<ul>
 			<li class="side-nav"><router-link to="/">home 🏠</router-link></li>
 			<li class="side-nav"><router-link to="/friends">friends 👯🏿‍♂️​</router-link></li>
+			<li class="side-nav"><router-link to="/profile">profile 👯🏿‍♂️​</router-link></li>
 			<li class="side-nav"><router-link to="/login">login</router-link></li>
 
 			<li class="games-menu">

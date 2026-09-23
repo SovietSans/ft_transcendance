@@ -203,6 +203,7 @@ function getCoinPosition(index)
 function Reset()
 {
 	playerbet.value = 0
+	player1Coins.value = []
 }
 </script>
 
