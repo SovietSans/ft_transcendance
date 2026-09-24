@@ -18,7 +18,7 @@ header {
 }
 
 header h1 {
-    margin: 20px 0 0 0;
+    margin: 0;
     font-size: 100px;
     padding-left: 20px;
     padding-right: 20px;

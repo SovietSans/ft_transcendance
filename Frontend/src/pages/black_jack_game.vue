@@ -1,6 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+import Username from '@/pages/components/Username.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import { ref, nextTick } from 'vue'
@@ -215,6 +216,7 @@ function Reset()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
+	<div class="username"><Username/></div>
 	<Header/>
 
 	<div class="board">
@@ -290,6 +292,10 @@ function Reset()
 
 
 <style scoped>
+div.username {
+	margin-right: 125px;
+}
+
 div.board {
 	background-color: blue;
 

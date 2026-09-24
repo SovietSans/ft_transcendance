@@ -29,64 +29,70 @@ function signup() {
 </script>
 
 <template>
-	<Title/>
+	<main>
+		<Title/>
+		
+		<div class="container">
+			<div class="login">
+				<h2>Log in</h2>
+				<form @submit.prevent="login">
+					<label for="login-username">Username</label>
+					<input type="text"
+						   v-model="username"
+						   placeholder="Enter your username here."
+						   required>
+				
+					<label for="login-password">Password</label>
+					<input type="password"
+						   v-model="password"
+						   placeholder="Enter your password here."
+						   required>
 	
-	<div class="container">
-		<div class="login">
-			<h2>Log in</h2>
-			<form @submit.prevent="login">
-				<label for="login-username">Username</label>
-				<input type="text"
-					   v-model="username"
-					   placeholder="Enter your username here."
-					   required>
-			
-				<label for="login-password">Password</label>
-				<input type="password"
-					   v-model="password"
-					   placeholder="Enter your password here."
-					   required>
-
-				<button type="submit">Log in</button>
-			</form>
+					<button type="submit">Log in</button>
+				</form>
+		
+			</div>
+		
+			<div class="signup">
+				<h2>Sign up</h2>
+				<form @submit.prevent="signup">
+					<label for="signup-username">Create your username</label>
+					<input type="text"
+						   v-model="susername"
+						   placeholder="Enter your username here."
+						   required>
+				
+					<label for="signup-email">Enter a valid email</label>
+					<input type="email"
+						   v-model="semail"
+						   placeholder="Enter your email here."
+						   required>
 	
+					<label for="signup-password">Create your password</label>
+					<input type="password"
+						   v-model="spassword"
+						   placeholder="Enter your password here."
+						   required>
+	
+					<label for="signup-confirm-password">Confirm your password</label>
+					<input type="password"
+						   v-model="sconfirmpass"
+						   placeholder="Confirm your password here."
+						   required>
+	
+					<button type="submit">Sign up</button>
+				</form>
+		
+			</div>
 		</div>
-	
-		<div class="signup">
-			<h2>Sign up</h2>
-			<form @submit.prevent="signup">
-				<label for="signup-username">Create your username</label>
-				<input type="text"
-					   v-model="susername"
-					   placeholder="Enter your username here."
-					   required>
-			
-				<label for="signup-email">Enter a valid email</label>
-				<input type="email"
-					   v-model="semail"
-					   placeholder="Enter your email here."
-					   required>
-
-				<label for="signup-password">Create your password</label>
-				<input type="password"
-					   v-model="spassword"
-					   placeholder="Enter your password here."
-					   required>
-
-				<label for="signup-confirm-password">Confirm your password</label>
-				<input type="password"
-					   v-model="sconfirmpass"
-					   placeholder="Confirm your password here."
-					   required>
-
-				<button type="submit">Sign up</button>
-			</form>
-	
-		</div>
-	</div>
+	</main>
 </template>
 
 <style scoped>
+main {
+	margin-top: 50px;
+}
+
 div.container {
 	margin-top: 100px;
 	display: flex;

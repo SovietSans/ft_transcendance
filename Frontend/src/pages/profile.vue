@@ -1,5 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 
 	<main>
 		<h2>Thomas</h2>
+		<h3>putmail@here.connasse</h3>
 		<h3>738 ₳</h3>
 		<div class="change">
 			<button>change username</button>
@@ -39,6 +41,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 <style scoped>
 header {
 	text-align: center;
+	margin-top: 50px;
 	margin-left: 115px;
 	margin-right: 10px;
 	margin-bottom: 30px;
@@ -61,8 +64,11 @@ header p {
 main {
 	margin-left: 125px;
 	margin-right: 10px;
+	margin-top: 50px;
 	background-color: #383838;
 	color: white;
+
+	padding: 25px;
 
 	border-radius: 6px;
 }
@@ -70,14 +76,12 @@ main {
 h2 {
 	margin: 0;
 	margin-left: 7px;
-	/* padding: 3px; */
 	font-size: 45px;
 }
 
 h3 {
 	margin: 7px;
 	margin-top: 0;
-	/* padding: 3px; */
 	font-size: 20px;
 }
 
@@ -154,8 +158,6 @@ div.disconnect button {
 	
 	padding: 10px;
     width: 100%;
-
-	margin-bottom: 10px;
 	
 	text-decoration: none;
 	text-align: center;

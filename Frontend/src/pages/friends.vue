@@ -1,10 +1,12 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import Username from '@/pages/components/Username.vue'
 
 </script>
 
 <template>
 	<Side_nav/>
+	<Username/>
 
 	<header>
 		<h1>Friends</h1>
@@ -44,7 +46,7 @@ header {
 }
 
 header h1 {
-	margin: 20px 0 0 0;
+	margin: 0;
 	font-size: 100px;
 	padding-left: 20px;
 	padding-right: 20px;
@@ -78,7 +80,7 @@ div.container {
 	gap: 20px;
 
 	width: 100%;
-	height: 685px;
+	height: 660px;
 }
 
 div.friend_list {
