@@ -21,6 +21,7 @@ import RoomParticipantController from '#controllers/rooms_participants_controlle
 import SessionController from '#controllers/sessionController'
 
 import { middleware } from '#start/kernel'
+// import User from '#models/user'
 
 router.get('/', async () =>
 {
@@ -29,13 +30,16 @@ router.get('/', async () =>
 
 router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
 
+router.get('/users/me', [UserControllers, 'me']).use(middleware.auth())
+
 router.get('/users', [UserControllers, 'index'])
 
-router.get('/users/:id', [UserControllers, 'show']).use(middleware.auth())
+router.get('/users/:id', [UserControllers, 'show'])
 
 router.post('/users', [UserControllers, 'store'])
 
 router.delete('/users/:id', [UserControllers, 'destroy'])
+
 
 router.get('/wallets', [WalletController, 'index'])
 

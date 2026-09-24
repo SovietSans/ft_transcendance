@@ -7,7 +7,6 @@ import { ref } from 'vue'
 const username = ref('')
 const password = ref('')
 
-// const users = ref([])
 const error = ref(null)
 
 async function login()
@@ -43,7 +42,7 @@ async function login()
 	catch(err)
 	{
 		error.value = err.message
-		console.error('Erreur:', err)
+		console.error('Error:', err)
 		return
 	}
 }
@@ -82,7 +81,7 @@ async function signup()
 
 		if (!response.ok)
 		{
-			throw new Error(`Erreur HTTP: ${response.status}`)
+			throw new Error(`Error HTTP: ${response.status}`)
 		}
 
 		const data = await response.json()
@@ -92,7 +91,7 @@ async function signup()
 	catch (err)
 	{
 		error.value = err.message
-		console.error('Erreur:', err)
+		console.error('Error:', err)
 	}
 }
 
@@ -225,5 +224,6 @@ button {
 	cursor: pointer;
 
 	border-radius: 6px;
+	border: none;
 }
 </style>

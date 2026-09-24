@@ -7,7 +7,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 	<Side_nav/>
 
 	<header>
-		<h1>Frends</h1>
+		<h1>Friends</h1>
 		<p>search, find and chat with your friends</p>
 	</header>
 
