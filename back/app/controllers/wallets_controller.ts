@@ -28,7 +28,7 @@ export default class WalletsController
 	 	return response.created(wallet)
 	}
   
-  async update({ params, request, response }: HttpContext)
+	async update({ params, request, response }: HttpContext)
     {
       const wallet = await Wallet.find(params.id)
       if (!wallet)
@@ -55,4 +55,12 @@ export default class WalletsController
 
 		return response.ok("wallet destroy")
 	}
+
+	async me({ auth, response }: HttpContext)
+	{
+        const user = auth.user!
+        const wallet = await Wallet.query().where('userId', user.id).first()
+  
+     	return response.ok(wallet)
+    }
 }

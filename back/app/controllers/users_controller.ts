@@ -22,13 +22,14 @@ export default class UsersController
     return response.ok(user)
   }
 
-  async store({ request, response }: HttpContext)
+  async store({ request, auth, response }: HttpContext)
   {
     const data = await request.validateUsing(createUserValidator)
     const passwordHash = await hash.make(data.password)
 
     const user = await User.create({username: data.username, email: data.email, passwordHash})
     await user.related('wallet').create({balance: 100})
+    await auth.use('web').login(user)
     return response.created(user)
   }
 

@@ -20,14 +20,18 @@ import RoomInviteController from '#controllers/room_invites_controller'
 import RoomParticipantController from '#controllers/rooms_participants_controller'
 import SessionController from '#controllers/sessionController'
 
+import { middleware } from '#start/kernel'
+
 router.get('/', async () =>
 {
 	return 'API is working!'
 })
 
+router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
+
 router.get('/users', [UserControllers, 'index'])
 
-router.get('/users/:id', [UserControllers, 'show'])
+router.get('/users/:id', [UserControllers, 'show']).use(middleware.auth())
 
 router.post('/users', [UserControllers, 'store'])
 

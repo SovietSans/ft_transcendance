@@ -5,7 +5,7 @@ import User from '#models/user'
 
 export default class SessionController
 {
-	async store({request, response}: HttpContext)
+	async store({request, auth, response}: HttpContext)
 	{
 		const data = await request.validateUsing(userLoginValidator)
 		
@@ -19,6 +19,15 @@ export default class SessionController
 		{
 			return response.unauthorized({message: 'identifiant invalide'})
 		}
-		return response.ok(isValid)
+
+		await auth.use('web').login(user)
+
+		return response.ok({message: 'Connected'})
+	}
+
+	async destroy({auth, response}: HttpContext)
+	{
+		await auth.use('web').logout()
+		return response.redirect('/login')
 	}
 }

@@ -19,6 +19,7 @@ async function login()
 		const response = await fetch('http://localhost:3333/login',
 		{
 			method: 'POST',
+			credentials: 'include',
 			headers:
 			{
 				'Content-Type': 'application/json'
@@ -66,6 +67,7 @@ async function signup()
 		const response = await fetch('http://localhost:3333/users', 
 		{
 			method: 'POST', 
+			credentials: 'include',
 			headers:
 			{
 				'Content-Type': 'application/json'
