@@ -10,8 +10,6 @@
 
 <style scoped>
 div.profile {
-	margin: 0;
-
 	text-align: right;
 }
 

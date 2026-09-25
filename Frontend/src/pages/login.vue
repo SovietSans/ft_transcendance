@@ -39,12 +39,14 @@ function signup() {
 					<label for="login-username">Username</label>
 					<input type="text"
 						   v-model="username"
+						   id="login-username"
 						   placeholder="Enter your username here."
 						   required>
 				
 					<label for="login-password">Password</label>
 					<input type="password"
 						   v-model="password"
+						   id="login-password"
 						   placeholder="Enter your password here."
 						   required>
 	
@@ -59,24 +61,28 @@ function signup() {
 					<label for="signup-username">Create your username</label>
 					<input type="text"
 						   v-model="susername"
+						   id="signup-username"
 						   placeholder="Enter your username here."
 						   required>
 				
 					<label for="signup-email">Enter a valid email</label>
 					<input type="email"
 						   v-model="semail"
+						   id="signup-email"  
 						   placeholder="Enter your email here."
 						   required>
 	
 					<label for="signup-password">Create your password</label>
 					<input type="password"
 						   v-model="spassword"
+						   id="signup-password"  
 						   placeholder="Enter your password here."
 						   required>
 	
 					<label for="signup-confirm-password">Confirm your password</label>
 					<input type="password"
 						   v-model="sconfirmpass"
+						   id="signup-confirm-password"  
 						   placeholder="Confirm your password here."
 						   required>
 	

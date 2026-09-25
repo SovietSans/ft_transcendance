@@ -6,9 +6,9 @@ import Username from '@/pages/components/Username.vue'
 
 <template>
 	<Side_nav/>
-	<Username/>
-
+	
 	<header>
+		<Username/>
 		<h1>Friends</h1>
 		<p>search, find and chat with your friends</p>
 	</header>
