@@ -1,16 +1,17 @@
 <script setup>
 import Title from '@/pages/components/Title.vue'
+import router from '@/router'
 
 import { ref } from 'vue'
 
 const username = ref('')
 const password = ref('')
 
-function login() {
-    alert("Tentative de connexion")
+const showErrorLogin = ref(false)
 
-    alert(username.value)
-    alert(password.value)
+async function login()
+{
+	showErrorLogin.value = true
 }
 
 const susername = ref('')
@@ -18,13 +19,11 @@ const semail = ref('')
 const spassword = ref('')
 const sconfirmpass = ref('')
 
-function signup() {
-    alert("Tentative de connexion")
+const showErrorSignup = ref(false)
 
-    alert(susername.value)
-    alert(semail.value)
-    alert(spassword.value)
-    alert(sconfirmpass.value)
+async function signup()
+{
+	showErrorSignup.value = true
 }
 </script>
 
@@ -35,6 +34,7 @@ function signup() {
 		<div class="container">
 			<div class="login">
 				<h2>Log in</h2>
+				<p v-if="showErrorLogin">ceci est un test avec un message d'error plus long</p>
 				<form @submit.prevent="login">
 					<label for="login-username">Username</label>
 					<input type="text"
@@ -57,6 +57,7 @@ function signup() {
 		
 			<div class="signup">
 				<h2>Sign up</h2>
+				<p v-if="showErrorSignup">ceci est un test avec un message d'error plus long</p>
 				<form @submit.prevent="signup">
 					<label for="signup-username">Create your username</label>
 					<input type="text"
@@ -135,6 +136,14 @@ h2 {
 	text-align: center;
 	font-size: 50px;
 	color: white;
+}
+
+p {
+	text-align: center;
+	font-size: 20px;
+	color: red;
+
+	margin-bottom: 0;
 }
 
 label {
