@@ -1,7 +1,9 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
 import hash from '@adonisjs/core/services/hash'
-import {createUserValidator} from '#validators/user'
+import {createUserValidator} from '#validators/creatUser'
+import {changeUserValidator} from '#validators/changeUser'
+
 
 export default class UsersController
 {
@@ -11,7 +13,7 @@ export default class UsersController
 		
 		return response.ok(user)
 	}
-
+	
 	async show({params, response}: HttpContext)
 	{
 		const user = await User.find(params.id)
@@ -33,39 +35,45 @@ export default class UsersController
 		return response.created(user)
 	}
 
-	async update({ params, request, response }: HttpContext)
+	async update({ auth, request, response }: HttpContext)
 	{
-		const user = await User.find(params.id)
-		if (!user)
+		const user = auth.user!
+		const data = await request.validateUsing(changeUserValidator)
+
+		const { password, oldPassword, ...rest } = data
+
+		if (password)
 		{
-			return response.notFound("user not found")
+			if (!oldPassword)
+			{
+				return response.badRequest("old password required")
+			}
+
+			const isValid = await hash.verify(user.passwordHash, oldPassword)
+			if (!isValid)
+			{
+				return response.unauthorized({ message: 'invalide password'})
+			}
+			user.passwordHash = await hash.make(password)
 		}
 
-		const data = request.only(['username', 'email', 'avatarUrl'])
-		user.merge(data)
+		user.merge(rest)
 		await user.save()
 
 		return response.ok(user)
 	}
 
-	async destroy({params, response}: HttpContext)
+	async destroy({auth, response}: HttpContext)
 	{
-		const user = await User.query()
-		.where('id', params.id)
-		.preload('wallet')
-		.first()
+		const user = auth.user!
+		await user.load('wallet')
 
-		if (!user)
+		if (user.wallet)
 		{
-			return response.notFound("user not found")
+			await user.wallet.delete()
 		}
 
-		const wallet = user.wallet
-
-		if (wallet)
-		{
-			await wallet.delete()
-		}
+		await auth.use('web').logout()
 
 		await user.delete()
 		return response.ok("user deleted")
@@ -73,9 +81,12 @@ export default class UsersController
 
 	async me({ auth, response }: HttpContext)
 	{
-		// const user = auth.user!
-		// const username = await user.query().where('userId', user.id).first()
-		
 		return response.ok(auth.user)
+	}
+
+	async logout({response, auth}: HttpContext)
+	{
+		await auth.use('web').logout()
+		return response.ok({message: 'Log out succes'})
 	}
 }

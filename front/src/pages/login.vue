@@ -4,14 +4,19 @@ import router from '@/router'
 
 import { ref } from 'vue'
 
-const username = ref('')
+const email = ref('')
 const password = ref('')
 
 const error = ref(null)
+const showErrorLogin = ref(false)
+const showErrorSignup = ref(false)
 
 async function login()
 {
 	error.value = null
+	showErrorLogin.value = false
+	showErrorSignup.value = false
+
 
 	try
 	{
@@ -25,7 +30,7 @@ async function login()
 			},
 			body: JSON.stringify(
 			{
-				'username': username.value,
+				'email': email.value,
 				'password': password.value
 			})
 		})
@@ -41,9 +46,10 @@ async function login()
 	}
 	catch(err)
 	{
-		error.value = err.message
+		error.value = "invalid identifier"
+
+		showErrorLogin.value = true
 		console.error('Error:', err)
-		return
 	}
 }
 
@@ -55,14 +61,18 @@ const sconfirmpass = ref('')
 async function signup()
 {
 	error.value = null
-	if (spassword.value !== sconfirmpass.value)
-	{
-		error.value = 'password is not the same'
-		return
-	}
+	showErrorLogin.value = false
+	showErrorSignup.value = false
 
 	try
 	{
+		if (spassword.value !== sconfirmpass.value)
+		{
+			error.value = 'password is not the same'
+			console.error('Error:', error.value)
+			showErrorSignup.value = true
+			return
+		}
 		const response = await fetch('http://localhost:3333/users', 
 		{
 			method: 'POST', 
@@ -81,16 +91,29 @@ async function signup()
 
 		if (!response.ok)
 		{
-			throw new Error(`Error HTTP: ${response.status}`)
+			throw new Error(response.status)
 		}
 
 		const data = await response.json()
 		console.log('Users create:', data)
 		router.push('/')
 	}
-	catch (err)
+	catch(err)
 	{
-		error.value = err.message
+		if (err.message == 500)
+		{
+			error.value = "invalid identifier"
+		}
+		else if (err.message == 422)
+		{
+			error.value = "username too long or password too short"
+		}
+		else
+		{
+			error.value = "error type unknown"
+		}
+
+		showErrorSignup.value = true
 		console.error('Error:', err)
 	}
 }
@@ -102,16 +125,19 @@ async function signup()
 	<div class="container">
 		<div class="login">
 			<h2>Log in</h2>
+			<p v-if="showErrorLogin">{{ error }}</p>
 			<form @submit.prevent="login">
-				<label for="login-username">Username</label>
-				<input type="text"
-					   v-model="username"
-					   placeholder="Enter your username here."
+				<label for="login-email">Email</label>
+				<input type="email"
+					   v-model="email"
+					   id="login-email"
+					   placeholder="Enter your email here."
 					   required>
 			
 				<label for="login-password">Password</label>
 				<input type="password"
 					   v-model="password"
+					   id="login-password"
 					   placeholder="Enter your password here."
 					   required>
 
@@ -122,28 +148,33 @@ async function signup()
 
 		<div class="signup">
 			<h2>Sign up</h2>
+			<p v-if="showErrorSignup">{{ error }}</p>
 			<form @submit.prevent="signup">
 				<label for="signup-username">Create your username</label>
 				<input type="text"
 					   v-model="susername"
+					   id="signup-username"
 					   placeholder="Enter your username here."
 					   required>
 			
 				<label for="signup-email">Enter a valid email</label>
 				<input type="email"
 					   v-model="semail"
+					   id="signup-email"
 					   placeholder="Enter your email here."
 					   required>
 
 				<label for="signup-password">Create your password</label>
 				<input type="password"
 					   v-model="spassword"
+					   id="signup-password"
 					   placeholder="Enter your password here."
 					   required>
 
 				<label for="signup-confirm-password">Confirm your password</label>
 				<input type="password"
 					   v-model="sconfirmpass"
+					   id="signup-confirm-password"
 					   placeholder="Confirm your password here."
 					   required>
 
@@ -191,6 +222,14 @@ h2 {
 	text-align: center;
 	font-size: 50px;
 	color: white;
+}
+
+p {
+    text-align: center;
+    font-size: 20px;
+    color: red;
+
+    margin-bottom: 0;
 }
 
 label {

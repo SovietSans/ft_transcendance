@@ -1,11 +1,22 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import router from '@/router'
 
 import { ref, onMounted } from 'vue'
 
 const username = ref('')
 const email = ref('')
+const password = ref('')
 const wallet = ref(0)
+
+const newUsername = ref('')
+const newEmail = ref('')
+const newPassword = ref('')
+const confirmPassword = ref('')
+
+const showErrorUsername = ref(false)
+const showErrorEmail = ref(false)
+const showErrorPassword = ref(false)
 
 const error = ref(null)
 
@@ -60,7 +71,188 @@ async function profile()
 	}
 }
 
-onMounted(() => {profile()})
+onMounted(profile)
+
+
+const showUsername = ref(false)
+
+function openUsername() {
+    showUsername.value = true
+}
+function closeUsername() {
+    showUsername.value = false
+	showErrorUsername.value = false
+	showErrorEmail.value = false
+	showErrorPassword.value = false
+}
+
+const showEmail = ref(false)
+
+function openEmail() {
+    showEmail.value = true
+}
+function closeEmail() {
+    showEmail.value = false
+	showErrorUsername.value = false
+	showErrorEmail.value = false
+	showErrorPassword.value = false
+}
+
+const showPassword = ref(false)
+
+function openPassword() {
+    showPassword.value = true
+}
+function closePassword() {
+    showPassword.value = false
+	showErrorUsername.value = false
+	showErrorEmail.value = false
+	showErrorPassword.value = false
+}
+
+async function change_user(change_password)
+{
+	error.value = null
+
+	showErrorUsername.value = false
+	showErrorEmail.value = false
+	showErrorPassword.value = false
+
+	try
+	{
+		const body = {}
+
+		if (change_password)
+		{
+			if (newPassword.value !== confirmPassword.value)
+			{
+				error.value = 'password is not the same'
+				showErrorPassword.value = true
+				return
+			}
+			body.oldPassword = password.value
+			body.password = newPassword.value
+		}
+		else
+		{
+			if (newUsername.value)
+				body.username = newUsername.value
+			if (newEmail.value)
+				body.email = newEmail.value
+		}
+
+		const response = await fetch('http://localhost:3333/users/me',
+		{
+			method: 'PUT',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(body)
+		})
+
+		if (!response.ok)
+		{
+			const errorData = await response.json()
+			console.error('backend error:', errorData)
+			throw new Error(response.status)
+		}
+		location.reload()
+	}
+	catch(err)
+	{
+		if (err.message == 500)
+		{
+			error.value = "invalid identifier"
+		}
+		else if (err.message == 422 && change_password)
+		{
+			error.value = "password too short"
+		}
+		else if (err.message == 422)
+		{
+			error.value = "username too long"
+		}
+		else if (err.message == 401)
+		{
+			error.value = "password incorect"
+		}
+		else
+		{
+			error.value = "error type unknown"
+		}
+
+		showErrorUsername.value = true
+		showErrorEmail.value = true
+		showErrorPassword.value = true
+		console.error('Error:', err)
+	}
+}
+
+async function logout()
+{
+	error.value = null
+
+	try
+	{
+		const response = await fetch('http://localhost:3333/users/logout', 
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+
+		if (!response.ok)
+		{
+			const errorData = await response.json()
+			throw new Error(errorData.message || 'log out failed')
+		}
+		router.push('/login')
+	}
+	catch(err)
+	{
+		error.value = err.message
+		console.error('Error:', err)
+		return
+	}
+}
+
+
+const showDelete = ref(false)
+
+function openDelete() {
+    showDelete.value = true
+}
+function closeDelete() {
+    showDelete.value = false
+}
+
+async function delete_profile()
+{
+	error.value = null
+
+	try
+	{
+		const response = await fetch('http://localhost:3333/users/me', 
+		{
+			method: 'DELETE',
+			credentials: 'include',
+		})
+
+		if (!response.ok)
+		{
+			const errorData = await response.json()
+			throw new Error(errorData.message || 'deletion failed')
+		}
+		router.push('/login')
+	}
+	catch(err)
+	{
+		error.value = err.message
+		console.error('Error:', err)
+		return
+	}
+}
 
 </script>
 
@@ -74,12 +266,13 @@ onMounted(() => {profile()})
 
 	<main>
 		<h2>{{ username }}</h2>
-		<h2>{{ email }}</h2>
+		<h3>{{ email }}</h3>
 		<h3>{{ wallet }} ₳</h3>
+
 		<div class="change">
-			<button>change username</button>
-			<button>change mail</button>
-			<button>change password</button>
+			<button @click="openUsername">change username</button>
+			<button @click="openEmail">change mail</button>
+			<button @click="openPassword">change password</button>
 		</div>
 
 		<h2>Inventory</h2>
@@ -92,12 +285,111 @@ onMounted(() => {profile()})
 		<p>put history here</p>
 		</div>
 
-		<div class="disconnect">
-			<button @click="profile">Log out</button>
-			<button class="delete">Delete account</button>
-			<button @click="profile">button</button>
+		<div class="buttons">
+			<button class="confirm" @click="logout">Log out</button>
+			<button class="delete" @click="openDelete">Delete account</button>
 		</div>
 	</main>
+
+	<div v-if="showUsername" class="overlay">
+        <div class="popup">
+            <h2>Change username</h2>
+			<p v-if="showErrorUsername">{{ error }}</p>
+            <form @submit.prevent="change_user(false)">
+                <label for="new-username">New username</label>
+                <input type="text"
+                       v-model="newUsername"
+                       id="new-username"
+                       placeholder="Enter your new username here"
+                       required>
+				
+				<div class="buttons">
+					<button type="button" class="close" @click="closeUsername">
+						Give up
+					</button>
+					<button class="confirm" type="submit">
+						Confirm
+					</button>
+				</div>
+            </form>
+        </div>
+    </div>
+
+    <div v-if="showEmail" class="overlay">
+        <div class="popup">
+            <h2>Change email</h2>
+			<p v-if="showErrorEmail">{{ error }}</p>
+            <form @submit.prevent="change_user(false)">
+                <label for="new-email">New email</label>
+                <input type="email"
+                       v-model="newEmail"
+                       id="new-email"
+                       placeholder="Enter your new email here"
+                       required>
+				
+				<div class="buttons">
+					<button type="button" class="close" @click="closeEmail">
+						Give up
+					</button>
+					<button class="confirm" type="submit">
+						Confirm
+					</button>
+				</div>
+            </form>
+        </div>
+    </div>
+
+	<div v-if="showPassword" class="overlay">
+        <div class="popup">
+            <h2>Change password</h2>
+			<p v-if="showErrorPassword">{{ error }}</p>
+            <form @submit.prevent="change_user(true)">
+                <label for="password">password</label>
+                <input type="password"
+                       v-model="password"
+                       id="password"
+                       placeholder="Enter your password here"
+                       required>
+
+                <label for="new-password">New password</label>
+                <input type="password"
+                       v-model="newPassword"
+                       id="new-password"
+                       placeholder="Enter your new password here"
+                       required>
+
+                <label for="confirm-new-password">Confirm new password</label>
+                <input type="password"
+                       v-model="confirmPassword"
+                       id="confirm-new-password"
+                       placeholder="Confirm your new password here"
+                       required>
+
+				<div class="buttons">
+					<button type="button" class="close" @click="closePassword">
+						Give up
+					</button>
+					<button class="confirm" type="submit">
+						Confirm
+					</button>
+				</div>
+            </form>
+        </div>
+    </div>
+
+    <div v-if="showDelete" class="overlay">
+        <div class="popup">
+            <h2 >Do you realy want to delete your profile ?</h2>
+            <div class="buttons">
+                <button class="close" @click="closeDelete">
+                    No i don't
+                </button>
+                <button class="delete" @click="delete_profile">
+                    Yes i do
+                </button>
+            </div>
+        </div>
+    </div>
 
 </template>
 
@@ -208,13 +500,13 @@ div.history {
 
 
 
-div.disconnect {
+div.buttons {
 	display: flex;
 	gap: 10px;
-	margin: 10px;
+	margin: 0 10px 0 10px;
 }
 
-div.disconnect button {
+div.buttons button {
 	display: block;
 	
 	padding: 10px;
@@ -234,19 +526,104 @@ div.disconnect button {
     border-radius: 6px;
 }
 
-div.disconnect button.delete {
-	background-color: #c42d2d;
-	color: white;
+div.buttons button.close {
+    background-color: #202020;
+    color: white;
 }
 
-div.disconnect button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+div.buttons button.close:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
 }
 
-div.disconnect button:hover {
+div.buttons button.confirm {
+    background-color: white;
+    color: black;
+}
+
+div.buttons button.confirm:hover {
 	background-color: #979797;
 	transition: 0.2s;
 }
 
+div.buttons button.delete {
+	background-color: #c42d2d;
+	color: white;
+}
+
+div.buttons button.delete:hover {
+	background-color: #ff0000;
+	color: white;
+}
+
+
+
+div.overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.7);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+div.popup {
+    position: relative;
+
+    width: 80%;
+
+    padding: 30px;
+
+    background-color: #383838;
+    color: white;
+
+    border-radius: 10px;
+}
+
+div.popup h2 {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+div.popup p {
+    text-align: center;
+    font-size: 20px;
+    color: red;
+
+    margin-bottom: 0;
+}
+
+div.popup form {
+	display: flex;
+	flex-direction: column;
+}
+
+div.popup label {
+	color: white;
+	margin: 8px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+div.popup input {
+	padding: 10px;
+	margin: 8px;
+	margin-top: 0;
+	margin-bottom: 20px;
+
+	border: 1px solid black;
+	background-color: #a5a5a5;
+	border-radius: 6px;
+
+	font-size: 14px;
+}
 </style>

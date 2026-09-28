@@ -1,7 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Header from '@/pages/black_jack-comp/Header_bj.vue'
+import Username from '@/pages/components/Username.vue'
 
 import { ref, nextTick } from 'vue'
 
@@ -215,7 +215,7 @@ function Reset()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<Header/>
+	<div class="username"><Username/></div>
 
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
@@ -232,6 +232,8 @@ function Reset()
 				></div>
 			</TransitionGroup>
 		</div>
+
+
 
 		<div class="player1">
 			<h3>Player 1 have a big name</h3>
@@ -260,6 +262,37 @@ function Reset()
 				</div>
 			</div>
 		</div>
+
+
+
+		<!-- <div class="player2">
+			<h3>Player 2 here</h3>
+
+			<TransitionGroup class="player2-cards" tag="div" name="player2-cards-anim">
+				<div
+					v-for="(card, index) in player2Cards"
+					:key="index"
+					class="player2-card-list"
+					:class="{ 'card-hidden': !card.visible }"
+					:style="{ left: `calc(50% - 31.5px + ${(index - (player2Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+				></div>
+			</TransitionGroup>
+
+			<div class="player2-bet">
+				<p>{{ player2bet }}</p>
+
+				<div class="coins">
+					<div
+						v-for="(coin, index) in player2Coins"
+						:key="index"
+						class="player2-bet-list"
+						:style="{ backgroundImage: coin.image, ...getCoinPosition(index) }"
+					></div>
+				</div>
+			</div>
+		</div> -->
+
+
 
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
@@ -290,13 +323,18 @@ function Reset()
 
 
 <style scoped>
+div.username {
+	margin-right: 125px;
+}
+
 div.board {
 	background-color: blue;
 
 	margin-left: 115px;
 	margin-right: 115px;
+	margin-top: 20px;
 
-	height: 610px;
+	height: 730px;
 
     border-radius: 6px;
 
@@ -365,11 +403,11 @@ div.dealer-cards-anim-move {
 div.player1 {
 	position: absolute;
 
-	top: 240px;
+	top: 330px;
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	height: 290px;
+	height: 300px;
 }
 
 div.player1-cards {
@@ -521,14 +559,14 @@ div.bet {
 	justify-content: center;
 	gap: 20px;
 
-	top: 540px;
+	top: 640px;
 	left: 50%;
 	transform: translate(-50%, 0);
 }
 
 div.bet button {
-	width: 60px;
-	max-width: 60px;
+	width: 80px;
+	max-width: 80px;
 	aspect-ratio: 1 / 1;
 
 	cursor: pointer;
@@ -538,6 +576,8 @@ div.bet button {
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
+
+	background-color: transparent;
 }
 
 div.put_bet {

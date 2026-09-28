@@ -21,16 +21,20 @@ import RoomParticipantController from '#controllers/rooms_participants_controlle
 import SessionController from '#controllers/sessionController'
 
 import { middleware } from '#start/kernel'
-// import User from '#models/user'
 
 router.get('/', async () =>
 {
 	return 'API is working!'
 })
 
-router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
-
 router.get('/users/me', [UserControllers, 'me']).use(middleware.auth())
+
+router.delete('/users/me', [UserControllers, 'destroy']).use(middleware.auth())
+
+router.put('/users/me', [UserControllers, 'update']).use(middleware.auth())
+
+
+router.post('users/logout', [UserControllers, 'logout']).use(middleware.auth())
 
 router.get('/users', [UserControllers, 'index'])
 
@@ -38,12 +42,13 @@ router.get('/users/:id', [UserControllers, 'show'])
 
 router.post('/users', [UserControllers, 'store'])
 
-router.delete('/users/:id', [UserControllers, 'destroy'])
 
+router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
 
 router.get('/wallets', [WalletController, 'index'])
 
 router.get('/wallets/:id', [WalletController, 'show'])
+
 
 router.get('/friends', [FriendController, 'index'])
 
@@ -53,6 +58,7 @@ router.post('/friends', [FriendController, 'store'])
 
 router.delete('/friend/:id', [FriendController, 'destroy'])
 
+
 router.get('/rooms', [GameRoomController, 'index'])
 
 router.get('/room/:id', [GameRoomController, 'show'])
@@ -60,6 +66,7 @@ router.get('/room/:id', [GameRoomController, 'show'])
 router.post('/rooms', [GameRoomController, 'store'])
 
 router.delete('/room/:id', [GameRoomController, 'destroy'])
+
 
 router.get('/matches', [MatchController, 'index'])
 
@@ -69,6 +76,7 @@ router.post('/matches', [MatchController, 'store'])
 
 router.delete('/match/:id', [MatchController, 'destroy'])
 
+
 router.get('/invites', [RoomInviteController, 'index'])
 
 router.get('/invite/:id', [RoomInviteController, 'show'])
@@ -77,6 +85,7 @@ router.post('/invites', [RoomInviteController, 'store'])
 
 router.delete('/invite/:id', [RoomInviteController, 'destroy'])
 
+
 router.get('/participants', [RoomParticipantController, 'index'])
 
 router.get('/participant/:id', [RoomParticipantController, 'show'])
@@ -84,6 +93,7 @@ router.get('/participant/:id', [RoomParticipantController, 'show'])
 router.post('/participants', [RoomParticipantController, 'store'])
 
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
 
 router.get('/shop_items', [ShopItemsController, 'index'])
 
@@ -95,6 +105,8 @@ router.post('/shop_items/:id/buy', [ShopItemsController, 'buy'])
 
 router.delete('/shop_items/:id', [ShopItemsController, 'destroy'])
 
+
 router.get('/inventory', [UserInventoryController, 'index'])
+
 
 router.post('/login', [SessionController, 'store'])

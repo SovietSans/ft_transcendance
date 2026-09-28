@@ -1,5 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import Username from '@/pages/components/Username.vue'
 import Title from '@/pages/components/Title.vue'
 
 </script>
@@ -8,6 +9,7 @@ import Title from '@/pages/components/Title.vue'
     <Side_nav/>
 
     <main>
+		<Username/>
         <Title/>
 
         <div class="main">
@@ -66,7 +68,7 @@ div.container {
 	gap: 20px;
 
 	width: 100%;
-	height: 685px;
+	height: 660px;
 
 }
 

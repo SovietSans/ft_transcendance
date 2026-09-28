@@ -1,6 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+import Username from '@/pages/components/Username.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import { ref } from 'vue'
@@ -27,6 +28,7 @@ function closeJoin() {
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
+	<div class="username"><Username/></div>
 	<Header/>
 
 	<div class="play">
@@ -82,26 +84,9 @@ function closeJoin() {
 </template>
 
 <style scoped>
-header {
-	text-align: center;
-	margin-left: 115px;
-	margin-right: 115px;
-	margin-bottom: 30px;
-	color: white;
+div.username {
+	margin-right: 125px;
 }
-
-header h1 {
-	margin: 20px 0 0 0;
-	font-size: 100px;
-	padding-left: 20px;
-	padding-right: 20px;
-}
-
-header p {
-	margin: 0;
-}
-
-
 
 div.play {
 	margin-left: 155px;

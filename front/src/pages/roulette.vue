@@ -1,6 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/roulette-comp/Side_nav_ro.vue'
+import Username from '@/pages/components/Username.vue'
 
 import { ref } from 'vue'
 
@@ -26,6 +27,7 @@ function closeJoin() {
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
+	<div class="username"><Username/></div>
 
 	<header>
 		<h1>Roulette</h1>
@@ -85,6 +87,10 @@ function closeJoin() {
 </template>
 
 <style scoped>
+div.username {
+	margin-right: 125px;
+}
+
 header {
 	text-align: center;
 	margin-left: 115px;
@@ -94,7 +100,7 @@ header {
 }
 
 header h1 {
-	margin: 20px 0 0 0;
+	margin: 0;
 	font-size: 100px;
 	padding-left: 20px;
 	padding-right: 20px;
