@@ -6,6 +6,7 @@ import black_jack_game from '../pages/black_jack_game.vue'
 import roulette from '../pages/roulette.vue'
 import friends from '../pages/friends.vue'
 import profile from '../pages/profile.vue'
+import shop from '../pages/shop.vue'
 import login from '../pages/login.vue'
 
 
@@ -39,6 +40,10 @@ const router = createRouter({
         {
             path: '/profile',
             component: profile
+        },
+        {
+            path: '/shop',
+            component: shop
         },
 
         // tmp normalement ca remplacera le /home
