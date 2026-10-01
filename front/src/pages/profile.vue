@@ -26,7 +26,7 @@ async function profile()
 
 	try
 	{
-		const response_user = await fetch('http://localhost:3333/users/me', 
+		const response_user = await fetch('https://localhost:3333/users/me', 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -44,7 +44,7 @@ async function profile()
 		username.value = data.username
 		email.value = data.email
 
-		const response_wallet = await fetch('http://localhost:3333/wallets/me', 
+		const response_wallet = await fetch('https://localhost:3333/wallets/me', 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -141,7 +141,7 @@ async function change_user(change_password)
 				body.email = newEmail.value
 		}
 
-		const response = await fetch('http://localhost:3333/users/me',
+		const response = await fetch('https://localhost:3333/users/me',
 		{
 			method: 'PUT',
 			credentials: 'include',
@@ -196,7 +196,7 @@ async function logout()
 
 	try
 	{
-		const response = await fetch('http://localhost:3333/users/logout', 
+		const response = await fetch('https://localhost:3333/users/logout', 
 		{
 			method: 'POST',
 			credentials: 'include',
@@ -233,7 +233,7 @@ async function delete_profile()
 
 	try
 	{
-		const response = await fetch('http://localhost:3333/users/me', 
+		const response = await fetch('https://localhost:3333/users/me', 
 		{
 			method: 'DELETE',
 			credentials: 'include',

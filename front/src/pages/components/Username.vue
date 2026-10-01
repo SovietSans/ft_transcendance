@@ -8,7 +8,7 @@ async function profile()
 {
 	try
 	{
-		const response_user = await fetch('http://localhost:3333/users/me', 
+		const response_user = await fetch('https://localhost:3333/users/me', 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -25,7 +25,7 @@ async function profile()
 
 		username.value = data.username
 
-		const response_wallet = await fetch('http://localhost:3333/wallets/me', 
+		const response_wallet = await fetch('https://localhost:3333/wallets/me', 
 		{
 			method: 'GET',
 			credentials: 'include',
