@@ -1,8 +1,14 @@
 FROM node:22-alpine
 
+ARG USER
+
+RUN apk add openssl
+
 COPY ./ /app/
 
 WORKDIR /app
+
+RUN openssl req -x509 -nodes -out ./cert.crt -keyout ./cert.key -subj "/C=FR/ST=IDF/L=Paris/O=42/OU=42/CN=ft_casino.fr/UID=${USER}"
 
 RUN yarn install
 
