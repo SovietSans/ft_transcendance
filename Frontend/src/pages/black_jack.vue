@@ -9,20 +9,24 @@ import { ref } from 'vue'
 const showCreate = ref(false)
 
 function openCreate() {
-    showCreate.value = true
+	showCreate.value = true
 }
 function closeCreate() {
-    showCreate.value = false
+	showCreate.value = false
 }
 
 const showJoin = ref(false)
 
 function openJoin() {
-    showJoin.value = true
+	showJoin.value = true
 }
 function closeJoin() {
-    showJoin.value = false
+	showJoin.value = false
 }
+
+const visibility = ref('public')
+
+const maxPlayers = ref(1)
 </script>
 
 <template>
@@ -59,28 +63,66 @@ function closeJoin() {
 	</div>
 
 	<div v-if="showCreate" class="overlay">
-        <div class="popup">
-            <button class="close" @click="closeCreate">
-                Close
-            </button>
-            <h2>Create</h2>
-            <p>
-                mettre les parametrages de creation, la creation, et faire rejoindre le serv automatiquement
-            </p>
-        </div>
-    </div>
+		<div class="popup">
+			<h2>Create</h2>
+			<form @submit.prevent="">
+				<label for="server-name">Server name</label>
+				<input type="text"
+					   v-model="serverName"
+					   id="server-name"
+					   placeholder="Enter the server's name here">
+				
+				<p>Server visibility</p>
+				<div class="visibility">
+					<button type="button"
+							:class="{ selected: visibility === 'public' }"
+							@click="visibility = 'public'"
+							>Public</button>
+
+					<button type="button"
+							:class="{ selected: visibility === 'private' }"
+							@click="visibility = 'private'"
+							>Private</button>
+				</div>
+
+				<label for="max-player" class="rangeselect">Select the maximum number of player</label>
+				<input type="range"
+						v-model="maxPlayers"
+						id="max-player"
+						min="1"
+						max="5"
+						class="range">
+				<span>{{ maxPlayers }} player{{ maxPlayers > 1 ? 's' : '' }}</span>
+				
+				<div class="buttons">
+					<button class="close" type="button" @click="closeCreate">
+						Give up
+					</button>
+					<button class="confirm" type="submit">
+						Confirm
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
 
 	<div v-if="showJoin" class="overlay">
-        <div class="popup">
-            <button class="close" @click="closeJoin">
-                Close
-            </button>
-            <h2>Join</h2>
-            <p>
-                mettre la liste des servers qu'on peut join, les partie d'amis en priorité
-            </p>
-        </div>
-    </div>
+		<div class="popup">
+			<h2>Join</h2>
+			<p>
+				mettre la liste des servers qu'on peut join, les partie d'amis en priorité
+			</p>
+
+			<div class="buttons">
+				<button class="close" type="button" @click="closeJoin">
+					Give up
+				</button>
+				<button class="confirm" type="submit">
+					Confirm
+				</button>
+			</div>
+		</div>
+	</div>
 </template>
 
 <style scoped>
@@ -93,7 +135,7 @@ div.play {
 	margin-top: 415px;
 	margin-right: 155px;
 	display: flex;
-    gap: 40px;
+	gap: 40px;
 }
 
 div.play a {
@@ -103,12 +145,12 @@ div.play a {
 	background-color: #383838;
 
 	padding: 30px;
-    width: 100%;
+	width: 100%;
 
 	text-decoration: none;
 	text-align: center;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.play a:hover {
@@ -123,18 +165,18 @@ div.play button {
 	background-color: #383838;
 	
 	padding: 30px;
-    width: 100%;
+	width: 100%;
 	
 	text-decoration: none;
 	text-align: center;
 
 	font-family: inherit;
-    font-size: inherit;
+	font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.play button:hover {
@@ -148,51 +190,185 @@ div.play h3 {
 
 
 
+
+
+
 div.overlay {
-    position: fixed;
+	position: fixed;
 
-    top: 0;
-    left: 0;
+	top: 0;
+	left: 0;
 
-    width: 100%;
-    height: 100%;
+	width: 100%;
+	height: 100%;
 
-    background-color: rgba(0, 0, 0, 0.7);
+	background-color: rgba(0, 0, 0, 0.7);
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-    z-index: 1000;
+	z-index: 1000;
 }
 
 div.popup {
-    position: relative;
+	position: relative;
 
-    width: 500px;
-    max-width: 80%;
+	width: 80%;
 
-    padding: 30px;
+	padding: 30px;
 
-    background-color: #383838;
-    color: white;
+	background-color: #383838;
+	color: white;
 
-    border-radius: 10px;
+	border-radius: 10px;
 }
 
-button.close {
-    position: absolute;
+div.popup h2 {
+	margin: 0;
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 45px;
+}
 
-    top: 10px;
-    right: 10px;
+div.popup form {
+	display: flex;
+	flex-direction: column;
+}
 
+div.popup label {
+	color: white;
+	margin: 8px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+div.popup input {
+	padding: 10px;
+	margin: 8px;
+	margin-top: 0;
+	margin-bottom: 20px;
+
+	border: 1px solid black;
+	background-color: #a5a5a5;
+	border-radius: 6px;
+
+	font-size: 14px;
+}
+
+div.popup p {
+	color: white;
+	margin: 8px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+
+
+div.popup div.visibility {
+    display: flex;
+    gap: 10px;
+	margin: 0 10px 0 10px;
+}
+
+div.popup div.visibility button {
     background-color: #202020;
     color: white;
 
-    border: none;
+	display: block;
+	
+	padding: 10px;
+	width: 100%;
 
-    padding: 8px 12px;
+	margin-bottom: 20px;
+	
+	text-decoration: none;
+	text-align: center;
 
-    cursor: pointer;
+	font-family: inherit;
+	font-size: inherit;
+
+	border: none;
+	cursor: pointer;
+
+	border-radius: 6px;
+}
+
+div.popup div.visibility button.selected {
+    background-color: white;
+	color: black;
+}
+
+div.popup div.visibility button:hover {
+    background-color: #4c4c4c;
+}
+
+div.popup div.visibility button.selected:hover {
+    background-color: #979797;
+}
+
+
+
+div.popup label.rangeselect {
+	margin-bottom: 0;
+}
+
+div.popup input.range {
+	margin-bottom: 0px;
+}
+
+div.popup span {
+	margin-bottom: 20px;
+}
+
+
+
+
+
+
+div.buttons {
+	display: flex;
+	gap: 10px;
+	margin: 0 10px 0 10px;
+}
+
+div.buttons button {
+	display: block;
+	
+	padding: 10px;
+	width: 100%;
+
+	margin-bottom: 10px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+	font-size: inherit;
+
+	border: none;
+	cursor: pointer;
+
+	border-radius: 6px;
+}
+
+div.buttons button.close {
+	background-color: #202020;
+	color: white;
+}
+
+div.buttons button.close:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+div.buttons button.confirm {
+	background-color: white;
+	color: black;
+}
+
+div.buttons button.confirm:hover {
+	background-color: #979797;
+	transition: 0.2s;
 }
 </style>

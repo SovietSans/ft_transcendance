@@ -115,7 +115,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 
 				<div class="buttons">
-					<button class="close" @click="closeUsername">
+					<button class="close" type="button" @click="closeUsername">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -139,7 +139,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 
 				<div class="buttons">
-					<button class="close" @click="closeEmail">
+					<button class="close" type="button" @click="closeEmail">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -177,7 +177,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 					
 				<div class="buttons">
-					<button class="close" @click="closePassword">
+					<button class="close" type="button" @click="closePassword">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
