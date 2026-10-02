@@ -4,7 +4,7 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Username from '@/pages/components/Username.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const showCreate = ref(false)
 
@@ -27,6 +27,10 @@ function closeJoin() {
 const visibility = ref('public')
 
 const maxPlayers = ref(1)
+
+const valuePosition = computed(() => {
+	return `${((maxPlayers - 1) / 4) * 100}%`
+})
 </script>
 
 <template>
@@ -309,16 +313,42 @@ div.popup div.visibility button.selected:hover {
 
 
 
-div.popup label.rangeselect {
+div.popup input.range {
 	margin-bottom: 0;
+
+	appearance: none;
+    -webkit-appearance: none;
+
+    height: 1px;
+
+    background: #202020;
+    border-radius: 6px;
+
+	cursor: pointer;
 }
 
-div.popup input.range {
-	margin-bottom: 0px;
+div.popup input.range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+    appearance: none;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    border: 3px solid white;
+
+    background: #383838;
+
+    cursor: grab;
+}
+
+div.popup input.range::-webkit-slider-thumb:active {
+    cursor: grabbing;
 }
 
 div.popup span {
 	margin-bottom: 20px;
+	margin-left: 10px;
 }
 
 
