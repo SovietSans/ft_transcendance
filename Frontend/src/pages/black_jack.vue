@@ -27,10 +27,6 @@ function closeJoin() {
 const visibility = ref('public')
 
 const maxPlayers = ref(1)
-
-const valuePosition = computed(() => {
-	return `${((maxPlayers - 1) / 4) * 100}%`
-})
 </script>
 
 <template>
