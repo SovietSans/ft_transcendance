@@ -24,7 +24,7 @@ function closeJoin() {
 	showJoin.value = false
 }
 
-const visibility = ref('public')
+const visibility = ref(false)
 
 const maxPlayers = ref(1)
 </script>
@@ -75,13 +75,13 @@ const maxPlayers = ref(1)
 				<p>Server visibility</p>
 				<div class="visibility">
 					<button type="button"
-							:class="{ selected: visibility === 'public' }"
-							@click="visibility = 'public'"
+							:class="{ selected: visibility === false }"
+							@click="visibility = false"
 							>Public</button>
 
 					<button type="button"
-							:class="{ selected: visibility === 'private' }"
-							@click="visibility = 'private'"
+							:class="{ selected: visibility === true }"
+							@click="visibility = true"
 							>Private</button>
 				</div>
 
