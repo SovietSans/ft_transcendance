@@ -93,7 +93,7 @@ export default class UsersController
 		await user.save()
 
 		return response.ok({ apiKey: rawApiKey })
-}
+	}
 
 	async me({ auth, response }: HttpContext)
 	{
