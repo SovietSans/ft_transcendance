@@ -20,7 +20,7 @@ async function login()
 
 	try
 	{
-		const response = await fetch('http://localhost:3333/login',
+		const response = await fetch('https://localhost:3333/login',
 		{
 			method: 'POST',
 			credentials: 'include',
@@ -73,7 +73,7 @@ async function signup()
 			showErrorSignup.value = true
 			return
 		}
-		const response = await fetch('http://localhost:3333/users', 
+		const response = await fetch('https://localhost:3333/users', 
 		{
 			method: 'POST', 
 			credentials: 'include',
