@@ -59,7 +59,6 @@ export default class UsersController
 
 		user.merge(rest)
 		await user.save()
-
 		return response.ok(user)
 	}
 

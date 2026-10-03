@@ -12,6 +12,9 @@ export default class extends BaseSchema
 
 			table.integer('host_id').notNullable().unsigned()
 			.references('id').inTable("users").onDelete('CASCADE')
+			table.string('server_name').notNullable().unique()
+			table.boolean('visibility').defaultTo(false)
+			table.integer('max_players')
 			table.enum('status', ['waiting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())

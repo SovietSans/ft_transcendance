@@ -6,24 +6,33 @@ import RoomParticipant from '#models/room_participant'
 
 export default class GameRoom extends BaseModel
 {
-  @column({ isPrimary: true })
-  declare id: number
+	@column({ isPrimary: true })
+	declare id: number
 
-  @column()
-  declare hostId: number
+	@column()
+	declare hostId: number
 
-  @column()
-  declare status: string
+	@column()
+	declare serverName: string
 
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
+	@column()
+	declare visibility: boolean
 
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime
+	@column()
+	declare maxPlayers: number
 
-  @belongsTo(() => User, { foreignKey: 'hostId' })
-  declare host: BelongsTo<typeof User>
+	@column()
+	declare status: string
 
-  @hasMany(() => RoomParticipant, { foreignKey: 'roomId' })
-  declare participants: HasMany<typeof RoomParticipant>
+	@column.dateTime({ autoCreate: true })
+	declare createdAt: DateTime
+
+	@column.dateTime({ autoCreate: true, autoUpdate: true })
+	declare updatedAt: DateTime
+
+	@belongsTo(() => User, { foreignKey: 'hostId' })
+	declare host: BelongsTo<typeof User>
+
+	@hasMany(() => RoomParticipant, { foreignKey: 'roomId' })
+	declare participants: HasMany<typeof RoomParticipant>
 }

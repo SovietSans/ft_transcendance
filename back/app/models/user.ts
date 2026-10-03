@@ -5,27 +5,27 @@ import Wallet from '#models/wallet'
 
 export default class User extends BaseModel
 {
-  @column({ isPrimary: true })
-  declare id: number
+	@column({ isPrimary: true })
+	declare id: number
 
-  @column()
-  declare username: string
+	@column()
+	declare username: string
 
-  @column()
-  declare email: string
+	@column()
+	declare email: string
 
-  @column({serializeAs: null})
-  declare passwordHash: string
+	@column({serializeAs: null})
+	declare passwordHash: string
 
-  @column()
-  declare avatarUrl: string | null
+	@column()
+	declare avatarUrl: string | null
 
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
+	@column.dateTime({ autoCreate: true })
+	declare createdAt: DateTime
 
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime
+	@column.dateTime({ autoCreate: true, autoUpdate: true })
+	declare updatedAt: DateTime
 
-  @hasOne(() => Wallet)
-  declare wallet: HasOne<typeof Wallet>
+	@hasOne(() => Wallet)
+	declare wallet: HasOne<typeof Wallet>
 }

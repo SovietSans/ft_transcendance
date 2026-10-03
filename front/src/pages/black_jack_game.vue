@@ -205,6 +205,10 @@ function Reset()
 	playerbet.value = 0
 	player1Coins.value = []
 }
+
+// const started = ref(false) // bool pour pouvoir miser
+
+
 </script>
 
 

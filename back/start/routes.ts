@@ -61,11 +61,11 @@ router.delete('/friend/:id', [FriendController, 'destroy'])
 
 router.get('/rooms', [GameRoomController, 'index'])
 
-router.get('/room/:id', [GameRoomController, 'show'])
+router.get('/rooms/:id', [GameRoomController, 'show'])
 
-router.post('/rooms', [GameRoomController, 'store'])
+router.post('/rooms', [GameRoomController, 'store']).use(middleware.auth())
 
-router.delete('/room/:id', [GameRoomController, 'destroy'])
+router.delete('/rooms/:id', [GameRoomController, 'destroy'])
 
 
 router.get('/matches', [MatchController, 'index'])
@@ -93,6 +93,13 @@ router.get('/participant/:id', [RoomParticipantController, 'show'])
 router.post('/participants', [RoomParticipantController, 'store'])
 
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
+
+
+
+
+
+
 
 
 router.get('/shop_items', [ShopItemsController, 'index'])

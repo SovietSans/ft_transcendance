@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import GameRoom from '#models/game_room'
 import User from '#models/user'
+import RoomParticipant from '#models/room_participant'
 
 export default class GameRoomsController {
 	async index({response}: HttpContext)
@@ -20,17 +21,25 @@ export default class GameRoomsController {
 		return response.ok(room)
 	}
 
-	async store({request, response}: HttpContext)
+	async store({auth, request, response}: HttpContext)
 	{
-		const data = await request.only(['hostId'])
-		const user = await User.find(data.hostId)
+		const user = auth.user!
+		const data = await request.only(['serverName', 'maxPlayers', 'visibility'])
 
-		if (!user)
-		{
-			return response.notFound("user not found")
-		}
-		const room = await GameRoom.create(data)
-	
+		const room = await GameRoom.create
+		({
+			hostId: user.id,
+			serverName: data.serverName,
+			maxPlayers: data.maxPlayers,
+			visibility: data.visibility
+		})
+
+		await RoomParticipant.create({
+			roomId: room.id,
+			userId: user.id,
+			role: 'host'
+		})
+
 		return response.created(room)
 	}
   

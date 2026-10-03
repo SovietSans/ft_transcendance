@@ -21,7 +21,7 @@ async function profile()
 		}
 
 		const data = await response_user.json()
-		console.log('connected', data)
+		// console.log('connected', data)
 
 		username.value = data.username
 
@@ -38,15 +38,15 @@ async function profile()
 		}
 
 		const data2 = await response_wallet.json()
-		console.log('connected', data2)
+		// console.log('connected', data2)
 
 		wallet.value = data2.balance
 	}
 	catch (err)
 	{
-		console.error('Error:', err)
-		console.error('Error:', err.message)
-		console.error('STACK', err.stack)
+		// console.error('Error:', err)
+		// console.error('Error:', err.message)
+		// console.error('STACK', err.stack)
 		return
 	}
 }

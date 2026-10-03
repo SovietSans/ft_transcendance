@@ -108,7 +108,7 @@ export default class ShopItemsController
 		}
 		catch (error)
 		{
-			console.error(error)
+			// console.error(error)
 			if (error.message === 'INSUFFICIENT_BALANCE')
 			{
 				return response.badRequest({ message: "Solde insuffisant" })

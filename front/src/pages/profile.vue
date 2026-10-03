@@ -39,7 +39,7 @@ async function profile()
 		}
 
 		const data = await response_user.json()
-		console.log('connected', data)
+		// console.log('connected', data)
 
 		username.value = data.username
 		email.value = data.email
@@ -57,16 +57,16 @@ async function profile()
 		}
 
 		const data2 = await response_wallet.json()
-		console.log('connected', data2)
+		// console.log('connected', data2)
 
 		wallet.value = data2.balance
 	}
 	catch (err)
 	{
 		error.value = err.message
-		console.error('Error:', err)
-		console.error('Error:', err.message)
-		console.error('STACK', err.stack)
+		// console.error('Error:', err)
+		// console.error('Error:', err.message)
+		// console.error('STACK', err.stack)
 		return
 	}
 }
@@ -155,7 +155,7 @@ async function change_user(change_password)
 		if (!response.ok)
 		{
 			const errorData = await response.json()
-			console.error('backend error:', errorData)
+			// console.error('backend error:', errorData)
 			throw new Error(response.status)
 		}
 		location.reload()
@@ -186,7 +186,7 @@ async function change_user(change_password)
 		showErrorUsername.value = true
 		showErrorEmail.value = true
 		showErrorPassword.value = true
-		console.error('Error:', err)
+		// console.error('Error:', err)
 	}
 }
 
@@ -212,7 +212,7 @@ async function logout()
 	catch(err)
 	{
 		error.value = err.message
-		console.error('Error:', err)
+		// console.error('Error:', err)
 		return
 	}
 }
@@ -249,7 +249,7 @@ async function delete_profile()
 	catch(err)
 	{
 		error.value = err.message
-		console.error('Error:', err)
+		or('Error:', err)
 		return
 	}
 }
@@ -302,7 +302,7 @@ async function delete_profile()
                        id="new-username"
                        placeholder="Enter your new username here"
                        required>
-				
+
 				<div class="buttons">
 					<button type="button" class="close" @click="closeUsername">
 						Give up
