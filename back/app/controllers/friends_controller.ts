@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Friend from '#models/friend'
 import User from '#models/user'
+import { isEmptyBindingElement } from 'typescript'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -29,6 +30,16 @@ export default class FriendsController {
 		if (!user || !user_friend)
 		{
 			return response.notFound("users not found")
+		}
+		const friend_request = await Friend
+			.query()
+			.where('user_id', user.id)
+			.where('friend_id', user_friend.id)
+			.whereNot('status', 'refused')
+			.first()
+		if (friend_request)
+		{
+			return response.notFound("friend request already send")
 		}
 		const friend = await Friend.create(data)
 	
