@@ -18,6 +18,12 @@ export default class User extends BaseModel
 	declare passwordHash: string
 
 	@column()
+	declare apiKeyPrefix: string
+
+	@column({serializeAs: null})
+	declare apiKeyHash: string
+
+	@column()
 	declare avatarUrl: string | null
 
 	@column.dateTime({ autoCreate: true })

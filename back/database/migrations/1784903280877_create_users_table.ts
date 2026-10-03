@@ -13,6 +13,9 @@ export default class extends BaseSchema
 			table.string('username').unique().notNullable()
 			table.string('email').unique().notNullable()
 			table.string('password_hash').notNullable()
+			table.string('api_key_prefix').nullable().unique()
+			table.string('api_key_hash').nullable()
+
 			table.string('avatar_url')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())

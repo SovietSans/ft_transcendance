@@ -1,6 +1,8 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
 import hash from '@adonisjs/core/services/hash'
+import crypto from 'node:crypto'
+
 import {createUserValidator} from '#validators/creatUser'
 import {changeUserValidator} from '#validators/changeUser'
 
@@ -77,6 +79,21 @@ export default class UsersController
 		await user.delete()
 		return response.ok("user deleted")
 	}
+
+	async generateApiKey({auth, response}: HttpContext)
+	{
+		const user = auth.user!
+
+		const prefix = crypto.randomBytes(8).toString('hex')
+		const secret = crypto.randomBytes(24).toString('hex')
+		const rawApiKey = `tr_sec_${prefix}.${secret}`
+
+		user.apiKeyPrefix = prefix
+		user.apiKeyHash = await hash.make(secret)
+		await user.save()
+
+		return response.ok({ apiKey: rawApiKey })
+}
 
 	async me({ auth, response }: HttpContext)
 	{

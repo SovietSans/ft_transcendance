@@ -31,8 +31,9 @@ router.get('/users/me', [UserControllers, 'me']).use(middleware.auth())
 
 router.delete('/users/me', [UserControllers, 'destroy']).use(middleware.auth())
 
-router.put('/users/me', [UserControllers, 'update']).use(middleware.auth())
+router.get('api/users', [UserControllers, 'index']).use(middleware.apiKey())
 
+router.put('/users/me', [UserControllers, 'update']).use(middleware.auth())
 
 router.post('users/logout', [UserControllers, 'logout']).use(middleware.auth())
 

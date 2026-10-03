@@ -34,7 +34,7 @@ async function create_room()
 {
 	// try
 	// {
-		const response = await fetch('http://localhost:3333/rooms',
+		const response = await fetch('https://localhost:3333/rooms',
 		{
 			method: 'POST',
 			credentials: 'include',
