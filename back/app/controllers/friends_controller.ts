@@ -42,7 +42,10 @@ export default class FriendsController {
 			return response.notFound("friend request already send")
 		}
 		const friend = await Friend.create(data)
-		await Notification.create( {'receiverId': user_friend.id, 'senderId': user.id, 'type': 'friend_request'} )
+		await Notification.create( {'receiverId': user_friend.id,
+									'senderId': user.id,
+									'type': 'friend_request',
+									'message': ''} )
 	
 		return response.created(friend)
 	}
