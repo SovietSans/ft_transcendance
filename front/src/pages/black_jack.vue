@@ -4,6 +4,8 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Username from '@/pages/components/Username.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
+import router from '@/router'
+
 import { ref, computed } from 'vue'
 
 const showCreate = ref(false)
@@ -24,6 +26,8 @@ function closeJoin() {
 	showJoin.value = false
 }
 
+const showErrorCreate = ref(false)
+
 const serverName = ref('')
 
 const visibility = ref(false)
@@ -32,48 +36,35 @@ const maxPlayers = ref(1)
 
 async function create_room()
 {
-	// try
-	// {
-		const response = await fetch('https://localhost:3333/rooms',
+	const response = await fetch('https://localhost:3333/rooms',
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
 		{
-			method: 'POST',
-			credentials: 'include',
-			headers:
-			{
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify(
-			{
-				'serverName': serverName.value,
-				'maxPlayers': maxPlayers.value,
-				'visibility': visibility.value
-			})
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'serverName': serverName.value,
+			'maxPlayers': maxPlayers.value,
+			'visibility': visibility.value
 		})
+	})
 
-		if (!response.ok)
-		{
-			// alert(serverName.value)
-			// alert(visibility.value)
-			// alert(maxPlayers.value)
-			const errorData = await response.json()
-			console.log('Error', errorData)
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.log('Error', errorData)
 
-			// throw new Error(errorData.message || 'conexion failed')
-		}
-		else
-		{
-			const data = await response.json()
-			console.log('room created', data)
-		}
-		// router.push({ name: 'blackjack-game', params: { id: data.id } })
-	// }
-	// catch(err)
-	// {
-		// error.value = "invalid identifier"
-
-		// showErrorLogin.value = true
-		// console.error('Error:', err)
-	// }
+		showErrorCreate.value = true
+	}
+	else
+	{
+		const data = await response.json()
+		console.log('room created', data)
+		router.push(`/black_jack_game/${data.id}`)
+	}
 }
 
 </script>
@@ -85,7 +76,7 @@ async function create_room()
 	<Header/>
 
 	<div class="play">
-		<RouterLink to="/black_jack_game">
+		<RouterLink to="">
 			<h3>
 				Play
 			</h3>
@@ -114,6 +105,7 @@ async function create_room()
 	<div v-if="showCreate" class="overlay">
 		<div class="popup">
 			<h2>Create</h2>
+			<p class="error" v-if="showErrorCreate">name already in use</p>
 			<form @submit.prevent="create_room">
 				<label for="server-name">Server name</label>
 				<input type="text"
@@ -310,6 +302,14 @@ div.popup p {
 	margin: 8px;
 	font-weight: bold;
 	font-size: 20px;
+}
+
+div.popup p.error {
+    text-align: center;
+    font-size: 20px;
+    color: red;
+
+    margin-bottom: 0;
 }
 
 
