@@ -3,6 +3,7 @@
 
 # sensitive data
 .env
+cookies.txt
 
 # build
 node_module

@@ -9,9 +9,15 @@ export default class FriendRequestController {
         
 		if (!friend_request)
 		{
-			response.notFound( {'message': 'friend request not found'} )
+			return response.notFound( {'message': 'friend request not found'} )
 		}
 
+		if (friend_request?.status !== 'pending')
+		{
+			const message = 'request already ' + friend_request?.status 
+			return response.notAcceptable( { 'message': message } )
+		}
+	
 		friend_request?.merge( {'status': data.status} )
 		await friend_request?.save()
 		const message: string = 'friend request ' + data.status
@@ -20,6 +26,6 @@ export default class FriendRequestController {
 									'type': 'other',
 									'message': message} )
 
-		response.ok(data.status)
+		return response.ok(data.status)
     }
 }
