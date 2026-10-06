@@ -236,7 +236,7 @@ function Reset()
 
 
 		<div class="player1">
-			<h3>Player 1 have a big name</h3>
+			<h3>Player 1</h3>
 
 			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
 				<div
@@ -262,35 +262,6 @@ function Reset()
 				</div>
 			</div>
 		</div>
-
-
-
-		<!-- <div class="player2">
-			<h3>Player 2 here</h3>
-
-			<TransitionGroup class="player2-cards" tag="div" name="player2-cards-anim">
-				<div
-					v-for="(card, index) in player2Cards"
-					:key="index"
-					class="player2-card-list"
-					:class="{ 'card-hidden': !card.visible }"
-					:style="{ left: `calc(50% - 31.5px + ${(index - (player2Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
-				></div>
-			</TransitionGroup>
-
-			<div class="player2-bet">
-				<p>{{ player2bet }}</p>
-
-				<div class="coins">
-					<div
-						v-for="(coin, index) in player2Coins"
-						:key="index"
-						class="player2-bet-list"
-						:style="{ backgroundImage: coin.image, ...getCoinPosition(index) }"
-					></div>
-				</div>
-			</div>
-		</div> -->
 
 
 
@@ -328,7 +299,10 @@ div.username {
 }
 
 div.board {
-	background-color: blue;
+	background-image: url("../images/green_carpet.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 
 	margin-left: 115px;
 	margin-right: 115px;

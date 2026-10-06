@@ -78,6 +78,7 @@ function closeDelete() { showDelete.value = false }
 		<h2>Thomas</h2>
 		<h3>bob@bob.bob</h3>
 		<h3>731 ₳</h3>
+		<button class="api">Generate API key</button>
 		<div class="change">
 			<button @click="openUsername">change username</button>
 			<button @click="openEmail">change mail</button>
@@ -246,6 +247,35 @@ h3 {
 	margin: 7px;
 	margin-top: 0;
 	font-size: 20px;
+}
+
+button.api {	
+	padding: 10px;
+
+	margin-bottom: 10px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	position: absolute;
+	top: 218px;
+	right: 53px;
+
+	background-color: #202020;
+	color: white;
+}
+
+button.api:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
 }
 
 
