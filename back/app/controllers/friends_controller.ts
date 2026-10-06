@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Friend from '#models/friend'
 import User from '#models/user'
-import { isEmptyBindingElement } from 'typescript'
+import Notification from '#models/notification'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -42,6 +42,7 @@ export default class FriendsController {
 			return response.notFound("friend request already send")
 		}
 		const friend = await Friend.create(data)
+		await Notification.create( {'receiverId': user_friend.id, 'senderId': user.id, 'type': 'friend_request'} )
 	
 		return response.created(friend)
 	}
