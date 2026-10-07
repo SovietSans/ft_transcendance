@@ -1,4 +1,7 @@
 <script setup>
+import { ref } from 'vue'
+ 
+const nb_notif = ref(1)
 </script>
 
 <template>
@@ -21,6 +24,8 @@
 
 		</ul>
 	</nav>
+
+	<div class="notif" v-if="nb_notif != 0">{{ nb_notif < 10 ? nb_notif : '9+' }}</div>
 </template>
 
 <style scoped>
@@ -116,5 +121,24 @@ nav a {
 nav a:hover {
 	background-color: #4c4c4c;
 	transition: 0.2s;
+}
+
+div.notif {
+	position: absolute;
+
+	background-color: red;
+	color: white;
+
+	text-align: center;
+
+	width: 20px;
+	padding: 1px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+
+	top: 70px;
+	left: 90px;
+
+    border-radius: 50%;
 }
 </style>

@@ -68,7 +68,7 @@ div.container {
 	gap: 20px;
 
 	width: 100%;
-	height: 660px;
+	height: 700px;
 
 }
 

@@ -448,15 +448,15 @@ h3 {
 	font-size: 20px;
 }
 
-button.api {    
-    padding: 10px;
+button.api {	
+	padding: 10px;
 
-    margin-bottom: 10px;
-    
-    text-decoration: none;
-    text-align: center;
+	margin-bottom: 10px;
+	
+	text-decoration: none;
+	text-align: center;
 
-    font-family: inherit;
+	font-family: inherit;
     font-size: inherit;
 
     border: none;
@@ -464,17 +464,17 @@ button.api {
 
     border-radius: 6px;
 
-    position: absolute;
-    top: 218px;
-    right: 53px;
+	position: absolute;
+	top: 218px;
+	right: 53px;
 
-    background-color: #202020;
-    color: white;
+	background-color: #202020;
+	color: white;
 }
 
 button.api:hover {
-    background-color: #4c4c4c;
-    transition: 0.2s;
+	background-color: #4c4c4c;
+	transition: 0.2s;
 }
 
 
