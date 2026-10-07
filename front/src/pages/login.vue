@@ -41,7 +41,6 @@ async function login()
 			throw new Error(errorData.message || 'conexion failed')
 		}
 		const data = await response.json()
-		// console.log('connected', data)
 		router.push('/')
 	}
 	catch(err)
@@ -49,7 +48,6 @@ async function login()
 		error.value = "invalid identifier"
 
 		showErrorLogin.value = true
-		// console.error('Error:', err)
 	}
 }
 
@@ -69,7 +67,6 @@ async function signup()
 		if (spassword.value !== sconfirmpass.value)
 		{
 			error.value = 'password is not the same'
-			// console.error('Error:', error.value)
 			showErrorSignup.value = true
 			return
 		}
@@ -95,7 +92,6 @@ async function signup()
 		}
 
 		const data = await response.json()
-		// console.log('Users create:', data)
 		router.push('/')
 	}
 	catch(err)
@@ -114,7 +110,6 @@ async function signup()
 		}
 
 		showErrorSignup.value = true
-		// console.error('Error:', err)
 	}
 }
 

@@ -39,7 +39,6 @@ async function profile()
 		}
 
 		const data = await response_user.json()
-		// console.log('connected', data)
 
 		username.value = data.username
 		email.value = data.email
@@ -57,22 +56,35 @@ async function profile()
 		}
 
 		const data2 = await response_wallet.json()
-		// console.log('connected', data2)
 
 		wallet.value = data2.balance
 	}
 	catch (err)
 	{
 		error.value = err.message
-		// console.error('Error:', err)
-		// console.error('Error:', err.message)
-		// console.error('STACK', err.stack)
 		return
 	}
 }
 
 onMounted(profile)
 
+async function api()
+{
+	const response = await fetch('https://localhost:3333/users/api_key',
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+	})
+	if (response.ok)
+	{
+		const api = await response.json()
+		alert(api.apiKey)
+	}
+}
 
 const showUsername = ref(false)
 
@@ -155,7 +167,6 @@ async function change_user(change_password)
 		if (!response.ok)
 		{
 			const errorData = await response.json()
-			// console.error('backend error:', errorData)
 			throw new Error(response.status)
 		}
 		location.reload()
@@ -186,7 +197,6 @@ async function change_user(change_password)
 		showErrorUsername.value = true
 		showErrorEmail.value = true
 		showErrorPassword.value = true
-		// console.error('Error:', err)
 	}
 }
 
@@ -212,7 +222,6 @@ async function logout()
 	catch(err)
 	{
 		error.value = err.message
-		// console.error('Error:', err)
 		return
 	}
 }
@@ -269,7 +278,7 @@ async function delete_profile()
 		<h3>{{ email }}</h3>
 		<h3>{{ wallet }} ₳</h3>
 
-		<button class="api">Generate API key</button>
+		<button class="api" @click="api">Generate API key</button>
 		<div class="change">
 			<button @click="openUsername">change username</button>
 			<button @click="openEmail">change mail</button>

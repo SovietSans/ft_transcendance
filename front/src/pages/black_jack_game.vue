@@ -332,7 +332,7 @@ div.username {
 }
 
 div.board {
-	background-image: url("../images/green_carpet.webp");
+	background-image: url("../images/cyan_carpet.webp");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
