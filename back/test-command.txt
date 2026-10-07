@@ -1,5 +1,5 @@
 Users:
-curl -X POST http://localhost:3333/users \
+curl -k -X POST https://localhost:3333/users \
   -H "Content-Type: application/json" \
   -d '{
     "username": "testuser",
@@ -8,7 +8,7 @@ curl -X POST http://localhost:3333/users \
   }'
 
 Friends:
-curl -X POST http://localhost:3333/friends \
+curl -k -X POST https://localhost:3333/friends \
   -H "Content-Type: application/json" \
   -d '{
     "userId": 1,
@@ -16,7 +16,7 @@ curl -X POST http://localhost:3333/friends \
   }'
 
 Matchs: 
-curl -X POST http://localhost:3333/matchs \
+curl -k -X POST https://localhost:3333/matchs \
   -H "Content-Type: application/json" \
   -d '{
     "roomId": "",
@@ -27,12 +27,12 @@ curl -X POST http://localhost:3333/matchs \
   }'
 
 Games Room:
-curl -X POST http://localhost:3333/rooms \
+curl -k -X POST https://localhost:3333/rooms \
   -H "Content-Type: application/json" \
   -d '{ "hostId": 1 }'
 
 Invites:
-curl -X POST http://localhost:3333/invites \
+curl -k -X POST https://localhost:3333/invites \
   -H "Content-Type: application/json" \
   -d '{
     "roomId": 1,
@@ -41,7 +41,7 @@ curl -X POST http://localhost:3333/invites \
   }'
 
 Participants:
-curl -X POST http://localhost:3333/participants \
+curl -k -X POST https://localhost:3333/participants \
   -H "Content-Type: application/json" \
   -d '{
     "roomId": 1,
@@ -49,7 +49,7 @@ curl -X POST http://localhost:3333/participants \
   }'
 
 Notifications:
-curl -X POST http://localhost:3333/notifications \
+curl -k -X POST https://localhost:3333/notifications \
   -H "Content-Type: application/json" \
   -d '{
     "receiverId": 1,
@@ -59,7 +59,15 @@ curl -X POST http://localhost:3333/notifications \
   }'
 
 Friend Request:
-curl -X POST http://localhost:3333/request \
+curl -k -X POST https://localhost:3333/friend_request \
+  -H "Content-Type: application/json" \
+  -d '{
+    "requestId": 1,
+    "status": "accepted"
+  }'
+
+Invite Request:
+curl -k -X POST https://localhost:3333/invite_request \
   -H "Content-Type: application/json" \
   -d '{
     "requestId": 1,

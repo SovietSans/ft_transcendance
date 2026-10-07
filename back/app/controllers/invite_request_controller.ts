@@ -2,7 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import RoomInvite from '#models/room_invite'
 import Notification from '#models/notification'
 
-export default class InviteRequestsController {
+export default class InviteRequestController {
 	async store({ request, response }: HttpContext) {
 		const data = await request.only(['requestId', 'status'])
 		const invite_request = await RoomInvite.find(data.requestId)
