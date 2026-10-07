@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import RoomInvite from '#models/room_invite'
 import GameRoom from '#models/game_room'
 import User from '#models/user'
+import Notification from '#models/notification'
 
 export default class RoomInvitesController {
 	async index({response}: HttpContext)
@@ -37,6 +38,10 @@ export default class RoomInvitesController {
 			return response.notFound("users not found")
 		}
 		const invite = await RoomInvite.create(data)
+		await Notification.create( {'receiverId': to_user.id,
+									'senderId': from_user.id,
+									'type': 'invite_request',
+									'message': ''} )
 	
 		return response.created(invite)
 	}

@@ -19,6 +19,8 @@ import MatchController from '#controllers/matches_controller'
 import RoomInviteController from '#controllers/room_invites_controller'
 import RoomParticipantController from '#controllers/rooms_participants_controller'
 import SessionController from '#controllers/sessionController'
+import NotificationsController from '#controllers/notifications_controller'
+import FriendRequestController from '#controllers/friend_request_controller'
 
 import { middleware } from '#start/kernel'
 
@@ -114,6 +116,18 @@ router.post('/shop_items', [ShopItemsController, 'store'])
 router.post('/shop_items/:id/buy', [ShopItemsController, 'buy'])
 
 router.delete('/shop_items/:id', [ShopItemsController, 'destroy'])
+
+
+router.get('/notifications', [NotificationsController, 'index'])
+
+router.get('/notification/:id', [NotificationsController, 'show'])
+
+router.post('/notifications', [NotificationsController, 'store'])
+
+router.delete('/notification/:id', [NotificationsController, 'destroy'])
+
+
+router.post('/request', [FriendRequestController, 'store'])
 
 
 router.get('/inventory', [UserInventoryController, 'index'])

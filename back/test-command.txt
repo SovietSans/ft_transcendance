@@ -47,3 +47,21 @@ curl -X POST http://localhost:3333/participants \
     "roomId": 1,
     "userId": 1
   }'
+
+Notifications:
+curl -X POST http://localhost:3333/notifications \
+  -H "Content-Type: application/json" \
+  -d '{
+    "receiverId": 1,
+    "senderId": 2
+	"message": "salut"
+	"type": "other"
+  }'
+
+Friend Request:
+curl -X POST http://localhost:3333/request \
+  -H "Content-Type: application/json" \
+  -d '{
+    "requestId": 1,
+    "status": "accepted"
+  }'

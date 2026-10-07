@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Friend from '#models/friend'
 import User from '#models/user'
+import Notification from '#models/notification'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -30,7 +31,21 @@ export default class FriendsController {
 		{
 			return response.notFound("users not found")
 		}
+		const friend_request = await Friend
+			.query()
+			.where('user_id', user.id)
+			.where('friend_id', user_friend.id)
+			.whereNot('status', 'refused')
+			.first()
+		if (friend_request)
+		{
+			return response.notFound("friend request already send")
+		}
 		const friend = await Friend.create(data)
+		await Notification.create( {'receiverId': user_friend.id,
+									'senderId': user.id,
+									'type': 'friend_request',
+									'message': ''} )
 	
 		return response.created(friend)
 	}
