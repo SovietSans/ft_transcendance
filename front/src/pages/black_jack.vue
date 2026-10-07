@@ -1,7 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Username from '@/pages/components/Username_game.vue'
+import Username from '@/pages/components/Username_bj.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import { ref } from 'vue'

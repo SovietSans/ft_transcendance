@@ -1,7 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Username from '@/pages/components/Username_game.vue'
 
 import { ref, nextTick } from 'vue'
 
