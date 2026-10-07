@@ -4,6 +4,8 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Username from '@/pages/black_jack-comp/Username_bj.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
+import router from '@/router'
+
 import { ref } from 'vue'
 
 const showCreate = ref(false)

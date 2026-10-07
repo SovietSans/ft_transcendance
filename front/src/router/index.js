@@ -22,8 +22,6 @@ const router = createRouter({
             path: '/black_jack',
             component: black_jack
         },
-
-        // a voir si ca doit est accessible comme ca
         {
             path: '/black_jack_game/:id',
             component: black_jack_game

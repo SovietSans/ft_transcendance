@@ -1,10 +1,60 @@
 <script setup>
+
+import { ref, onMounted } from 'vue'
+
+const username = ref('')
+const wallet = ref(0)
+
+async function profile()
+{
+	try
+	{
+		const response_user = await fetch('https://localhost:3333/users/me', 
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
+
+		if (!response_user.ok)
+		{
+			const errorData = await response_user.json()
+			throw new Error(errorData.message || 'conexion failed')
+		}
+
+		const data = await response_user.json()
+
+		username.value = data.username
+
+		const response_wallet = await fetch('https://localhost:3333/wallets/me', 
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
+
+		if (!response_wallet.ok)
+		{
+			const errorData = await response_wallet.json()
+			throw new Error(errorData.message || 'conexion failed')
+		}
+
+		const data2 = await response_wallet.json()
+
+		wallet.value = data2.balance
+	}
+	catch (err)
+	{
+		return
+	}
+}
+
+onMounted(profile)
+
 </script>
 
 <template>
 	<div class="profile">
-		<router-link to="/profile">name here</router-link>
-		<p>wallet</p>
+		<router-link to="/profile">{{ username }}</router-link>
+		<p>{{ wallet }}</p>
 	</div>
 </template>
 
