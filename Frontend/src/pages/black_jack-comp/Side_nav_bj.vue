@@ -30,7 +30,7 @@ function closeRules() {
 			</li>
 			<li>
 				<button @click="openRules">
-					Rules
+					rules
 				</button>
 			</li>
 		</ul>

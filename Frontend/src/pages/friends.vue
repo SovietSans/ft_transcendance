@@ -132,7 +132,7 @@ div.container {
 	grid-template-rows: 1fr 1fr;
 	gap: 20px;
 
-	height: 660px;
+	height: 700px;
 }
 
 h2 {

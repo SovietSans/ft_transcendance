@@ -1,7 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/Username_game.vue'
 
 import { ref, nextTick } from 'vue'
 
@@ -215,7 +215,13 @@ function Reset()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<div class="username"><Username/></div>
+	<!-- <Username/> -->
+
+	<div class="auth">
+		<button class="confirm">invite</button>
+		<button class="close">leave</button>
+		<button class="delete">close game</button>
+	</div>
 
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
@@ -294,9 +300,66 @@ function Reset()
 
 
 <style scoped>
-div.username {
-	margin-right: 125px;
+div.auth {
+	position: absolute;
+	right: 10px;
+	top: 745px;
+
+	width: 95px;
+
+	display: flex;
+	flex-direction: column;
+    gap: 20px;
 }
+
+div.auth button {
+	display: block;
+
+    padding: 10px;
+	
+	text-decoration: none;
+	text-align: left;
+	
+	font-family: inherit;
+	font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+div.auth button.close {
+    background-color: #202020;
+    color: white;
+}
+
+div.auth button.close:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+div.auth button.confirm {
+    background-color: white;
+    color: black;
+}
+
+div.auth button.confirm:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.auth button.delete {
+	background-color: #c42d2d;
+	color: white;
+}
+
+div.auth button.delete:hover {
+	background-color: #ff0000;
+	color: white;
+}
+
+
 
 div.board {
 	background-image: url("../images/green_carpet.webp");
@@ -306,9 +369,9 @@ div.board {
 
 	margin-left: 115px;
 	margin-right: 115px;
-	margin-top: 20px;
+	margin-top: 1cap;
 
-	height: 730px;
+	height: 785px;
 
     border-radius: 6px;
 
@@ -377,7 +440,7 @@ div.dealer-cards-anim-move {
 div.player1 {
 	position: absolute;
 
-	top: 330px;
+	bottom: 100px;
 	left: 50%;
 	transform: translate(-50%, 0);
 
@@ -533,7 +596,7 @@ div.bet {
 	justify-content: center;
 	gap: 20px;
 
-	top: 640px;
+	bottom: 10px;
 	left: 50%;
 	transform: translate(-50%, 0);
 }

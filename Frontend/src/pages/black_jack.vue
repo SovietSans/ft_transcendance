@@ -1,10 +1,10 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/Username_game.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 const showCreate = ref(false)
 
@@ -32,11 +32,11 @@ const maxPlayers = ref(1)
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<div class="username"><Username/></div>
+	<Username/>
 	<Header/>
 
 	<div class="play">
-		<RouterLink to="/black_jack_game">
+		<RouterLink to="/black_jack_game/1">
 			<h3>
 				Play
 			</h3>
@@ -126,10 +126,6 @@ const maxPlayers = ref(1)
 </template>
 
 <style scoped>
-div.username {
-	margin-right: 125px;
-}
-
 div.play {
 	margin-left: 155px;
 	margin-top: 415px;
