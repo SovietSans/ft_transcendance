@@ -66,7 +66,9 @@ function add_invit()
 				<div class="lim">
 					<div class="friend_list"
 						 v-for="friend in friendList"
-						 :key="friend">{{ friend }}</div>
+						 :key="friend">
+							<p>{{ friend }}</p>
+					</div>
 				</div>
 			</div>
 		
@@ -80,7 +82,10 @@ function add_invit()
 				<div class="lim">
 					<div class="username_list"
 						 v-for="user in userList"
-						 :key="user">{{ user }}</div>
+						 :key="user">
+							<p>{{ user }}</p>
+							<button>add friend</button>
+					</div>
 				</div>
 			</div>
 	
@@ -90,7 +95,11 @@ function add_invit()
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							{{ invitation[0] }} {{ invitation[1] ? 'friend request' : 'invitation to play' }}
+							<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
+							<div class="buttons">
+								<button class="ok">{{ invitation[1] ? 'accept' : 'join' }}</button>
+								<button class="not_ok">refuse</button>
+							</div>
 					</div>
 				</div>
 			</div>
@@ -114,7 +123,7 @@ header h1 {
 	padding-right: 20px;
 }
 
-header p {
+p {
 	margin: 0;
 }
 
@@ -218,6 +227,35 @@ div.username_list {
 	padding: 10px 10px 10px;
 
 	border-radius: 6px;
+
+	position: relative;
+}
+
+div.username_list button {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: white;
+    color: black;
+}
+
+div.username_list button:hover {
+	background-color: #979797;
+	transition: 0.2s;
 }
 
 
@@ -249,5 +287,49 @@ div.invitation_list {
 	padding: 10px 10px 10px;
 
 	border-radius: 6px;	
+
+	position: relative;
+}
+
+div.buttons {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	display: flex;
+	gap: 5px;
+}
+
+div.buttons button {
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+div.buttons button.ok {
+	background-color: rgb(1, 120, 1);
+}
+
+div.buttons button.ok:hover {
+	background-color: rgb(8, 170, 8);
+	transition: 0.2s;
+}
+
+div.buttons button.not_ok {
+	background-color: rgb(170, 1, 1);
+}
+
+div.buttons button.not_ok:hover {
+	background-color: rgb(255, 0, 0);
+	transition: 0.2s;
 }
 </style>
