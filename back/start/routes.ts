@@ -23,6 +23,8 @@ import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 
 import { middleware } from '#start/kernel'
+import UsersController from '#controllers/users_controller'
+import { apiThrottle, ipThrottle } from './limiter.js'
 
 router.get('/', async () =>
 {
@@ -33,7 +35,7 @@ router.get('/users/me', [UserControllers, 'me']).use(middleware.auth())
 
 router.delete('/users/me', [UserControllers, 'destroy']).use(middleware.auth())
 
-router.get('api/users', [UserControllers, 'index']).use(middleware.apiKey())
+// router.get('api/users', [UserControllers, 'index']).use(middleware.apiKey())
 
 router.post('users/api_key', [UserControllers, 'generateApiKey']).use(middleware.auth())
 
@@ -100,6 +102,13 @@ router.post('/participants', [RoomParticipantController, 'store'])
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
 
 
+router.group(() =>
+{
+	router.get('/users', [UsersController, 'index'])
+	//endpoint
+})
+	.prefix('/api')
+	.use([ipThrottle, middleware.apiKey(), apiThrottle])
 
 
 
