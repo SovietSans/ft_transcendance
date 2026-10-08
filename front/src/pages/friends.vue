@@ -5,42 +5,52 @@ import Username from '@/pages/components/Username.vue'
 import { ref } from 'vue'
 
 const userList = ref([])
-
-function add_user()
-{
-	userList.value.push("hello")
-	userList.value.push("wazzaaaa")
-	userList.value.push("zeuby")
-	userList.value.push("mibombo")
-}
-
 const friendList = ref([])
-
-function add_friend()
-{
-	friendList.value.push("hello")
-	friendList.value.push("wazzaaaa")
-	friendList.value.push("zeuby")
-	friendList.value.push("mibombo")
-	friendList.value.push("hello2")
-	friendList.value.push("wazzaaaa2")
-	friendList.value.push("zeuby2")
-	friendList.value.push("mibombo2")
-	friendList.value.push("hello3")
-	friendList.value.push("wazzaaaa3")
-	friendList.value.push("zeuby3")
-	friendList.value.push("mibombo3")
-}
-
 const invitationList = ref([])
 
-function add_invit()
+userList.value.push("name here")
+friendList.value.push("name here")
+invitationList.value.push(["name here", false])
+invitationList.value.push(["name here", true])
+
+async function get_invite()
 {
-	invitationList.value.push(["hello", true])
-	invitationList.value.push(["wazzaaaa", false])
-	invitationList.value.push(["zeuby", false])
-	invitationList.value.push(["mibombo", true])
-	invitationList.value.push(["picaso", false])
+
+}
+
+async function get_friends()
+{
+	
+}
+
+async function search_friends()
+{
+
+}
+
+async function add_friend(user)
+{
+
+}
+
+async function accept(user)
+{
+
+}
+
+async function join(user)
+{
+
+}
+
+async function refuse_invite(user)
+{
+
+}
+
+async function refuse_friends_request(user)
+{
+
 }
 
 </script>
@@ -74,17 +84,20 @@ function add_invit()
 		
 			<div class="add_friend">
 				<h2>Search friends</h2>
-				<input type="text"
-					   v-model="username"
-					   id="search-friends"
-					   placeholder="Enter your new friends username here">
+				<form @submit.prevent="search_friends">
+					<input type="text"
+						   v-model="username"
+						   id="search-friends"
+						   placeholder="Enter your friends username here">
+					<button type="submit" >search</button>
+				</form>
 
 				<div class="lim">
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
 							<p>{{ user }}</p>
-							<button>add friend</button>
+							<button @click="add_friend(user)">add friend</button>
 					</div>
 				</div>
 			</div>
@@ -97,8 +110,10 @@ function add_invit()
 						 v-for="invitation in invitationList">
 							<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
 							<div class="buttons">
-								<button class="ok">{{ invitation[1] ? 'accept' : 'join' }}</button>
-								<button class="not_ok">refuse</button>
+								<button @click="join(invitation)" v-if="!invitation[1]" class="ok">join</button>
+								<button @click="accept(invitation)" v-if="invitation[1]" class="ok">accept</button>
+								<button @click="refuse_invite(invitation)" v-if="!invitation[1]" class="not_ok">refuse</button>
+								<button @click="refuse_friends_request(invitation)" v-if="invitation[1]" class="not_ok">refuse</button>
 							</div>
 					</div>
 				</div>
