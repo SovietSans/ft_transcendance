@@ -25,6 +25,12 @@ export default class FriendRequestController {
 									'senderId': friend_request?.friendId,
 									'type': 'other',
 									'message': message} )
+		if (data.status === 'accepted')
+		{
+			Friend.create( {'userId': friend_request?.friendId,
+							'friendId': friend_request?.userId,
+							'status': 'accepted'} )
+		}
 
 		return response.ok(data.status)
     }

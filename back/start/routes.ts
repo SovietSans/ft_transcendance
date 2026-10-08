@@ -66,6 +66,8 @@ router.post('/friends', [FriendController, 'store'])
 
 router.delete('/friend/:id', [FriendController, 'destroy'])
 
+router.get('/friend/me', [FriendController, 'me']).use(middleware.auth())
+
 
 router.get('/rooms', [GameRoomController, 'index'])
 

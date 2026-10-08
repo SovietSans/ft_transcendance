@@ -84,4 +84,13 @@ export default class FriendsController {
 
 		return response.ok("friend destroy")
 	}
+	
+	async me({ auth, response }: HttpContext)
+	{
+        const user = auth.user!
+        const friends = await Friend.query()
+									.where('userId', user.id)
+		
+     	return response.ok(friends)
+    }
 }

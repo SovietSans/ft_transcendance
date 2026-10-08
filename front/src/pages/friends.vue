@@ -2,14 +2,13 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const userList = ref([])
 const friendList = ref([])
 const invitationList = ref([])
 
 userList.value.push("name here")
-friendList.value.push("name here")
 invitationList.value.push(["name here", false])
 invitationList.value.push(["name here", true])
 
@@ -20,8 +19,20 @@ async function get_invite()
 
 async function get_friends()
 {
-	
+	const response = await fetch('https://localhost:3333/friend/me', 
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	if (!response.ok)
+	{
+		alert("haaaaaaa")
+	}
+	const friends = await response.json()
+	console.log(friends)
 }
+
+onMounted(get_friends)
 
 async function search_friends()
 {
