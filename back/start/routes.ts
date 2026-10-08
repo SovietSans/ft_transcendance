@@ -21,6 +21,7 @@ import RoomParticipantController from '#controllers/rooms_participants_controlle
 import SessionController from '#controllers/sessionController'
 import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
+import InviteRequestController from '#controllers/invite_request_controller'
 
 import { middleware } from '#start/kernel'
 import UsersController from '#controllers/users_controller'
@@ -136,7 +137,10 @@ router.post('/notifications', [NotificationsController, 'store'])
 router.delete('/notification/:id', [NotificationsController, 'destroy'])
 
 
-router.post('/request', [FriendRequestController, 'store'])
+router.post('/friend_request', [FriendRequestController, 'store'])
+
+
+router.post('/invite_request', [InviteRequestController, 'store'])
 
 
 router.get('/inventory', [UserInventoryController, 'index'])
