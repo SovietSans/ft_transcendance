@@ -2,6 +2,8 @@
 .vscode
 
 # sensitive data
+
+node_modules
 .env
 cookies.txt
 
