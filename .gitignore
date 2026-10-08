@@ -8,4 +8,4 @@ cookies.txt
 # build
 node_module
 build
-Frontend/.vscode/
+.vscode
