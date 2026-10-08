@@ -1,4 +1,6 @@
 
 # sensitive data
+
+node_modules
 .env
-Frontend/.vscode/
+.vscode/
