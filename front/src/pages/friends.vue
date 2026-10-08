@@ -62,10 +62,6 @@ async function refuse_friends_request(user)
 		<Username/>
 		<h1>Friends</h1>
 		<p>search, find and chat with your friends</p>
-
-		<button @click="add_user">add user</button>
-		<button @click="add_friend">add friends</button>
-		<button @click="add_invit">add invit</button>
 	</header>
 
 	<main>
@@ -222,16 +218,45 @@ div.add_friend {
 	overflow: auto;
 }
 
+form {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
 input {
 	padding: 10px;
-	margin-bottom: 10px;
-
 
 	border: 1px solid black;
 	background-color: #a5a5a5;
 	border-radius: 6px;
 
 	font-size: 14px;
+
+	width: 100%;
+}
+
+form button {
+	padding: 10px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: #202020;
+    color: white;
+}
+
+form button:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
 }
 
 div.username_list {
