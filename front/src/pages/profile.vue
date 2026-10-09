@@ -1,7 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
-import router from '@/router'
 
+import router from '@/router'
 import { ref, onMounted } from 'vue'
 
 const username = ref('')
@@ -34,8 +34,8 @@ async function profile()
 
 		if (!response_user.ok)
 		{
-			const errorData = await response_user.json()
-			throw new Error(errorData.message || 'conexion failed')
+			router.push('/login')
+			return
 		}
 
 		const data = await response_user.json()

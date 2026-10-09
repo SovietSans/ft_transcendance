@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import router from '@/router'
 
 const username = ref('')
 const wallet = ref(0)
@@ -16,8 +17,8 @@ async function profile()
 
 		if (!response_user.ok)
 		{
-			const errorData = await response_user.json()
-			throw new Error(errorData.message || 'conexion failed')
+			router.push('/login')
+			return
 		}
 
 		const data = await response_user.json()
