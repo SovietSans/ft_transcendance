@@ -51,8 +51,8 @@ import Title from '@/pages/components/Title.vue'
 
 <style scoped>
 main {
-    margin-left: 125px;
-    margin-right: 10px;
+    margin-left: 155px;
+    margin-right: 40px;
 }
 
 div.main {
@@ -83,6 +83,8 @@ div.Black_Jack {
 	background-position: center;
 	background-repeat: no-repeat;
 	padding: 10px;
+	padding-left: 100px;
+	padding-right: 100px;
 	text-align: center;
 
     border-radius: 6px;

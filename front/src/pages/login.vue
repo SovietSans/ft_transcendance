@@ -110,6 +110,7 @@ div.login {
 	padding: 20px;
 	padding-top: 0;
 	margin: 20px;
+	margin-left: 50px;
     width: 100%;
 	height: 100%;
 
@@ -122,6 +123,7 @@ div.signup {
 	padding: 20px;
 	padding-top: 0;
 	margin: 20px;
+	margin-right: 50px;
     width: 100%;
 
     border-radius: 6px;

@@ -141,9 +141,9 @@ p {
 
 
 main {
-	margin-left: 125px;
+	margin-left: 155px;
 	margin-top: 50px;
-	margin-right: 10px;
+	margin-right: 40px;
 }
 
 div.container {
