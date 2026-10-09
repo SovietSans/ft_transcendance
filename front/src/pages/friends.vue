@@ -9,12 +9,42 @@ const friendList = ref([])
 const invitationList = ref([])
 
 userList.value.push("name here")
-invitationList.value.push(["name here", false])
-invitationList.value.push(["name here", true])
+// invitationList.value.push([Number ,"name here", false])
+// invitationList.value.push([Number ,"name here", true])
 
 async function get_invite()
 {
+	const response = await fetch('https://localhost:3333/invite/me',
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	const users_response = await fetch('https://localhost:3333/users',
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+	if (!users_response.ok)
+	{
+		throw new Error(users_response.status)
+	}
+	const invites = await response.json()
+	const users = await users_response.json()
 
+	for (let i = 0; i < users.length; i++)
+	{
+		for (let j = 0; j < invites.length; j++)
+		{
+			if (users[i].id === invites[j].fromUserId)
+			{
+				invitationList.value.push([invites[j].id, users[i].username, false])
+			}
+		}
+	}
 }
 
 async function get_friends()
@@ -24,14 +54,45 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
+	const users_response = await fetch('https://localhost:3333/users',
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	const request_response = await fetch('https://localhost:3333/friend_request/me')
 	if (!response.ok)
 	{
-		alert("haaaaaaa")
-		return
+		throw new Error(response.status)
+	}
+	if (!users_response.ok)
+	{
+		throw new Error(users_response.status)
+	}
+	if (!request_response.ok)
+	{
+		throw new Error(users_response.status)
 	}
 	const friends = await response.json()
-	alert("fetch")
-	console.log(friends)
+	const users = await users_response.json()
+	const requests = await request_response.json()
+
+	for (let i = 0; i < users.length; i++)
+	{
+		for (let j = 0; j < friends.length; j++)
+		{
+			if (users[i].id === friends[j].friendId)
+			{
+				friendList.value.push(users[i].username)
+			}
+		}
+		for (let j = 0; j < requests.length; j++)
+		{
+			if (users[i].id === requests[j].userId)
+			{
+				invitationList.value.push([requests[j].id, users[i].username, true])
+			}
+		}
+	}
 }
 
 onMounted(get_friends)
@@ -46,24 +107,92 @@ async function add_friend(user)
 
 }
 
-async function accept(user)
+async function accept(invitation)
 {
-
+	const response = await fetch('https://localhost:3333/friend_request', 
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'requestId' : invitation[0],
+			'status' : 'accepted'
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
 }
 
-async function join(user)
+async function join(invitation)
 {
-
+	const response = await fetch('https://localhost:3333/invite_request', 
+	{
+		method: 'POST', 
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'requestId' : invitation[0],
+			'status' : 'accepted'
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
 }
 
-async function refuse_invite(user)
+async function refuse_invite(invitation)
 {
-
+	const response = await fetch('https://localhost:3333/invite_request', 
+	{
+		method: 'POST', 
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'requestId' : invitation[0],
+			'status' : 'declined'
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
 }
 
-async function refuse_friends_request(user)
+async function refuse_friends_request(invitation)
 {
-
+	const response = await fetch('https://localhost:3333/friend_request', 
+	{
+		method: 'POST', 
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'requestId' : invitation[0],
+			'status' : 'refused'
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
 }
 
 </script>
@@ -121,12 +250,12 @@ async function refuse_friends_request(user)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
+							<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
 							<div class="buttons">
-								<button @click="join(invitation)" v-if="!invitation[1]" class="ok">join</button>
-								<button @click="accept(invitation)" v-if="invitation[1]" class="ok">accept</button>
-								<button @click="refuse_invite(invitation)" v-if="!invitation[1]" class="not_ok">refuse</button>
-								<button @click="refuse_friends_request(invitation)" v-if="invitation[1]" class="not_ok">refuse</button>
+								<button @click="join(invitation)" v-if="!invitation[2]" class="ok">join</button>
+								<button @click="accept(invitation)" v-if="invitation[2]" class="ok">accept</button>
+								<button @click="refuse_invite(invitation)" v-if="!invitation[2]" class="not_ok">refuse</button>
+								<button @click="refuse_friends_request(invitation)" v-if="invitation[2]" class="not_ok">refuse</button>
 							</div>
 					</div>
 				</div>

@@ -34,4 +34,13 @@ export default class FriendRequestController {
 
 		return response.ok(data.status)
     }
+
+	async me({ auth, response }: HttpContext) {
+		const user = auth.user!
+		const friends = await Friend.query()
+									.where('friendId', user.id)
+									.where('status', 'pending')
+		
+		return response.ok(friends)
+	}
 }

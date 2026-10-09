@@ -84,4 +84,13 @@ export default class NotificationsController {
 
 		return response.ok("notification destroy")
 	}
+
+	async me({auth, response}: HttpContext)
+	{
+		const user = auth.user!
+		const friends = await Notification.query()
+										  .where('receiverId', user.id)
+		
+		return response.ok(friends)
+	}
 }

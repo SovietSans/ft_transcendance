@@ -69,7 +69,6 @@ router.post('/friends', [FriendController, 'store'])
 router.delete('/friend/:id', [FriendController, 'destroy'])
 
 
-
 router.get('/rooms', [GameRoomController, 'index'])
 
 router.get('/rooms/:id', [GameRoomController, 'show'])
@@ -87,6 +86,8 @@ router.post('/matches', [MatchController, 'store'])
 
 router.delete('/match/:id', [MatchController, 'destroy'])
 
+
+router.get('/invite/me', [RoomInviteController, 'me']).use(middleware.auth())
 
 router.get('/invites', [RoomInviteController, 'index'])
 
@@ -131,6 +132,8 @@ router.post('/shop_items/:id/buy', [ShopItemsController, 'buy'])
 router.delete('/shop_items/:id', [ShopItemsController, 'destroy'])
 
 
+router.get('/notification/me', [NotificationsController, 'me']).use(middleware.auth())
+
 router.get('/notifications', [NotificationsController, 'index'])
 
 router.get('/notification/:id', [NotificationsController, 'show'])
@@ -138,6 +141,9 @@ router.get('/notification/:id', [NotificationsController, 'show'])
 router.post('/notifications', [NotificationsController, 'store'])
 
 router.delete('/notification/:id', [NotificationsController, 'destroy'])
+
+
+router.get('/friend_request/me', [FriendRequestController, 'me']).use(middleware.auth())
 
 
 router.post('/friend_request', [FriendRequestController, 'store'])

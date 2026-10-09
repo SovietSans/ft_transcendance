@@ -85,4 +85,14 @@ export default class RoomInvitesController {
 
 		return response.ok("room invite destroy")
 	}
+
+	async me({ auth, response }: HttpContext)
+	{
+		const user = auth.user!
+		const invite = await RoomInvite.query()
+									   .where('toUserId', user.id)
+									   .where('status', 'pending')
+		
+		return response.ok(invite)
+	}
 }
