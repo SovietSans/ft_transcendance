@@ -31,12 +31,11 @@ export default class FriendsController {
 		{
 			return response.notFound("users not found")
 		}
-		const friend_request = await Friend
-			.query()
-			.where('user_id', user.id)
-			.where('friend_id', user_friend.id)
-			.whereNot('status', 'refused')
-			.first()
+		const friend_request = await Friend.query()
+										   .where('user_id', user.id)
+										   .where('friend_id', user_friend.id)
+										   .whereNot('status', 'refused')
+										   .first()
 		if (friend_request)
 		{
 			return response.notFound("friend request already send")
@@ -90,6 +89,7 @@ export default class FriendsController {
         const user = auth.user!
         const friends = await Friend.query()
 									.where('userId', user.id)
+									.where('status', 'accepted')
 		
      	return response.ok(friends)
     }

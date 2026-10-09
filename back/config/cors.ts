@@ -8,7 +8,9 @@ import { defineConfig } from '@adonisjs/cors'
  */
 const corsConfig = defineConfig({
   enabled: true,
-  origin: ['https://localhost:5173'],
+  origin: (requestOrigin) => {
+    return requestOrigin.startsWith('https://localhost:5173')
+  },
   methods: ['GET', 'HEAD', 'POST', 'PUT', 'DELETE'],
   headers: true,
   exposeHeaders: [],

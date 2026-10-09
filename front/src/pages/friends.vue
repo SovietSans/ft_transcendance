@@ -27,8 +27,10 @@ async function get_friends()
 	if (!response.ok)
 	{
 		alert("haaaaaaa")
+		return
 	}
 	const friends = await response.json()
+	alert("fetch")
 	console.log(friends)
 }
 

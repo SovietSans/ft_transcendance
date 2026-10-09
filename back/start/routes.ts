@@ -58,6 +58,8 @@ router.get('/wallets', [WalletController, 'index'])
 router.get('/wallets/:id', [WalletController, 'show'])
 
 
+router.get('/friend/me', [FriendController, 'me']).use(middleware.auth())
+
 router.get('/friends', [FriendController, 'index'])
 
 router.get('/friend/:id', [FriendController, 'show'])
@@ -66,7 +68,6 @@ router.post('/friends', [FriendController, 'store'])
 
 router.delete('/friend/:id', [FriendController, 'destroy'])
 
-router.get('/friend/me', [FriendController, 'me']).use(middleware.auth())
 
 
 router.get('/rooms', [GameRoomController, 'index'])
