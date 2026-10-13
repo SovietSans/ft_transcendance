@@ -59,7 +59,11 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
-	const request_response = await fetch('https://localhost:3333/friend_request/me')
+	const request_response = await fetch('https://localhost:3333/friend_request/me',
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
 	if (!response.ok)
 	{
 		throw new Error(response.status)
