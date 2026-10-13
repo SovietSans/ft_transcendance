@@ -1,4 +1,5 @@
 <script setup>
+import { API_URL } from '@/api'
 import Title from '@/pages/components/Title.vue'
 import router from '@/router'
 
@@ -20,7 +21,7 @@ async function login()
 
 	try
 	{
-		const response = await fetch('https://localhost:3333/login',
+		const response = await fetch(`${API_URL}/login`,
 		{
 			method: 'POST',
 			credentials: 'include',
@@ -70,7 +71,7 @@ async function signup()
 			showErrorSignup.value = true
 			return
 		}
-		const response = await fetch('https://localhost:3333/users', 
+		const response = await fetch(`${API_URL}/users`, 
 		{
 			method: 'POST', 
 			credentials: 'include',

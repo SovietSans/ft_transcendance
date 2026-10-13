@@ -1,5 +1,6 @@
 DOCKER = docker
 COMPOSE_FILE = ./docker-compose.yml
+COMPOSE = sh docker/compose.sh
 ENV = ./.env
 USERNAME = $(shell whoami)
 HOME = /home/${USERNAME}
@@ -9,22 +10,22 @@ all: build
 build:
 	@mkdir -p ${HOME}/data/
 	@mkdir -p ${HOME}/data/postgres
-	@${DOCKER} compose -f ${COMPOSE_FILE} --env-file ${ENV} up -d
+	@${COMPOSE} -f ${COMPOSE_FILE} --env-file ${ENV} up -d --build --force-recreate
 	
 start:
-	@${DOCKER} compose -f ${COMPOSE_FILE} --env-file ${ENV} up
+	@${COMPOSE} -f ${COMPOSE_FILE} --env-file ${ENV} up
 
 status:
-	@${DOCKER} compose ps
+	@${COMPOSE} ps
 	
 logs:
-	@${DOCKER} compose logs
+	@${COMPOSE} logs
 
 stop:
-	@${DOCKER} compose -f ${COMPOSE_FILE} stop
+	@${COMPOSE} -f ${COMPOSE_FILE} stop
 
 clean:
-	@${DOCKER} compose down -v
+	@${COMPOSE} down -v
 
 fclean:
 	@${DOCKER} compose down --rmi all -v

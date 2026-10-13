@@ -1,6 +1,8 @@
 <script setup>
+import { API_URL } from '@/api'
 
 import { ref, onMounted } from 'vue'
+import router from '@/router'
 
 const username = ref('')
 const wallet = ref(0)
@@ -9,7 +11,7 @@ async function profile()
 {
 	try
 	{
-		const response_user = await fetch('https://localhost:3333/users/me', 
+		const response_user = await fetch(`${API_URL}/users/me`, 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -17,15 +19,15 @@ async function profile()
 
 		if (!response_user.ok)
 		{
-			const errorData = await response_user.json()
-			throw new Error(errorData.message || 'conexion failed')
+			router.push('/login')
+			return
 		}
 
 		const data = await response_user.json()
 
 		username.value = data.username
 
-		const response_wallet = await fetch('https://localhost:3333/wallets/me', 
+		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
 			method: 'GET',
 			credentials: 'include',

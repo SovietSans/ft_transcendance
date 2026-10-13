@@ -1,4 +1,5 @@
 <script setup>
+import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
@@ -49,7 +50,7 @@ async function get_invite()
 
 async function get_friends()
 {
-	const response = await fetch('https://localhost:3333/friend/me', 
+	const response = await fetch(`${API_URL}/friend/me`, 
 	{
 		method: 'GET',
 		credentials: 'include',

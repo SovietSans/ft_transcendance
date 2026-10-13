@@ -1,7 +1,8 @@
 <script setup>
+import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
-import router from '@/router'
 
+import router from '@/router'
 import { ref, onMounted } from 'vue'
 
 const username = ref('')
@@ -26,7 +27,7 @@ async function profile()
 
 	try
 	{
-		const response_user = await fetch('https://localhost:3333/users/me', 
+		const response_user = await fetch(`${API_URL}/users/me`, 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -34,8 +35,8 @@ async function profile()
 
 		if (!response_user.ok)
 		{
-			const errorData = await response_user.json()
-			throw new Error(errorData.message || 'conexion failed')
+			router.push('/login')
+			return
 		}
 
 		const data = await response_user.json()
@@ -43,7 +44,7 @@ async function profile()
 		username.value = data.username
 		email.value = data.email
 
-		const response_wallet = await fetch('https://localhost:3333/wallets/me', 
+		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
 			method: 'GET',
 			credentials: 'include',
@@ -70,7 +71,7 @@ onMounted(profile)
 
 async function api()
 {
-	const response = await fetch('https://localhost:3333/users/api_key',
+	const response = await fetch(`${API_URL}/users/api_key`,
 	{
 		method: 'POST',
 		credentials: 'include',
@@ -153,7 +154,7 @@ async function change_user(change_password)
 				body.email = newEmail.value
 		}
 
-		const response = await fetch('https://localhost:3333/users/me',
+		const response = await fetch(`${API_URL}/users/me`,
 		{
 			method: 'PUT',
 			credentials: 'include',
@@ -206,7 +207,7 @@ async function logout()
 
 	try
 	{
-		const response = await fetch('https://localhost:3333/users/logout', 
+		const response = await fetch(`${API_URL}/users/logout`, 
 		{
 			method: 'POST',
 			credentials: 'include',
@@ -242,7 +243,7 @@ async function delete_profile()
 
 	try
 	{
-		const response = await fetch('https://localhost:3333/users/me', 
+		const response = await fetch(`${API_URL}/users/me`, 
 		{
 			method: 'DELETE',
 			credentials: 'include',
