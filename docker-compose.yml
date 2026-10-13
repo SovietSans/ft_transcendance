@@ -1,98 +1,103 @@
-version: "3"
-
 services:
   postgres:
     image: postgres:17
-
     container_name: postgres
-
-    ports:
-      - "5432:5432"
-
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: adonis
-
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
-      - postgres:/var/lib/postgresql/data
-
-    restart: unless-stopped
-    
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - transcendence
-      
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   backend:
     build:
       context: ./back
-
+      args:
+        - USER=${USER}
     container_name: backend
+    restart: unless-stopped
 
-    ports:
-      - "3333:3333"
-
-    volumes:
-      - backend:/back
-      - postgres:/var/lib/postgresql/data
-
+    expose:
+      - "3333"
+    env_file:
+      - .env
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_USER: postgres
-      DB_PASSWORD: postgres
-      DB_DATABASE: adonis
+      LAN_HOST: ${LAN_HOST:-localhost}
+      HOST: 0.0.0.0
+      PORT: 3333
+    volumes:
+      - backend_cert:/public-cert
+    entrypoint: ["sh", "-ec", "cp /cert.crt /public-cert/server.crt; exec ./config.sh"]
 
     depends_on:
-      - postgres
-
-    restart: unless-stopped
-    
+      postgres:
+        condition: service_healthy
     networks:
       - transcendence
-      
+
   frontend:
     build:
       context: ./front
-
+      args:
+        - USER=${USER}
     container_name: frontend
-    ports:
-      - "5173:5173"
-
+    restart: unless-stopped
+    expose:
+      - "5173"
     volumes:
-      - frontend:/app
-      - backend:/back
-
+      - frontend_cert:/public-cert
+    command: ["sh", "-ec", "cp /app/cert.crt /public-cert/server.crt; exec yarn dev --host 0.0.0.0 --port 5173 --strictPort"]
     depends_on:
       - backend
+    networks:
+      - transcendence
 
+  https:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+      - "8443:443"
+      - "9443:8443"
+      - "5173:5173"
+    environment:
+      LAN_HOST: ${LAN_HOST:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docker/start-proxy.sh:/start-proxy.sh:ro
+      - backend_cert:/trust/backend:ro
+      - frontend_cert:/trust/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    entrypoint: ["sh", "/start-proxy.sh"]
+    depends_on:
+      - frontend
+      - backend
     restart: unless-stopped
-    
     networks:
       - transcendence
 
 volumes:
-  postgres:
+  backend_cert:
+  frontend_cert:
+  caddy_data:
+  caddy_config:
+  postgres_data:
     driver: local
     driver_opts:
       type: 'none'
       o: 'bind'
       device: '/home/${USER}/data/postgres/'
-      
-  backend:
-    driver: local
-    driver_opts:
-      type: 'none'
-      o: 'bind'
-      device: '/home/${USER}/data/backend/'
-      
-  frontend:
-    driver: local
-    driver_opts:
-      type: 'none'
-      o: 'bind'
-      device: '/home/${USER}/data/frontend/'
-  
+
 networks:
   transcendence:
     driver: bridge
-    

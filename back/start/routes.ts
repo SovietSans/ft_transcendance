@@ -9,8 +9,144 @@
 
 import router from '@adonisjs/core/services/router'
 
-router.get('/', async () => {
-  return {
-    hello: 'world',
-  }
+import UserControllers from '#controllers/users_controller'
+import ShopItemsController from '#controllers/shop_items_controller'
+import UserInventoryController from '#controllers/users_inventory_controller'
+import WalletController from '#controllers/wallets_controller'
+import FriendController from '#controllers/friends_controller'
+import GameRoomController from '#controllers/game_rooms_controller'
+import MatchController from '#controllers/matches_controller'
+import RoomInviteController from '#controllers/room_invites_controller'
+import RoomParticipantController from '#controllers/rooms_participants_controller'
+import SessionController from '#controllers/sessionController'
+import NotificationsController from '#controllers/notifications_controller'
+import FriendRequestController from '#controllers/friend_request_controller'
+import InviteRequestController from '#controllers/invite_request_controller'
+
+import { middleware } from '#start/kernel'
+import UsersController from '#controllers/users_controller'
+import { apiThrottle, ipThrottle } from './limiter.js'
+
+router.get('/', async () =>
+{
+	return 'API is working!'
 })
+
+router.get('/users/me', [UserControllers, 'me']).use(middleware.auth())
+
+router.delete('/users/me', [UserControllers, 'destroy']).use(middleware.auth())
+
+// router.get('api/users', [UserControllers, 'index']).use(middleware.apiKey())
+
+router.post('users/api_key', [UserControllers, 'generateApiKey']).use(middleware.auth())
+
+router.put('/users/me', [UserControllers, 'update']).use(middleware.auth())
+
+router.post('users/logout', [UserControllers, 'logout']).use(middleware.auth())
+
+router.get('/users', [UserControllers, 'index'])
+
+router.get('/users/:id', [UserControllers, 'show'])
+
+router.post('/users', [UserControllers, 'store'])
+
+
+router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
+
+router.get('/wallets', [WalletController, 'index'])
+
+router.get('/wallets/:id', [WalletController, 'show'])
+
+
+router.get('/friend/me', [FriendController, 'me']).use(middleware.auth())
+
+router.get('/friends', [FriendController, 'index'])
+
+router.get('/friend/:id', [FriendController, 'show'])
+
+router.post('/friends', [FriendController, 'store'])
+
+router.delete('/friend/:id', [FriendController, 'destroy'])
+
+
+
+router.get('/rooms', [GameRoomController, 'index'])
+
+router.get('/rooms/:id', [GameRoomController, 'show'])
+
+router.post('/rooms', [GameRoomController, 'store']).use(middleware.auth())
+
+router.delete('/rooms/:id', [GameRoomController, 'destroy'])
+
+
+router.get('/matches', [MatchController, 'index'])
+
+router.get('/match/:id', [MatchController, 'show'])
+
+router.post('/matches', [MatchController, 'store'])
+
+router.delete('/match/:id', [MatchController, 'destroy'])
+
+
+router.get('/invites', [RoomInviteController, 'index'])
+
+router.get('/invite/:id', [RoomInviteController, 'show'])
+
+router.post('/invites', [RoomInviteController, 'store'])
+
+router.delete('/invite/:id', [RoomInviteController, 'destroy'])
+
+
+router.get('/participants', [RoomParticipantController, 'index'])
+
+router.get('/participant/:id', [RoomParticipantController, 'show'])
+
+router.post('/participants', [RoomParticipantController, 'store'])
+
+router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
+
+router.group(() =>
+{
+	router.get('/users', [UsersController, 'index'])
+	//endpoint
+})
+	.prefix('/api')
+	.use([ipThrottle, middleware.apiKey(), apiThrottle])
+
+
+
+
+
+
+
+router.get('/shop_items', [ShopItemsController, 'index'])
+
+router.get('/shop_items/:id', [ShopItemsController, 'show'])
+
+router.post('/shop_items', [ShopItemsController, 'store'])
+
+router.post('/shop_items/:id/buy', [ShopItemsController, 'buy'])
+
+router.delete('/shop_items/:id', [ShopItemsController, 'destroy'])
+
+
+router.get('/notifications', [NotificationsController, 'index'])
+
+router.get('/notification/:id', [NotificationsController, 'show'])
+
+router.post('/notifications', [NotificationsController, 'store'])
+
+router.delete('/notification/:id', [NotificationsController, 'destroy'])
+
+
+router.post('/friend_request', [FriendRequestController, 'store'])
+
+
+router.post('/invite_request', [InviteRequestController, 'store'])
+
+
+router.get('/inventory', [UserInventoryController, 'index'])
+
+
+router.post('/login', [SessionController, 'store'])

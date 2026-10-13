@@ -1,30 +1,37 @@
-import { DateTime } from '../../node_modules/@types/luxon/index.js'
-import hash from '@adonisjs/core/services/hash'
-import { compose } from '@adonisjs/core/helpers'
-import { BaseModel, column } from '@adonisjs/lucid/orm'
-import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+import { BaseModel, column, hasOne,} from '@adonisjs/lucid/orm'
+import type { HasOne,} from '@adonisjs/lucid/types/relations'
+import { DateTime } from 'luxon'
+import Wallet from '#models/wallet'
 
-const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
-  uids: ['email'],
-  passwordColumnName: 'password',
-})
+export default class User extends BaseModel
+{
+	@column({ isPrimary: true })
+	declare id: number
 
-export default class User extends compose(BaseModel, AuthFinder) {
-  @column({ isPrimary: true })
-  declare id: number
+	@column()
+	declare username: string
 
-  @column()
-  declare fullName: string | null
+	@column()
+	declare email: string
 
-  @column()
-  declare email: string
+	@column({serializeAs: null})
+	declare passwordHash: string
 
-  @column({ serializeAs: null })
-  declare password: string
+	@column()
+	declare apiKeyPrefix: string
 
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
+	@column({serializeAs: null})
+	declare apiKeyHash: string
 
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
+	@column()
+	declare avatarUrl: string | null
+
+	@column.dateTime({ autoCreate: true })
+	declare createdAt: DateTime
+
+	@column.dateTime({ autoCreate: true, autoUpdate: true })
+	declare updatedAt: DateTime
+
+	@hasOne(() => Wallet)
+	declare wallet: HasOne<typeof Wallet>
 }
