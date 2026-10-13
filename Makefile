@@ -28,7 +28,7 @@ clean:
 	@${COMPOSE} down -v
 
 fclean:
-	@${COMPOSE} down --rmi all -v
+	@${DOCKER} compose down --rmi all -v
 
 re: fclean build
 
