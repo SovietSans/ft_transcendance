@@ -8,7 +8,7 @@ COPY ./ /app/
 
 WORKDIR /app
 
-RUN openssl req -x509 -nodes -out ./cert.crt -keyout ./cert.key -subj "/C=FR/ST=IDF/L=Paris/O=42/OU=42/CN=ft_casino.fr/UID=${USER}"
+RUN openssl req -x509 -nodes -days 365 -out ./cert.crt -keyout ./cert.key -subj "/C=FR/ST=IDF/L=Paris/O=42/OU=42/CN=ft_casino.fr/UID=${USER}" -addext "subjectAltName=DNS:frontend"
 
 RUN yarn install
 

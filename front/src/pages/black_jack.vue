@@ -1,4 +1,5 @@
 <script setup>
+import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Username from '@/pages/black_jack-comp/Username_bj.vue'
@@ -36,7 +37,7 @@ const maxPlayers = ref(1)
 
 async function create_room()
 {
-	const response = await fetch('https://localhost:3333/rooms',
+	const response = await fetch(`${API_URL}/rooms`,
 	{
 		method: 'POST',
 		credentials: 'include',

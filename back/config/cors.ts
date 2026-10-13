@@ -6,11 +6,15 @@ import { defineConfig } from '@adonisjs/cors'
  *
  * https://docs.adonisjs.com/guides/security/cors
  */
+const lanHost = process.env.LAN_HOST || 'localhost'
+const allowedOrigins = new Set([
+  `http://${lanHost}:5173`,
+  `https://${lanHost}:8443`,
+])
+
 const corsConfig = defineConfig({
   enabled: true,
-  origin: (requestOrigin) => {
-    return requestOrigin.startsWith('https://localhost:5173')
-  },
+  origin: (requestOrigin) => allowedOrigins.has(requestOrigin),
   methods: ['GET', 'HEAD', 'POST', 'PUT', 'DELETE'],
   headers: true,
   exposeHeaders: [],

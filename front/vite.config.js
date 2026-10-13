@@ -4,17 +4,19 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import fs from 'fs'
 
-const path = require('path')
-
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     vue(),
   ],
   server: {
+    hmr: {
+      protocol: 'wss',
+      clientPort: 8443,
+    },
     https: {
-      key: fs.readFileSync(path.join(__dirname, '/cert.key')),
-      cert: fs.readFileSync(path.join(__dirname, '/cert.crt')),
+      key: fs.readFileSync(new URL('./cert.key', import.meta.url)),
+      cert: fs.readFileSync(new URL('./cert.crt', import.meta.url)),
     },
 	port: 5173
   },

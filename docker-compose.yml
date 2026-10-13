@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: adonis
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -27,10 +27,17 @@ services:
     container_name: backend
     restart: unless-stopped
 
-    ports:
-      - "3333:3333"
+    expose:
+      - "3333"
     env_file:
       - .env
+    environment:
+      LAN_HOST: ${LAN_HOST:-localhost}
+      HOST: 0.0.0.0
+      PORT: 3333
+    volumes:
+      - backend_cert:/public-cert
+    entrypoint: ["sh", "-ec", "cp /cert.crt /public-cert/server.crt; exec ./config.sh"]
 
     depends_on:
       postgres:
@@ -45,14 +52,45 @@ services:
         - USER=${USER}
     container_name: frontend
     restart: unless-stopped
-    ports:
-      - "5173:5173"
+    expose:
+      - "5173"
+    volumes:
+      - frontend_cert:/public-cert
+    command: ["sh", "-ec", "cp /app/cert.crt /public-cert/server.crt; exec yarn dev --host 0.0.0.0 --port 5173 --strictPort"]
     depends_on:
       - backend
     networks:
       - transcendence
 
+  https:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+      - "8443:443"
+      - "9443:8443"
+      - "5173:5173"
+    environment:
+      LAN_HOST: ${LAN_HOST:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docker/start-proxy.sh:/start-proxy.sh:ro
+      - backend_cert:/trust/backend:ro
+      - frontend_cert:/trust/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    entrypoint: ["sh", "/start-proxy.sh"]
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    networks:
+      - transcendence
+
 volumes:
+  backend_cert:
+  frontend_cert:
+  caddy_data:
+  caddy_config:
   postgres_data:
     driver: local
     driver_opts:
