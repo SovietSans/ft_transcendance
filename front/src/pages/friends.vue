@@ -8,7 +8,7 @@ const userList = ref([])
 const friendList = ref([])
 const invitationList = ref([])
 
-userList.value.push("name here")
+// userList.value.push("name here")
 invitationList.value.push(["name here", false])
 invitationList.value.push(["name here", true])
 
@@ -26,24 +26,58 @@ async function get_friends()
 	})
 	if (!response.ok)
 	{
-		alert("haaaaaaa")
 		return
 	}
 	const friends = await response.json()
-	alert("fetch")
 	console.log(friends)
 }
-
 onMounted(get_friends)
+
+
+const username = ref('')
 
 async function search_friends()
 {
+	const response = await fetch(`https://localhost:3333/friends/search?username=${encodeURIComponent(username.value)}`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		}
+	)
 
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.error(errorData)
+		return
+	}
+
+	userList.value = await response.json()
 }
 
-async function add_friend(user)
+async function add_friend(friend)
 {
-
+	const response = await fetch('https://localhost:3333/friends',
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'id': friend.id
+		})
+	})
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.error(errorData)
+		return
+	}
+	alert("add")
+	alert(friend.id)
 }
 
 async function accept(user)
@@ -109,7 +143,7 @@ async function refuse_friends_request(user)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<p>{{ user }}</p>
+							<p>{{ user.username }}</p>
 							<button @click="add_friend(user)">add friend</button>
 					</div>
 				</div>
