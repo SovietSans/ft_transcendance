@@ -29,8 +29,6 @@ export default class FriendsController {
         const user = auth.user!
         const user_friend = await User.find(friendId)
 
-        // console.log(user_friend)
-
         if (!user || !user_friend)
         {
             return response.notFound("users not found")
@@ -90,14 +88,28 @@ export default class FriendsController {
 		return response.ok(friend)
 	}
 
-	async destroy({params, response}: HttpContext)
+	async destroy({auth, params, response}: HttpContext)
 	{
+		const user = auth.user! 
 		const friend = await Friend.find(params.id)
 
-		if (!friend)
+		if (!friend || !user)
 		{
 			return response.notFound("friend not found")
 		}
+
+		if (friend.userId !== user.id && friend.friendId !== user.id)
+		{
+    		return response.forbidden({ message: 'Not your friendship' })
+		}
+
+		const other_friend = await Friend.query()
+			  .where('userId', friend.friendId)
+			  .where('friendId', friend.userId)
+			  .where('status', 'accepted')
+			  .first()
+			  
+		await other_friend?.delete()
 		await friend.delete()
 
 		return response.ok("friend destroy")
