@@ -36,8 +36,8 @@ function add_item()
 <style scoped>
 header {
 	text-align: center;
-	margin-left: 115px;
-	margin-right: 10px;
+	margin-left: 155px;
+	margin-right: 40px;
 	margin-bottom: 30px;
 	color: white;
 }
@@ -56,9 +56,9 @@ header p {
 
 
 main {
-	margin-left: 125px;
+	margin-left: 155px;
 	margin-top: 50px;
-	margin-right: 30px;
+	margin-right: 60px;
 }
 
 div.container {

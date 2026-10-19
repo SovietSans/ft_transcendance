@@ -407,14 +407,14 @@ async function delete_profile()
 <style scoped>
 header {
 	text-align: center;
-	margin-left: 115px;
-	margin-right: 10px;
+	margin-left: 155px;
+	margin-right: 40px;
 	margin-bottom: 30px;
 	color: white;
 }
 
 header h1 {
-	margin: 20px 0 0 0;
+	margin: 0;
 	font-size: 100px;
 	padding-left: 20px;
 	padding-right: 20px;
@@ -427,8 +427,8 @@ header p {
 
 
 main {
-	margin-left: 125px;
-	margin-right: 10px;
+	margin-left: 155px;
+	margin-right: 40px;
 	background-color: #383838;
 	color: white;
 
@@ -466,8 +466,8 @@ button.api {
     border-radius: 6px;
 
 	position: absolute;
-	top: 218px;
-	right: 53px;
+	top: 208px;
+	right: 83px;
 
 	background-color: #202020;
 	color: white;
