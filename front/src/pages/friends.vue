@@ -9,7 +9,9 @@ const friendList = ref([])
 const invitationList = ref([])
 
 userList.value.push("name here")
-friendList.value.push("name here")
+friendList.value.push(["name here", false])
+friendList.value.push(["name here", false])
+friendList.value.push(["name here", false])
 invitationList.value.push(["name here", false])
 invitationList.value.push(["name here", true])
 
@@ -53,10 +55,8 @@ async function refuse_friends_request(user)
 
 }
 
-const showConfirm = ref(false)
-
-function openConfirm() { showConfirm.value = true }
-function closeConfirm() { showConfirm.value = false }
+function openConfirm(friend) { friend[1] = true }
+function closeConfirm(friend) { friend[1] = false }
 
 </script>
 
@@ -78,11 +78,11 @@ function closeConfirm() { showConfirm.value = false }
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<p>{{ friend }}</p>
+							<p>{{ friend[0] }}</p>
 							<div class="buttons">
-								<button v-if="!showConfirm" @click="openConfirm" class="not_ok">remove</button>
-								<button v-if="showConfirm" @click="delete_friends(friend)" class="not_ok">confirm</button>
-								<button v-if="showConfirm" @click="closeConfirm" class="normal">give up</button>
+								<button v-if="!friend[1]" @click="openConfirm(friend)" class="not_ok">remove</button>
+								<button v-if="friend[1]" @click="delete_friends(friend)" class="not_ok">confirm</button>
+								<button v-if="friend[1]" @click="closeConfirm(friend)" class="normal">give up</button>
 							</div>
 					</div>
 				</div>
