@@ -53,6 +53,11 @@ async function refuse_friends_request(user)
 
 }
 
+const showConfirm = ref(false)
+
+function openConfirm() { showConfirm.value = true }
+function closeConfirm() { showConfirm.value = false }
+
 </script>
 
 <template>
@@ -74,6 +79,11 @@ async function refuse_friends_request(user)
 						 v-for="friend in friendList"
 						 :key="friend">
 							<p>{{ friend }}</p>
+							<div class="buttons">
+								<button v-if="!showConfirm" @click="openConfirm" class="not_ok">remove</button>
+								<button v-if="showConfirm" @click="delete_friends(friend)" class="not_ok">confirm</button>
+								<button v-if="showConfirm" @click="closeConfirm" class="normal">give up</button>
+							</div>
 					</div>
 				</div>
 			</div>
@@ -93,7 +103,7 @@ async function refuse_friends_request(user)
 						 v-for="user in userList"
 						 :key="user">
 							<p>{{ user }}</p>
-							<button @click="add_friend(user)">add friend</button>
+							<button @click="add_friend(user)" class="delete">add friend</button>
 					</div>
 				</div>
 			</div>
@@ -195,6 +205,32 @@ div.friend_list {
 	padding: 10px 10px 10px;
 
 	border-radius: 6px;
+
+	position: relative;
+}
+
+div.buttons {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	display: flex;
+	gap: 5px;
+}
+
+div.buttons button {
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
 }
 
 
@@ -370,6 +406,15 @@ div.buttons button.not_ok {
 
 div.buttons button.not_ok:hover {
 	background-color: rgb(255, 0, 0);
+	transition: 0.2s;
+}
+
+div.buttons button.normal {
+	background-color: white;
+}
+
+div.buttons button.normal:hover {
+	background-color: #979797;
 	transition: 0.2s;
 }
 </style>
