@@ -3,6 +3,7 @@ import Friend from '#models/friend'
 import User from '#models/user'
 import Notification from '#models/notification'
 import { SearchFriendsValidator } from '#validators/friend'
+import { addFriendValidator } from '#validators/addFriend'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -23,36 +24,49 @@ export default class FriendsController {
 	}
 
 	async store({auth, request, response}: HttpContext)
-	{
-		const friendId = request.only(['friendId'])
-		const user = auth.user!
-		const user_friend = await User.find(friendId)
+    {
+        const {friendId} = await request.validateUsing(addFriendValidator)
+        const user = auth.user!
+        const user_friend = await User.find(friendId)
 
-		if (!user || !user_friend)
-		{
-			return response.notFound("users not found")
-		}
-		const friend_request = await Friend.query()
-									.where('user_id', user.id)
-									.where('friend_id', user_friend.id)
-									.whereNot('status', 'refused')
-									.first()
-		if (friend_request)
-		{
-			return response.notFound("friend request already send")
-		}
+        // console.log(user_friend)
 
-		const friend = await Friend.create(friendId)
-		await Notification.create
-		({
-			'receiverId': user_friend.id,
-			'senderId': user.id,
-			'type': 'friend_request',
-			'message': ''
-		})
-	
-		return response.created(friend)
-	}
+        if (!user || !user_friend)
+        {
+            return response.notFound("users not found")
+        }
+
+        const existing = await Friend.query()
+                        .whereNot('status', 'refused')
+                        .where((q) =>
+						{
+							q.where((user_1) => user_1.where('user_id', user.id).where('friend_id', friendId))
+							.orWhere((user_2) => user_2.where('user_id', friendId).where('friend_id', user.id))
+        				})
+						.first()
+
+        if (existing)
+        {
+            return response.conflict({ message: 'friend request already exists' })
+        }
+
+        const friend = await Friend.create
+        ({
+            userId: user.id,
+            friendId: user_friend.id,
+            status: 'pending',    
+        })
+        
+        await Notification.create
+        ({
+            'receiverId': user_friend.id,
+            'senderId': user.id,
+            'type': 'friend_request',
+            'message': '',
+        })
+
+        return response.created(friend)
+    }
 	
 	async update({ params, request, response }: HttpContext)
 	{

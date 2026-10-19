@@ -9,7 +9,7 @@ const userList = ref([])
 const friendList = ref([])
 const invitationList = ref([])
 
-userList.value.push("name here")
+// userList.value.push("name here")
 // invitationList.value.push([Number ,"name here", false])
 // invitationList.value.push([Number ,"name here", true])
 
@@ -136,7 +136,7 @@ async function add_friend(friend)
 		},
 		body: JSON.stringify(
 		{
-			'id': friend.id
+			'friendId': friend.id
 		})
 	})
 	if (!response.ok)
