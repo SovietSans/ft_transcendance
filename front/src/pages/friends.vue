@@ -9,10 +9,6 @@ const userList = ref([])
 const friendList = ref([])
 const invitationList = ref([])
 
-// userList.value.push("name here")
-// invitationList.value.push([Number ,"name here", false])
-// invitationList.value.push([Number ,"name here", true])
-
 async function get_invite()
 {
 	const response = await fetch(`${API_URL}/invite/me`,
@@ -87,7 +83,7 @@ async function get_friends()
 		{
 			if (users[i].id === friends[j].friendId)
 			{
-				friendList.value.push(users[i].username)
+				friendList.value.push([users[i].username, friends[j].id, false])
 			}
 		}
 		for (let j = 0; j < requests.length; j++)
@@ -145,8 +141,24 @@ async function add_friend(friend)
 		console.error(errorData)
 		return
 	}
-	alert("add")
-	alert(friend.id)
+	location.reload()
+}
+
+async function delete_friends(friend)
+{
+	
+	const response = await fetch(`${API_URL}/friend/${friend[1]}`,
+	{
+		method: 'DELETE',
+		credentials: 'include',
+	})
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.error(errorData)
+		return
+	}
+	location.reload()
 }
 
 async function accept(invitation)
@@ -169,6 +181,7 @@ async function accept(invitation)
 	{
 		throw new Error(response.status)
 	}
+	location.reload()
 }
 
 async function join(invitation)
@@ -213,6 +226,7 @@ async function refuse_invite(invitation)
 	{
 		throw new Error(response.status)
 	}
+	location.reload()
 }
 
 async function refuse_friends_request(invitation)
@@ -235,6 +249,7 @@ async function refuse_friends_request(invitation)
 	{
 		throw new Error(response.status)
 	}
+	location.reload()
 }
 
 const showConfirm = ref(false)
@@ -262,7 +277,7 @@ function closeConfirm() { showConfirm.value = false }
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<p>{{ friend }}</p>
+							<p>{{ friend[0] }}</p>
 							<div class="buttons">
 								<button v-if="!showConfirm" @click="openConfirm" class="not_ok">remove</button>
 								<button v-if="showConfirm" @click="delete_friends(friend)" class="not_ok">confirm</button>

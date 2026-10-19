@@ -5,7 +5,7 @@ import User from '#models/user'
 
 export default class SessionController
 {
-	async store({ request, auth, response }: HttpContext)
+	async store({auth, request, response }: HttpContext)
 	{
 		const data = await request.validateUsing(userLoginValidator)
 

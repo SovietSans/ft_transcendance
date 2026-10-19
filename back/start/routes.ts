@@ -66,7 +66,7 @@ router.get('/friend/:id', [FriendController, 'show'])
 
 router.post('/friends', [FriendController, 'store']).use(middleware.auth())
 
-router.delete('/friend/:id', [FriendController, 'destroy'])
+router.delete('/friend/:id', [FriendController, 'destroy']).use(middleware.auth())
 
 router.get('/friends/search', [FriendController, 'search_friends']).use(middleware.auth())
 
