@@ -15,12 +15,12 @@ userList.value.push("name here")
 
 async function get_invite()
 {
-	const response = await fetch('https://localhost:3333/invite/me',
+	const response = await fetch(`${API_URL}/invite/me`,
 	{
 		method: 'GET',
 		credentials: 'include',
 	})
-	const users_response = await fetch('https://localhost:3333/users',
+	const users_response = await fetch(`${API_URL}/users`,
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -55,12 +55,12 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
-	const users_response = await fetch('https://localhost:3333/users',
+	const users_response = await fetch(`${API_URL}/users`,
 	{
 		method: 'GET',
 		credentials: 'include',
 	})
-	const request_response = await fetch('https://localhost:3333/friend_request/me',
+	const request_response = await fetch(`${API_URL}/friend_request/me`,
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -75,7 +75,7 @@ async function get_friends()
 	}
 	if (!request_response.ok)
 	{
-		throw new Error(users_response.status)
+		throw new Error(request_response.status)
 	}
 	const friends = await response.json()
 	const users = await users_response.json()
@@ -101,6 +101,7 @@ async function get_friends()
 }
 
 onMounted(get_friends)
+onMounted(get_invite)
 
 async function search_friends()
 {
@@ -114,7 +115,7 @@ async function add_friend(user)
 
 async function accept(invitation)
 {
-	const response = await fetch('https://localhost:3333/friend_request', 
+	const response = await fetch(`${API_URL}/friend_request`, 
 	{
 		method: 'POST',
 		credentials: 'include',
@@ -136,7 +137,7 @@ async function accept(invitation)
 
 async function join(invitation)
 {
-	const response = await fetch('https://localhost:3333/invite_request', 
+	const response = await fetch(`${API_URL}/invite_request`, 
 	{
 		method: 'POST', 
 		credentials: 'include',
@@ -158,7 +159,7 @@ async function join(invitation)
 
 async function refuse_invite(invitation)
 {
-	const response = await fetch('https://localhost:3333/invite_request', 
+	const response = await fetch(`${API_URL}/invite_request`, 
 	{
 		method: 'POST', 
 		credentials: 'include',
@@ -180,7 +181,7 @@ async function refuse_invite(invitation)
 
 async function refuse_friends_request(invitation)
 {
-	const response = await fetch('https://localhost:3333/friend_request', 
+	const response = await fetch(`${API_URL}/friend_request`, 
 	{
 		method: 'POST', 
 		credentials: 'include',
