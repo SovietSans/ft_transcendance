@@ -66,6 +66,9 @@ onMounted(profile)
 <style scoped>
 div.profile {
 	text-align: right;
+
+	position: absolute;
+	right: 15px;
 }
 
 div.profile a {

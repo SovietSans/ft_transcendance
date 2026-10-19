@@ -7,59 +7,51 @@ import Title from '@/pages/components/Title.vue'
 
 <template>
     <Side_nav/>
+	<Username/>
+	<Title/>
 
     <main>
-		<Username/>
-        <Title/>
+		<div class="container">
+			<div class="Black_Jack">
+				<router-link to="/black_jack">
+					<h2>Black Jack</h2>
+					<p>
+						The black Jack is a card game where the objective is to have a better score than the croupier,
+						you have to be as close as possible to 21 without busting, at the start 2 cards are given to you and the croupier
+						if the score doesn't satisfy you, you can draw cards.
+					</p>
+				</router-link>
+			</div>
+		
+			<div class="Roulette">
+				<router-link to="/roulette">
+					<h2>Roulette</h2>
+					<p>
+						The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
+						and you have multiple bet options like the number it self, odd or even, 1-18 or 19-36, and so on,
+						the 0 is lonely and doesn't belongs in any groups.
+					</p>
+				</router-link>
+			</div>
 
-        <div class="main">
-            <div class="container">
-                <div class="Black_Jack">
-                    <router-link to="/black_jack">
-                        <h2>Black Jack</h2>
-                        <p>
-                            The black Jack is a card game where the objective is to have a better score than the croupier,
-                            you have to be as close as possible to 21 without busting, at the start 2 cards are given to you and the croupier
-                            if the score doesn't satisfy you, you can draw cards.
-                        </p>
-                    </router-link>
-                </div>
-            
-                <div class="Roulette">
-                    <router-link to="/roulette">
-                        <h2>Roulette</h2>
-                        <p>
-                            The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
-                            and you have multiple bet options like the number it self, odd or even, 1-18 or 19-36, and so on,
-                            the 0 is lonely and doesn't belongs in any groups.
-                        </p>
-                    </router-link>
-                </div>
-
-                <div class="Friends">
-                    <router-link to="/friends">
-                        <h2>Friends</h2>
-                        <p>
-                            search or make new friends, add theme to your friend list, chat with theme and play together in your private game
-                        </p>
-                    </router-link>
-                </div>
-	        </div>
-        </div>
+			<div class="Friends">
+				<router-link to="/friends">
+					<h2>Friends</h2>
+					<p>
+						search or make new friends, add theme to your friend list, chat with theme and play together in your private game
+					</p>
+				</router-link>
+			</div>
+		</div>
     </main>
 </template>
 
 <style scoped>
 main {
     margin-left: 155px;
+	margin-top: 50px;
     margin-right: 40px;
 }
-
-div.main {
-    margin-top: 50px;
-}
-
-
 
 div.container {
 	display: grid;

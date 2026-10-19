@@ -12,13 +12,15 @@
 
 <style scoped>
 header {
-    text-align: center;
-    margin-bottom: 30px;
-    color: white;
+	text-align: center;
+	margin-left: 115px;
+	margin-right: 10px;
+	margin-bottom: 30px;
+	color: white;
 }
 
 header h1 {
-    margin: 20px 0 0 0;
+    margin: 0;
     font-size: 100px;
     padding-left: 20px;
     padding-right: 20px;
