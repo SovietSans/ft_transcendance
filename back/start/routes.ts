@@ -64,9 +64,11 @@ router.get('/friends', [FriendController, 'index'])
 
 router.get('/friend/:id', [FriendController, 'show'])
 
-router.post('/friends', [FriendController, 'store'])
+router.post('/friends', [FriendController, 'store']).use(middleware.auth())
 
 router.delete('/friend/:id', [FriendController, 'destroy'])
+
+router.get('/friends/search', [FriendController, 'search_friends']).use(middleware.auth())
 
 
 router.get('/rooms', [GameRoomController, 'index'])

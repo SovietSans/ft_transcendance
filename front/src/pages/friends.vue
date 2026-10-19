@@ -99,18 +99,54 @@ async function get_friends()
 		}
 	}
 }
-
 onMounted(get_friends)
 onMounted(get_invite)
 
+
+const username = ref('')
+
 async function search_friends()
 {
+	const response = await fetch(`${API_URL}/friends/search?username=${encodeURIComponent(username.value)}`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		}
+	)
 
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.error(errorData)
+		return
+	}
+
+	userList.value = await response.json()
 }
 
-async function add_friend(user)
+async function add_friend(friend)
 {
-
+	const response = await fetch(`${API_URL}/friends`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'id': friend.id
+		})
+	})
+	if (!response.ok)
+	{
+		const errorData = await response.json()
+		console.error(errorData)
+		return
+	}
+	alert("add")
+	alert(friend.id)
 }
 
 async function accept(invitation)
@@ -244,7 +280,7 @@ async function refuse_friends_request(invitation)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<p>{{ user }}</p>
+							<p>{{ user.username }}</p>
 							<button @click="add_friend(user)">add friend</button>
 					</div>
 				</div>
