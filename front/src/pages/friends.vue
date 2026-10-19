@@ -141,7 +141,6 @@ async function add_friend(friend)
 		console.error(errorData)
 		return
 	}
-	location.reload()
 }
 
 async function delete_friends(friend)
@@ -277,9 +276,9 @@ function closeConfirm(friend) { friend[2] = false }
 						 :key="friend">
 							<p>{{ friend[0] }}</p>
 							<div class="buttons">
-								<button v-if="!friend[1]" @click="openConfirm(friend)" class="not_ok">remove</button>
-								<button v-if="friend[1]" @click="delete_friends(friend)" class="not_ok">confirm</button>
-								<button v-if="friend[1]" @click="closeConfirm(friend)" class="normal">give up</button>
+								<button v-if="!friend[2]" @click="openConfirm(friend)" class="not_ok">remove</button>
+								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
+								<button v-if="friend[2]" @click="closeConfirm(friend)" class="normal">give up</button>
 							</div>
 					</div>
 				</div>
@@ -299,7 +298,7 @@ function closeConfirm(friend) { friend[2] = false }
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<p>{{ user }}</p>
+							<p>{{ user.username }}</p>
 							<button @click="add_friend(user)" class="delete">add friend</button>
 					</div>
 				</div>
