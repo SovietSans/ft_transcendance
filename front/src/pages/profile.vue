@@ -435,6 +435,8 @@ main {
 	padding: 25px;
 
 	border-radius: 6px;
+
+	position: relative;
 }
 
 h2 {
@@ -466,8 +468,8 @@ button.api {
     border-radius: 6px;
 
 	position: absolute;
-	top: 208px;
-	right: 83px;
+	top: 35px;
+	right: 35px;
 
 	background-color: #202020;
 	color: white;

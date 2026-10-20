@@ -39,6 +39,7 @@ onMounted(count_notif)
 		<ul>
 			<li class="side-nav"><router-link to="/">home 🏠</router-link></li>
 			<li class="side-nav"><router-link to="/friends">friends 👯🏿‍♂️​</router-link></li>
+			<li class="side-nav"><router-link to="/chats">chats 👯🏿‍♂️​</router-link></li>
 			<li class="side-nav"><router-link to="/profile">profile 👯🏿‍♂️​</router-link></li>
 			<li class="side-nav"><router-link to="/shop">shop</router-link></li>
 			
