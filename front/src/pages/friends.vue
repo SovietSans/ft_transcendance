@@ -54,10 +54,6 @@ async function refuse_friends_request(user)
 {
 
 }
-
-function openConfirm(friend) { friend[1] = true }
-function closeConfirm(friend) { friend[1] = false }
-
 </script>
 
 <template>
@@ -80,9 +76,9 @@ function closeConfirm(friend) { friend[1] = false }
 						 :key="friend">
 							<p>{{ friend[0] }}</p>
 							<div class="buttons">
-								<button v-if="!friend[1]" @click="openConfirm(friend)" class="not_ok">remove</button>
+								<button v-if="!friend[1]" @click="friend[1] = true" class="not_ok">remove</button>
 								<button v-if="friend[1]" @click="delete_friends(friend)" class="not_ok">confirm</button>
-								<button v-if="friend[1]" @click="closeConfirm(friend)" class="normal">give up</button>
+								<button v-if="friend[1]" @click="friend[1] = false" class="normal">give up</button>
 							</div>
 					</div>
 				</div>

@@ -25,8 +25,14 @@ function closeJoin() {
 }
 
 const visibility = ref(false)
-
 const maxPlayers = ref(1)
+
+const servList = ref([])
+const servChosen = ref(null)
+
+servList.value.push(["server 1", "host name 1", 3, 5])
+servList.value.push(["server 2", "host name 2", 1, 3])
+servList.value.push(["server 3", "host name 3", 5, 5])
 </script>
 
 <template>
@@ -109,16 +115,24 @@ const maxPlayers = ref(1)
 	<div v-if="showJoin" class="overlay">
 		<div class="popup">
 			<h2>Join</h2>
-			<p>
-				mettre la liste des servers qu'on peut join, les partie d'amis en priorité
-			</p>
+			<div class="serv_list">
+				<div class="serv"
+					 v-for="serv in servList"
+					 :key="serv"
+					 :class="{ chosen: servChosen === serv}"
+					 @click="servChosen = serv">
+						<p class="servname">{{ serv[0] }}</p>
+						<p class="hostname">{{ serv[1] }}</p>
+						<p class="players">{{ serv[2] }}/{{ serv[3] }}</p>
+				</div>
+			</div>
 
 			<div class="buttons">
 				<button class="close" type="button" @click="closeJoin">
-					Give up
+					Close
 				</button>
 				<button class="confirm" type="submit">
-					Confirm
+					Join
 				</button>
 			</div>
 		</div>
@@ -227,6 +241,15 @@ div.popup h2 {
 	font-size: 45px;
 }
 
+div.popup p {
+	color: white;
+	margin: 8px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+
+
 div.popup form {
 	display: flex;
 	flex-direction: column;
@@ -250,13 +273,6 @@ div.popup input {
 	border-radius: 6px;
 
 	font-size: 14px;
-}
-
-div.popup p {
-	color: white;
-	margin: 8px;
-	font-weight: bold;
-	font-size: 20px;
 }
 
 
@@ -341,6 +357,57 @@ div.popup input.range::-webkit-slider-thumb:active {
 div.popup span {
 	margin-bottom: 20px;
 	margin-left: 10px;
+}
+
+
+
+div.popup div.serv_list {
+	margin: 10px;
+	margin-bottom: 20px;
+
+	max-height: 500px;
+	overflow-y: auto;
+
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+div.popup div.serv {
+    background: #202020;
+	position: relative;
+
+    border-radius: 6px;
+}
+
+div.popup div.serv:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+div.popup div.serv.chosen {
+	background-color: white;
+}
+
+div.popup div.serv.chosen p {
+	color: black;
+}
+
+div.popup div.serv p.servname {
+	margin-left: 15px;
+}
+
+div.popup div.serv p.hostname {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+div.popup div.serv p.players {
+	position: absolute;
+	top: 0;
+	right: 5px;
 }
 
 

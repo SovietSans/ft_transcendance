@@ -23,9 +23,9 @@ const nb_notif = ref(1)
 			</li>
 
 		</ul>
+		
+		<div class="notif" v-if="nb_notif != 0">{{ nb_notif < 10 ? nb_notif : '9+' }}</div>
 	</nav>
-
-	<div class="notif" v-if="nb_notif != 0">{{ nb_notif < 10 ? nb_notif : '9+' }}</div>
 </template>
 
 <style scoped>

@@ -12,9 +12,11 @@
 
 <style scoped>
 header {
-    text-align: center;
-    margin-bottom: 30px;
-    color: white;
+	text-align: center;
+	margin-left: 115px;
+	margin-right: 10px;
+	margin-bottom: 30px;
+	color: white;
 }
 
 header h1 {
