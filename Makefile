@@ -10,6 +10,7 @@ all: build
 build:
 	@mkdir -p ${HOME}/data/
 	@mkdir -p ${HOME}/data/postgres
+	@mkdir -p ${HOME}/data/caddy_data
 	@${COMPOSE} -f ${COMPOSE_FILE} --env-file ${ENV} up -d --build --force-recreate
 	
 start:
