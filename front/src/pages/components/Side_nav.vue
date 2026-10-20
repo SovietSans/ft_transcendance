@@ -1,7 +1,36 @@
 <script setup>
-import { ref } from 'vue'
- 
-const nb_notif = ref(1)
+import { API_URL } from '@/api'
+import { ref, onMounted } from 'vue'
+
+const nb_notif = ref(0)
+
+async function count_notif()
+{
+	let count = 0;
+	const response = await fetch(`${API_URL}/notification/me`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+
+	const notifications = await response.json()
+	for (let i = 0; i < notifications.length; i++)
+	{
+		if (notifications[i].type !== 'other')
+		{
+			count++
+		}
+	}
+	console.log(count)
+	return count
+}
+
+nb_notif.value = count_notif()
+
 </script>
 
 <template>

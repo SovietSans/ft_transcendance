@@ -88,9 +88,9 @@ export default class NotificationsController {
 	async me({auth, response}: HttpContext)
 	{
 		const user = auth.user!
-		const friends = await Notification.query()
+		const notifications = await Notification.query()
 										  .where('receiverId', user.id)
 		
-		return response.ok(friends)
+		return response.ok(notifications)
 	}
 }
