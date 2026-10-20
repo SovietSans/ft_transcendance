@@ -90,6 +90,11 @@ volumes:
   backend_cert:
   frontend_cert:
   caddy_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/${USER}/data/caddy_data/'
   caddy_config:
   postgres_data:
     driver: local
