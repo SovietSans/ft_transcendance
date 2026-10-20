@@ -5,6 +5,7 @@ import black_jack from '../pages/black_jack.vue'
 import black_jack_game from '../pages/black_jack_game.vue'
 import roulette from '../pages/roulette.vue'
 import friends from '../pages/friends.vue'
+import chats from '../pages/chats.vue'
 import profile from '../pages/profile.vue'
 import shop from '../pages/shop.vue'
 import login from '../pages/login.vue'
@@ -35,6 +36,10 @@ const router = createRouter({
         {
             path: '/friends',
             component: friends
+        },
+        {
+            path: '/chats',
+            component: chats
         },
         {
             path: '/profile',
