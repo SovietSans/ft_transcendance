@@ -32,7 +32,6 @@ const showErrorCreate = ref(false)
 const serverName = ref('')
 
 const visibility = ref(false)
-
 const maxPlayers = ref(1)
 
 async function create_room()
@@ -150,16 +149,24 @@ async function create_room()
 	<div v-if="showJoin" class="overlay">
 		<div class="popup">
 			<h2>Join</h2>
-			<p>
-				mettre la liste des servers qu'on peut join, les partie d'amis en priorité
-			</p>
+			<div class="serv_list">
+				<div class="serv"
+					 v-for="serv in servList"
+					 :key="serv"
+					 :class="{ chosen: servChosen === serv}"
+					 @click="servChosen = serv">
+						<p class="servname">{{ serv[0] }}</p>
+						<p class="hostname">{{ serv[1] }}</p>
+						<p class="players">{{ serv[2] }}/{{ serv[3] }}</p>
+				</div>
+			</div>
 
 			<div class="buttons">
 				<button class="close" type="button" @click="closeJoin">
-					Give up
+					Close
 				</button>
 				<button class="confirm" type="submit">
-					Confirm
+					Join
 				</button>
 			</div>
 		</div>
@@ -267,6 +274,15 @@ div.popup h2 {
 	margin-bottom: 20px;
 	font-size: 45px;
 }
+
+div.popup p {
+	color: white;
+	margin: 8px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+
 
 div.popup form {
 	display: flex;
@@ -390,6 +406,57 @@ div.popup input.range::-webkit-slider-thumb:active {
 div.popup span {
 	margin-bottom: 20px;
 	margin-left: 10px;
+}
+
+
+
+div.popup div.serv_list {
+	margin: 10px;
+	margin-bottom: 20px;
+
+	max-height: 500px;
+	overflow-y: auto;
+
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+div.popup div.serv {
+    background: #202020;
+	position: relative;
+
+    border-radius: 6px;
+}
+
+div.popup div.serv:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+div.popup div.serv.chosen {
+	background-color: white;
+}
+
+div.popup div.serv.chosen p {
+	color: black;
+}
+
+div.popup div.serv p.servname {
+	margin-left: 15px;
+}
+
+div.popup div.serv p.hostname {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+div.popup div.serv p.players {
+	position: absolute;
+	top: 0;
+	right: 5px;
 }
 
 
