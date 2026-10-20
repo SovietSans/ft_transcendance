@@ -58,11 +58,11 @@ async function refuse_friends_request(user)
 
 <template>
 	<Side_nav/>
+	<Username/>
 	
 	<header>
-		<Username/>
 		<h1>Friends</h1>
-		<p>search, find and chat with your friends</p>
+		<p>search, find, make and manages your friends</p>
 	</header>
 
 	<main>
