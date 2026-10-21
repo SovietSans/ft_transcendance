@@ -6,7 +6,9 @@ const nb_notif = ref(0)
 
 async function count_notif()
 {
-	let count = 0;
+	let count = 0
+
+	nb_notif.value = 0
 	const response = await fetch(`${API_URL}/notification/me`,
 	{
 		method: 'GET',
@@ -25,11 +27,10 @@ async function count_notif()
 			count++
 		}
 	}
-	console.log(count)
-	return count
+	nb_notif.value = count
 }
 
-nb_notif.value = count_notif()
+onMounted(count_notif)
 
 </script>
 
