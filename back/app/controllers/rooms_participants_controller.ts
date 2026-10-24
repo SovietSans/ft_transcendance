@@ -39,7 +39,7 @@ export default class RoomsParticipantsController {
 	
 		return response.created(participant)
 	}
-  
+	
 	async update({ params, request, response }: HttpContext)
 	{
 		const participant = await RoomParticipant.find(params.id)
@@ -47,7 +47,7 @@ export default class RoomsParticipantsController {
 		{
 			return response.notFound("participant not found")
 		}
-  
+	
 		const data = await request.only(['roomId', 'userId', 'role'])
 		const game_room = await GameRoom.find(data.roomId)
 		const user = await User.find(data.userId)
@@ -62,7 +62,7 @@ export default class RoomsParticipantsController {
 		}
 		participant.merge(data)
 		await participant.save()
-  
+	
 		return response.ok(participant)
 	}
 

@@ -63,7 +63,7 @@ async function create_room()
 	{
 		const data = await response.json()
 		console.log('room created', data)
-		router.push(`/black_jack_game/${data.id}`)
+		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}
 }
 

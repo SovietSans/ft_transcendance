@@ -24,6 +24,7 @@ const router = createRouter({
         },
         {
             path: '/black_jack_game/:id',
+            name: 'black_jack_game',
             component: black_jack_game
         },
 

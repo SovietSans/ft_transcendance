@@ -6,7 +6,7 @@ import Wallet from '#models/wallet'
 import Transaction from '#models/transaction'
 import UserInventory from '#models/user_inventory'
 
-const buyValidator = vine.compile(vine.object({userId: vine.number().positive(),}))
+const buyValidator = vine.compile(vine.object({userId: vine.number().positive(),})) //a metre dan sun validator
 
 export default class ShopItemsController
 {
