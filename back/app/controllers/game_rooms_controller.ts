@@ -1,4 +1,5 @@
 import type { HttpContext } from '@adonisjs/core/http'
+import db from '@adonisjs/lucid/services/db'
 import GameRoom from '#models/game_room'
 // import User from '#models/user'
 import RoomParticipant from '#models/room_participant'
@@ -24,7 +25,7 @@ export default class GameRoomsController {
 	async store({auth, request, response}: HttpContext)
 	{
 		const user = auth.user!
-		const data = await request.only(['serverName', 'maxPlayers', 'visibility'])
+		const data = request.only(['serverName', 'maxPlayers', 'visibility'])
 
 		const room = await GameRoom.create
 		({
@@ -64,16 +65,66 @@ export default class GameRoomsController {
 	// 	return response.ok(room)
 	// }
 
-	async destroy({params, response}: HttpContext)
+	async destroy({auth, params, response}: HttpContext)
 	{
+		const user = auth.user!
 		const room = await GameRoom.find(params.id)
 
-		if (!room)
+		if (!room || !user)
 		{
 			return response.notFound("game room not found")
+		}
+		if (user.id != room.hostId)
+		{
+			return response.unauthorized("you are not host")
 		}
 		await room.delete()
 
 		return response.ok("game room destroy")
+	}
+
+	async leave({ auth, params, response }: HttpContext)
+	{
+		const user = auth.user!
+
+		await db.transaction(async (trx) =>
+		{
+			const room = await GameRoom.query({ client: trx })
+				.where('id', params.id)
+				.forUpdate()
+				.firstOrFail()
+
+			const me = await RoomParticipant.query({ client: trx })
+				.where('roomId', room.id)
+				.where('userId', user.id)
+				.first()
+
+			if (!me)
+				return
+
+			await me.delete()
+
+			if (room.hostId !== user.id)
+				return
+
+			const next = await RoomParticipant.query({ client: trx })
+				.where('roomId', room.id)
+				.whereNot('role', 'spectator')
+				.orderBy('id', 'asc')
+				.first()
+
+			if (!next)
+			{
+				await room.delete()
+				return
+			}
+
+			room.hostId = next.userId
+			next.role = 'host'
+			await room.save()
+			await next.save()
+		})
+
+		return response.noContent()
 	}
 }

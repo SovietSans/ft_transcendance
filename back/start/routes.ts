@@ -15,7 +15,7 @@ import UserInventoryController from '#controllers/users_inventory_controller'
 import WalletController from '#controllers/wallets_controller'
 import FriendController from '#controllers/friends_controller'
 import GameRoomController from '#controllers/game_rooms_controller'
-import MatchController from '#controllers/matches_controller'
+// import MatchController from '#controllers/matches_controller'
 import RoomInviteController from '#controllers/room_invites_controller'
 import RoomParticipantController from '#controllers/rooms_participants_controller'
 import SessionController from '#controllers/sessionController'
@@ -77,16 +77,18 @@ router.get('/rooms/:id', [GameRoomController, 'show'])
 
 router.post('/rooms', [GameRoomController, 'store']).use(middleware.auth())
 
-router.delete('/rooms/:id', [GameRoomController, 'destroy'])
+router.delete('/rooms/:id', [GameRoomController, 'destroy']).use(middleware.auth())
+
+router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
 
 
-router.get('/matches', [MatchController, 'index'])
+// router.get('/matches', [MatchController, 'index'])
 
-router.get('/match/:id', [MatchController, 'show'])
+// router.get('/match/:id', [MatchController, 'show'])
 
-router.post('/matches', [MatchController, 'store'])
+// router.post('/matches', [MatchController, 'store'])
 
-router.delete('/match/:id', [MatchController, 'destroy'])
+// router.delete('/match/:id', [MatchController, 'destroy'])
 
 
 router.get('/invite/me', [RoomInviteController, 'me']).use(middleware.auth())
