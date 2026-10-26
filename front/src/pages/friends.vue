@@ -27,7 +27,12 @@ async function get_invite()
 	}
 	if (!users_response.ok)
 	{
-		throw new Error(users_response.status)
+		throw new Error(users_response.status)in({auth, response, request}: HttpContext)
+	// {
+	// 	const user = auth.user!
+
+
+	// }
 	}
 	const invites = await response.json()
 	const users = await users_response.json()
