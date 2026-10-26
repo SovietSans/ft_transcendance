@@ -99,7 +99,7 @@ async function refuse_friends_request(user)
 						 v-for="user in userList"
 						 :key="user">
 							<p>{{ user }}</p>
-							<button @click="add_friend(user)" class="delete">add friend</button>
+							<button @click="add_friend(user)">add friend</button>
 					</div>
 				</div>
 			</div>

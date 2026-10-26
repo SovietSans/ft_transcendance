@@ -214,7 +214,6 @@ function Reset()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<!-- <Username/> -->
 
 	<div class="auth">
 		<button class="confirm">invite</button>
