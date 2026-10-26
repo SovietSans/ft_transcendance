@@ -1,15 +1,29 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import GameRoom from '#models/game_room'
-// import User from '#models/user'
 import RoomParticipant from '#models/room_participant'
 
-export default class GameRoomsController {
-	async index({response}: HttpContext)
+export default class GameRoomsController
+{
+	async index({ response }: HttpContext)
 	{
-		const room = await GameRoom.all()
+		const rooms = await GameRoom.query()
+			.where('visibility', false)
+			.where('status', 'waiting')
+			.withCount('participants', (q) => {
+			q.whereNot('role', 'spectator').as('playersCount')
+		})
 
-		return response.ok(room)
+		const list = rooms.map((room) =>
+		({
+			id: room.id,
+			name: room.serverName,
+			hostName: room.host.username,
+			maxPlayers: room.maxPlayers,
+			players: Number(room.$extras.playersCount),
+		}))
+
+		return response.ok(list)
 	}
 
 	async show({params, response}: HttpContext)
@@ -51,7 +65,7 @@ export default class GameRoomsController {
 	// 	{
 	// 		return response.notFound("game room not found")
 	// 	}
-  
+	
 	// 	const data = request.only(['hostId'])
 	// 	const user = await User.find(data.hostId)
 
@@ -126,5 +140,12 @@ export default class GameRoomsController {
 		})
 
 		return response.noContent()
+	}
+
+	async join({auth, response, request}: HttpContext)
+	{
+		const user = auth.user!
+
+
 	}
 }
