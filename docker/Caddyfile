@@ -28,6 +28,11 @@ https://{$LAN_HOST} {
 
 https://{$LAN_HOST}:8443 {
     tls internal
+
+	handle /socket.io/* {
+        reverse_proxy socket:3334
+    }
+
     reverse_proxy https://backend:3333 {
         header_up Host {http.request.hostport}
         transport http {
