@@ -27,7 +27,7 @@ async function get_invite()
 	}
 	if (!users_response.ok)
 	{
-		throw new Error(users_response.status)in({auth, response, request}: HttpContext)
+		throw new Error(users_response.status)in({auth, response, request})
 	// {
 	// 	const user = auth.user!
 
@@ -233,7 +233,6 @@ async function refuse_invite(invitation)
 	location.reload()
 }
 
-<<<<<<< HEAD
 async function refuse_friends_request(invitation)
 {
 	const response = await fetch(`${API_URL}/friend_request`, 
@@ -259,10 +258,7 @@ async function refuse_friends_request(invitation)
 
 function openConfirm(friend) { friend[2] = true }
 function closeConfirm(friend) { friend[2] = false }
-=======
-function openConfirm(friend) { friend[1] = true }
-function closeConfirm(friend) { friend[1] = false }
->>>>>>> fb707222 (delete friend button bug correction)
+
 
 </script>
 
@@ -286,15 +282,10 @@ function closeConfirm(friend) { friend[1] = false }
 						 :key="friend">
 							<p>{{ friend[0] }}</p>
 							<div class="buttons">
-<<<<<<< HEAD
 								<button v-if="!friend[2]" @click="openConfirm(friend)" class="not_ok">remove</button>
 								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
 								<button v-if="friend[2]" @click="closeConfirm(friend)" class="normal">give up</button>
-=======
-								<button v-if="!friend[1]" @click="openConfirm(friend)" class="not_ok">remove</button>
-								<button v-if="friend[1]" @click="delete_friends(friend)" class="not_ok">confirm</button>
-								<button v-if="friend[1]" @click="closeConfirm(friend)" class="normal">give up</button>
->>>>>>> fb707222 (delete friend button bug correction)
+
 							</div>
 					</div>
 				</div>
