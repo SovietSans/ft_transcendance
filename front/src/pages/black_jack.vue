@@ -30,9 +30,9 @@ const maxPlayers = ref(1)
 const servList = ref([])
 const servChosen = ref(null)
 
-servList.value.push(["server 1", "host name 1", 3, 5])
-servList.value.push(["server 2", "host name 2", 1, 3])
-servList.value.push(["server 3", "host name 3", 5, 5])
+servList.value.push(["server 1", 3, 5])
+servList.value.push(["server 2", 1, 3])
+servList.value.push(["server 3", 5, 5])
 </script>
 
 <template>
@@ -122,8 +122,7 @@ servList.value.push(["server 3", "host name 3", 5, 5])
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
 						<p class="servname">{{ serv[0] }}</p>
-						<p class="hostname">{{ serv[1] }}</p>
-						<p class="players">{{ serv[2] }}/{{ serv[3] }}</p>
+						<p class="players">{{ serv[1] }}/{{ serv[2] }}</p>
 				</div>
 			</div>
 
@@ -224,7 +223,7 @@ div.overlay {
 div.popup {
 	position: relative;
 
-	width: 80%;
+	width: 40%;
 
 	padding: 30px;
 
