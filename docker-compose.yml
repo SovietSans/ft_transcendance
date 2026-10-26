@@ -85,6 +85,13 @@ services:
     restart: unless-stopped
     networks:
       - transcendence
+  rtc:
+    image: redis:7-alpine
+    socket:
+      build: ./rtc
+      environment:
+        REDIS_URL: redis://redis:6379
+        API_URL: ${LAN_HOST:-localhost}
 
 volumes:
   backend_cert:

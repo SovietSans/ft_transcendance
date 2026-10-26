@@ -1,0 +1,18 @@
+{
+  "name": "rtc",
+  "version": "0.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node src/index.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "i": "^0.3.7",
+    "ioredis": "^6.0.0",
+    "npm": "^12.2.1",
+    "socket.io": "^4.8.4",
+    "socket.io-redis": "^5.4.0"
+  }
+}
