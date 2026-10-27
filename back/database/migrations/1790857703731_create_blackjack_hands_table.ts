@@ -21,7 +21,7 @@ export default class extends BaseSchema
 			table.json('cards').nullable()
 			table.integer('payout_amount').nullable()
 
-			table.enum('status', ['spectator', 'playing', 'stand', 'bust', 'blackjack']).notNullable().defaultTo('spectator')
+			table.enum('status', ['spectator', 'playing', 'stand', 'bust', 'blackjack']).notNullable().defaultTo('playing')
 			table.enum('result', ['win', 'lose', 'push']).nullable()
 
 			table.timestamp('created_at')

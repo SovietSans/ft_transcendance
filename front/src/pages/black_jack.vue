@@ -8,6 +8,9 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 import router from '@/router'
 
 import { ref } from 'vue'
+import Black_jack_game from './black_jack_game.vue'
+
+const servList = ref([])
 
 const showCreate = ref(false)
 
@@ -18,13 +21,54 @@ function closeCreate() {
 	showCreate.value = false
 }
 
+const servChosen = ref(null)
+
 const showJoin = ref(false)
 
-function openJoin() {
+
+async function openJoin()
+{
+	const response = await fetch(`${API_URL}/rooms`,
+	{
+		method: 'GET'
+	})
+
+	if (!response.ok)
+	{
+		console.error('fail load serv')
+		return
+	}
+	servList.value = await response.json()
+	
 	showJoin.value = true
 }
-function closeJoin() {
+
+
+function closeJoin()
+{
 	showJoin.value = false
+}
+
+async function join(list)
+{
+	const response =  await fetch(`${API_URL}/rooms/${list.id}/join`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+	})
+	if (!response.ok)
+	{
+		const data = response.json()
+		console.error('error:', data)
+		return
+	}
+	console.log('test avant push')
+	router.push(`Black_jack_game/${list.id}`)
+	console.log('test apres push')
 }
 
 const showErrorCreate = ref(false)
@@ -155,9 +199,8 @@ async function create_room()
 					 :key="serv"
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
-						<p class="servname">{{ serv[0] }}</p>
-						<p class="hostname">{{ serv[1] }}</p>
-						<p class="players">{{ serv[2] }}/{{ serv[3] }}</p>
+						<p class="servname">{{ serv.name }}</p>
+						<p class="players">{{ serv.players }}/{{ serv.maxPlayers }}</p>
 				</div>
 			</div>
 
@@ -165,7 +208,7 @@ async function create_room()
 				<button class="close" type="button" @click="closeJoin">
 					Close
 				</button>
-				<button class="confirm" type="submit">
+				<button class="confirm" type="submit" @click="join(servChosen)">
 					Join
 				</button>
 			</div>
@@ -258,7 +301,7 @@ div.overlay {
 div.popup {
 	position: relative;
 
-	width: 80%;
+	width: 40%;
 
 	padding: 30px;
 

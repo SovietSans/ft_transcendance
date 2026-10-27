@@ -3,7 +3,8 @@ import RoomParticipant from '#models/room_participant'
 import GameRoom from '#models/game_room'
 import User from '#models/user'
 
-export default class RoomsParticipantsController {
+export default class RoomsParticipantsController
+{
 	async index({response}: HttpContext)
 	{
 		const participant = await RoomParticipant.all()
@@ -11,19 +12,28 @@ export default class RoomsParticipantsController {
 		return response.ok(participant)
 	}
 
-	async show({params, response}: HttpContext)
+	async show({ params, response }: HttpContext)
 	{
-		const participant = await RoomParticipant.find(params.id)
-		if (!participant)
+		const room = await GameRoom.find(params.id)
+
+		if (!room)
 		{
-			return response.notFound("participant not found")
+			return response.notFound({ message: 'Room not found' })
 		}
-		return response.ok(participant)
+
+		const participants = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.preload('user', (u) => u.select('id', 'username'))
+
+		return response.ok
+		({
+			participants,
+		})
 	}
 
 	async store({request, response}: HttpContext)
 	{
-		const data = await request.only(['roomId', 'userId', 'role'])
+		const data = request.only(['roomId', 'userId', 'role'])
 		const game_room = await GameRoom.find(data.roomId)
 		const user = await User.find(data.userId)
 
@@ -48,7 +58,7 @@ export default class RoomsParticipantsController {
 			return response.notFound("participant not found")
 		}
 	
-		const data = await request.only(['roomId', 'userId', 'role'])
+		const data = request.only(['roomId', 'userId', 'role'])
 		const game_room = await GameRoom.find(data.roomId)
 		const user = await User.find(data.userId)
 

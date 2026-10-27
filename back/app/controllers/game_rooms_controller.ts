@@ -5,20 +5,18 @@ import RoomParticipant from '#models/room_participant'
 
 export default class GameRoomsController
 {
-	async index({ response }: HttpContext)
+	async index({ response }: HttpContext) 
 	{
-		const rooms = await GameRoom.query()
-			.where('visibility', false)
+		const rooms = await GameRoom.query() // visibility fals a re mettre
 			.where('status', 'waiting')
 			.withCount('participants', (q) => {
-			q.whereNot('role', 'spectator').as('playersCount')
+			q.as('playersCount')
 		})
 
 		const list = rooms.map((room) =>
 		({
 			id: room.id,
 			name: room.serverName,
-			hostName: room.host.username,
 			maxPlayers: room.maxPlayers,
 			players: Number(room.$extras.playersCount),
 		}))
@@ -97,6 +95,47 @@ export default class GameRoomsController
 		return response.ok("game room destroy")
 	}
 
+	async join({auth, params, response}: HttpContext)
+	{
+		const user = auth.user!
+		const room = await GameRoom.find(params.id)
+
+		if (!room)
+		{
+			return response.notFound("room not found")
+		}
+
+		const alreadyJoined = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.where('userId', user.id)
+			.first()
+		
+		if (alreadyJoined)
+		{
+			return response.conflict("you already joined this room")
+		}
+
+		const result = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.count('* as total')
+
+		const playersCount = Number(result[0].$extras.total)
+
+		if (playersCount >= room.maxPlayers)
+		{ 
+        	return response.conflict("Room is full")
+        }
+
+		const participant = await RoomParticipant.create(
+		{
+			roomId: room.id,
+			userId: user.id,
+		})
+
+		console.log('Participant ajouté :', participant.toJSON())
+		return response.ok({message: 'you joined the game', participant})
+	}
+
 	async leave({ auth, params, response }: HttpContext)
 	{
 		const user = auth.user!
@@ -142,10 +181,10 @@ export default class GameRoomsController
 		return response.noContent()
 	}
 
-	async join({auth, response, request}: HttpContext)
-	{
-		const user = auth.user!
+	// async join({auth, response, request}: HttpContext)
+	// {
+	// 	const user = auth.user!
 
 
-	}
+	// }
 }

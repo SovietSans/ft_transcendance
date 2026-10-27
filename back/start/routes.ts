@@ -78,6 +78,8 @@ router.post('/rooms', [GameRoomController, 'store']).use(middleware.auth())
 
 router.delete('/rooms/:id', [GameRoomController, 'destroy']).use(middleware.auth())
 
+router.post('/rooms/:id/join', [GameRoomController, 'join']).use(middleware.auth())
+
 router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
 
 
