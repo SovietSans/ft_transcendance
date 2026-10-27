@@ -3,8 +3,11 @@
 
 <template>
 	<div class="profile">
-		<router-link to="/profile">name here</router-link>
-		<p>wallet</p>
+		<div>
+			<router-link to="/profile">name here</router-link>
+			<p>wallet</p>
+		</div>
+		<div class="pp"></div>
 	</div>
 </template>
 
@@ -13,7 +16,10 @@ div.profile {
 	text-align: right;
 
 	position: absolute;
-	right: 130px;
+	right: 123px;
+
+	display: flex;
+	gap: 10px;
 }
 
 div.profile a {
@@ -28,5 +34,17 @@ div.profile p {
 	margin: 0;
 
 	color: white;
+}
+
+div.pp {
+	background-image: url("../../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 50px;
+	height: 50px;
+
+    border-radius: 50%;
 }
 </style>

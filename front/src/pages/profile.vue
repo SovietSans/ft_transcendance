@@ -59,9 +59,14 @@ function Perr() {
 	</header>
 
 	<main>
-		<h2>Thomas</h2>
-		<h3>bob@bob.bob</h3>
-		<h3>731 ₳</h3>
+		<div class="profile">
+			<button class="pp"></button>
+			<div>
+				<h2>Thomas</h2>
+				<h3>bob@bob.bob</h3>
+				<h3>731 ₳</h3>
+			</div>
+		</div>
 		<button class="api">Generate API key</button>
 		<div class="change">
 			<button @click="showUsername = true">change username</button>
@@ -221,6 +226,26 @@ main {
 	border-radius: 6px;
 
 	position: relative;
+}
+
+div.profile {
+	display: flex;
+	gap: 10px;
+}
+
+button.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	border: none;
+    cursor: pointer;
+
+	width: 120px;
+	height: 120px;
+
+    border-radius: 50%;
 }
 
 h2 {
