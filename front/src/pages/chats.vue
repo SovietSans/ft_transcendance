@@ -7,11 +7,12 @@ import { ref, nextTick } from 'vue'
 const friendList = ref([])
 const select = ref(null)
 
-friendList.value.push("friend 1")
-friendList.value.push("friend 2")
-friendList.value.push("friend 3")
-friendList.value.push("friend 4")
-friendList.value.push("friend 5")
+friendList.value.push(["friend 1", 0])
+friendList.value.push(["friend 2", 4])
+friendList.value.push(["friend 3", 11])
+friendList.value.push(["friend 4", 0])
+friendList.value.push(["friend 5", 0])
+friendList.value.push(["friend 6", 2])
 
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
@@ -60,7 +61,8 @@ async function sendMessage()
 				 :key="friend"
 				 :class="{ selected: select === friend }"
 				 @click="select = friend">
-					<p>{{ friend }}</p>
+					<p>{{ friend[0] }}</p>
+					<div class="notif" v-if="friend[1] != 0">{{ friend[1] < 10 ? friend[1] : '9+' }}</div>
 			</div>
 		</div>
 
@@ -148,6 +150,8 @@ div.friend {
 	padding: 10px 10px 10px;
 
 	border-radius: 6px;
+
+	position: relative;
 }
 
 div.friend:hover {
@@ -158,6 +162,25 @@ div.friend:hover {
 div.friend.selected {
 	background-color: white;
 	color: black;
+}
+
+div.notif {
+	position: absolute;
+
+	background-color: red;
+	color: white;
+
+	text-align: center;
+
+	width: 20px;
+	padding: 1px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+
+	top: -9px;
+	right: -8px;
+
+    border-radius: 50%;
 }
 
 
