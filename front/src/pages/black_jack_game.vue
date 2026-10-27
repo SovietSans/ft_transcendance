@@ -4,6 +4,17 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 
 import { ref, nextTick } from 'vue'
 
+// ******** friends list invitation ********
+const showInvite = ref(false)
+
+const friendList = ref ([])
+
+friendList.value.push("friend 1")
+friendList.value.push("friend 2")
+
+
+
+// ******** animation fuctions ********
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
@@ -216,9 +227,25 @@ function Reset()
 	<Side_nav_game/>
 
 	<div class="auth">
-		<button class="confirm">invite</button>
+		<button class="confirm" @click="showInvite = true">invite</button>
 		<button class="close">leave</button>
 		<button class="delete">close game</button>
+	</div>
+
+	<div v-if="showInvite" class="overlay">
+		<div class="popup">
+			<button @click="showInvite = false">close</button>
+			<h2>Invite your friends</h2>
+	
+			<div class="friends_list">
+				<div class="friend"
+					 v-for="friend in friendList"
+					 :key="friend">
+						<p>{{ friend }}</p>
+						<button>invite</button>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<div class="board">
@@ -301,7 +328,7 @@ function Reset()
 div.auth {
 	position: absolute;
 	right: 10px;
-	top: 745px;
+	bottom: 10px;
 
 	width: 95px;
 
@@ -356,6 +383,113 @@ div.auth button.delete:hover {
 	background-color: #ff0000;
 	color: white;
 }
+
+
+
+div.overlay {
+	position: fixed;
+	
+	top: 17px;
+	left: 130px;
+
+	z-index: 1000;
+}
+
+div.popup {
+	padding: 10px;
+
+	width: 550px;
+	max-height: 300px;
+
+	background-color: #383838CC;
+	color: white;
+
+	position: relative;
+
+    border-radius: 6px;
+}
+
+div.popup button {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    background-color: #202020CC;
+    color: white;
+
+    border: none;
+    cursor: pointer;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+}
+
+div.popup h2 {
+	margin: 0;
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 25px;
+}
+
+div.friends_list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	max-height: 250px;
+
+	overflow-y: auto;
+
+    border-radius: 6px;
+}
+
+div.friend {
+	background-color: #202020CC;
+
+	width: 100% - 10px;
+
+	padding: 10px 10px 10px;
+
+	border-radius: 6px;
+
+	position: relative;
+}
+
+div.friend button {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: #FFFFFFCC;
+    color: black;
+}
+
+div.friend button:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.friend p {
+	margin: 0;
+}
+
+
+
 
 
 

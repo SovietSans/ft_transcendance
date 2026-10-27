@@ -7,22 +7,7 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 import { ref } from 'vue'
 
 const showCreate = ref(false)
-
-function openCreate() {
-	showCreate.value = true
-}
-function closeCreate() {
-	showCreate.value = false
-}
-
 const showJoin = ref(false)
-
-function openJoin() {
-	showJoin.value = true
-}
-function closeJoin() {
-	showJoin.value = false
-}
 
 const visibility = ref(false)
 const maxPlayers = ref(1)
@@ -43,28 +28,16 @@ servList.value.push(["server 3", 5, 5])
 
 	<div class="play">
 		<RouterLink to="/black_jack_game/1">
-			<h3>
-				Play
-			</h3>
-			<p>
-				quick launch, join a random public server
-			</p>
+			<h3>Play</h3>
+			<p>quick launch, join a random public server</p>
 		</RouterLink>
-		<button @click="openCreate">
-			<h3>
-				Create
-			</h3>
-			<p>
-				create your own public or private game.
-			</p>
+		<button @click="showCreate = true">
+			<h3>Create</h3>
+			<p>create your own public or private game.</p>
 		</button>
-		<button @click="openJoin">
-			<h3>
-				Join
-			</h3>
-			<p>
-				join the game you want, friends or randoms
-			</p>
+		<button @click="showJoin = true">
+			<h3>Join</h3>
+			<p>join the game you want, friends or randoms</p>
 		</button>
 	</div>
 
@@ -101,7 +74,7 @@ servList.value.push(["server 3", 5, 5])
 				<span>{{ maxPlayers }} player{{ maxPlayers > 1 ? 's' : '' }}</span>
 				
 				<div class="buttons">
-					<button class="close" type="button" @click="closeCreate">
+					<button class="close" type="button" @click="showCreate = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -127,7 +100,7 @@ servList.value.push(["server 3", 5, 5])
 			</div>
 
 			<div class="buttons">
-				<button class="close" type="button" @click="closeJoin">
+				<button class="close" type="button" @click="showJoin = false">
 					Close
 				</button>
 				<button class="confirm" type="submit">
@@ -230,7 +203,7 @@ div.popup {
 	background-color: #383838;
 	color: white;
 
-	border-radius: 10px;
+	border-radius: 6px;
 }
 
 div.popup h2 {
@@ -370,6 +343,8 @@ div.popup div.serv_list {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+
+    border-radius: 6px;
 }
 
 div.popup div.serv {

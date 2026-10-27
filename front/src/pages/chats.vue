@@ -138,6 +138,8 @@ div.friend_list {
 	gap: 10px;
 
 	grid-column: 1;
+
+	overflow-y: auto;
 }
 
 div.friend {

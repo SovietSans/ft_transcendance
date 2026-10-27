@@ -2,34 +2,19 @@
 import { ref } from 'vue'
 
 const showTuto = ref(false)
-
-function openTuto() {
-    showTuto.value = true
-}
-function closeTuto() {
-    showTuto.value = false
-}
-
 const showRules = ref(false)
-
-function openRules() {
-    showRules.value = true
-}
-function closeRules() {
-    showRules.value = false
-}
 </script>
 
 <template>
 	<nav>
 		<ul>
 			<li>
-				<button @click="openTuto">
+				<button @click="showTuto = true">
 					tutorial
 				</button>
 			</li>
 			<li>
-				<button @click="openRules">
+				<button @click="showRules = true">
 					rules
 				</button>
 			</li>
@@ -38,7 +23,7 @@ function closeRules() {
 
 	<div v-if="showTuto" class="overlay">
         <div class="popup">
-            <button class="close" @click="closeTuto">
+            <button class="close" @click="showTuto = false">
                 Close
             </button>
             <h2>Tutorial</h2>
@@ -50,7 +35,7 @@ function closeRules() {
 
 	<div v-if="showRules" class="overlay">
         <div class="popup">
-            <button class="close" @click="closeRules">
+            <button class="close" @click="showRules = false">
                 Close
             </button>
             <h2>Rules</h2>
@@ -139,7 +124,7 @@ div.popup {
     background-color: #383838;
     color: white;
 
-    border-radius: 10px;
+    border-radius: 6px;
 }
 
 button.close {
@@ -156,5 +141,7 @@ button.close {
     padding: 8px 12px;
 
     cursor: pointer;
+
+    border-radius: 6px;
 }
 </style>

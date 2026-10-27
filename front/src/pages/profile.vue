@@ -3,19 +3,9 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref } from 'vue'
 
 const showUsername = ref(false)
-
-function openUsername() { showUsername.value = true }
-function closeUsername() { showUsername.value = false }
-
 const showEmail = ref(false)
-
-function openEmail() { showEmail.value = true }
-function closeEmail() { showEmail.value = false }
-
 const showPassword = ref(false)
-
-function openPassword() { showPassword.value = true }
-function closePassword() { showPassword.value = false }
+const showDelete = ref(false)
 
 const showErrorUsername = ref(false)
 
@@ -58,12 +48,6 @@ function Perr() {
 		showErrorPassword.value = true
 	}
 }
-
-const showDelete = ref(false)
-
-function openDelete() { showDelete.value = true }
-function closeDelete() { showDelete.value = false }
-
 </script>
 
 <template>
@@ -80,9 +64,9 @@ function closeDelete() { showDelete.value = false }
 		<h3>731 ₳</h3>
 		<button class="api">Generate API key</button>
 		<div class="change">
-			<button @click="openUsername">change username</button>
-			<button @click="openEmail">change mail</button>
-			<button @click="openPassword">change password</button>
+			<button @click="showUsername = true">change username</button>
+			<button @click="showEmail = true">change mail</button>
+			<button @click="showPassword = true">change password</button>
 		</div>
 
 		<h2>Inventory</h2>
@@ -97,7 +81,7 @@ function closeDelete() { showDelete.value = false }
 
 		<div class="buttons">
 			<button class="confirm" @click="logout">Log out</button>
-			<button class="delete" @click="openDelete">Delete account</button>
+			<button class="delete" @click="showDelete = true">Delete account</button>
 		</div>
 	</main>
 
@@ -116,7 +100,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="closeUsername">
+					<button class="close" type="button" @click="showUsername = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -140,7 +124,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="closeEmail">
+					<button class="close" type="button" @click="showEmail = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -178,7 +162,7 @@ function closeDelete() { showDelete.value = false }
 					   required>
 					
 				<div class="buttons">
-					<button class="close" type="button" @click="closePassword">
+					<button class="close" type="button" @click="showPassword = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -193,7 +177,7 @@ function closeDelete() { showDelete.value = false }
         <div class="popup">
 			<h2 >Do you realy want to delete your profile ?</h2>
 			<div class="buttons">
-				<button class="close" @click="closeDelete">
+				<button class="close" @click="showDelete = false">
 					No i don't
 				</button>
 				<button class="delete" @click="delete_profile">
@@ -424,7 +408,7 @@ div.overlay {
 div.popup {
     position: relative;
 
-    width: 80%;
+    width: 40%;
 
     padding: 30px;
 

@@ -172,6 +172,8 @@ div.lim {
 	gap: 10px;
 
 	overflow-y: auto;
+
+    border-radius: 6px;
 }
 
 
