@@ -418,20 +418,21 @@ div.buttons button {
 }
 
 div.buttons button.ok {
-	background-color: rgb(1, 120, 1);
+	background-color: rgb(8, 170, 8);
 }
 
 div.buttons button.ok:hover {
-	background-color: rgb(8, 170, 8);
+	background-color: rgb(1, 120, 1);
 	transition: 0.2s;
 }
 
 div.buttons button.not_ok {
-	background-color: rgb(170, 1, 1);
+	background-color: rgb(255, 0, 0);
+	color: white;
 }
 
 div.buttons button.not_ok:hover {
-	background-color: rgb(255, 0, 0);
+	background-color: rgb(170, 1, 1);
 	transition: 0.2s;
 }
 

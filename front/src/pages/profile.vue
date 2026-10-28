@@ -398,13 +398,13 @@ div.buttons button.confirm:hover {
 }
 
 div.buttons button.delete {
-	background-color: #c42d2d;
+	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
 div.buttons button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
 }
 
 

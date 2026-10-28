@@ -90,13 +90,13 @@ div.auth button.confirm:hover {
 }
 
 div.auth button.delete {
-	background-color: #c42d2d;
+	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
 div.auth button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
 }
 
 
