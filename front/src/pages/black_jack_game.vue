@@ -1,12 +1,7 @@
 <script setup>
-import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
-
-import { useRoute } from 'vue-router'
-
-import router from '@/router'
 
 import { ref, nextTick } from 'vue'
 
@@ -212,45 +207,6 @@ function Reset()
 }
 
 // const started = ref(false) // bool pour pouvoir miser
-
-const route = useRoute()
-
-async function close_game()
-{
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}`,
-	{
-		method: 'DELETE',
-		credentials: 'include',
-	})
-
-	if (!response.ok)
-	{
-		console.error('delete failed')
-		return
-	}
-	router.push('/black_jack')
-}
-
-async function leave()
-{
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}/leave`,
-	{
-		method: 'POST',
-		credentials: 'include',
-	})
-
-	if (!response.ok)
-	{
-		console.error('fail leave')
-		return
-	}
-	router.push('/black_jack')
-}
-
 </script>
 
 

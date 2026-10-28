@@ -1,5 +1,9 @@
 <script setup>
+import { API_URL } from '@/api'
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
+
+import router from '@/router'
 
 const showInvite = ref(false)
 
@@ -7,6 +11,44 @@ const friendList = ref ([])
 
 friendList.value.push("friend 1")
 friendList.value.push("friend 2")
+
+const route = useRoute()
+
+async function close_game()
+{
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}`,
+	{
+		method: 'DELETE',
+		credentials: 'include',
+	})
+
+	if (!response.ok)
+	{
+		console.error('delete failed')
+		return
+	}
+	router.push('/black_jack')
+}
+
+async function leave()
+{
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}/leave`,
+	{
+		method: 'POST',
+		credentials: 'include',
+	})
+
+	if (!response.ok)
+	{
+		console.error('fail leave')
+		return
+	}
+	router.push('/black_jack')
+}
 </script>
 
 <template>

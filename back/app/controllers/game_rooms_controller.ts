@@ -141,11 +141,4 @@ export default class GameRoomsController
 
 		return response.noContent()
 	}
-
-	async join({auth, response, request}: HttpContext)
-	{
-		const user = auth.user!
-
-
-	}
 }
