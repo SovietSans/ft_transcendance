@@ -74,6 +74,7 @@ async function refuse_friends_request(user)
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
+							<div class="pp"></div>
 							<p>{{ friend[0] }}</p>
 							<div class="buttons">
 								<button v-if="!friend[1]" @click="friend[1] = true" class="not_ok">remove</button>
@@ -98,6 +99,7 @@ async function refuse_friends_request(user)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
+							<div class="pp"></div>
 							<p>{{ user }}</p>
 							<button @click="add_friend(user)">add friend</button>
 					</div>
@@ -110,6 +112,7 @@ async function refuse_friends_request(user)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
+						 	<div class="pp"></div>
 							<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
 							<div class="buttons">
 								<button @click="join(invitation)" v-if="!invitation[1]" class="ok">join</button>
@@ -176,6 +179,22 @@ div.lim {
     border-radius: 6px;
 }
 
+div.lim p {
+	margin: 5px 0;
+}
+
+div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 28px;
+	height: 28px;
+
+    border-radius: 50%;
+}
+
 
 
 div.container_friend_list {
@@ -200,11 +219,14 @@ div.friend_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+
+	display: flex;
+	gap: 5px;
 }
 
 div.buttons {
@@ -298,11 +320,14 @@ div.username_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+
+	display: flex;
+	gap: 5px;
 }
 
 div.username_list button {
@@ -358,11 +383,14 @@ div.invitation_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;	
 
 	position: relative;
+
+	display: flex;
+	gap: 5px;
 }
 
 div.buttons {

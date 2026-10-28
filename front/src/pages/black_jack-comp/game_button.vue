@@ -7,14 +7,18 @@ const friendList = ref ([])
 
 friendList.value.push("friend 1")
 friendList.value.push("friend 2")
+
+const mode = ref('host')
 </script>
 
 <template>
 	<main>
 		<div class="auth">
+			<button v-if="mode === 'spectator'" class="confirm" @click="mode = 'guest'">play</button>
+			<button v-if="mode === 'guest' || mode === 'host'" class="close" @click="mode = 'spectator'">spectate</button>
 			<button class="confirm" @click="showInvite = true">invite</button>
 			<button class="close">leave</button>
-			<button class="delete">close game</button>
+			<button v-if="mode === 'host'" class="delete">close game</button>
 		</div>
 
 		<div v-if="showInvite" class="overlay">

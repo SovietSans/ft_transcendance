@@ -61,6 +61,7 @@ async function sendMessage()
 				 :key="friend"
 				 :class="{ selected: select === friend }"
 				 @click="select = friend">
+					<div class="pp"></div>
 					<p>{{ friend[0] }}</p>
 					<div class="notif" v-if="friend[1] != 0">{{ friend[1] < 10 ? friend[1] : '9+' }}</div>
 			</div>
@@ -147,11 +148,16 @@ div.friend_list {
 div.friend {
 	background-color: #202020;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+
+	display: flex;
+	gap: 5px;
+
+	cursor: pointer;
 }
 
 div.friend:hover {
@@ -162,6 +168,22 @@ div.friend:hover {
 div.friend.selected {
 	background-color: white;
 	color: black;
+}
+
+div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 28px;
+	height: 28px;
+
+    border-radius: 50%;
+}
+
+div.friend p {
+	margin: 5px 0;
 }
 
 div.notif {
