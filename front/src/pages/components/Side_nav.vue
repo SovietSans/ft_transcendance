@@ -31,7 +31,9 @@ async function count_notif()
 }
 
 onMounted(count_notif)
-
+ 
+const nb_notif_friends = ref(1)
+const nb_notif_chats = ref(4)
 </script>
 
 <template>
@@ -54,7 +56,8 @@ onMounted(count_notif)
 
 		</ul>
 		
-		<div class="notif" v-if="nb_notif != 0">{{ nb_notif < 10 ? nb_notif : '9+' }}</div>
+		<div class="notif_friends" v-if="nb_notif_friends != 0">{{ nb_notif_friends < 10 ? nb_notif_friends : '9+' }}</div>
+		<div class="notif_chats" v-if="nb_notif_chats != 0">{{ nb_notif_chats < 10 ? nb_notif_chats : '9+' }}</div>
 	</nav>
 </template>
 
@@ -153,7 +156,7 @@ nav a:hover {
 	transition: 0.2s;
 }
 
-div.notif {
+div.notif_friends {
 	position: absolute;
 
 	background-color: red;
@@ -167,6 +170,25 @@ div.notif {
 	padding-bottom: 2px;
 
 	top: 70px;
+	left: 90px;
+
+    border-radius: 50%;
+}
+
+div.notif_chats {
+	position: absolute;
+
+	background-color: red;
+	color: white;
+
+	text-align: center;
+
+	width: 20px;
+	padding: 1px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+
+	top: 129px;
 	left: 90px;
 
     border-radius: 50%;

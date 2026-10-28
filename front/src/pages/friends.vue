@@ -301,7 +301,7 @@ async function refuse_friends_request(invitation)
 						 v-for="user in userList"
 						 :key="user">
 							<p>{{ user.username }}</p>
-							<button @click="add_friend(user)" class="delete">add friend</button>
+							<button @click="add_friend(user)">add friend</button>
 					</div>
 				</div>
 			</div>
@@ -374,6 +374,8 @@ div.lim {
 	gap: 10px;
 
 	overflow-y: auto;
+
+    border-radius: 6px;
 }
 
 

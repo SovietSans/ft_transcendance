@@ -2,16 +2,47 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 
 const friendList = ref([])
 const select = ref(null)
 
-friendList.value.push("friend 1")
-friendList.value.push("friend 2")
-friendList.value.push("friend 3")
-friendList.value.push("friend 4")
-friendList.value.push("friend 5")
+friendList.value.push(["friend 1", 0])
+friendList.value.push(["friend 2", 4])
+friendList.value.push(["friend 3", 11])
+friendList.value.push(["friend 4", 0])
+friendList.value.push(["friend 5", 0])
+friendList.value.push(["friend 6", 2])
+
+// first bool: if true == message venant de l'autre sinon de l'utilisateur
+// second bool: if true == invitation a jouer
+const messages = ref([])
+messages.value.push(["message venant de moi", false, false])
+messages.value.push(["message venant de moi vraiiiiiiiiiiiiiiiiiiiiiiiiiiiiiment looooooooooooooooooooooooooooooooooooong", false, false])
+messages.value.push(["message venant de l'ami", true, false])
+messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooon putain de merde", true, false])
+messages.value.push(["", false, true])
+messages.value.push(["le message ci dessus s'affiche quand tu envoi une invitation (jsp si on doit pouvoir envoyer des invitation depuis ce chat)", false, false])
+messages.value.push(["invite venant de l'ami", true, true])
+messages.value.push(["le message ci dessus est une invitation de la pars de l'amis (oui on peut mettre des message perso, si c'est trop chiant a faire le fait pas)", true, false])
+messages.value.push(["sasa", true, true])
+
+const msg = ref('')
+const autoScroll = ref(null)
+
+async function sendMessage()
+{
+	messages.value.push([msg.value, false, false])
+	msg.value = '';
+
+	await nextTick()
+
+	if (autoScroll.value)
+	{
+		autoScroll.value.scrollTop = autoScroll.value.scrollHeight
+	}
+}
+
 </script>
 
 <template>
@@ -30,12 +61,32 @@ friendList.value.push("friend 5")
 				 :key="friend"
 				 :class="{ selected: select === friend }"
 				 @click="select = friend">
-					<p>{{ friend }}</p>
+					<p>{{ friend[0] }}</p>
+					<div class="notif" v-if="friend[1] != 0">{{ friend[1] < 10 ? friend[1] : '9+' }}</div>
 			</div>
 		</div>
 
 		<div class="chat">
-
+			<div class="messages" ref="autoScroll">
+				<div class="message"
+					 v-for="msg in messages"
+					 :key="msg"
+					 :class="{ your_msg: msg[1] != true }">
+						<p v-if="!(!msg[1] && msg[2])">{{ msg[0] }}</p>
+						<p class="grayish" v-if="!msg[1] && msg[2]">you send a invitation to play</p>
+						<div class="buttons" v-if="msg[1] && msg[2]">
+							<button @click="join(invitation)" class="ok">join</button>
+							<button @click="accept(invitation)" class="not_ok">refuse</button>
+						</div>
+				</div>
+			</div>
+			<form @submit.prevent="sendMessage">
+				<input type="text"
+					   v-model="msg"
+					   id="send-message"
+					   placeholder="Envoyer un message...">
+				<button type="submit" >send</button>
+			</form>
 		</div>
 	</main>
 </template>
@@ -89,6 +140,8 @@ div.friend_list {
 	gap: 10px;
 
 	grid-column: 1;
+
+	overflow-y: auto;
 }
 
 div.friend {
@@ -97,6 +150,8 @@ div.friend {
 	padding: 10px 10px 10px;
 
 	border-radius: 6px;
+
+	position: relative;
 }
 
 div.friend:hover {
@@ -109,6 +164,27 @@ div.friend.selected {
 	color: black;
 }
 
+div.notif {
+	position: absolute;
+
+	background-color: red;
+	color: white;
+
+	text-align: center;
+
+	width: 20px;
+	padding: 1px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+
+	top: -9px;
+	right: -8px;
+
+    border-radius: 50%;
+}
+
+
+
 div.chat {
 	padding: 10px;
 
@@ -119,4 +195,128 @@ div.chat {
 
 	grid-column: 2;
 }
+
+div.messages {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	height: 620px;
+
+	overflow-y: auto;
+
+	border-radius: 6px;
+}
+
+div.messages::-webkit-scrollbar {
+    width: 0;
+}
+
+div.message {
+	background-color: #202020;
+	color: white;
+	
+	max-width: 70%;
+	
+	padding: 10px 10px 10px;
+	
+	border-radius: 6px;
+	margin-right: auto;
+}
+
+div.your_msg {
+	background-color: #646464;
+	color: black;
+
+	max-width: 70%;
+
+	padding: 10px 10px 10px;
+
+	border-radius: 6px;
+
+	margin-right: inherit;
+	margin-left: auto;
+}
+
+div.buttons {
+	margin-top: 5px;
+
+	display: flex;
+	gap: 5px;
+}
+
+div.buttons button {
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+div.buttons button.ok {
+	background-color: rgb(1, 120, 1);
+}
+
+div.buttons button.ok:hover {
+	background-color: rgb(8, 170, 8);
+	transition: 0.2s;
+}
+
+div.buttons button.not_ok {
+	background-color: rgb(170, 1, 1);
+}
+
+div.buttons button.not_ok:hover {
+	background-color: rgb(255, 0, 0);
+	transition: 0.2s;
+}
+
+.grayish {
+	color: rgb(42, 42, 42);
+}
+
+form {
+	display: flex;
+	gap: 10px;
+
+	margin-top: 20px;
+}
+
+input {
+	padding: 10px;
+
+	border: 1px solid black;
+	background-color: #a5a5a5;
+	border-radius: 6px;
+
+	font-size: 14px;
+
+	width: 100%;
+}
+
+form button {
+	padding: 10px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: #202020;
+    color: white;
+}
+
 </style>

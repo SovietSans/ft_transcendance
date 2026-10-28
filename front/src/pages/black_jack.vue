@@ -10,22 +10,7 @@ import router from '@/router'
 import { ref } from 'vue'
 
 const showCreate = ref(false)
-
-function openCreate() {
-	showCreate.value = true
-}
-function closeCreate() {
-	showCreate.value = false
-}
-
 const showJoin = ref(false)
-
-function openJoin() {
-	showJoin.value = true
-}
-function closeJoin() {
-	showJoin.value = false
-}
 
 const showErrorCreate = ref(false)
 
@@ -66,7 +51,6 @@ async function create_room()
 		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}
 }
-
 </script>
 
 <template>
@@ -77,28 +61,16 @@ async function create_room()
 
 	<div class="play">
 		<RouterLink to="/black_jack_game/1">
-			<h3>
-				Play
-			</h3>
-			<p>
-				quick launch, join a random public server
-			</p>
+			<h3>Play</h3>
+			<p>quick launch, join a random public server</p>
 		</RouterLink>
-		<button @click="openCreate">
-			<h3>
-				Create
-			</h3>
-			<p>
-				create your own public or private game.
-			</p>
+		<button @click="showCreate = true">
+			<h3>Create</h3>
+			<p>create your own public or private game.</p>
 		</button>
-		<button @click="openJoin">
-			<h3>
-				Join
-			</h3>
-			<p>
-				join the game you want, friends or randoms
-			</p>
+		<button @click="showJoin = true">
+			<h3>Join</h3>
+			<p>join the game you want, friends or randoms</p>
 		</button>
 	</div>
 
@@ -135,7 +107,7 @@ async function create_room()
 				<span>{{ maxPlayers }} player{{ maxPlayers > 1 ? 's' : '' }}</span>
 				
 				<div class="buttons">
-					<button class="close" type="button" @click="closeCreate">
+					<button class="close" type="button" @click="showCreate = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -156,13 +128,12 @@ async function create_room()
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
 						<p class="servname">{{ serv[0] }}</p>
-						<p class="hostname">{{ serv[1] }}</p>
-						<p class="players">{{ serv[2] }}/{{ serv[3] }}</p>
+						<p class="players">{{ serv[1] }}/{{ serv[2] }}</p>
 				</div>
 			</div>
 
 			<div class="buttons">
-				<button class="close" type="button" @click="closeJoin">
+				<button class="close" type="button" @click="showJoin = false">
 					Close
 				</button>
 				<button class="confirm" type="submit">
@@ -258,14 +229,14 @@ div.overlay {
 div.popup {
 	position: relative;
 
-	width: 80%;
+	width: 40%;
 
 	padding: 30px;
 
 	background-color: #383838;
 	color: white;
 
-	border-radius: 10px;
+	border-radius: 6px;
 }
 
 div.popup h2 {
@@ -420,6 +391,8 @@ div.popup div.serv_list {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+
+    border-radius: 6px;
 }
 
 div.popup div.serv {

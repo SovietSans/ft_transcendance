@@ -2,6 +2,8 @@
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
+
 import { useRoute } from 'vue-router'
 
 import router from '@/router'
@@ -259,13 +261,8 @@ async function leave()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<!-- <Username/> -->
 
-	<div class="auth">
-		<button class="confirm">invite</button>
-		<button class="close"  @click="leave()" >leave</button>
-		<button class="delete" @click="close_game()" >close game</button>
-	</div>
+	<Game_buttons/>
 
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
@@ -330,6 +327,9 @@ async function leave()
 
 		<div ref="PutBet" class="put_bet"></div>
 	</div>
+
+
+	
 	<div class="play">
 		<button>Double</button>
 		<button>Hit</button>
@@ -344,67 +344,6 @@ async function leave()
 
 
 <style scoped>
-div.auth {
-	position: absolute;
-	right: 10px;
-	top: 745px;
-
-	width: 95px;
-
-	display: flex;
-	flex-direction: column;
-    gap: 20px;
-}
-
-div.auth button {
-	display: block;
-
-    padding: 10px;
-	
-	text-decoration: none;
-	text-align: left;
-	
-	font-family: inherit;
-	font-size: inherit;
-
-    border: none;
-    cursor: pointer;
-
-    border-radius: 6px;
-}
-
-div.auth button.close {
-    background-color: #202020;
-    color: white;
-}
-
-div.auth button.close:hover {
-	background-color: #4c4c4c;
-	transition: 0.2s;
-}
-
-div.auth button.confirm {
-    background-color: white;
-    color: black;
-}
-
-div.auth button.confirm:hover {
-	background-color: #979797;
-	transition: 0.2s;
-}
-
-div.auth button.delete {
-	background-color: #c42d2d;
-	color: white;
-}
-
-div.auth button.delete:hover {
-	background-color: #ff0000;
-	color: white;
-}
-
-
-
 div.board {
 	background-image: url("../images/cyan_carpet.webp");
 	background-size: cover;
