@@ -14,46 +14,6 @@ friendList.value.push(["name here", false])
 friendList.value.push(["name here", false])
 invitationList.value.push(["name here", false])
 invitationList.value.push(["name here", true])
-
-async function get_invite()
-{
-
-}
-
-async function get_friends()
-{
-	
-}
-
-async function search_friends()
-{
-
-}
-
-async function add_friend(user)
-{
-
-}
-
-async function accept(user)
-{
-
-}
-
-async function join(user)
-{
-
-}
-
-async function refuse_invite(user)
-{
-
-}
-
-async function refuse_friends_request(user)
-{
-
-}
 </script>
 
 <template>
@@ -74,11 +34,13 @@ async function refuse_friends_request(user)
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<div class="pp"></div>
-							<p>{{ friend[0] }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ friend[0] }}</p>
+							</router-link>
 							<div class="buttons">
 								<button v-if="!friend[1]" @click="friend[1] = true" class="not_ok">remove</button>
-								<button v-if="friend[1]" @click="delete_friends(friend)" class="not_ok">confirm</button>
+								<button v-if="friend[1]" @click="" class="not_ok">confirm</button>
 								<button v-if="friend[1]" @click="friend[1] = false" class="normal">give up</button>
 							</div>
 					</div>
@@ -99,9 +61,11 @@ async function refuse_friends_request(user)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<div class="pp"></div>
-							<p>{{ user }}</p>
-							<button @click="add_friend(user)">add friend</button>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ user }}</p>
+							</router-link>
+							<button @click="">add friend</button>
 					</div>
 				</div>
 			</div>
@@ -112,13 +76,15 @@ async function refuse_friends_request(user)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-						 	<div class="pp"></div>
-							<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
+							</router-link>
 							<div class="buttons">
-								<button @click="join(invitation)" v-if="!invitation[1]" class="ok">join</button>
-								<button @click="accept(invitation)" v-if="invitation[1]" class="ok">accept</button>
-								<button @click="refuse_invite(invitation)" v-if="!invitation[1]" class="not_ok">refuse</button>
-								<button @click="refuse_friends_request(invitation)" v-if="invitation[1]" class="not_ok">refuse</button>
+								<button @click="" v-if="!invitation[1]" class="ok">join</button>
+								<button @click="" v-if="invitation[1]" class="ok">accept</button>
+								<button @click="" v-if="!invitation[1]" class="not_ok">refuse</button>
+								<button @click="" v-if="invitation[1]" class="not_ok">refuse</button>
 							</div>
 					</div>
 				</div>
@@ -224,9 +190,15 @@ div.friend_list {
 	border-radius: 6px;
 
 	position: relative;
+	display: flex;
+}
 
+a {
 	display: flex;
 	gap: 5px;
+
+	text-decoration: none;
+	color: white;
 }
 
 div.buttons {
@@ -325,9 +297,7 @@ div.username_list {
 	border-radius: 6px;
 
 	position: relative;
-
 	display: flex;
-	gap: 5px;
 }
 
 div.username_list button {
@@ -388,9 +358,7 @@ div.invitation_list {
 	border-radius: 6px;	
 
 	position: relative;
-
 	display: flex;
-	gap: 5px;
 }
 
 div.buttons {

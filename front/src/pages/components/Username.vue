@@ -3,11 +3,13 @@
 
 <template>
 	<div class="profile">
-		<div>
-			<router-link to="/profile">name here</router-link>
-			<p>wallet</p>
-		</div>
-		<div class="pp"></div>
+		<router-link to="/profile">
+			<div>
+				<h2>name here</h2>
+				<p>wallet</p>
+			</div>
+			<div class="pp"></div>
+		</router-link>
 	</div>
 </template>
 
@@ -17,17 +19,19 @@ div.profile {
 
 	position: absolute;
 	right: 8px;
+}
+
+a {
+	text-decoration: none;
+	color: white;
 
 	display: flex;
 	gap: 10px;
 }
 
-div.profile a {
+div.profile h2 {
 	margin: 0;
 	font-size: 20px;
-	text-decoration: none;
-
-	color: white;
 }
 
 div.profile p {

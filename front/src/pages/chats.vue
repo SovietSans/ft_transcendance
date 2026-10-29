@@ -5,7 +5,6 @@ import Username from '@/pages/components/Username.vue'
 import { ref, nextTick } from 'vue'
 
 const friendList = ref([])
-const select = ref(null)
 
 friendList.value.push(["friend 1", 0])
 friendList.value.push(["friend 2", 4])
@@ -13,6 +12,8 @@ friendList.value.push(["friend 3", 11])
 friendList.value.push(["friend 4", 0])
 friendList.value.push(["friend 5", 0])
 friendList.value.push(["friend 6", 2])
+
+const select = ref(friendList.value[0])
 
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
@@ -68,6 +69,10 @@ async function sendMessage()
 		</div>
 
 		<div class="chat">
+			<router-link class="user" to="/user_profile">
+				<div class="pp"></div>
+				<p>{{ select[0] }}</p>
+			</router-link>
 			<div class="messages" ref="autoScroll">
 				<div class="message"
 					 v-for="msg in messages"
@@ -218,12 +223,39 @@ div.chat {
 	grid-column: 2;
 }
 
+a.user {
+	display: flex;
+	gap: 5px;
+
+	margin-bottom: 10px;
+
+	text-decoration: none;
+	color: white;
+}
+
+a.user div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 32px;
+	height: 32px;
+
+    border-radius: 50%;
+}
+
+a.user p {
+	font-size: 20px;
+	padding-top: 4px;
+}
+
 div.messages {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 
-	height: 620px;
+	height: 580px;
 
 	overflow-y: auto;
 
