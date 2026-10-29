@@ -1,5 +1,7 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import Username from '@/pages/components/Username.vue'
+
 import { ref } from 'vue'
 
 const friend = ref(false)
@@ -10,10 +12,11 @@ const showDelete = ref(false)
 
 <template>
 	<Side_nav/>
+	<Username/>
 
 	<header>
 		<h1>Profile</h1>
-		<p>Search and wacth users profile</p>
+		<p>Wacth a users profile, history and inventory</p>
 	</header>
 
 	<main>
