@@ -7,8 +7,7 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import router from '@/router'
 
-import { ref } from 'vue'
-import Black_jack_game from './black_jack_game.vue'
+import { ref } from 'vue'                                                                       
 
 const servList = ref([])
 
@@ -66,9 +65,7 @@ async function join(list)
 		console.error('error:', data)
 		return
 	}
-	console.log('test avant push')
 	router.push(`Black_jack_game/${list.id}`)
-	console.log('test apres push')
 }
 
 const showErrorCreate = ref(false)

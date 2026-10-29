@@ -25,10 +25,7 @@ export default class RoomsParticipantsController
 			.where('roomId', room.id)
 			.preload('user', (u) => u.select('id', 'username'))
 
-		return response.ok
-		({
-			participants,
-		})
+		return response.ok({participants})
 	}
 
 	async store({request, response}: HttpContext)

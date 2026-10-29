@@ -82,6 +82,13 @@ router.post('/rooms/:id/join', [GameRoomController, 'join']).use(middleware.auth
 
 router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
 
+router.get('/rooms/:id/me', [GameRoomController, 'me']).use(middleware.auth())
+
+router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest']).use(middleware.auth())
+
+router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator']).use(middleware.auth())
+
+
 
 
 router.get('/invite/me', [RoomInviteController, 'me']).use(middleware.auth())
@@ -102,6 +109,8 @@ router.get('/participant/:id', [RoomParticipantController, 'show'])
 router.post('/participants', [RoomParticipantController, 'store'])
 
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
+
 
 
 router.group(() =>

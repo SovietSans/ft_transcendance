@@ -6,7 +6,9 @@ import { useRoute } from 'vue-router'
 
 import router from '@/router'
 
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted } from 'vue'
+
+const role = ref('')
 
 const drawPile = ref(null)
 const Draw = ref(null)
@@ -249,6 +251,81 @@ async function leave()
 	router.push('/black_jack')
 }
 
+
+async function becomeGuest()
+{
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}/becomeGuest`,
+	{
+			method: 'POST',
+			credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.error('error:', data)
+		return
+	}
+
+	console.log(data.message)
+	role.value = data.role
+	// alert('bocom guest', role)
+}
+
+async function becomeSpectator()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/rooms/${id}/becomeSpectator`,
+	{
+			method: 'POST',
+			credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (response == 400)
+	{
+		alert('abort')
+		router.push('/black_jack')
+		return
+	}
+
+	if (!response.ok)
+	{
+		console.log('error: ', data)
+		return
+	}
+	role.value = data.participant.role
+	// alert('becom spect', role)
+}
+
+async function me()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/rooms/${id}/me`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+
+	if (!response.ok)
+	{
+		const data = await response.json()
+		console.log('error', data)
+		return
+	}
+
+	const data = await response.json()
+	role.value = data.participant.role
+	alert(role.value)
+}
+
+onMounted(me)
+
+
 </script>
 
 
@@ -262,14 +339,16 @@ async function leave()
 	<!-- <Username/> -->
 
 	<div class="auth">
-		<button class="confirm">invite</button>
-		<button class="close"  @click="leave()" >leave</button>
-		<button class="delete" @click="close_game()" >close game</button>
+		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
+		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
+		<button class="confirm" @click="showInvite = true" >invite </button>
+		<button class="close" @click="leave" >leave </button>
+		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
 	</div>
 
 	<div class="board">
-		<button @click="Dealer_Draw">dealer</button>
-		<button @click="Player_Draw">player1</button>
+		<button @click="Dealer_Draw">dealer </button>
+		<button @click="Player_Draw">player1 </button>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -347,7 +426,7 @@ async function leave()
 div.auth {
 	position: absolute;
 	right: 10px;
-	top: 745px;
+	bottom: 10px;
 
 	width: 95px;
 
