@@ -205,6 +205,26 @@ function Reset()
 	playerbet.value = 0
 	player1Coins.value = []
 }
+
+const betTime = ref(true)
+const playTime = ref(false)
+const ready = ref(false)
+
+function switch_betTime()
+{
+	if (betTime.value === false)
+		betTime.value = true
+	else
+		betTime.value = false
+}
+
+function switch_playTime()
+{
+	if (playTime.value === false)
+		playTime.value = true
+	else
+		playTime.value = false
+}
 </script>
 
 
@@ -221,6 +241,8 @@ function Reset()
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
 		<button @click="Player_Draw">player1</button>
+		<button @click="switch_betTime">switch betTime</button>
+		<button @click="switch_playTime">switch playTime</button>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -251,7 +273,6 @@ function Reset()
 
 			<div class="player1-bet">
 				<p>{{ playerbet }}</p>
-				<button @click="Reset">clear</button>
 
 				<div class="coins">
 					<div
@@ -269,7 +290,7 @@ function Reset()
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
 		
-		<div class="bet">
+		<div v-if="betTime" class="bet">
 			<button class="value1" @click="AddtoBet(1, $event)"></button>
 			<button class="value2" @click="AddtoBet(2, $event)"></button>
 			<button class="value5" @click="AddtoBet(5, $event)"></button>
@@ -282,13 +303,19 @@ function Reset()
 		<div ref="PutBet" class="put_bet"></div>
 	</div>
 
+	<div v-if="betTime" class="play">
+		<button class="normal" @click="Reset" >clear bet</button>
+		<button class="green" v-if="!ready" @click="ready = true" >Ready</button>
+		<button class="red" v-else @click="ready = false" >Uneady</button>
+	</div>
+
 
 	
-	<div class="play">
-		<button>Double</button>
-		<button>Hit</button>
-		<button>Stay</button>
-		<button>Split</button>
+	<div v-if="!betTime" class="play">
+		<button :class="{normal: playTime, grayish: !playTime}" >Double</button>
+		<button :class="{normal: playTime, grayish: !playTime}" >Hit</button>
+		<button :class="{normal: playTime, grayish: !playTime}" >Stay</button>
+		<button :class="{normal: playTime, grayish: !playTime}" >Split</button>
 	</div>
 </template>
 
@@ -306,7 +333,6 @@ div.board {
 
 	margin-left: 115px;
 	margin-right: 115px;
-	margin-top: 1cap;
 
 	height: 785px;
 
@@ -435,24 +461,6 @@ div.player1 div.player1-bet {
 div.player1 div.player1-bet p {
 	margin: 0;
 	padding: 2px;
-}
-
-div.player1 div.player1-bet button {
-	position: absolute;
-
-	top: 0;
-	right: 0;
-
-	font-family: inherit;
-	font-size: 15px;
-
-	cursor: pointer;
-	border: none;
-
-	color: white;
-	background-color: #383838;
-
-	border-radius: 6px;
 }
 
 div.player1 div.coins {
@@ -620,9 +628,6 @@ div.play {
 
 div.play button {
 	display: block;
-
-	color: white;
-	background-color: #383838;
 	
 	padding: 30px;
     width: 100%;
@@ -639,8 +644,50 @@ div.play button {
     border-radius: 6px;
 }
 
-div.play button:hover {
+div.play button.normal {
+    background-color: #383838;
+    color: white;
+}
+
+div.play button.normal:hover {
 	background-color: #4e4e4e;
 	transition: 0.2s;
+}
+
+div.play button.white {
+    background-color: white;
+    color: black;
+}
+
+div.play button.white:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.play button.red {
+	background-color: rgb(255, 0, 0);
+	color: white;
+}
+
+div.play button.red:hover {
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
+}
+
+div.play button.green {
+	background-color: rgb(8, 170, 8);
+	color: black;
+}
+
+div.play button.green:hover {
+	background-color: rgb(1, 120, 1);
+	transition: 0.2s;
+}
+
+div.play button.grayish {
+	background-color: gray;
+	color: rgb(65, 64, 64);
+
+	cursor: not-allowed;
 }
 </style>
