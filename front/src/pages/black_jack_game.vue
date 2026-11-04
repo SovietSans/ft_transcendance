@@ -4,7 +4,60 @@ import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 
 import { ref, nextTick } from 'vue'
-// ******** animation fuctions ********
+
+// ------------ player control ------------
+const betTime = ref(true)
+const playTime = ref(false)
+const ready = ref(false)
+
+function switch_betTime()
+{
+	if (betTime.value === false)
+		betTime.value = true
+	else
+		betTime.value = false
+}
+
+function switch_playTime()
+{
+	if (playTime.value === false)
+		playTime.value = true
+	else
+		playTime.value = false
+}
+
+const playerbet = ref(0)
+const player1Coins = ref([])
+
+async function AddtoBet(value, event)
+{
+	if (ready.value)
+		return
+	playerbet.value += value;
+
+	const image = getComputedStyle(event.currentTarget).backgroundImage
+
+	if (!player1Coins.value.some(coin => coin.value === value))
+	{
+		player1Coins.value.push
+		({
+			value: value,
+			image: image
+		})
+	}
+}
+
+function Reset()
+{
+	playerbet.value = 0
+	player1Coins.value = []
+
+	ready.value = false
+}
+
+
+
+// ------------ animation fuctions ------------
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
@@ -119,65 +172,6 @@ async function Player_Draw() {
 
 
 
-const playerbet = ref(0)
-const player1Coins = ref([])
-
-const PutBet = ref (null)
-
-async function AddtoBet(value, event)
-{
-	playerbet.value += value;
-
-	const image = getComputedStyle(event.currentTarget).backgroundImage
-
-	if (!player1Coins.value.some(coin => coin.value === value))
-	{
-		player1Coins.value.push
-		({
-			value: value,
-			image: image
-		})
-	}
-
-	const start = event.currentTarget.getBoundingClientRect()
-	const startCenterX = start.left + start.width / 2
-	const startCenterY = start.top + start.height / 2
-
-	const end = document.querySelector('.player1-bet').getBoundingClientRect()
-	const endCenterX = end.left + end.width / 2
-	const endCenterY = end.top + end.height / 2
-
-	const x = endCenterX - startCenterX
-	const y = endCenterY - startCenterY
-
-	PutBet.value.style.left = `${startCenterX}px`
-	PutBet.value.style.top = `${startCenterY}px`
-	PutBet.value.style.backgroundImage = image
-	PutBet.value.style.opacity = '1'
-
-	PutBet.value.animate
-	(
-		[
-			{
-				transform: 'translate(-50%, -50%)'
-			},
-			{
-				transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-			}
-		],
-		{
-			duration: 400,
-			easing: 'ease-out',
-			fill: 'forwards'
-		}
-	).finished.then(() =>
-	{
-		PutBet.value.style.opacity = '0'
-
-		PutBet.value.style.transform = 'translate(-50%, -50%)'
-	})
-}
-
 function getCoinPosition(index)
 {
     const radius = 23
@@ -198,32 +192,6 @@ function getCoinPosition(index)
         left: `${x}px`,
         top: `${y + 10}px`
     }
-}
-
-function Reset()
-{
-	playerbet.value = 0
-	player1Coins.value = []
-}
-
-const betTime = ref(true)
-const playTime = ref(false)
-const ready = ref(false)
-
-function switch_betTime()
-{
-	if (betTime.value === false)
-		betTime.value = true
-	else
-		betTime.value = false
-}
-
-function switch_playTime()
-{
-	if (playTime.value === false)
-		playTime.value = true
-	else
-		playTime.value = false
 }
 </script>
 
@@ -299,8 +267,6 @@ function switch_playTime()
 			<button class="value50" @click="AddtoBet(50, $event)"></button>
 			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
-
-		<div ref="PutBet" class="put_bet"></div>
 	</div>
 
 	<div v-if="betTime" class="play">
@@ -564,9 +530,7 @@ div.bet button {
 
 div.put_bet {
 	position: fixed;
-	
-	width: 60px;
-	max-width: 60px;
+
 	aspect-ratio: 1 / 1;
 	
 	border-radius: 50%;
@@ -623,6 +587,7 @@ div.play {
 	margin-top: 10px;
 	margin-right: 135px;
 	display: flex;
+	justify-content: center;
     gap: 20px;
 }
 
@@ -630,7 +595,7 @@ div.play button {
 	display: block;
 	
 	padding: 30px;
-    width: 100%;
+    width: 24%;
 	
 	text-decoration: none;
 	text-align: center;
@@ -684,9 +649,9 @@ div.play button.green:hover {
 	transition: 0.2s;
 }
 
-div.play button.grayish {
+.grayish {
 	background-color: gray;
-	color: rgb(65, 64, 64);
+	color: rgb(65, 65, 65);
 
 	cursor: not-allowed;
 }
