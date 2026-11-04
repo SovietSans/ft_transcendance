@@ -116,32 +116,55 @@ async function Dealer_Draw() {
 
 
 
+const player1Hands = ref([])
+const index = ref(0)
 
-const player1Cards = ref([])
+async function playerTurn()
+{
+	player1Hands.value.push([])
+	await Player_Draw(0)
+	await Player_Draw(0)
+}
 
-async function Player_Draw() {
+async function Split()
+{
+	player1Hands.value.push([])
+	await Player_Draw(player1Hands.value.length - 1)
+	await Player_Draw(player1Hands.value.length - 1)
+}
+
+async function hit()
+{
+	await Player_Draw(index.value)
+}
+
+function stay()
+{
+	index.value += 1
+}
+
+async function Player_Draw(addindex) {
 	if (isAnimating.value) return
-
 	isAnimating.value = true
-	player1Cards.value.push({})
 
+	player1Hands.value[addindex].push([])
 	await nextTick()
 
 	const pile = drawPile.value.getBoundingClientRect()
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector('.player1-cards').getBoundingClientRect()
+	const container = document.querySelector(`.player1-hand-${addindex}`).getBoundingClientRect()
 
-	const targetCenterX = container.left + container.width / 2 + (player1Cards.value.length - 1) * 5
-	const targetCenterY = container.top + 44 + (player1Cards.value.length - 1) * 15
+	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[addindex].length - 1) * 5
+	const targetCenterY = container.top + 44 + (player1Hands.value[addindex].length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
 	
 	Draw.value.style.opacity = '1'
 	
-	Draw.value.animate
+	await Draw.value.animate
 	(
 		[
 			{
@@ -158,7 +181,7 @@ async function Player_Draw() {
 		}
 	).finished.then(() =>
 	{
-		player1Cards.value[player1Cards.value.length - 1].visible = true
+		player1Hands.value[addindex][player1Hands.value[addindex].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
@@ -208,7 +231,7 @@ function getCoinPosition(index)
 
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
-		<button @click="Player_Draw">player1</button>
+		<button @click="playerTurn">player turn</button>
 		<button @click="switch_betTime">switch betTime</button>
 		<button @click="switch_playTime">switch playTime</button>
 
@@ -229,15 +252,22 @@ function getCoinPosition(index)
 		<div class="player1">
 			<h3>Player 1</h3>
 
-			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
-				<div
-					v-for="(card, index) in player1Cards"
-					:key="index"
-					class="player1-card-list"
-					:class="{ 'card-hidden': !card.visible }"
-					:style="{ left: `calc(50% - 31.5px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
-				></div>
-			</TransitionGroup>
+			<div class="player1-cards">
+				<TransitionGroup
+					tag="div" name="player1-cards-anim"
+					v-for="(hand, handIndex) in player1Hands"
+					:key="hand"
+					class="player1-hand"
+					:class="`player1-hand-${handIndex}`">
+					<div
+						v-for="(card, index) in hand"
+						:key="index"
+						class="player1-card-list"
+						:class="{ 'card-hidden': !card.visible }"
+						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+					></div>
+				</TransitionGroup>
+			</div>
 
 			<div class="player1-bet">
 				<p>{{ playerbet }}</p>
@@ -279,9 +309,9 @@ function getCoinPosition(index)
 	
 	<div v-if="!betTime" class="play">
 		<button :class="{normal: playTime, grayish: !playTime}" >Double</button>
-		<button :class="{normal: playTime, grayish: !playTime}" >Hit</button>
-		<button :class="{normal: playTime, grayish: !playTime}" >Stay</button>
-		<button :class="{normal: playTime, grayish: !playTime}" >Split</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="hit">Hit</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="stay">Stay</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="Split" >Split</button>
 	</div>
 </template>
 
@@ -377,7 +407,14 @@ div.player1 {
 }
 
 div.player1-cards {
+	display: flex;
+	gap: 10px;
+}
+
+div.player1-hand {
 	position: relative;
+
+	width: 120px;
 }
 
 div.player1 div.player1-card-list {
