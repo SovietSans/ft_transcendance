@@ -281,9 +281,9 @@ async function delete_profile()
 
 		<button class="api" @click="api">Generate API key</button>
 		<div class="change">
-			<button @click="openUsername">change username</button>
-			<button @click="openEmail">change mail</button>
-			<button @click="openPassword">change password</button>
+			<button @click="showUsername = true">change username</button>
+			<button @click="showEmail = true">change mail</button>
+			<button @click="showPassword = true">change password</button>
 		</div>
 
 		<h2>Inventory</h2>
@@ -298,7 +298,7 @@ async function delete_profile()
 
 		<div class="buttons">
 			<button class="confirm" @click="logout">Log out</button>
-			<button class="delete" @click="openDelete">Delete account</button>
+			<button class="delete" @click="showDelete = true">Delete account</button>
 		</div>
 	</main>
 
@@ -316,6 +316,7 @@ async function delete_profile()
 
 				<div class="buttons">
 					<button type="button" class="close" @click="closeUsername">
+					<button class="close" type="button" @click="showUsername = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -339,7 +340,7 @@ async function delete_profile()
                        required>
 				
 				<div class="buttons">
-					<button type="button" class="close" @click="closeEmail">
+					<button class="close" type="button" @click="showEmail = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -377,7 +378,7 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button type="button" class="close" @click="closePassword">
+					<button class="close" type="button" @click="showPassword = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -390,15 +391,15 @@ async function delete_profile()
 
     <div v-if="showDelete" class="overlay">
         <div class="popup">
-            <h2 >Do you realy want to delete your profile ?</h2>
-            <div class="buttons">
-                <button class="close" @click="closeDelete">
-                    No i don't
-                </button>
-                <button class="delete" @click="delete_profile">
-                    Yes i do
-                </button>
-            </div>
+			<h2 >Do you realy want to delete your profile ?</h2>
+			<div class="buttons">
+				<button class="close" @click="showDelete = false">
+					No i don't
+				</button>
+				<button class="delete" @click="delete_profile">
+					Yes i do
+				</button>
+			</div>
         </div>
     </div>
 
@@ -435,6 +436,28 @@ main {
 	padding: 25px;
 
 	border-radius: 6px;
+
+	position: relative;
+}
+
+div.profile {
+	display: flex;
+	gap: 10px;
+}
+
+button.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	border: none;
+    cursor: pointer;
+
+	width: 120px;
+	height: 120px;
+
+    border-radius: 50%;
 }
 
 h2 {
@@ -466,8 +489,8 @@ button.api {
     border-radius: 6px;
 
 	position: absolute;
-	top: 208px;
-	right: 83px;
+	top: 35px;
+	right: 35px;
 
 	background-color: #202020;
 	color: white;
@@ -587,13 +610,13 @@ div.buttons button.confirm:hover {
 }
 
 div.buttons button.delete {
-	background-color: #c42d2d;
+	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
 div.buttons button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
 }
 
 
@@ -619,7 +642,7 @@ div.overlay {
 div.popup {
     position: relative;
 
-    width: 80%;
+    width: 40%;
 
     padding: 30px;
 

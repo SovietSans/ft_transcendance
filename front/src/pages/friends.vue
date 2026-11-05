@@ -255,11 +255,11 @@ async function refuse_friends_request(invitation)
 
 <template>
 	<Side_nav/>
+	<Username/>
 	
 	<header>
-		<Username/>
 		<h1>Friends</h1>
-		<p>search, find and chat with your friends</p>
+		<p>search, find, make and manages your friends</p>
 	</header>
 
 	<main>
@@ -271,7 +271,10 @@ async function refuse_friends_request(invitation)
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<p>{{ friend[0] }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ friend[0] }}</p>
+							</router-link>
 							<div class="buttons">
 								<button v-if="!friend[2]" @click="friend[2] = true" class="not_ok">remove</button>
 								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
@@ -369,6 +372,24 @@ div.lim {
 	gap: 10px;
 
 	overflow-y: auto;
+
+    border-radius: 6px;
+}
+
+div.lim p {
+	margin: 5px 0;
+}
+
+div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 28px;
+	height: 28px;
+
+    border-radius: 50%;
 }
 
 
@@ -395,11 +416,20 @@ div.friend_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+	display: flex;
+}
+
+a {
+	display: flex;
+	gap: 5px;
+
+	text-decoration: none;
+	color: white;
 }
 
 div.buttons {
@@ -493,11 +523,12 @@ div.username_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+	display: flex;
 }
 
 div.username_list button {
@@ -553,11 +584,12 @@ div.invitation_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;	
 
 	position: relative;
+	display: flex;
 }
 
 div.buttons {
@@ -585,20 +617,21 @@ div.buttons button {
 }
 
 div.buttons button.ok {
-	background-color: rgb(1, 120, 1);
+	background-color: rgb(8, 170, 8);
 }
 
 div.buttons button.ok:hover {
-	background-color: rgb(8, 170, 8);
+	background-color: rgb(1, 120, 1);
 	transition: 0.2s;
 }
 
 div.buttons button.not_ok {
-	background-color: rgb(170, 1, 1);
+	background-color: rgb(255, 0, 0);
+	color: white;
 }
 
 div.buttons button.not_ok:hover {
-	background-color: rgb(255, 0, 0);
+	background-color: rgb(170, 1, 1);
 	transition: 0.2s;
 }
 
