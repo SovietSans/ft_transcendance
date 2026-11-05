@@ -1,55 +1,43 @@
-// rtc/src/index.ts
 import { Server } from 'socket.io'
 import { createAdapter } from '@socket.io/redis-adapter'
 import { Redis } from 'ioredis'
+import { jwtVerify } from 'jose'
 
+const secret = new TextEncoder().encode(process.env.SOCKET_SECRET!)
 const pub = new Redis(process.env.REDIS_URL!)
 const sub = pub.duplicate()
-const events = pub.duplicate()
+const cmd = pub.duplicate()
 
 const io = new Server(3334, { transports: ['websocket'] })
 io.adapter(createAdapter(pub, sub))
 
-// Validate the token against Adonis
 io.use(async (socket, next) => {
-  const token = socket.handshake.auth.token
-  const res = await fetch(`${process.env.API_URL}/user/me`, {
-	  method: 'GET',
-	  credentials: 'include',
-    headers: 
-	  {
-	  	'Content-Type': 'application/json'
-	  },
-  })
-  if (!res.ok) 
-    return next(new Error('unauthorized'))
-  socket.data.user = await res.json()
-  next()
+  try {
+    const { payload } = await jwtVerify(socket.handshake.auth.ticket, secret)
+    socket.data.rooms = payload.rooms as string[]
+    next()
+  } catch {
+    next(new Error('unauthorized'))
+  }
 })
 
-io.on('connection', async (socket) => {
-  socket.join(`user:${socket.data.user.id}`)
-
-  socket.on('chat:join', async (chatId, ack) => {
-    // Ask Adonis if this user may join (add an internal route for it)
-    const res = await fetch(`${process.env.API_URL}/chat/${chatId}`, {
-		  method: 'GET',
-		  credentials: 'include',
-    	headers: 
-		  {
-		  	'Content-Type': 'application/json'
-		  },
-    })
-    if (!res.ok) 
-      return ack?.({ ok: false })
-    socket.join(`chat:${chatId}`)
-    ack?.({ ok: true })
-  })
+io.on('connection', (socket) => {
+  socket.join(socket.data.rooms)
 })
 
-// Relay Adonis events to rooms
-events.subscribe('socket:events')
-events.on('message', (_ch, payload) => {
-  const { room, event, data } = JSON.parse(payload)
-  io.to(room).emit(event, data)
+cmd.subscribe('socket:cmd')
+cmd.on('message', (_ch, raw) => {
+  const c = JSON.parse(raw)
+  if (c.type === 'emit')
+  {
+    io.to(c.room).emit(c.event, c.data)
+  }
+  if (c.type === 'join')
+  {
+    io.in(`user:${c.userId}`).socketsJoin(c.room)
+  }
+  if (c.type === 'leave')
+  {
+    io.in(`user:${c.userId}`).socketsLeave(c.room)
+  }
 })

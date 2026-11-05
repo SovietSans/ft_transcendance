@@ -7,9 +7,11 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
 
-      table.string('password_hash').nullable()
-      table.integer('user_limit').nullable().unsigned()
-      table.integer('num_user').notNullable().unsigned()
+      table.integer('user_id').unique().notNullable().unsigned()
+			.references('id').inTable('users').onDelete('CASCADE')
+      table.integer('chat_id').unique().notNullable().unsigned()
+      .references('id').inTable('chats').onDelete('CASCADE')
+      table.string('message').notNullable()
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

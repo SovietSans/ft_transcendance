@@ -1,4 +1,4 @@
-import env from '#start/env'
+// import env from '#start/env'
 import { defineConfig } from '@adonisjs/redis'
 import { InferConnections } from '@adonisjs/redis/types'
 

@@ -6,6 +6,9 @@ export default class Chat extends BaseModel {
   declare id: number
 
   @column()
+  declare authorId: number | null
+
+  @column()
   declare userLimit: number | null
 
   @column()
