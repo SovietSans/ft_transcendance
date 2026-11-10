@@ -6,9 +6,9 @@ import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 import { ref, nextTick } from 'vue'
 
 // ------------ player control ------------
-const betTime = ref(true)
-const playTime = ref(false)
+const betTime = ref(true) // during time to bet, activate coins, clear and ready button
 const ready = ref(false)
+const playTime = ref(false) // during the user playing time, activate double, hit, stay and split button (depending on the opportunity)
 
 function switch_betTime()
 {
@@ -57,7 +57,31 @@ function Reset()
 
 
 
-// ------------ animation fuctions ------------
+function getCoinPosition(index)
+{
+    const radius = 23
+
+    if (index === 0)
+    {
+        return { left: '0px', top: '10px' }
+    }
+
+    const angle = 22.5 + (index - 1) * 60
+
+    const radians = angle * Math.PI / 180
+
+    const x = Math.sin(radians) * radius
+    const y = -Math.cos(radians) * radius
+
+    return {
+        left: `${x}px`,
+        top: `${y + 10}px`
+    }
+}
+
+
+
+// ------------ animation/cards fuctions ------------
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
@@ -117,38 +141,56 @@ async function Dealer_Draw() {
 
 
 const player1Hands = ref([])
-const index = ref(0)
+const playing_index = ref(0)
 
 async function playerTurn()
 {
 	player1Hands.value.push([])
+
+	player1Hands.value[0].push([])
+	await nextTick()
 	await Player_Draw(0)
+
+	player1Hands.value[0].push([])
+	await nextTick()
 	await Player_Draw(0)
 }
 
 async function Split()
 {
+	if (player1Hands.value[playing_index.value].length != 2)
+		return
+
+	const tmp = player1Hands.value[playing_index.value].pop()
+	await nextTick()
+
 	player1Hands.value.push([])
-	await Player_Draw(player1Hands.value.length - 1)
+	player1Hands.value[player1Hands.value.length - 1].push(tmp)
+
+	player1Hands.value[playing_index.value].push([])
+	await nextTick()
+	await Player_Draw(playing_index.value)
+
+	player1Hands.value[player1Hands.value.length - 1].push([])
+	await nextTick()
 	await Player_Draw(player1Hands.value.length - 1)
 }
 
 async function hit()
 {
-	await Player_Draw(index.value)
+	player1Hands.value[playing_index.value].push([])
+	await nextTick()
+	await Player_Draw(playing_index.value)
 }
 
 function stay()
 {
-	index.value += 1
+	playing_index.value += 1
 }
 
 async function Player_Draw(addindex) {
 	if (isAnimating.value) return
 	isAnimating.value = true
-
-	player1Hands.value[addindex].push([])
-	await nextTick()
 
 	const pile = drawPile.value.getBoundingClientRect()
 	const pileCenterX = pile.left + pile.width / 2
@@ -192,29 +234,28 @@ async function Player_Draw(addindex) {
 
 
 
-
-
-
-function getCoinPosition(index)
+function playable()
 {
-    const radius = 23
+	if (playTime.value && !isAnimating.value)
+		return (true)
+	else
+		return (false)
+}
 
-    if (index === 0)
-    {
-        return { left: '0px', top: '10px' }
-    }
+function doublePlayable()
+{
+	if (playable()) // WARNING: add the money check !	
+		return (true)
+	else
+		return (false)
+}
 
-    const angle = 22.5 + (index - 1) * 60
-
-    const radians = angle * Math.PI / 180
-
-    const x = Math.sin(radians) * radius
-    const y = -Math.cos(radians) * radius
-
-    return {
-        left: `${x}px`,
-        top: `${y + 10}px`
-    }
+function splitPlayable()
+{
+	if (playable()) // WARNING: add the money and cards check !
+		return (true)
+	else
+		return (false)
 }
 </script>
 
@@ -308,10 +349,10 @@ function getCoinPosition(index)
 
 	
 	<div v-if="!betTime" class="play">
-		<button :class="{normal: playTime, grayish: !playTime}" >Double</button>
-		<button :class="{normal: playTime, grayish: !playTime}" @click="hit">Hit</button>
-		<button :class="{normal: playTime, grayish: !playTime}" @click="stay">Stay</button>
-		<button :class="{normal: playTime, grayish: !playTime}" @click="Split" >Split</button>
+		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" >Double</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >Hit</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >Stay</button>
+		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="Split" >Split</button>
 	</div>
 </template>
 
@@ -646,42 +687,42 @@ div.play button {
     border-radius: 6px;
 }
 
-div.play button.normal {
+button.normal {
     background-color: #383838;
     color: white;
 }
 
-div.play button.normal:hover {
+button.normal:hover {
 	background-color: #4e4e4e;
 	transition: 0.2s;
 }
 
-div.play button.white {
+button.white {
     background-color: white;
     color: black;
 }
 
-div.play button.white:hover {
+button.white:hover {
 	background-color: #979797;
 	transition: 0.2s;
 }
 
-div.play button.red {
+button.red {
 	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
-div.play button.red:hover {
+button.red:hover {
 	background-color: rgb(170, 1, 1);
 	transition: 0.2s;
 }
 
-div.play button.green {
+button.green {
 	background-color: rgb(8, 170, 8);
 	color: black;
 }
 
-div.play button.green:hover {
+button.green:hover {
 	background-color: rgb(1, 120, 1);
 	transition: 0.2s;
 }
