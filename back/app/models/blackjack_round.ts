@@ -2,6 +2,7 @@ import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
 import Hand from '#models/blackjack_hand'
+import { jsonColumn } from './utils/json_column.js'
 
 export default class BlackjackRounds extends BaseModel
 {
@@ -9,10 +10,10 @@ export default class BlackjackRounds extends BaseModel
 	declare id: number
 
 	@column()
-	declare roumId: number
+	declare roomId: number
 
-	@column()
-	declare dealer: string
+	@column(jsonColumn)
+	declare dealerCards: string[] | null
 
 	@column()
 	declare status: string
@@ -23,6 +24,8 @@ export default class BlackjackRounds extends BaseModel
 	@column.dateTime({ autoCreate: true, autoUpdate: true })
 	declare updatedAt: DateTime
 
-	@hasMany(() => Hand)
+	@hasMany(() => Hand, {
+		foreignKey: 'roundId'
+	})
 	declare hands: HasMany<typeof Hand>
 }

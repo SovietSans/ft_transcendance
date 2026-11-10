@@ -21,9 +21,12 @@ import SessionController from '#controllers/sessionController'
 import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 import InviteRequestController from '#controllers/invite_request_controller'
+import UsersController from '#controllers/users_controller'
+// import BlackjackHandController from '#controllers/blackjack_hand_controller'
+import BlackjackRoundController from '#controllers/blackjack_round_controller'
+
 
 import { middleware } from '#start/kernel'
-import UsersController from '#controllers/users_controller'
 import { apiThrottle, ipThrottle } from './limiter.js'
 
 router.get('/', async () =>
@@ -88,6 +91,16 @@ router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest']).use(m
 
 router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator']).use(middleware.auth())
 
+
+
+// router.post('/rooms/:id/hit', [BlackjackHandController, 'hit']).use(middleware.auth())
+
+
+
+
+router.post('/round/:id/start', [BlackjackRoundController, 'start']).use(middleware.auth())
+
+router.get('/round/:id/current', [BlackjackRoundController, 'current']).use(middleware.auth())
 
 
 

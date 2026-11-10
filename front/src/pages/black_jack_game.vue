@@ -9,12 +9,22 @@ import router from '@/router'
 import { ref, nextTick, onMounted } from 'vue'
 
 const role = ref('')
+const user = ref('')
 
+//animation
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
+const player1Coins = ref([])
+const PutBet = ref (null)
+
+
+// const started = ref(false)
+
+const playerbet = ref(0)
 
 const dealerCards = ref([])
+const player1Cards = ref([])
 
 async function Dealer_Draw() {
 	if (isAnimating.value) return
@@ -64,13 +74,6 @@ async function Dealer_Draw() {
 	})
 }
 
-
-
-
-
-
-const player1Cards = ref([])
-
 async function Player_Draw() {
 	if (isAnimating.value) return
 
@@ -118,16 +121,6 @@ async function Player_Draw() {
 		isAnimating.value = false
 	})
 }
-
-
-
-
-
-
-const playerbet = ref(0)
-const player1Coins = ref([])
-
-const PutBet = ref (null)
 
 async function AddtoBet(value, event)
 {
@@ -211,8 +204,6 @@ function Reset()
 	player1Coins.value = []
 }
 
-// const started = ref(false) // bool pour pouvoir miser
-
 const route = useRoute()
 
 async function close_game()
@@ -272,7 +263,6 @@ async function becomeGuest()
 
 	console.log(data.message)
 	role.value = data.role
-	// alert('bocom guest', role)
 }
 
 async function becomeSpectator()
@@ -286,12 +276,12 @@ async function becomeSpectator()
 
 	const data = await response.json()
 
-	if (response == 400)
-	{
-		alert('abort')
-		router.push('/black_jack')
-		return
-	}
+	// if (response abort) avec socket.io
+	// {
+	// 	alert('abort')
+	// 	router.push('/black_jack')
+	// 	return
+	// }
 
 	if (!response.ok)
 	{
@@ -299,7 +289,32 @@ async function becomeSpectator()
 		return
 	}
 	role.value = data.participant.role
-	// alert('becom spect', role)
+}
+
+async function start()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/round/${id}/start`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'bet': playerbet.value
+		})
+	})
+
+	const data = await response.json()
+	if (!response.ok)
+	{
+		console.log('error', data)
+		return
+	}
+	console.log('game cree', data)
 }
 
 async function me()
@@ -311,20 +326,19 @@ async function me()
 		credentials: 'include',
 	})
 
+	const data = await response.json()
+
 	if (!response.ok)
 	{
-		const data = await response.json()
 		console.log('error', data)
 		return
 	}
 
-	const data = await response.json()
 	role.value = data.participant.role
-	alert(role.value)
+	user.value = data.user
 }
 
 onMounted(me)
-
 
 </script>
 
@@ -336,9 +350,9 @@ onMounted(me)
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<!-- <Username/> -->
 
 	<div class="auth">
+		<button class="confirm" @click="start" >start </button>
 		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
 		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
 		<button class="confirm" @click="showInvite = true" >invite </button>
@@ -365,7 +379,8 @@ onMounted(me)
 
 
 		<div class="player1">
-			<h3>Player 1</h3>
+			<h3>{{ user.username }}</h3> 
+			<!-- user.wallet.balance pour afficher largent -->
 
 			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
 				<div

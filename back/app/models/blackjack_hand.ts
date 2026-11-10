@@ -2,8 +2,10 @@ import { BaseModel, column, belongsTo, } from '@adonisjs/lucid/orm'
 import type { BelongsTo, } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
 import Round from '#models/blackjack_round'
+import User from '#models/user'
+import { jsonColumn } from './utils/json_column.js'
 
-export default class Hand extends BaseModel
+export default class blackjackHands extends BaseModel
 {
 	@column({ isPrimary: true })
 	declare id: number
@@ -21,7 +23,13 @@ export default class Hand extends BaseModel
 	declare betAmount: number
 
 	@column()
-	declare cards: string
+	declare payoutAmount: number
+
+	@column()
+	declare handNumber: number
+
+	@column(jsonColumn)
+	declare cards: string[] | null
 
 	@column()
 	declare status: string
@@ -35,6 +43,11 @@ export default class Hand extends BaseModel
 	@column.dateTime({ autoCreate: true, autoUpdate: true })
 	declare updatedAt: DateTime
 
-	@belongsTo(() => Round)
+	@belongsTo(() => Round, {
+		foreignKey: 'roundId'
+	})
 	declare round: BelongsTo<typeof Round>
+	
+	@belongsTo(() => User)
+	declare user: BelongsTo<typeof User>
 }

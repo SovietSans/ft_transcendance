@@ -1,5 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
 
@@ -75,7 +76,7 @@ export default class GameRoomsController
 	// 	}
 	// 	room.merge(data)
 	// 	await room.save()
-  
+		
 	// 	return response.ok(room)
 	// }
 
@@ -179,7 +180,7 @@ export default class GameRoomsController
 			await next.save()
 		})
 
-			return response.noContent()
+		return response.noContent()
 	}
 
 	async becomeGuest({ auth, params, response }: HttpContext)
@@ -207,10 +208,6 @@ export default class GameRoomsController
 		return response.ok({participant})
 	}
 
-
-
-
-	
 	async becomeSpectator({ auth, params, response }: HttpContext)
 	{
 		const user = auth.user!
@@ -303,12 +300,6 @@ export default class GameRoomsController
 		})
 	}
 
-
-
-
-
-
-
 	async me({ auth, params, response }: HttpContext)
 	{
 		const user = auth.user!
@@ -318,6 +309,8 @@ export default class GameRoomsController
 		{
 			return response.notFound({message: 'not found'})
 		}
+
+		await user.load('wallet')
 
 		const participant = await RoomParticipant.query()
 			.where('roomId', room.id)
@@ -332,7 +325,7 @@ export default class GameRoomsController
 		return response.ok
 		({
 			roomId: room.id,
-			userId: user.id,
+			user: user,
 			participant: participant,
 		})
 	}
