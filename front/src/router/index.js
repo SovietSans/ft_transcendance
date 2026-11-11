@@ -7,6 +7,7 @@ import roulette from '../pages/roulette.vue'
 import friends from '../pages/friends.vue'
 import chats from '../pages/chats.vue'
 import profile from '../pages/profile.vue'
+import user_profile from '../pages/user_profile.vue'
 import shop from '../pages/shop.vue'
 import login from '../pages/login.vue'
 
@@ -46,12 +47,13 @@ const router = createRouter({
             component: profile
         },
         {
+            path: '/user_profile',
+            component: user_profile
+        },
+        {
             path: '/shop',
             component: shop
         },
-
-        // tmp normalement ca remplacera le /home
-        // et ne sera plus accessible apres
         {
             path: '/login',
             component: login
