@@ -37,6 +37,8 @@ async function AddtoBet(value, event)
 
 	const image = getComputedStyle(event.currentTarget).backgroundImage
 
+	alert(image)
+
 	if (!player1Coins.value.some(coin => coin.value === value))
 	{
 		player1Coins.value.push
@@ -82,17 +84,47 @@ function getCoinPosition(index)
 
 
 // ------------ animation/cards fuctions ------------
+const cardValues = {
+	'AC': 'Ace',
+	'KI': 'King',
+	'QU': 'Queen',
+	'JA': 'Jack',
+	'02': '2',
+	'03': '3',
+	'04': '4',
+	'05': '5',
+	'06': '6',
+	'07': '7',
+	'08': '8',
+	'09': '9',
+	'10': '10'
+}
+
+const cardSuits = {
+	'H': 'Hearts',
+	'D': 'Diamonds',
+	'S': 'Spades',
+	'C': 'Clubs'
+}
+
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
 
 const dealerCards = ref([])
 
-async function Dealer_Draw() {
+async function Dealer_Draw(card) {
 	if (isAnimating.value) return
 
 	isAnimating.value = true
-	dealerCards.value.push({})
+
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	dealerCards.value.push
+	({
+		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
 
 	await nextTick()
 
@@ -138,20 +170,31 @@ async function Dealer_Draw() {
 
 
 
-
-
 const player1Hands = ref([])
 const playing_index = ref(0)
+
+function draw_card(card, index)
+{
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	const image = new URL(`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`, import.meta.url).href
+
+	player1Hands.value[index].push
+	({
+		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
+}
 
 async function playerTurn()
 {
 	player1Hands.value.push([])
 
-	player1Hands.value[0].push([])
+	draw_card('ACC', 0)
 	await nextTick()
 	await Player_Draw(0)
 
-	player1Hands.value[0].push([])
+	draw_card('10H', 0)
 	await nextTick()
 	await Player_Draw(0)
 }
@@ -167,18 +210,18 @@ async function Split()
 	player1Hands.value.push([])
 	player1Hands.value[player1Hands.value.length - 1].push(tmp)
 
-	player1Hands.value[playing_index.value].push([])
+	draw_card('05H', playing_index.value)
 	await nextTick()
 	await Player_Draw(playing_index.value)
 
-	player1Hands.value[player1Hands.value.length - 1].push([])
+	draw_card('QUS', player1Hands.value.length - 1)
 	await nextTick()
 	await Player_Draw(player1Hands.value.length - 1)
 }
 
 async function hit()
 {
-	player1Hands.value[playing_index.value].push([])
+	draw_card('03D', playing_index.value)
 	await nextTick()
 	await Player_Draw(playing_index.value)
 }
@@ -188,7 +231,7 @@ function stay()
 	playing_index.value += 1
 }
 
-async function Player_Draw(addindex) {
+async function Player_Draw(index) {
 	if (isAnimating.value) return
 	isAnimating.value = true
 
@@ -196,10 +239,10 @@ async function Player_Draw(addindex) {
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector(`.player1-hand-${addindex}`).getBoundingClientRect()
+	const container = document.querySelector(`.player1-hand-${index}`).getBoundingClientRect()
 
-	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[addindex].length - 1) * 5
-	const targetCenterY = container.top + 44 + (player1Hands.value[addindex].length - 1) * 15
+	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[index].length - 1) * 5
+	const targetCenterY = container.top + 44 + (player1Hands.value[index].length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
@@ -223,7 +266,7 @@ async function Player_Draw(addindex) {
 		}
 	).finished.then(() =>
 	{
-		player1Hands.value[addindex][player1Hands.value[addindex].length - 1].visible = true
+		player1Hands.value[index][player1Hands.value[index].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
@@ -271,7 +314,7 @@ function splitPlayable()
 	<Game_buttons/>
 
 	<div class="board">
-		<button @click="Dealer_Draw">dealer</button>
+		<button @click="Dealer_Draw('JAS')">dealer</button>
 		<button @click="playerTurn">player turn</button>
 		<button @click="switch_betTime">switch betTime</button>
 		<button @click="switch_playTime">switch playTime</button>
@@ -284,6 +327,7 @@ function splitPlayable()
 					:key="index"
 					class="dealer-card-list"
 					:class="{ 'card-hidden': !card.visible }"
+					:style="{backgroundImage: card.image}"
 				></div>
 			</TransitionGroup>
 		</div>
@@ -313,7 +357,7 @@ function splitPlayable()
 						:key="index"
 						class="player1-card-list"
 						:class="{ 'card-hidden': !card.visible }"
-						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 18}px`, backgroundImage: card.image}"
 					></div>
 				</TransitionGroup>
 			</div>
@@ -452,7 +496,7 @@ div.player1 {
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	height: 320px;
+	height: 340px;
 }
 
 div.profile a {
@@ -503,7 +547,7 @@ div.player1-hand {
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	background-image: url("../images/cards/Spades/Queen_of_Spades.png");
+	/* background-image: url("../images/cards/Spades/Queen_of_Spades.png"); */
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
