@@ -3,9 +3,10 @@ import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
-import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 
 import router from '@/router'
+
+import { ref, nextTick, onMounted } from 'vue'
 
 // ------------ player control ------------
 const betTime = ref(true) // during time to bet, activate coins, clear and ready button
@@ -112,13 +113,8 @@ const cardSuits = {
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
-const PutBet = ref (null)
-
-
-// const started = ref(false)
 
 const dealerCards = ref([])
-const player1Cards = ref([])
 
 async function Dealer_Draw(card) {
 	if (isAnimating.value) return
@@ -130,7 +126,7 @@ async function Dealer_Draw(card) {
 
 	dealerCards.value.push
 	({
-		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
 	})
 
 	await nextTick()
@@ -185,11 +181,11 @@ function draw_card(card, index)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
-	const image = new URL(`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`, import.meta.url).href
+	alert(`url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`)
 
 	player1Hands.value[index].push
 	({
-		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
 	})
 }
 
@@ -308,7 +304,13 @@ function splitPlayable()
 		return (false)
 }
 
+
+
+// ------------ user control ------------
 const route = useRoute()
+
+const role = ref('')
+const user = ref('')
 
 async function close_game()
 {
@@ -442,8 +444,21 @@ async function me()
 	user.value = data.user
 }
 
-onMounted(me)
+const showInvite = ref(false)
 
+const friendList = ref ([])
+
+friendList.value.push("friend 1")
+friendList.value.push("friend 2")
+
+function openInvite()
+{
+	showInvite.value = true
+
+	// remplir la liste des amis
+}
+
+onMounted(me)
 </script>
 
 
@@ -459,12 +474,28 @@ onMounted(me)
 		<button class="confirm" @click="start" >start </button>
 		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
 		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
-		<button class="confirm" @click="showInvite = true" >invite </button>
+		<button class="confirm" @click="openInvite" >invite </button>
 		<button class="close" @click="leave" >leave </button>
 		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
 	</div>
+
+	<div v-if="showInvite" class="overlay">
+		<div class="popup">
+			<button @click="showInvite = false">close</button>
+			<h2>Invite your friends</h2>
 	
-	<Game_buttons/>
+			<div class="friends_list">
+				<div class="friend"
+					v-for="friend in friendList"
+					:key="friend">
+						<p>{{ friend }}</p>
+						<button>invite</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
 
 	<div class="board">
 		<button @click="Dealer_Draw('JAS')">dealer</button>
@@ -626,6 +657,108 @@ div.auth button.delete:hover {
 	color: white;
 }
 
+div.overlay {
+	position: fixed;
+	
+	top: 17px;
+	left: 130px;
+
+	z-index: 1000;
+}
+
+div.popup {
+	padding: 10px;
+
+	width: 550px;
+	max-height: 300px;
+
+	background-color: #383838CC;
+	color: white;
+
+	position: relative;
+
+    border-radius: 6px;
+}
+
+div.popup button {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    background-color: #202020CC;
+    color: white;
+
+    border: none;
+    cursor: pointer;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+}
+
+div.popup h2 {
+	margin: 0;
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 25px;
+}
+
+div.friends_list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	max-height: 250px;
+
+	overflow-y: auto;
+
+    border-radius: 6px;
+}
+
+div.friend {
+	background-color: #202020CC;
+
+	width: 100% - 10px;
+
+	padding: 10px 10px 10px;
+
+	border-radius: 6px;
+
+	position: relative;
+}
+
+div.friend button {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: #FFFFFFCC;
+    color: black;
+}
+
+div.friend button:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.friend p {
+	margin: 0;
+}
+
 
 
 div.board {
@@ -677,7 +810,6 @@ div.dealer-cards {
 }
 
 div.dealer div.dealer-card-list {
-	background-image: url("../images/cards/Clubs/Ace_of_Clubs.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -761,7 +893,6 @@ div.player1-hand {
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	/* background-image: url("../images/cards/Spades/Queen_of_Spades.png"); */
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;

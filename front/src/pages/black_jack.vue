@@ -7,23 +7,14 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import router from '@/router'
 
-import { ref } from 'vue'                                                                       
+import { ref,  } from 'vue'
 
 const servList = ref([])
 
 const showCreate = ref(false)
-
-function openCreate() {
-	showCreate.value = true
-}
-function closeCreate() {
-	showCreate.value = false
-}
-
-const servChosen = ref(null)
-
 const showJoin = ref(false)
 
+const servChosen = ref(null)
 
 async function openJoin()
 {
@@ -40,12 +31,6 @@ async function openJoin()
 	servList.value = await response.json()
 	
 	showJoin.value = true
-}
-
-
-function closeJoin()
-{
-	showJoin.value = false
 }
 
 async function join(list)
@@ -125,7 +110,7 @@ async function create_room()
 			<h3>Create</h3>
 			<p>create your own public or private game.</p>
 		</button>
-		<button @click="showJoin = true">
+		<button @click="openJoin">
 			<h3>Join</h3>
 			<p>join the game you want, friends or randoms</p>
 		</button>
@@ -190,7 +175,7 @@ async function create_room()
 			</div>
 
 			<div class="buttons">
-				<button class="close" type="button" @click="closeJoin">
+				<button class="close" type="button" @click="showJoin = false">
 					Close
 				</button>
 				<button class="confirm" type="submit" @click="join(servChosen)">
