@@ -276,7 +276,10 @@ async function refuse_friends_request(invitation)
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<p>{{ friend[0] }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ friend[0] }}</p>
+							</router-link>
 							<div class="buttons">
 								<button v-if="!friend[2]" @click="friend[2] = true" class="not_ok">remove</button>
 								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
@@ -300,7 +303,10 @@ async function refuse_friends_request(invitation)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<p>{{ user.username }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ user.username }}</p>
+							</router-link>
 							<button @click="add_friend(user)" class="delete">add friend</button>
 					</div>
 				</div>
@@ -312,7 +318,10 @@ async function refuse_friends_request(invitation)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
+						 	<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
+							</router-link>
 							<div class="buttons">
 								<button @click="join(invitation)" v-if="!invitation[2]" class="ok">join</button>
 								<button @click="accept(invitation)" v-if="invitation[2]" class="ok">accept</button>
@@ -400,11 +409,20 @@ div.friend_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+	display: flex;
+}
+
+a {
+	display: flex;
+	gap: 5px;
+
+	text-decoration: none;
+	color: white;
 }
 
 div.buttons {
@@ -498,11 +516,12 @@ div.username_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;
 
 	position: relative;
+	display: flex;
 }
 
 div.username_list button {
@@ -558,11 +577,12 @@ div.invitation_list {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 5px;
 
 	border-radius: 6px;	
 
 	position: relative;
+	display: flex;
 }
 
 div.buttons {
