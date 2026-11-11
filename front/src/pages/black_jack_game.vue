@@ -1,5 +1,5 @@
 <script setup>
-import { API_URL } from '@/api'
+import { API_URL, FRONT_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
@@ -126,7 +126,7 @@ async function Dealer_Draw(card) {
 
 	dealerCards.value.push
 	({
-		image: `url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
 	})
 
 	await nextTick()
@@ -181,11 +181,9 @@ function draw_card(card, index)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
-	alert(`url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`)
-
 	player1Hands.value[index].push
 	({
-		image: `url(${API_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
 	})
 }
 
