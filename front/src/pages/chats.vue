@@ -1,35 +1,82 @@
 <script setup>
+import { SOCKET } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
+
 
 const friendList = ref([])
 
-friendList.value.push(["friend 1", 0])
-friendList.value.push(["friend 2", 4])
-friendList.value.push(["friend 3", 11])
-friendList.value.push(["friend 4", 0])
-friendList.value.push(["friend 5", 0])
-friendList.value.push(["friend 6", 2])
+// friendList.value.push(["friend 1", 0])
+// friendList.value.push(["friend 2", 4])
+// friendList.value.push(["friend 3", 11])
+// friendList.value.push(["friend 4", 0])
+// friendList.value.push(["friend 5", 0])
+// friendList.value.push(["friend 6", 2])
 
 const select = ref(friendList.value[0])
 
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
 const messages = ref([])
-messages.value.push(["message venant de moi", false, false])
-messages.value.push(["message venant de moi vraiiiiiiiiiiiiiiiiiiiiiiiiiiiiiment looooooooooooooooooooooooooooooooooooong", false, false])
-messages.value.push(["message venant de l'ami", true, false])
-messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooon putain de merde", true, false])
-messages.value.push(["", false, true])
-messages.value.push(["le message ci dessus s'affiche quand tu envoi une invitation (jsp si on doit pouvoir envoyer des invitation depuis ce chat)", false, false])
-messages.value.push(["invite venant de l'ami", true, true])
-messages.value.push(["le message ci dessus est une invitation de la pars de l'amis (oui on peut mettre des message perso, si c'est trop chiant a faire le fait pas)", true, false])
-messages.value.push(["sasa", true, true])
+// messages.value.push(["message venant de moi", false, false])
+// messages.value.push(["message venant de moi vraiiiiiiiiiiiiiiiiiiiiiiiiiiiiiment looooooooooooooooooooooooooooooooooooong", false, false])
+// messages.value.push(["message venant de l'ami", true, false])
+// messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooon putain de merde", true, false])
+// messages.value.push(["", false, true])
+// messages.value.push(["le message ci dessus s'affiche quand tu envoi une invitation (jsp si on doit pouvoir envoyer des invitation depuis ce chat)", false, false])
+// messages.value.push(["invite venant de l'ami", true, true])
+// messages.value.push(["le message ci dessus est une invitation de la pars de l'amis (oui on peut mettre des message perso, si c'est trop chiant a faire le fait pas)", true, false])
+// messages.value.push(["sasa", true, true])
 
 const msg = ref('')
 const autoScroll = ref(null)
+
+const onMessage = (msg) => {
+  messages.value.push([msg, false, false])
+}
+
+async function get_friends()
+{
+		const response = await fetch(`${API_URL}/friend/me`, 
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	const users_response = await fetch(`${API_URL}/users`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+	if (!users_response.ok)
+	{
+		throw new Error(users_response.status)
+	}
+	const friends = await response.json()
+	const users = await users_response.json()
+
+	for (let i = 0; i < users.length; i++)
+	{
+		for (let j = 0; j < friends.length; j++)
+		{
+			if (users[i].id === friends[j].friendId)
+			{
+				friendList.value.push([users[i].username, friends[j].id, false])
+			}
+		}
+	}
+}
+
+async function get_messages()
+{
+  
+}
 
 async function sendMessage()
 {
@@ -43,6 +90,21 @@ async function sendMessage()
 		autoScroll.value.scrollTop = autoScroll.value.scrollHeight
 	}
 }
+
+onMounted(() => {
+  get_friends()
+  if (!SOCKET.connected) 
+  {
+    SOCKET.connect()
+  }
+  SOCKET.on('connect', () => console.log('socket connected', SOCKET.id))
+  SOCKET.onAny((event, ...args) => console.log('socket event:', event, args))
+  SOCKET.on('message:new', onMessage)
+})
+
+onBeforeUnmount(() => {
+  SOCKET.off('message:new', onMessage)
+})
 
 </script>
 

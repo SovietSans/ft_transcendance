@@ -22,6 +22,7 @@ import SessionController from '#controllers/sessionController'
 import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 import InviteRequestController from '#controllers/invite_request_controller'
+import SocketsController from '#controllers/sockets_controller'
 
 import { middleware } from '#start/kernel'
 import UsersController from '#controllers/users_controller'
@@ -158,3 +159,6 @@ router.get('/inventory', [UserInventoryController, 'index'])
 
 
 router.post('/login', [SessionController, 'store'])
+
+
+router.post('/socket/ticket', [SocketsController, 'ticket']).use(middleware.auth())

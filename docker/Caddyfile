@@ -30,7 +30,7 @@ https://{$LAN_HOST}:8443 {
     tls internal
 
 	handle /socket.io/* {
-        reverse_proxy socket:3334
+        reverse_proxy rtc:3334
     }
 
     reverse_proxy https://backend:3333 {

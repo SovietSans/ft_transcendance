@@ -35,12 +35,12 @@ export default class ChatUsersController {
             {
                 return response.notFound("Chat not found")
             }
-
-            const chat_user = await ChatUser.create(data)
             if (chat.userLimit && chat.numUser >= chat.userLimit)
             {
                 return response.unauthorized("Chat User limit reached for this chat")
             }
+            
+            const chat_user = await ChatUser.create(data)
             chat.merge({'numUser': chat.numUser + 1})
             await chat.save()
 

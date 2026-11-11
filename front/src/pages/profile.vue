@@ -315,7 +315,6 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button type="button" class="close" @click="closeUsername">
 					<button class="close" type="button" @click="showUsername = false">
 						Give up
 					</button>
