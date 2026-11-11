@@ -2,6 +2,9 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import BlackjackHands from '#models/blackjack_hand'
 
+// import { drawCard } from '#services/blackjack/drawCard'
+// import { createDecipheriv } from 'crypto'
+
 export default class BlackjackHandsController
 {
 	async mine({ auth, response }: HttpContext)
@@ -34,6 +37,15 @@ export default class BlackjackHandsController
 
 	// async hit({ auth, response, params}: HttpContext)
 	// {
+	// 	const user = auth.user!
+
+	// 	recuperer les info de la partie du la room du joueur...
+
+	// 	drawCard
+
+	// 	// if (verifier que jai pas bust)
+
+	// 	save nouvelle carte
 
 	// }
 }

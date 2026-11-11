@@ -2,10 +2,12 @@ import { randomInt } from 'node:crypto';
 
 export type Card = string;
 
-export function drawCard(): Card {
-    const values = [
-        '2', '3', '4', '5', '6', '7', '8', '9', '10',
-        'J', 'Q', 'K', 'A'
+export function drawCard(): Card
+{
+    const values =
+    [
+        '02', '03', '04', '05', '06', '07', '08', '09', '10',
+        'JA', 'QU', 'KI', 'AC'
     ];
     const suits = ['H', 'D', 'C', 'S'];
 
