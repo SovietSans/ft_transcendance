@@ -112,13 +112,10 @@ const cardSuits = {
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
-const player1Coins = ref([])
 const PutBet = ref (null)
 
 
 // const started = ref(false)
-
-const playerbet = ref(0)
 
 const dealerCards = ref([])
 const player1Cards = ref([])
@@ -466,10 +463,7 @@ onMounted(me)
 		<button class="close" @click="leave" >leave </button>
 		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
 	</div>
-
-	<div class="board">
-		<button @click="Dealer_Draw">dealer </button>
-		<button @click="Player_Draw">player1 </button>
+	
 	<Game_buttons/>
 
 	<div class="board">
