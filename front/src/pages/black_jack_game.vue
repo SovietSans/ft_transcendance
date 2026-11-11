@@ -3,22 +3,138 @@ import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
+import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 
 import router from '@/router'
 
-import { ref, nextTick } from 'vue'
+// ------------ player control ------------
+const betTime = ref(true) // during time to bet, activate coins, clear and ready button
+const ready = ref(false)
+const playTime = ref(false) // during the user playing time, activate double, hit, stay and split button (depending on the opportunity)
+
+function switch_betTime()
+{
+	if (betTime.value === false)
+		betTime.value = true
+	else
+		betTime.value = false
+}
+
+function switch_playTime()
+{
+	if (playTime.value === false)
+		playTime.value = true
+	else
+		playTime.value = false
+}
+
+const playerbet = ref(0)
+const player1Coins = ref([])
+
+async function AddtoBet(value, event)
+{
+	if (ready.value)
+		return
+	playerbet.value += value;
+
+	const image = getComputedStyle(event.currentTarget).backgroundImage
+
+	alert(image)
+
+	if (!player1Coins.value.some(coin => coin.value === value))
+	{
+		player1Coins.value.push
+		({
+			value: value,
+			image: image
+		})
+	}
+}
+
+function Reset()
+{
+	playerbet.value = 0
+	player1Coins.value = []
+
+	ready.value = false
+}
+
+
+
+function getCoinPosition(index)
+{
+    const radius = 23
+
+    if (index === 0)
+    {
+        return { left: '0px', top: '10px' }
+    }
+
+    const angle = 22.5 + (index - 1) * 60
+
+    const radians = angle * Math.PI / 180
+
+    const x = Math.sin(radians) * radius
+    const y = -Math.cos(radians) * radius
+
+    return {
+        left: `${x}px`,
+        top: `${y + 10}px`
+    }
+}
+
+
+
+// ------------ animation/cards fuctions ------------
+const cardValues = {
+	'AC': 'Ace',
+	'KI': 'King',
+	'QU': 'Queen',
+	'JA': 'Jack',
+	'02': '2',
+	'03': '3',
+	'04': '4',
+	'05': '5',
+	'06': '6',
+	'07': '7',
+	'08': '8',
+	'09': '9',
+	'10': '10'
+}
+
+const cardSuits = {
+	'H': 'Hearts',
+	'D': 'Diamonds',
+	'S': 'Spades',
+	'C': 'Clubs'
+}
 
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
+const player1Coins = ref([])
+const PutBet = ref (null)
+
+
+// const started = ref(false)
+
+const playerbet = ref(0)
 
 const dealerCards = ref([])
+const player1Cards = ref([])
 
-async function Dealer_Draw() {
+async function Dealer_Draw(card) {
 	if (isAnimating.value) return
 
 	isAnimating.value = true
-	dealerCards.value.push({})
+
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	dealerCards.value.push
+	({
+		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
 
 	await nextTick()
 
@@ -64,34 +180,86 @@ async function Dealer_Draw() {
 
 
 
+const player1Hands = ref([])
+const playing_index = ref(0)
 
+function draw_card(card, index)
+{
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
 
+	const image = new URL(`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`, import.meta.url).href
 
-const player1Cards = ref([])
+	player1Hands.value[index].push
+	({
+		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
+}
 
-async function Player_Draw() {
-	if (isAnimating.value) return
+async function playerTurn()
+{
+	player1Hands.value.push([])
 
-	isAnimating.value = true
-	player1Cards.value.push({})
-
+	draw_card('ACC', 0)
 	await nextTick()
+	await Player_Draw(0)
+
+	draw_card('10H', 0)
+	await nextTick()
+	await Player_Draw(0)
+}
+
+async function Split()
+{
+	if (player1Hands.value[playing_index.value].length != 2)
+		return
+
+	const tmp = player1Hands.value[playing_index.value].pop()
+	await nextTick()
+
+	player1Hands.value.push([])
+	player1Hands.value[player1Hands.value.length - 1].push(tmp)
+
+	draw_card('05H', playing_index.value)
+	await nextTick()
+	await Player_Draw(playing_index.value)
+
+	draw_card('QUS', player1Hands.value.length - 1)
+	await nextTick()
+	await Player_Draw(player1Hands.value.length - 1)
+}
+
+async function hit()
+{
+	draw_card('03D', playing_index.value)
+	await nextTick()
+	await Player_Draw(playing_index.value)
+}
+
+function stay()
+{
+	playing_index.value += 1
+}
+
+async function Player_Draw(index) {
+	if (isAnimating.value) return
+	isAnimating.value = true
 
 	const pile = drawPile.value.getBoundingClientRect()
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector('.player1-cards').getBoundingClientRect()
+	const container = document.querySelector(`.player1-hand-${index}`).getBoundingClientRect()
 
-	const targetCenterX = container.left + container.width / 2 + (player1Cards.value.length - 1) * 5
-	const targetCenterY = container.top + 44 + (player1Cards.value.length - 1) * 15
+	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[index].length - 1) * 5
+	const targetCenterY = container.top + 44 + (player1Hands.value[index].length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
 	
 	Draw.value.style.opacity = '1'
 	
-	Draw.value.animate
+	await Draw.value.animate
 	(
 		[
 			{
@@ -108,7 +276,7 @@ async function Player_Draw() {
 		}
 	).finished.then(() =>
 	{
-		player1Cards.value[player1Cards.value.length - 1].visible = true
+		player1Hands.value[index][player1Hands.value[index].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
@@ -119,97 +287,29 @@ async function Player_Draw() {
 
 
 
-
-
-
-const playerbet = ref(0)
-const player1Coins = ref([])
-
-const PutBet = ref (null)
-
-async function AddtoBet(value, event)
+function playable()
 {
-	playerbet.value += value;
-
-	const image = getComputedStyle(event.currentTarget).backgroundImage
-
-	if (!player1Coins.value.some(coin => coin.value === value))
-	{
-		player1Coins.value.push
-		({
-			value: value,
-			image: image
-		})
-	}
-
-	const start = event.currentTarget.getBoundingClientRect()
-	const startCenterX = start.left + start.width / 2
-	const startCenterY = start.top + start.height / 2
-
-	const end = document.querySelector('.player1-bet').getBoundingClientRect()
-	const endCenterX = end.left + end.width / 2
-	const endCenterY = end.top + end.height / 2
-
-	const x = endCenterX - startCenterX
-	const y = endCenterY - startCenterY
-
-	PutBet.value.style.left = `${startCenterX}px`
-	PutBet.value.style.top = `${startCenterY}px`
-	PutBet.value.style.backgroundImage = image
-	PutBet.value.style.opacity = '1'
-
-	PutBet.value.animate
-	(
-		[
-			{
-				transform: 'translate(-50%, -50%)'
-			},
-			{
-				transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-			}
-		],
-		{
-			duration: 400,
-			easing: 'ease-out',
-			fill: 'forwards'
-		}
-	).finished.then(() =>
-	{
-		PutBet.value.style.opacity = '0'
-
-		PutBet.value.style.transform = 'translate(-50%, -50%)'
-	})
+	if (playTime.value && !isAnimating.value)
+		return (true)
+	else
+		return (false)
 }
 
-function getCoinPosition(index)
+function doublePlayable()
 {
-    const radius = 23
-
-    if (index === 0)
-    {
-        return { left: '0px', top: '10px' }
-    }
-
-    const angle = 22.5 + (index - 1) * 60
-
-    const radians = angle * Math.PI / 180
-
-    const x = Math.sin(radians) * radius
-    const y = -Math.cos(radians) * radius
-
-    return {
-        left: `${x}px`,
-        top: `${y + 10}px`
-    }
+	if (playable()) // WARNING: add the money check !	
+		return (true)
+	else
+		return (false)
 }
 
-function Reset()
+function splitPlayable()
 {
-	playerbet.value = 0
-	player1Coins.value = []
+	if (playable()) // WARNING: add the money and cards check !
+		return (true)
+	else
+		return (false)
 }
-
-// const started = ref(false) // bool pour pouvoir miser
 
 const route = useRoute()
 
@@ -249,6 +349,104 @@ async function leave()
 	router.push('/black_jack')
 }
 
+
+async function becomeGuest()
+{
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}/becomeGuest`,
+	{
+			method: 'POST',
+			credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.error('error:', data)
+		return
+	}
+
+	console.log(data.message)
+	role.value = data.role
+}
+
+async function becomeSpectator()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/rooms/${id}/becomeSpectator`,
+	{
+			method: 'POST',
+			credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	// if (response abort) avec socket.io
+	// {
+	// 	alert('abort')
+	// 	router.push('/black_jack')
+	// 	return
+	// }
+
+	if (!response.ok)
+	{
+		console.log('error: ', data)
+		return
+	}
+	role.value = data.participant.role
+}
+
+async function start()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/round/${id}/start`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'bet': playerbet.value
+		})
+	})
+
+	const data = await response.json()
+	if (!response.ok)
+	{
+		console.log('error', data)
+		return
+	}
+	console.log('game cree', data)
+}
+
+async function me()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/rooms/${id}/me`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.log('error', data)
+		return
+	}
+
+	role.value = data.participant.role
+	user.value = data.user
+}
+
+onMounted(me)
+
 </script>
 
 
@@ -259,17 +457,26 @@ async function leave()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<!-- <Username/> -->
 
 	<div class="auth">
-		<button class="confirm">invite</button>
-		<button class="close"  @click="leave()" >leave</button>
-		<button class="delete" @click="close_game()" >close game</button>
+		<button class="confirm" @click="start" >start </button>
+		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
+		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
+		<button class="confirm" @click="showInvite = true" >invite </button>
+		<button class="close" @click="leave" >leave </button>
+		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
 	</div>
 
 	<div class="board">
-		<button @click="Dealer_Draw">dealer</button>
-		<button @click="Player_Draw">player1</button>
+		<button @click="Dealer_Draw">dealer </button>
+		<button @click="Player_Draw">player1 </button>
+	<Game_buttons/>
+
+	<div class="board">
+		<button @click="Dealer_Draw('JAS')">dealer</button>
+		<button @click="playerTurn">player turn</button>
+		<button @click="switch_betTime">switch betTime</button>
+		<button @click="switch_playTime">switch playTime</button>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -279,6 +486,7 @@ async function leave()
 					:key="index"
 					class="dealer-card-list"
 					:class="{ 'card-hidden': !card.visible }"
+					:style="{backgroundImage: card.image}"
 				></div>
 			</TransitionGroup>
 		</div>
@@ -286,21 +494,35 @@ async function leave()
 
 
 		<div class="player1">
-			<h3>Player 1</h3>
+			<div class="profile">
+				<router-link to="/profile">
+					<div class="pp"></div>
+					<div>
+						<h2>name here</h2>
+						<p>wallet</p>
+					</div>
+				</router-link>
+			</div>
 
-			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
-				<div
-					v-for="(card, index) in player1Cards"
-					:key="index"
-					class="player1-card-list"
-					:class="{ 'card-hidden': !card.visible }"
-					:style="{ left: `calc(50% - 31.5px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
-				></div>
-			</TransitionGroup>
+			<div class="player1-cards">
+				<TransitionGroup
+					tag="div" name="player1-cards-anim"
+					v-for="(hand, handIndex) in player1Hands"
+					:key="hand"
+					class="player1-hand"
+					:class="`player1-hand-${handIndex}`">
+					<div
+						v-for="(card, index) in hand"
+						:key="index"
+						class="player1-card-list"
+						:class="{ 'card-hidden': !card.visible }"
+						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 18}px`, backgroundImage: card.image}"
+					></div>
+				</TransitionGroup>
+			</div>
 
 			<div class="player1-bet">
 				<p>{{ playerbet }}</p>
-				<button @click="Reset">clear</button>
 
 				<div class="coins">
 					<div
@@ -318,7 +540,7 @@ async function leave()
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
 		
-		<div class="bet">
+		<div v-if="betTime" class="bet">
 			<button class="value1" @click="AddtoBet(1, $event)"></button>
 			<button class="value2" @click="AddtoBet(2, $event)"></button>
 			<button class="value5" @click="AddtoBet(5, $event)"></button>
@@ -327,14 +549,21 @@ async function leave()
 			<button class="value50" @click="AddtoBet(50, $event)"></button>
 			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
-
-		<div ref="PutBet" class="put_bet"></div>
 	</div>
-	<div class="play">
-		<button>Double</button>
-		<button>Hit</button>
-		<button>Stay</button>
-		<button>Split</button>
+
+	<div v-if="betTime" class="play">
+		<button class="normal" @click="Reset" >clear bet</button>
+		<button class="green" v-if="!ready" @click="ready = true" >Ready</button>
+		<button class="red" v-else @click="ready = false" >Uneady</button>
+	</div>
+
+
+	
+	<div v-if="!betTime" class="play">
+		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" >Double</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >Hit</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >Stay</button>
+		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="Split" >Split</button>
 	</div>
 </template>
 
@@ -347,7 +576,7 @@ async function leave()
 div.auth {
 	position: absolute;
 	right: 10px;
-	top: 745px;
+	bottom: 10px;
 
 	width: 95px;
 
@@ -413,7 +642,6 @@ div.board {
 
 	margin-left: 115px;
 	margin-right: 115px;
-	margin-top: 1cap;
 
 	height: 785px;
 
@@ -488,17 +716,58 @@ div.player1 {
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	height: 300px;
+	height: 340px;
+}
+
+div.profile a {
+	text-decoration: none;
+	color: white;
+	justify-content: center;
+
+	display: flex;
+	gap: 10px;
+
+	margin-bottom: 10px;
+}
+
+div.profile h2 {
+	margin: 0;
+	font-size: 20px;
+}
+
+div.profile p {
+	margin: 0;
+
+	color: white;
+}
+
+div.profile div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 50px;
+	height: 50px;
+
+    border-radius: 50%;
 }
 
 div.player1-cards {
+	display: flex;
+	gap: 10px;
+}
+
+div.player1-hand {
 	position: relative;
+
+	width: 120px;
 }
 
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	background-image: url("../images/cards/Spades/Queen_of_Spades.png");
+	/* background-image: url("../images/cards/Spades/Queen_of_Spades.png"); */
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -542,24 +811,6 @@ div.player1 div.player1-bet {
 div.player1 div.player1-bet p {
 	margin: 0;
 	padding: 2px;
-}
-
-div.player1 div.player1-bet button {
-	position: absolute;
-
-	top: 0;
-	right: 0;
-
-	font-family: inherit;
-	font-size: 15px;
-
-	cursor: pointer;
-	border: none;
-
-	color: white;
-	background-color: #383838;
-
-	border-radius: 6px;
 }
 
 div.player1 div.coins {
@@ -663,9 +914,7 @@ div.bet button {
 
 div.put_bet {
 	position: fixed;
-	
-	width: 60px;
-	max-width: 60px;
+
 	aspect-ratio: 1 / 1;
 	
 	border-radius: 50%;
@@ -722,17 +971,15 @@ div.play {
 	margin-top: 10px;
 	margin-right: 135px;
 	display: flex;
+	justify-content: center;
     gap: 20px;
 }
 
 div.play button {
 	display: block;
-
-	color: white;
-	background-color: #383838;
 	
 	padding: 30px;
-    width: 100%;
+    width: 24%;
 	
 	text-decoration: none;
 	text-align: center;
@@ -746,8 +993,50 @@ div.play button {
     border-radius: 6px;
 }
 
-div.play button:hover {
+button.normal {
+    background-color: #383838;
+    color: white;
+}
+
+button.normal:hover {
 	background-color: #4e4e4e;
 	transition: 0.2s;
+}
+
+button.white {
+    background-color: white;
+    color: black;
+}
+
+button.white:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+button.red {
+	background-color: rgb(255, 0, 0);
+	color: white;
+}
+
+button.red:hover {
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
+}
+
+button.green {
+	background-color: rgb(8, 170, 8);
+	color: black;
+}
+
+button.green:hover {
+	background-color: rgb(1, 120, 1);
+	transition: 0.2s;
+}
+
+.grayish {
+	background-color: gray;
+	color: rgb(65, 65, 65);
+
+	cursor: not-allowed;
 }
 </style>

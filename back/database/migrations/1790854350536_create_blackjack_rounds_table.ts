@@ -13,7 +13,7 @@ export default class extends BaseSchema
 			table.integer('room_id').notNullable().unsigned()
 			.references('id').inTable('game_rooms').onDelete('CASCADE')
 	
-			table.json('dealer').notNullable()
+			table.json('dealer_cards').notNullable()
 
 			table.enum('status', ['waiting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
 

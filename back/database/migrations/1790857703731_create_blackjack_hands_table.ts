@@ -12,17 +12,21 @@ export default class extends BaseSchema
 
 			table.integer('round_id').notNullable().unsigned()
 			.references('id').inTable('blackjack_rounds').onDelete('CASCADE')
+
+			table.integer('hand_number').notNullable().defaultTo(1)
+
 			table.integer('user_id').notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
+
 			table.integer('wallet_id').notNullable().unsigned()
 			.references('id').inTable('wallets').onDelete('CASCADE')
 
-			table.integer('bet_amount').nullable()
-			table.json('cards').nullable()
-			table.integer('payout_amount').nullable()
+			table.decimal('bet_amount', 5, 1).nullable() //12345,1
+			table.decimal('payout_amount', 5, 1).nullable()
+			table.json('cards').notNullable()
 
-			table.enum('status', ['spectator', 'playing', 'stand', 'bust', 'blackjack']).notNullable().defaultTo('playing')
-			table.enum('result', ['win', 'lose', 'push']).nullable()
+			table.enum('status', ['playing', 'stand', 'bust', 'blackjack']).notNullable().defaultTo('playing')
+			table.enum('result', ['win', 'lose', 'draw']).nullable()
 
 			table.timestamp('created_at')
 			table.timestamp('updated_at')
