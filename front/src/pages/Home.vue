@@ -11,36 +11,24 @@ import Title from '@/pages/components/Title.vue'
 	<Title/>
 
 	<main>
-		<div class="container">
-			<div class="Black_Jack">
-				<router-link to="/black_jack">
-					<h2>Black Jack</h2>
-					<p>
-						The black Jack is a card game where the objective is to have a better score than the croupier,
-						you have to be as close as possible to 21 without busting, at the start 2 cards are given to you and the croupier
-						if the score doesn't satisfy you, you can draw cards.
-					</p>
-				</router-link>
-			</div>
-		
-			<div class="Roulette">
-				<router-link to="/roulette">
-					<h2>Roulette</h2>
-					<p>
-						The roulette is a game where a random number is chose between 0 an 36 using a ball and a Roulette,
-						and you have multiple bet options like the number it self, odd or even, 1-18 or 19-36, and so on,
-						the 0 is lonely and doesn't belongs in any groups.
-					</p>
-				</router-link>
+		<div class="blackjack">
+			<div class="image">
+				<div class="card1"></div>
+				<div class="card2"></div>
+
+				<div class="coin1"></div>
+				<div class="coin2"></div>
+				<div class="coin3"></div>
 			</div>
 
-			<div class="Friends">
-				<router-link to="/friends">
-					<h2>Friends</h2>
-					<p>
-						search or make new friends, add theme to your friend list, chat with theme and play together in your private game
-					</p>
-				</router-link>
+			<div class="text">
+				<h2>Play Blackjack</h2>
+				<p>
+					play black jack alone, whit your friends or with strangers, 
+					make your own server to play or join the one you want.
+				</p>
+	
+				<button>Get started ></button>
 			</div>
 		</div>
 	</main>
@@ -49,168 +37,132 @@ import Title from '@/pages/components/Title.vue'
 <style scoped>
 main {
     margin-left: 155px;
-	margin-top: 50px;
+	margin-top: 100px;
     margin-right: 40px;
 }
 
-div.container {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template-rows: 1fr 1fr;
-	gap: 20px;
+div.blackjack {
+	display: flex;
+	gap: 30px;
+}
+
+div.image {
+	position: relative;
+
+	background-color: gray;
 
 	width: 100%;
-	height: 700px;
-
+	height: 220px;
 }
 
-div.Black_Jack {
-	grid-column: 1 / 3;
-	grid-row: 1;
-
-	background-image:
-		linear-gradient(to right, #202020, #20202066),
-		url("../images/Black_Jack.jpg");
+div.card1 {
+	background-image: url("../images/cards/Hearts/Ace_of_Hearts.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-	padding: 10px;
-	padding-left: 100px;
-	padding-right: 100px;
+	
+	height: 264px; 
+	width: 189px;
+	
+	border-radius: 6px;
+
+	position: absolute;
+
+	rotate: -5deg;
+
+	top: 0px;
+	left: 0px;
+}
+
+div.card2 {
+	background-image: url("../images/cards/Spades/Jack_of_Spades.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 264px;
+	width: 189px;
+
+	border-radius: 6px;
+
+	position: absolute;
+
+	rotate: 10deg;
+	
+	top: 5px;
+	left: 25px;
+}
+
+div.coin1 {
+	background-image: url("../images/coins/Coins_of_5.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-color: transparent;
+
+	width: 85px;
+	max-width: 85px;
+	aspect-ratio: 1 / 1;
+
+	border-radius: 50%;
+
+	position: absolute;
+
+	top: 230px;
+	left: 100px;
+}
+
+div.coin2 {
+	background-image: url("../images/coins/Coins_of_10.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-color: transparent;
+
+	width: 90px;
+	max-width: 90px;
+	aspect-ratio: 1 / 1;
+
+	border-radius: 50%;
+
+	position: absolute;
+
+	top: 230px;
+	left: 170px;
+}
+
+div.coin3 {
+	background-image: url("../images/coins/Coins_of_100.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-color: transparent;
+
+	width: 100px;
+	max-width: 100px;
+	aspect-ratio: 1 / 1;
+
+	border-radius: 50%;
+
+	position: absolute;
+
+	top: 160px;
+	left: 125px;
+}
+
+div.text {
 	text-align: center;
 
-    border-radius: 6px;
-}
-
-div.Black_Jack:hover {
-	background-image:
-		linear-gradient(to right, #202020, #202020aa),
-		url("../images/Black_Jack.jpg");
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	transition: 0.5 all;
-}
-
-div.Black_Jack a {
 	color: white;
-	text-decoration: none;
+
+	background-color: gray;
+	padding: 30px;
+
+	width: 100%;
 }
 
-div.Black_Jack h2 {
-	font-size: 50px;
-	transform: translateY(80px);
-}
-
-div.Black_Jack:hover h2 {
-	transform: translateY(-1px);
-	transition: 0.5s;
-}
-
-div.Black_Jack p {
-    font-size: 20px;
-	color: #FFFFFF00;
-}
-
-div.Black_Jack:hover p{
-	color: #FFFFFFFF;
-	transition: 0.5s;
-}
-
-
-
-div.Roulette {
-	grid-column: 1;
-	grid-row: 2;
-
-	background-image:
-		linear-gradient(to right, #202020, #20202066),
-		url("../images/Roulette.jpeg");
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	padding: 10px;
-	text-align: center;
-
-    border-radius: 6px;
-}
-
-div.Roulette:hover {
-	background-image:
-		linear-gradient(to right, #202020, #202020aa),
-		url("../images/Roulette.jpeg");
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	transition: 0.5 all;
-}
-
-div.Roulette a {
-	color: white;
-	text-decoration: none;
-}
-
-div.Roulette h2 {
-	font-size: 50px;
-	transform: translateY(80px);
-}
-
-div.Roulette:hover h2 {
-	transform: translateY(-1px);
-	transition: 0.5s;
-}
-
-div.Roulette p {
-	font-size: 20px;
-	color: #FFFFFF00;
-}
-
-div.Roulette:hover p{
-	color: #FFFFFFFF;
-	transition: 0.5s;
-}
-
-
-
-div.Friends {
-	grid-column: 2;
-	grid-row: 2;
-
-	background-color: #383838;
-	text-align: center;
-
-	padding: 10px;
-
-    border-radius: 6px;
-}
-
-div.Friends:hover {
-	background-color: #4e4e4e;
-	transition: 0.5 all;
-}
-
-div.Friends a {
-	color: white;
-	text-decoration: none;
-}
-
-div.Friends h2 {
-	font-size: 50px;
-	transform: translateY(80px);
-}
-
-div.Friends:hover h2 {
-	transform: translateY(-1px);
-	transition: 0.5s;
-}
-
-div.Friends p {
-	font-size: 20px;
-	color: #FFFFFF00;
-}
-
-div.Friends:hover p{
-	color: #FFFFFFFF;
-	transition: 0.5s;
+div.text h2 {
+	font-size: 25px;
+	margin-bottom: 0;
 }
 </style>
