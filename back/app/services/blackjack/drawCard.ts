@@ -1,18 +1,11 @@
-import { randomInt } from 'node:crypto';
-
-export type Card = string;
+import { randomInt } from 'node:crypto'
+import { SUIT, VALUE } from '../../types/cards.js'
+import type { Card } from '../../types/cards.js'
 
 export function drawCard(): Card
 {
-    const values =
-    [
-        '02', '03', '04', '05', '06', '07', '08', '09', '10',
-        'JA', 'QU', 'KI', 'AC'
-    ];
-    const suits = ['H', 'D', 'C', 'S'];
+    const value = VALUE[randomInt(VALUE.length)]
+    const suit = SUIT[randomInt(SUIT.length)]
 
-    const value = values[randomInt(values.length)];
-    const suit = suits[randomInt(suits.length)];
-
-    return `${value}${suit}`;
+    return `${value}${suit}`
 }

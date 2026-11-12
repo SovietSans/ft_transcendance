@@ -4,6 +4,7 @@ import { DateTime } from 'luxon'
 import Round from '#models/blackjack_round'
 import User from '#models/user'
 import { jsonColumn } from './utils/json_column.js'
+import type { Card } from '../types/cards.js' 
 
 export default class blackjackHands extends BaseModel
 {
@@ -29,7 +30,7 @@ export default class blackjackHands extends BaseModel
 	declare handNumber: number
 
 	@column(jsonColumn)
-	declare cards: string[] | null
+	declare cards: Card[] | null
 
 	@column()
 	declare status: string
