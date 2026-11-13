@@ -97,7 +97,7 @@ async function signup()
 
 <style scoped>
 div.container {
-	margin-top: 100px;
+	margin-top: 0;
 	display: flex;
 }
 

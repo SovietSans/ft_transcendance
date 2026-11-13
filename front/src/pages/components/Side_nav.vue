@@ -8,22 +8,31 @@ const nb_notif_chats = ref(4)
 <template>
 	<nav>
 		<ul>
-			<li class="side-nav"><router-link to="/">home 🏠</router-link></li>
-			<li class="side-nav"><router-link to="/friends">friends 👯🏿‍♂️​</router-link></li>
-			<li class="side-nav"><router-link to="/chats">chats 👯🏿‍♂️​</router-link></li>
-			<li class="side-nav"><router-link to="/profile">profile 👯🏿‍♂️​</router-link></li>
-			<li class="side-nav"><router-link to="/shop">shop</router-link></li>
-			<li class="side-nav"><router-link to="/login">login</router-link></li>
+			<li><router-link to="/">
+				<p>Home</p>
+				<div class="home"></div>
+			</router-link></li>
 
-			<li class="games-menu">
-				<a href="#" id="games-button">games</a>
+			<li><router-link to="/black_jack">Black Jack</router-link></li>
+			
+			<li><router-link to="/friends">
+				<p>Friends</p>
+				<div class="friends"></div>
+			</router-link></li>
 
-				<ul class="game-list">
-					<li><router-link to="/black_jack">Black Jack</router-link></li>
-					<li><router-link to="/roulette">Roulette</router-link></li>
-				</ul>
-			</li>
+			<li><router-link to="/chats">
+				<p>Chats</p>
+				<div class="chats"></div>
+			</router-link></li>
 
+			<li><router-link to="/profile">
+				<p>Profile</p>
+				<div class="profile"></div>
+			</router-link></li>
+
+			<li><router-link to="/shop">Shop</router-link></li>
+
+			<li><router-link to="/login">login</router-link></li>
 		</ul>
 		
 		<div class="notif_friends" v-if="nb_notif_friends != 0">{{ nb_notif_friends < 10 ? nb_notif_friends : '9+' }}</div>
@@ -49,73 +58,19 @@ nav ul {
 	margin: 0;
 }
 
-nav li.side-nav {
+nav li {
 	margin: 10px;
 	margin-top: 20px;
-}
-
-nav li.games-menu {
-	margin: 10px;
-	margin-top: 20px;
-}
-
-ul.game-list {
-	list-style: none;
-    padding: 0;
-    margin: 0;
-
-	max-height: 0;
-	overflow: hidden;
-
-	transition: max-height 1s ease;
-}
-
-#games-button {
-    position: relative;
-}
-
-#games-button::after {
-    content: "";
-
-    position: absolute;
-    right: 8px;
-    top: 50%;
-
-    width: 0;
-    height: 0;
-
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 7px solid white;
-
-    transform: translateY(-50%);
-    transition: transform 0.3s ease;
-}
-
-.games-menu:hover #games-button::after {
-    transform: translateY(-50%) rotate(90deg);
-}
-
-li.games-menu:hover ul.game-list {
-	max-height: 200px;
-}
-
-ul.game-list a {
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.2s ease, transform 0.5s ease;
-}
-
-li.games-menu:hover ul.game-list a {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 nav a {
-	display: block;
-	color: white;
+	display: flex;
+	
 	text-decoration: none;
+	color: white;
+
 	background-color: #202020;
+
 	padding: 10px;
 
     border-radius: 6px;
@@ -124,6 +79,47 @@ nav a {
 nav a:hover {
 	background-color: #4c4c4c;
 	transition: 0.2s;
+}
+
+nav a p {
+	padding: 0;
+	margin: 0;
+}
+
+ul div {
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	margin-left: auto;
+}
+
+ul div.home {
+	background-image: url("../../images/side_nav/home.png");
+
+	height: 18px;
+	width: 21px;
+}
+
+ul div.friends {
+	background-image: url("../../images/side_nav/friends.png");
+
+	height: 18px;
+	width: 24px;
+}
+
+ul div.chats {
+	background-image: url("../../images/side_nav/chats.png");
+
+	height: 22px;
+	width: 23px;
+}
+
+ul div.profile {
+	background-image: url("../../images/side_nav/profile.png");
+
+	height: 18px;
+	width: 17px;
 }
 
 div.notif_friends {
@@ -139,7 +135,7 @@ div.notif_friends {
 	padding-top: 2px;
 	padding-bottom: 2px;
 
-	top: 70px;
+	top: 129px;
 	left: 90px;
 
     border-radius: 50%;
@@ -158,7 +154,7 @@ div.notif_chats {
 	padding-top: 2px;
 	padding-bottom: 2px;
 
-	top: 129px;
+	top: 188px;
 	left: 90px;
 
     border-radius: 50%;

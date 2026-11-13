@@ -47,8 +47,6 @@ async function AddtoBet(value, event)
 
 	const image = getComputedStyle(event.currentTarget).backgroundImage
 
-	alert(image)
-
 	if (!player1Coins.value.some(coin => coin.value === value))
 	{
 		player1Coins.value.push
