@@ -1,7 +1,33 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
+import ImageUploader from '@/pages/components/ImageUploader.vue'
 import { ref } from 'vue'
 
+const profilePicture = ref(null)
+const profilePictureUrl = ref(`http://localhost:5173/src/images/profile_picture.webp`)
+
+const handleImageSelected = (file) =>
+{
+	profilePicture.value = file
+
+	if (profilePictureUrl.value)
+	{
+        URL.revokeObjectURL(profilePictureUrl.value)
+    }
+
+    if (file)
+	{
+        profilePictureUrl.value = URL.createObjectURL(file)
+    }
+	else
+	{
+        profilePictureUrl.value = null
+    }
+
+	console.log('Image récupérée :', file)
+}
+
+const showPP = ref(false)
 const showUsername = ref(false)
 const showEmail = ref(false)
 const showPassword = ref(false)
@@ -60,7 +86,7 @@ function Perr() {
 
 	<main>
 		<div class="profile">
-			<button class="pp"></button>
+			<button class="pp" @click="showPP = true" :style="{ backgroundImage: `url(${profilePictureUrl})` }"></button>
 			<div>
 				<h2>Thomas</h2>
 				<h3>bob@bob.bob</h3>
@@ -89,6 +115,18 @@ function Perr() {
 			<button class="delete" @click="showDelete = true">Delete account</button>
 		</div>
 	</main>
+
+
+
+	<div v-if="showPP" class="overlay">
+		<div class="popup">
+			<h2>change profile picture</h2>
+
+			<ImageUploader @image-selected="handleImageSelected"/>
+
+			<button v-if="profilePicture" @click="console.log(profilePicture), showPP = false">Confirm</button>
+		</div>
+	</div>
 
 
 
@@ -234,7 +272,6 @@ div.profile {
 }
 
 button.pp {
-	background-image: url("../images/profile_picture.webp");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
