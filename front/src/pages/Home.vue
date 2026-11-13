@@ -11,24 +11,42 @@ import Title from '@/pages/components/Title.vue'
 	<Title/>
 
 	<main>
-		<div class="blackjack">
+		<div class="sections">
 			<div class="image">
-				<div class="card1"></div>
-				<div class="card2"></div>
-
-				<div class="coin1"></div>
-				<div class="coin2"></div>
-				<div class="coin3"></div>
+				<div class="logo">
+					<div class="card1"></div>
+					<div class="card2"></div>
+	
+					<div class="coin1"></div>
+					<div class="coin2"></div>
+					<div class="coin3"></div>
+				</div>
 			</div>
 
 			<div class="text">
 				<h2>Play Blackjack</h2>
 				<p>
-					play black jack alone, whit your friends or with strangers, 
+					Play black jack alone, whit your friends or with strangers, 
 					make your own server to play or join the one you want.
 				</p>
 	
-				<button>Get started ></button>
+				<router-link to="/black_jack">start playing ></router-link>
+			</div>
+		</div>
+
+		<div class="sections">
+			<div class="text">
+				<h2>Make Friends</h2>
+				<p>
+					Search, add, accept and make new friends,
+					chat with theme or play together with in game invite.
+				</p>
+
+				<router-link to="/friends">< Search friends</router-link>
+			</div>
+
+			<div class="image">
+				<div class="friend"></div>
 			</div>
 		</div>
 	</main>
@@ -41,18 +59,30 @@ main {
     margin-right: 40px;
 }
 
-div.blackjack {
+div.sections {
 	display: flex;
 	gap: 30px;
+
+	padding: 30px;
+	margin-top: 30px;
+
+	background-color: #383838;
+	border-radius: 6px;
+
+	height: 305px;
 }
 
 div.image {
+	width: 100%;
+
+	display: flex;
+	justify-content: center;
+}
+
+div.logo {
 	position: relative;
 
-	background-color: gray;
-
-	width: 100%;
-	height: 220px;
+	width: 200px;
 }
 
 div.card1 {
@@ -150,19 +180,50 @@ div.coin3 {
 	left: 125px;
 }
 
+div.friend {
+	background-image: url("../images/friends_image.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 310px;
+	height: 300px;
+}
+
 div.text {
 	text-align: center;
 
 	color: white;
 
-	background-color: gray;
 	padding: 30px;
 
 	width: 100%;
 }
 
 div.text h2 {
-	font-size: 25px;
-	margin-bottom: 0;
+	font-size: 45px;
+	margin: 0;
+}
+
+div.text p {
+	font-size: 30px;
+	margin-bottom: 35px;
+}
+
+div.text a {
+	font-size: 35px;
+	text-decoration: none;
+
+	color: white;
+	background-color: #202020;
+
+	padding: 15px;
+
+    border-radius: 6px;
+}
+
+div.text a:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
 }
 </style>

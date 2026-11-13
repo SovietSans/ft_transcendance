@@ -231,6 +231,8 @@ async function Split()
 
 async function hit()
 {
+	if (!playable())
+		return
 	draw_card('03D', playing_index.value)
 	await nextTick()
 	await Player_Draw(playing_index.value)
@@ -967,7 +969,6 @@ div.play button {
 	font-size: 25px;
 
     border: none;
-    cursor: pointer;
 
     border-radius: 6px;
 }
@@ -975,6 +976,8 @@ div.play button {
 button.normal {
     background-color: #383838;
     color: white;
+
+	cursor: pointer;
 }
 
 button.normal:hover {
@@ -1012,7 +1015,7 @@ button.green:hover {
 	transition: 0.2s;
 }
 
-.grayish {
+button.grayish {
 	background-color: gray;
 	color: rgb(65, 65, 65);
 
