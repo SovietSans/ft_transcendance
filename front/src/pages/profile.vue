@@ -1,6 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
-import { ref, onBeforeUnmount } from 'vue'
+import { ref } from 'vue'
 
 const fileInput = ref(null)
 
@@ -9,9 +9,9 @@ const selectedFile = ref(null)
 
 const isDragging = ref(false)
 
-const profilePictureUrl = ref(`http://localhost:5173/src/images/profile_picture.webp`)
+const profilePicture = ref(`http://localhost:5173/src/images/profile_picture.webp`)
 
-const selectFile = (file) =>
+function selectFile(file)
 {
 	if (!file) return
 
@@ -36,18 +36,18 @@ const selectFile = (file) =>
 	preview.value = URL.createObjectURL(file)
 }
 
-const handleDrop = (event) =>
+function handleDrop(event)
 {
 	isDragging.value = false
 	selectFile(event.dataTransfer.files[0])
 }
 
-const handleFileInput = (event) =>
+function handleFileInput(event)
 {
 	selectFile(event.target.files[0])
 }
 
-const removeImage = () =>
+function removeImage()
 {
 	if (preview.value)
 	{
@@ -63,23 +63,15 @@ const removeImage = () =>
 	}
 }
 
-onBeforeUnmount(() =>
-{
-	if (preview.value)
-	{
-		URL.revokeObjectURL(preview.value)
-	}
-})
-
 const showPP = ref(false)
 
 function changePP()
 {
-	if (profilePictureUrl.value)
+	if (profilePicture.value)
 	{
-        URL.revokeObjectURL(profilePictureUrl.value)
+        URL.revokeObjectURL(profilePicture.value)
     }
-    profilePictureUrl.value = URL.createObjectURL(selectedFile.value)
+    profilePicture.value = URL.createObjectURL(selectedFile.value)
 
 	removeImage()
 
@@ -144,7 +136,7 @@ function Perr() {
 
 	<main>
 		<div class="profile">
-			<button class="pp" @click="showPP = true" :style="{ backgroundImage: `url(${profilePictureUrl})` }"></button>
+			<button class="pp" @click="showPP = true" :style="{ backgroundImage: `url(${profilePicture})` }"></button>
 			<div>
 				<h2>Thomas</h2>
 				<h3>bob@bob.bob</h3>
@@ -184,14 +176,14 @@ function Perr() {
 				:class="{ dragging: isDragging, 'has-image': preview }"
 				@dragover.prevent="isDragging = true"
 				@dragleave.prevent="isDragging = false"
-				@drop.prevent="handleDrop"
+				@drop.prevent="handleDrop($event)"
 				@click="fileInput.click()">
 
 				<input ref="fileInput"
 					type="file"
 					accept="image/*"
 					hidden
-					@change="handleFileInput"/>
+					@change="handleFileInput($event)"/>
 
 				<div v-if="preview" class="upload-content">
 					<img :src="preview" class="preview"/>
@@ -609,7 +601,7 @@ div.popup input {
 
 
 div.upload-zone {
-	min-height: 263px;
+	min-height: 220px;
 
 	border: 2px dashed #202020;
 	border-radius: 6px;
@@ -644,8 +636,8 @@ div.upload-zone:hover {
 }
 
 img.preview {
-	max-width: 180px;
-	max-height: 180px;
+	width: 120px;
+	height: 120px;
 
 	border-radius: 50%;
 }
