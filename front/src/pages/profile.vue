@@ -1,33 +1,91 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
-import ImageUploader from '@/pages/components/ImageUploader.vue'
-import { ref } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
 
-const profilePicture = ref(null)
+const fileInput = ref(null)
+
+const preview = ref(null)
+const selectedFile = ref(null)
+
+const isDragging = ref(false)
+
 const profilePictureUrl = ref(`http://localhost:5173/src/images/profile_picture.webp`)
 
-const handleImageSelected = (file) =>
+const selectFile = (file) =>
 {
-	profilePicture.value = file
+	if (!file) return
 
+	if (!file.type.startsWith('image/'))
+	{
+		alert('Veuillez sélectionner une image.')
+		return
+	}
+
+	if (file.size > 5 * 1024 * 1024)
+	{
+		alert('L’image ne doit pas dépasser 5 Mo.')
+		return
+	}
+
+	if (preview.value)
+	{
+		URL.revokeObjectURL(preview.value)
+	}
+
+	selectedFile.value = file
+	preview.value = URL.createObjectURL(file)
+}
+
+const handleDrop = (event) =>
+{
+	isDragging.value = false
+	selectFile(event.dataTransfer.files[0])
+}
+
+const handleFileInput = (event) =>
+{
+	selectFile(event.target.files[0])
+}
+
+const removeImage = () =>
+{
+	if (preview.value)
+	{
+		URL.revokeObjectURL(preview.value)
+	}
+
+	preview.value = null
+	selectedFile.value = null
+
+	if (fileInput.value)
+	{
+		fileInput.value.value = ''
+	}
+}
+
+onBeforeUnmount(() =>
+{
+	if (preview.value)
+	{
+		URL.revokeObjectURL(preview.value)
+	}
+})
+
+const showPP = ref(false)
+
+function changePP()
+{
 	if (profilePictureUrl.value)
 	{
         URL.revokeObjectURL(profilePictureUrl.value)
     }
+    profilePictureUrl.value = URL.createObjectURL(selectedFile.value)
 
-    if (file)
-	{
-        profilePictureUrl.value = URL.createObjectURL(file)
-    }
-	else
-	{
-        profilePictureUrl.value = null
-    }
+	removeImage()
 
-	console.log('Image récupérée :', file)
+	showPP.value = false
 }
 
-const showPP = ref(false)
 const showUsername = ref(false)
 const showEmail = ref(false)
 const showPassword = ref(false)
@@ -122,9 +180,39 @@ function Perr() {
 		<div class="popup">
 			<h2>change profile picture</h2>
 
-			<ImageUploader @image-selected="handleImageSelected"/>
+			<div class="upload-zone"
+				:class="{ dragging: isDragging, 'has-image': preview }"
+				@dragover.prevent="isDragging = true"
+				@dragleave.prevent="isDragging = false"
+				@drop.prevent="handleDrop"
+				@click="fileInput.click()">
 
-			<button v-if="profilePicture" @click="console.log(profilePicture), showPP = false">Confirm</button>
+				<input ref="fileInput"
+					type="file"
+					accept="image/*"
+					hidden
+					@change="handleFileInput"/>
+
+				<div v-if="preview" class="upload-content">
+					<img :src="preview" class="preview"/>
+					<p>{{ selectedFile.name }}</p>
+
+					<div class="buttons">
+						<button type="button" @click.stop="removeImage" class="close">delete image</button>
+					</div>
+				</div>
+
+				<div v-else class="upload-content">
+					<div class="image"></div>
+					<h3>Drag and drop your image here</h3>
+					<p>or click to select a file</p>
+				</div>
+			</div>
+
+			<div class="buttons">
+				<button @click="changePP" class="confirm">Confirm</button>
+				<button @click="showPP = false" class="close">close</button>
+			</div>
 		</div>
 	</div>
 
@@ -516,5 +604,73 @@ div.popup input {
 	border-radius: 6px;
 
 	font-size: 14px;
+}
+
+
+
+div.upload-zone {
+	min-height: 263px;
+
+	border: 2px dashed #202020;
+	border-radius: 6px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+
+	cursor: pointer;
+
+	padding: 20px;
+
+	margin-bottom: 20px;
+}
+
+div.upload-zone.dragging {
+	border-color: #4c4c4c;
+	background: #4c4c4c40;
+	transition: 0.2s;
+}
+
+div.upload-zone.has-image {
+	flex-direction: column;
+	gap: 12px;
+}
+
+div.upload-zone:hover {
+	border-color: #4c4c4c;
+	background: #4c4c4c40;
+	transition: 0.2s;
+}
+
+img.preview {
+	max-width: 180px;
+	max-height: 180px;
+
+	border-radius: 50%;
+}
+
+div.upload-content p {
+	color: white;
+	font-size: 17px;
+
+	margin: 0;
+}
+
+div.upload-content button {
+	margin-top: 10px;
+}
+
+div.image {
+	background-image: url("../images/drag_and_drop.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 50px;
+	width: 50px;
+
+	margin: auto;
+	margin-bottom: 20px;
 }
 </style>
