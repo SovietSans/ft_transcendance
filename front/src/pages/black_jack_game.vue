@@ -366,7 +366,10 @@ function splitPlayable()
 
 
 
-		<div class="player1">
+		<TransitionGroup
+			tag="div" class="player1"
+			name="player1-anim"
+			:class="{ 'lowered': !betTime }">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
@@ -406,7 +409,7 @@ function splitPlayable()
 					></div>
 				</div>
 			</div>
-		</div>
+		</TransitionGroup>
 
 
 
@@ -696,6 +699,10 @@ div.player1 {
 	height: 340px;
 }
 
+div.lowered {
+	bottom: 20px;
+}
+
 div.profile a {
 	text-decoration: none;
 	color: white;
@@ -746,7 +753,6 @@ div.player1-hand {
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	/* background-image: url("../images/cards/Spades/Queen_of_Spades.png"); */
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -765,6 +771,10 @@ div.player1-cards-anim-move {
     transition: transform 0.6s ease-out;
 }
 
+div.player1-anim-move {
+    transition: transform 0.6s ease-out;
+}
+
 
 
 
@@ -774,8 +784,8 @@ div.player1 div.player1-bet {
 	position: absolute;
 
 	bottom: 0;
-	left: 50%;
-	transform: translate(-50%, 0);
+	left: auto;
+	right: auto;
 
 	width: 85px;
 	height: 90px;
