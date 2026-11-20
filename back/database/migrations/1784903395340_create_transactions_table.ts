@@ -14,8 +14,8 @@ export default class extends BaseSchema
 			.references('id').inTable('wallets').onDelete('CASCADE')
 			table.integer('related_wallet_id').unsigned()
 			.references('id').inTable('wallets').onDelete('CASCADE')
-			table.integer('amount').notNullable()
-			table.enum('type', ['bet', 'purchase', 'gift']).notNullable()
+			table.decimal('amount', 5, 1).notNullable()
+			table.enum('type', ['bet', 'payout', 'purchase', 'gift']).notNullable()
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())
 			table.timestamp('updated_at').nullable()

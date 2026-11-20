@@ -325,8 +325,8 @@ export default class GameRoomsController
 		return response.ok
 		({
 			roomId: room.id,
-			user: user,
-			participant: participant,
+			user,
+			participant,
 		})
 	}
 }

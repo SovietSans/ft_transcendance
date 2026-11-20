@@ -1,10 +1,10 @@
 import { BaseModel, column, belongsTo, } from '@adonisjs/lucid/orm'
 import type { BelongsTo, } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
+import { jsonColumn } from './utils/json_column.js'
 import Round from '#models/blackjack_round'
 import User from '#models/user'
-import { jsonColumn } from './utils/json_column.js'
-import type { Card } from '../types/cards.js' 
+import type { Card } from '../types/cards.js'
 
 export default class blackjackHands extends BaseModel
 {

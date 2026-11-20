@@ -1,0 +1,69 @@
+import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
+import type { Card } from '../../types/cards.js'
+
+import BlackjackRounds from '#models/blackjack_round'
+import BlackjackHands from '#models/blackjack_hand'
+import GameRoom from '#models/game_room'
+import Wallet from '#models/wallet'
+import Transaction from '#models/transaction'
+
+import { drawCard } from './drawCard.js'
+import { handValue } from './handValue.js'
+import { isBust } from './isBust.js'
+import { settleHand } from './settleHand.js'
+
+export async function resolveRound(round: BlackjackRounds, trx: TransactionClientContract)
+{
+	if (round.status === 'finished')
+		return
+
+	const hands = await BlackjackHands.query({ client: trx })
+		.where('roundId', round.id)
+		.orderBy('userId', 'asc')
+
+	let dealerCards: Card[] = round.dealerCards ?? []
+
+	const someoneStillIn = hands.some((h) => !isBust(h.cards ?? []))
+
+	if (someoneStillIn)
+	{
+		while (handValue(dealerCards) < 17)
+		{
+			dealerCards = [...dealerCards, drawCard()]
+		}
+	}
+
+	round.dealerCards = dealerCards
+
+	for (const hand of hands)
+	{
+		const { result, payout } = settleHand(hand.cards ?? [], dealerCards, hand.betAmount)
+
+		hand.result = result
+		hand.payoutAmount = payout
+		await hand.useTransaction(trx).save()
+
+		if (payout > 0)
+		{
+			const wallet = await Wallet.query({ client: trx })
+				.where('id', hand.walletId)
+				.forUpdate()
+				.firstOrFail()
+
+			wallet.balance = Number(wallet.balance) + Number(payout)
+
+			await wallet.useTransaction(trx).save()
+
+			await Transaction.create(
+				{ walletId: wallet.id, amount: payout, type: 'payout' },
+				{ client: trx })
+		}
+	}
+
+	round.status = 'finished'
+	await round.useTransaction(trx).save()
+
+	await GameRoom.query({ client: trx })
+		.where('id', round.roomId)
+		.update({ status: 'waiting' })
+}

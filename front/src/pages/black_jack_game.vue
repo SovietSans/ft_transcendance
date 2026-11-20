@@ -1,18 +1,13 @@
 <script setup>
-import { API_URL } from '@/api'
+import { API_URL, FRONT_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
-import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 
 import router from '@/router'
 
 import { ref, nextTick, onMounted } from 'vue'
 
-const role = ref('')
-const user = ref('')
-
-//animation
 // ------------ player control ------------
 const betTime = ref(true) // during time to bet, activate coins, clear and ready button
 const ready = ref(false)
@@ -90,21 +85,48 @@ function getCoinPosition(index)
 
 
 // ------------ animation/cards fuctions ------------
+const cardValues = {
+	'AC': 'Ace',
+	'KI': 'King',
+	'QU': 'Queen',
+	'JA': 'Jack',
+	'02': '2',
+	'03': '3',
+	'04': '4',
+	'05': '5',
+	'06': '6',
+	'07': '7',
+	'08': '8',
+	'09': '9',
+	'10': '10'
+}
+
+const cardSuits = {
+	'H': 'Hearts',
+	'D': 'Diamonds',
+	'S': 'Spades',
+	'C': 'Clubs'
+}
+
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
 
-
-// const started = ref(false)
-
-
 const dealerCards = ref([])
 
-async function Dealer_Draw() {
+async function dealerTurn(card)
+{
 	if (isAnimating.value) return
 
 	isAnimating.value = true
-	dealerCards.value.push({})
+
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	dealerCards.value.push
+	({
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
 
 	await nextTick()
 
@@ -122,15 +144,11 @@ async function Dealer_Draw() {
 	
 	Draw.value.style.opacity = '1'
 	
-	Draw.value.animate
+	await Draw.value.animate
 	(
 		[
-			{
-				transform: 'translate(0, 0) rotate(210deg)'
-			},
-			{
-				transform: `translate(${x}px, ${y}px)`
-			}
+			{ transform: 'translate(0, 0) rotate(210deg)' },
+			{ transform: `translate(${x}px, ${y}px)` }
 		],
 		{
 			duration: 800,
@@ -148,104 +166,78 @@ async function Dealer_Draw() {
 	})
 }
 
-
+async function putDealerCards(cards)
+{
+	for (let i = 1; i < cards.length; i++)
+	{
+		await dealerTurn(cards[i])
+	}
+}
 
 
 
 const player1Hands = ref([])
 const playing_index = ref(0)
 
-async function playerTurn()
+function draw_card(card, index)
+{
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	player1Hands.value[index].push
+	({
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
+}
+
+async function putPlayerCards(cards)
 {
 	player1Hands.value.push([])
 
-	player1Hands.value[0].push([])
-	await nextTick()
-	await Player_Draw(0)
-
-	player1Hands.value[0].push([])
-	await nextTick()
-	await Player_Draw(0)
+	for (let i = 0; i < cards.length; i++)
+	{
+		draw_card(cards[i], 0)
+		await nextTick()
+		await Player_Draw(0)
+	}
 }
+// onMounted(putPlayerCards)
 
-async function Split()
+async function addPlayerCard(card, index)
 {
-	if (player1Hands.value[playing_index.value].length != 2)
-		return
-
-	const tmp = player1Hands.value[playing_index.value].pop()
+	draw_card(card, index)
 	await nextTick()
-
-	player1Hands.value.push([])
-	player1Hands.value[player1Hands.value.length - 1].push(tmp)
-
-	player1Hands.value[playing_index.value].push([])
-	await nextTick()
-	await Player_Draw(playing_index.value)
-
-	player1Hands.value[player1Hands.value.length - 1].push([])
-	await nextTick()
-	await Player_Draw(player1Hands.value.length - 1)
+	await Player_Draw(index)
 }
 
-async function hit()
-{
-	player1Hands.value[playing_index.value].push([])
-	await nextTick()
-	await Player_Draw(playing_index.value)
-}
+// async function Split()
+// {
+// 	if (player1Hands.value[playing_index.value].length != 2)
+// 		return
 
-function stay()
-{
-	playing_index.value += 1
-}
+// 	const tmp = player1Hands.value[playing_index.value].pop()
+// 	await nextTick()
 
-async function Player_Draw(addindex) {
-	if (isAnimating.value) return
-	isAnimating.value = true
+// 	player1Hands.value.push([])
+// 	player1Hands.value[player1Hands.value.length - 1].push(tmp)
 
-	player1Hands.value[addindex].push([])
-	await nextTick()
-	await Player_Draw(0)
+// 	draw_card('05H', playing_index.value)
+// 	await nextTick()
+// 	await Player_Draw(playing_index.value)
 
-	player1Hands.value[0].push([])
-	await nextTick()
-	await Player_Draw(0)
-}
+// 	draw_card('QUS', player1Hands.value.length - 1)
+// 	await nextTick()
+// 	await Player_Draw(player1Hands.value.length - 1)
+// }
 
-async function Split()
-{
-	if (player1Hands.value[playing_index.value].length != 2)
-		return
+// async function hit()
+// {
+// 	draw_card('03D', playing_index.value)
+// 	await nextTick()
+// 	await Player_Draw(playing_index.value)
+// }
 
-	const tmp = player1Hands.value[playing_index.value].pop()
-	await nextTick()
-
-	player1Hands.value.push([])
-	player1Hands.value[player1Hands.value.length - 1].push(tmp)
-
-	player1Hands.value[playing_index.value].push([])
-	await nextTick()
-	await Player_Draw(playing_index.value)
-
-	player1Hands.value[player1Hands.value.length - 1].push([])
-	await nextTick()
-	await Player_Draw(player1Hands.value.length - 1)
-}
-
-async function hit()
-{
-	player1Hands.value[playing_index.value].push([])
-	await nextTick()
-	await Player_Draw(playing_index.value)
-}
-
-function stay()
-{
-	playing_index.value += 1
-}
-
-async function Player_Draw(addindex) {
+async function Player_Draw(index) {
 	if (isAnimating.value) return
 	isAnimating.value = true
 
@@ -253,10 +245,10 @@ async function Player_Draw(addindex) {
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector(`.player1-hand-${addindex}`).getBoundingClientRect()
+	const container = document.querySelector(`.player1-hand-${index}`).getBoundingClientRect()
 
-	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[addindex].length - 1) * 5
-	const targetCenterY = container.top + 44 + (player1Hands.value[addindex].length - 1) * 15
+	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[index].length - 1) * 5
+	const targetCenterY = container.top + 44 + (player1Hands.value[index].length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
@@ -266,12 +258,8 @@ async function Player_Draw(addindex) {
 	await Draw.value.animate
 	(
 		[
-			{
-				transform: 'translate(0, 0) rotate(210deg)'
-			},
-			{
-				transform: `translate(${x}px, ${y}px)`
-			}
+			{ transform: 'translate(0, 0) rotate(210deg)' },
+			{ transform: `translate(${x}px, ${y}px)` }
 		],
 		{
 			duration: 800,
@@ -280,7 +268,7 @@ async function Player_Draw(addindex) {
 		}
 	).finished.then(() =>
 	{
-		player1Hands.value[addindex][player1Hands.value[addindex].length - 1].visible = true
+		player1Hands.value[index][player1Hands.value[index].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
@@ -301,7 +289,7 @@ function playable()
 
 function doublePlayable()
 {
-	if (playable()) // WARNING: add the money check !	
+	if (playable()) // WARNING: add the money check !
 		return (true)
 	else
 		return (false)
@@ -315,7 +303,13 @@ function splitPlayable()
 		return (false)
 }
 
+
+
+// ------------ user control ------------
 const route = useRoute()
+
+const role = ref('')
+const user = ref('')
 
 async function close_game()
 {
@@ -402,7 +396,6 @@ async function becomeSpectator()
 	role.value = data.participant.role
 }
 
-
 async function start()
 {
 	const id = route.params.id
@@ -427,6 +420,119 @@ async function start()
 		return
 	}
 	console.log('game cree', data)
+
+	await putPlayerCards(data.hand.cards)
+
+	if (data.isFinished)
+		await putDealerCards(data.dealerCards)
+	else
+		await dealerTurn(data.dealerCards[0])
+}
+
+async function hit()
+{
+	if (!playable())
+		return
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/hand/${id}/hit`,
+	{
+		method: 'POST',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+	console.log(data)
+
+	if (!response.ok)
+	{
+		console.log(data)
+		return
+	}
+
+	const played = data.hands[data.playedIndex]
+	await addPlayerCard(played.cards[played.cards.length - 1], data.playedIndex)
+	playing_index.value = data.activeIndex
+
+	if (data.isFinished && Array.isArray(data.dealerCards))
+	{
+    	await putDealerCards(data.dealerCards)
+	}
+}
+
+async function double()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/hand/${id}/double`,
+	{
+		method: 'POST',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+	console.log(data)
+
+	if (!response.ok)
+	{
+		console.log(data)
+		return
+	}
+
+	const played = data.hands[data.playedIndex]
+	await addPlayerCard(played.cards[played.cards.length - 1], data.playedIndex)
+	playing_index.value = data.activeIndex
+
+	if (data.isFinished)
+		await putDealerCards(data.dealerCards)
+}
+
+async function split()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/hand/${id}/split`,
+	{
+		method: 'POST',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+	console.log(data)
+
+	if (!response.ok)
+	{
+		console.log(data)
+		return
+	}
+	const moved = player1Hands.value[0].pop()
+	player1Hands.value.push([moved])
+	await nextTick()
+
+	await addPlayerCard(data.hands[0].cards[1], 0)
+	await addPlayerCard(data.hands[1].cards[1], 1)
+	playing_index.value = data.activeIndex
+}
+
+async function stay()
+{
+	const id = route.params.id
+	const response = await fetch(`${API_URL}/hand/${id}/stay`,
+	{
+		method: 'POST',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+	console.log(data)
+
+	if (!response.ok)
+	{
+		console.log(data)
+		return
+	}
+
+	playing_index.value = data.activeIndex
+
+	if (data.isFinished)
+		await putDealerCards(data.dealerCards)
 }
 
 async function me()
@@ -450,27 +556,21 @@ async function me()
 	user.value = data.user
 }
 
+const showInvite = ref(false)
+
+const friendList = ref ([])
+
+friendList.value.push("friend 1")
+friendList.value.push("friend 2")
+
+function openInvite()
+{
+	showInvite.value = true
+
+	// remplir la liste des amis
+}
+
 onMounted(me)
-
-// const betTime = ref(true)
-// const playTime = ref(false)
-// const ready = ref(false)
-
-function switch_betTime()
-{
-	if (betTime.value === false)
-		betTime.value = true
-	else
-		betTime.value = false
-}
-
-function switch_playTime()
-{
-	if (playTime.value === false)
-		playTime.value = true
-	else
-		playTime.value = false
-}
 </script>
 
 
@@ -486,17 +586,32 @@ function switch_playTime()
 		<button class="confirm" @click="start" >start </button>
 		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
 		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
-		<button class="confirm" @click="showInvite = true" >invite </button>
+		<button class="confirm" @click="openInvite" >invite </button>
 		<button class="close" @click="leave" >leave </button>
 		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
 	</div>
 
-	<Game_buttons/>
+	<div v-if="showInvite" class="overlay">
+		<div class="popup">
+			<button @click="showInvite = false">close</button>
+			<h2>Invite your friends</h2>
+	
+			<div class="friends_list">
+				<div class="friend"
+					v-for="friend in friendList"
+					:key="friend">
+						<p>{{ friend }}</p>
+						<button>invite</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
 
 	<div class="board">
-		<button @click="Dealer_Draw">dealer</button>
+		<button @click="dealerTurn('JAS')">dealer</button>
 		<button @click="playerTurn">player turn</button>
-		<button @click="Player_Draw">player1</button>
 		<button @click="switch_betTime">switch betTime</button>
 		<button @click="switch_playTime">switch playTime</button>
 
@@ -508,6 +623,7 @@ function switch_playTime()
 					:key="index"
 					class="dealer-card-list"
 					:class="{ 'card-hidden': !card.visible }"
+					:style="{backgroundImage: card.image}"
 				></div>
 			</TransitionGroup>
 		</div>
@@ -520,7 +636,7 @@ function switch_playTime()
 					<div class="pp"></div>
 					<div>
 						<h2>{{ user.username }}</h2>
-						<p>wallet</p>
+						<p>{{ user?.wallet?.balance ?? 0 }}</p>
 					</div>
 				</router-link>
 			</div>
@@ -537,7 +653,7 @@ function switch_playTime()
 						:key="index"
 						class="player1-card-list"
 						:class="{ 'card-hidden': !card.visible }"
-						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 18}px`, backgroundImage: card.image}"
 					></div>
 				</TransitionGroup>
 			</div>
@@ -578,19 +694,13 @@ function switch_playTime()
 		<button class="red" v-else @click="ready = false" >Uneady</button>
 	</div>
 
-	<div v-if="betTime" class="play">
-		<button class="normal" @click="Reset" >clear bet</button>
-		<button class="green" v-if="!ready" @click="ready = true" >Ready</button>
-		<button class="red" v-else @click="ready = false" >Uneady</button>
-	</div>
-
 
 	
 	<div v-if="!betTime" class="play">
-		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" >Double</button>
+		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >Double</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >Hit</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >Stay</button>
-		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="Split" >Split</button>
+		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="split" >Split</button>
 	</div>
 </template>
 
@@ -600,6 +710,169 @@ function switch_playTime()
 
 
 <style scoped>
+div.auth {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+
+	width: 95px;
+
+	display: flex;
+	flex-direction: column;
+    gap: 20px;
+}
+
+div.auth button {
+	display: block;
+
+    padding: 10px;
+	
+	text-decoration: none;
+	text-align: left;
+	
+	font-family: inherit;
+	font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+div.auth button.close {
+    background-color: #202020;
+    color: white;
+}
+
+div.auth button.close:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+div.auth button.confirm {
+    background-color: white;
+    color: black;
+}
+
+div.auth button.confirm:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.auth button.delete {
+	background-color: #c42d2d;
+	color: white;
+}
+
+div.auth button.delete:hover {
+	background-color: #ff0000;
+	color: white;
+}
+
+div.overlay {
+	position: fixed;
+	
+	top: 17px;
+	left: 130px;
+
+	z-index: 1000;
+}
+
+div.popup {
+	padding: 10px;
+
+	width: 550px;
+	max-height: 300px;
+
+	background-color: #383838CC;
+	color: white;
+
+	position: relative;
+
+    border-radius: 6px;
+}
+
+div.popup button {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    background-color: #202020CC;
+    color: white;
+
+    border: none;
+    cursor: pointer;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+}
+
+div.popup h2 {
+	margin: 0;
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 25px;
+}
+
+div.friends_list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	max-height: 250px;
+
+	overflow-y: auto;
+
+    border-radius: 6px;
+}
+
+div.friend {
+	background-color: #202020CC;
+
+	width: 100% - 10px;
+
+	padding: 10px 10px 10px;
+
+	border-radius: 6px;
+
+	position: relative;
+}
+
+div.friend button {
+	position: absolute;
+	right: 5px;
+	top: 5px;
+
+	padding: 5px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+
+	background-color: #FFFFFFCC;
+    color: black;
+}
+
+div.friend button:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.friend p {
+	margin: 0;
+}
+
+
+
 div.board {
 	background-image: url("../images/cyan_carpet.webp");
 	background-size: cover;
@@ -649,7 +922,6 @@ div.dealer-cards {
 }
 
 div.dealer div.dealer-card-list {
-	background-image: url("../images/cards/Clubs/Ace_of_Clubs.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -682,7 +954,7 @@ div.player1 {
 	left: 50%;
 	transform: translate(-50%, 0);
 
-	height: 320px;
+	height: 340px;
 }
 
 div.profile a {
@@ -733,7 +1005,6 @@ div.player1-hand {
 div.player1 div.player1-card-list {
 	position: absolute;
 
-	background-image: url("../images/cards/Spades/Queen_of_Spades.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -954,7 +1225,6 @@ div.play button {
 	font-size: 25px;
 
     border: none;
-    cursor: pointer;
 
     border-radius: 6px;
 }
@@ -962,6 +1232,8 @@ div.play button {
 button.normal {
     background-color: #383838;
     color: white;
+
+    cursor: pointer;
 }
 
 button.normal:hover {

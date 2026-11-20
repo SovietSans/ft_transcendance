@@ -9,13 +9,6 @@ const userList = ref([])
 const friendList = ref([])
 const invitationList = ref([])
 
-userList.value.push("name here")
-friendList.value.push(["name here", false])
-friendList.value.push(["name here", false])
-friendList.value.push(["name here", false])
-invitationList.value.push(["name here", false])
-invitationList.value.push(["name here", true])
-
 async function get_invite()
 {
 	const response = await fetch(`${API_URL}/invite/me`,
@@ -239,6 +232,30 @@ async function refuse_invite(invitation)
 	}
 	location.reload()
 }
+
+async function refuse_friends_request(invitation)
+{
+	const response = await fetch(`${API_URL}/friend_request`, 
+	{
+		method: 'POST', 
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'requestId' : invitation[0],
+			'status' : 'refused'
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+	location.reload()
+}
+
 </script>
 
 <template>
@@ -264,9 +281,9 @@ async function refuse_invite(invitation)
 								<p>{{ friend[0] }}</p>
 							</router-link>
 							<div class="buttons">
-								<button v-if="!friend[1]" @click="friend[1] = true" class="not_ok">remove</button>
-								<button v-if="friend[1]" @click="" class="not_ok">confirm</button>
-								<button v-if="friend[1]" @click="friend[1] = false" class="normal">give up</button>
+								<button v-if="!friend[2]" @click="friend[2] = true" class="not_ok">remove</button>
+								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
+								<button v-if="friend[2]" @click="friend[2] = false" class="normal">give up</button>
 							</div>
 					</div>
 				</div>
@@ -290,7 +307,7 @@ async function refuse_invite(invitation)
 								<div class="pp"></div>
 								<p>{{ user.username }}</p>
 							</router-link>
-							<button @click="">add friend</button>
+							<button @click="add_friend(user)" class="delete">add friend</button>
 					</div>
 				</div>
 			</div>
@@ -301,7 +318,7 @@ async function refuse_invite(invitation)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							<router-link to="/user_profile">
+						 	<router-link to="/user_profile">
 								<div class="pp"></div>
 								<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
 							</router-link>

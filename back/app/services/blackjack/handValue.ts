@@ -8,7 +8,7 @@ export function handValue(cards: Card[]): number{
 	{
         if (typeof card !== 'string' || card.length < 2)
 		{
-            throw new Error(`Carte invalide : ${card}`);
+            throw new Error(`Carte invalide 1 : ${card}`);
         }
 
         const rank = card.slice(0, -1);
@@ -19,12 +19,12 @@ export function handValue(cards: Card[]): number{
             throw new Error(`Couleur de carte invalide : ${card}`);
         }
 
-        if (rank === 'A')
+        if (rank === 'AC')
 		{
             total += 11;
             aceCount++;
         }
-		else if (['J', 'Q', 'K'].includes(rank))
+		else if (['JA', 'QU', 'KI'].includes(rank))
 		{
             total += 10;
         }
@@ -34,7 +34,7 @@ export function handValue(cards: Card[]): number{
 
             if (!Number.isInteger(number) || number < 2 || number > 10)
 			{
-                throw new Error(`Valeur de carte invalide : ${card}`);
+                throw new Error(`Valeur de carte invalide 2 : ${card}`);
             }
 
             total += number;

@@ -10,8 +10,10 @@ import Wallet from '#models/wallet'
 import Transaction from '#models/transaction'
 
 import { drawCard } from '#services/blackjack/drawCard'
+import { resolveIfReady } from '#services/blackjack/resolveIfReady'
 
 import {betValidator} from '#validators/bet'
+import { handValue } from '#services/blackjack/handValue'
 
 async function isInRoom(roomId: number, userId: number)
 {
@@ -150,7 +152,7 @@ export default class BlackjackRoundsController
 				status: 'in_progress',},
 				{client: trx})
 
-			await BlackjackHands.create({
+			const hand = await BlackjackHands.create({
 				roundId: round.id,
 				userId: user.id,
 				walletId: wallet.id,
@@ -159,11 +161,21 @@ export default class BlackjackRoundsController
 				betAmount: bet,
 				status: 'playing'},
 				{client: trx})
-			
+
 			room.status = 'in_progress'
+
+			if (handValue(player_cards) == 21)
+					hand.status = 'stay'
+
 			await room.useTransaction(trx).save()
 
-			return {roundId: round.id, bet, balance: wallet.balance}
+			const isFinished = await resolveIfReady(round, trx)
+
+			return {
+				hand,
+				isFinished,
+				dealerCards: round.dealerCards,
+			}
 		})
 
 		if ('error' in result)

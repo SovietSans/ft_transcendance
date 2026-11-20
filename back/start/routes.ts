@@ -22,7 +22,7 @@ import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 import InviteRequestController from '#controllers/invite_request_controller'
 import UsersController from '#controllers/users_controller'
-// import BlackjackHandController from '#controllers/blackjack_hand_controller'
+import BlackjackHandController from '#controllers/blackjack_hand_controller'
 import BlackjackRoundController from '#controllers/blackjack_round_controller'
 
 
@@ -93,10 +93,17 @@ router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator'
 
 
 
-// router.post('/rooms/:id/hit', [BlackjackHandController, 'hit']).use(middleware.auth())
+router.post('/hand/:id/hit', [BlackjackHandController, 'hit']).use(middleware.auth())
+
+router.post('/hand/:id/double', [BlackjackHandController, 'double']).use(middleware.auth())
+
+router.post('/hand/:id/stay', [BlackjackHandController, 'stay']).use(middleware.auth())
+
+router.post('/hand/:id/split', [BlackjackHandController, 'split']).use(middleware.auth())
 
 
 
+router.get('/round', [GameRoomController, 'index'])
 
 router.post('/round/:id/start', [BlackjackRoundController, 'start']).use(middleware.auth())
 
