@@ -494,7 +494,7 @@ async function split()
 		credentials: 'include',
 	})
 
-	const data = await response.json()
+	const data = await response.json()	
 	console.log(data)
 
 	if (!response.ok)
@@ -502,12 +502,19 @@ async function split()
 		console.log(data)
 		return
 	}
-	const moved = player1Hands.value[0].pop()
+
+	const currentIndex = playing_index.value
+	const moved = player1Hands.value[currentIndex].pop()
 	player1Hands.value.push([moved])
+
 	await nextTick()
 
-	await addPlayerCard(data.hands[0].cards[1], 0)
-	await addPlayerCard(data.hands[1].cards[1], 1)
+	await addPlayerCard(data.hands[currentIndex].cards[1], currentIndex)
+	await addPlayerCard(data.hands[data.hands.length - 1].cards[1], data.hands.length - 1)
+
+	playing_index.value = data.activeIndex
+	await nextTick()
+
 	playing_index.value = data.activeIndex
 }
 

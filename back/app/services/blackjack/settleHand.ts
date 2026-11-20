@@ -5,12 +5,12 @@ import { isBust } from './isBust.js'
 
 export type Settlement = { result: 'win' | 'lose' | 'draw', payout: number }
 
-export function settleHand(player: Card[], dealer: Card[], bet: number): Settlement
+export function settleHand(player: Card[], dealer: Card[], bet: number, isSplit = false): Settlement
 {
 	if (isBust(player))
 		return { result: 'lose', payout: 0 }
 
-	const playerBJ = isBlackjack(player)
+	const playerBJ = !isSplit && isBlackjack(player)
 	const dealerBJ = isBlackjack(dealer)
 
 	if (playerBJ && dealerBJ)

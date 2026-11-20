@@ -104,7 +104,7 @@ export default class BlackjackHandsController
 
 			return {
 				hands,
-				playedIndex: hand.handNumber - 1,
+				playedIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
 				isFinished,
 				dealerCards: isFinished ? round.dealerCards : null,
@@ -196,7 +196,7 @@ export default class BlackjackHandsController
 
 			return {
 				hands,
-				playedIndex: hand.handNumber - 1,
+				playedIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
 				// allowed: allowedActions(hands, Number(wallets.balance)),
 				balance: Number(wallets.balance),
@@ -272,7 +272,7 @@ export default class BlackjackHandsController
 				roundId: round.id,
 				userId: user.id,
 				walletId: wallet.id,
-				handNumber: hands.length,	
+				handNumber: hands.length + 1,
 				betAmount: bet,
 				cards: [cards[1], drawCard()],
 				status: 'playing',
@@ -284,8 +284,17 @@ export default class BlackjackHandsController
 				hand.status = 'stay'
 				second.status = 'stay'
 			}
+			
+			const updatedHands = await BlackjackHands.query({ client: trx })
+				.where('roundId', round.id)
+				.where('userId', user.id)
+				.orderBy('handNumber', 'asc')
 
-			return { hands: [hand, second], balance: wallet.balance }
+			return {
+				hands: updatedHands,
+				activeIndex: updatedHands.findIndex((h) => h.status === 'playing'),
+				balance: Number(wallet.balance),
+			}
 		})
 
 		if ('error' in result)

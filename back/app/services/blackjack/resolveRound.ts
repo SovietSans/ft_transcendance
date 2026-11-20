@@ -21,6 +21,14 @@ export async function resolveRound(round: BlackjackRounds, trx: TransactionClien
 		.where('roundId', round.id)
 		.orderBy('userId', 'asc')
 
+		const handsCountByUser = new Map<number, number>()
+
+		for (const hand of hands)
+		{
+			const count = handsCountByUser.get(hand.userId) ?? 0
+			handsCountByUser.set(hand.userId, count + 1)
+		}
+
 	let dealerCards: Card[] = round.dealerCards ?? []
 
 	const someoneStillIn = hands.some((h) => !isBust(h.cards ?? []))
@@ -37,7 +45,10 @@ export async function resolveRound(round: BlackjackRounds, trx: TransactionClien
 
 	for (const hand of hands)
 	{
-		const { result, payout } = settleHand(hand.cards ?? [], dealerCards, hand.betAmount)
+		const bet = Number(hand.betAmount)
+		const isSplit = (handsCountByUser.get(hand.userId) ?? 0) > 1
+
+		const { result, payout } = settleHand(hand.cards ?? [], dealerCards, bet, isSplit)
 
 		hand.result = result
 		hand.payoutAmount = payout

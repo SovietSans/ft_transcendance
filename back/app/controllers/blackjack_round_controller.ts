@@ -165,7 +165,10 @@ export default class BlackjackRoundsController
 			room.status = 'in_progress'
 
 			if (handValue(player_cards) == 21)
-					hand.status = 'stay'
+			{
+				hand.status = 'blackjack'
+				await hand.useTransaction(trx).save()
+			}
 
 			await room.useTransaction(trx).save()
 
