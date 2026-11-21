@@ -23,6 +23,9 @@ import NotificationsController from '#controllers/notifications_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 import InviteRequestController from '#controllers/invite_request_controller'
 import SocketsController from '#controllers/sockets_controller'
+import MessagesController from '#controllers/messages_controller'
+import ChatUsersController from '#controllers/chat_users_controller'
+import ChatsController from '#controllers/chats_controller'
 
 import { middleware } from '#start/kernel'
 import UsersController from '#controllers/users_controller'
@@ -144,6 +147,43 @@ router.get('/notification/:id', [NotificationsController, 'show'])
 router.post('/notifications', [NotificationsController, 'store'])
 
 router.delete('/notification/:id', [NotificationsController, 'destroy'])
+
+
+router.post('/messages/chat', [MessagesController, 'chat']).use(middleware.auth())
+
+router.post('/messages/me', [MessagesController, 'me']).use(middleware.auth())
+
+router.get('/messages', [MessagesController, 'index'])
+
+router.get('/message/:id', [MessagesController, 'show'])
+
+router.post('/messages', [MessagesController, 'store']).use(middleware.auth())
+
+router.delete('/message/:id', [MessagesController, 'destroy'])
+
+
+router.post('/chat_users/me', [ChatUsersController, 'me']).use(middleware.auth())
+
+router.get('/chat_users', [ChatUsersController, 'index'])
+
+router.get('/chat_user/:id', [ChatUsersController, 'show'])
+
+router.post('/chat_users', [ChatUsersController, 'store']).use(middleware.auth())
+
+router.delete('/chat_user/:id', [ChatUsersController, 'destroy'])
+
+
+//router.post('/chat/friend', [ChatsController, 'chat']).use(middleware.auth())
+
+router.post('/chats/me', [ChatsController, 'me']).use(middleware.auth())
+
+router.get('/chats', [ChatsController, 'index'])
+
+router.get('/chat/:id', [ChatsController, 'show'])
+
+router.post('/chats', [ChatsController, 'store'])
+
+router.delete('/chat/:id', [ChatsController, 'destroy'])
 
 
 router.get('/friend_request/me', [FriendRequestController, 'me']).use(middleware.auth())

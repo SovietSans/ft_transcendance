@@ -95,6 +95,7 @@ async function get_friends()
 		}
 	}
 }
+
 onMounted(get_friends)
 onMounted(get_invite)
 

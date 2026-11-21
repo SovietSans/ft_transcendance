@@ -7,9 +7,8 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
 
-      table.integer('user_id').unique().notNullable().unsigned()
-			.references('id').inTable('users').onDelete('CASCADE')
-      table.integer('chat_id').unique().notNullable().unsigned()
+      table.integer('chat_user_id').notNullable().unsigned()
+      table.integer('chat_id').notNullable().unsigned()
       .references('id').inTable('chats').onDelete('CASCADE')
       table.string('message').notNullable()
 

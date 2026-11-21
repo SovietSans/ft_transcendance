@@ -5,7 +5,7 @@ import ChatUser from '#models/chat_user'
 import hash from '@adonisjs/core/services/hash'
 
 export default class ChatsController {
-async index({response}: HttpContext)
+  async index({response}: HttpContext)
   {
     const chat = await Chat.all()
 
@@ -36,8 +36,9 @@ async index({response}: HttpContext)
     {
       password = await hash.make(data.password)
     }
+
     const chat = await Chat.create({'userLimit': data.userLimit, 'passwordHash': password})
-    const chat_user = await ChatUser.create({'userId': author.id, 'chatId': chat.id})
+    const chat_user = await ChatUser.create({'userId': author.id, 'chatId': chat.id, 'status': 'author'})
 
     chat.merge({'authorId': chat_user.id})
     await chat.save()
@@ -58,11 +59,11 @@ async index({response}: HttpContext)
     if (data.password !== '')
     {
       password = await hash.make(data.password)
-      chat.merge({ 'userLimit': data.userLimit, 'numUser': data.numUser, 'passwordHash': password})
+      chat.merge({ 'userLimit': data.userLimit, 'numUser': data.numUser, 'passwordHash': password })
     }
     else
     {
-      chat.merge({ 'userLimit': data.userLimit, 'numUser': data.numUser})
+      chat.merge({ 'userLimit': data.userLimit, 'numUser': data.numUser })
     }
     await chat.save()
 
@@ -77,19 +78,61 @@ async index({response}: HttpContext)
     {
       return response.notFound("Chat not found")
     }
+
+    const chat_users = await ChatUser.query().where('chat_id', chat.id)
+    for (let i = 0; chat_users && i < chat_users.length; i++)
+    {
+      await chat_users[i].delete()
+    }
     await chat.delete()
 
     return response.ok("Chat destroy")
   }
 
-  async me({ auth, response }: HttpContext)
+  // async me({ auth, request, response }: HttpContext)
+  // {
+  //   const user = auth.user!
+  //   const chat_users = await ChatUser.query()
+  //                                    .where('userId', user.id)
+  //   const data = await request.only(['chatUserId'])
+  //   const chat = await Chat.query()
+  //                          .where('chatUserId', data.chatUserId)
+  //                          .first()
+  //   if (!chat_users)
+  //   {
+  //     return response.notFound('chat user not found')
+  //   }
+  //   if (!chat)
+  //   {
+  //     return response.notFound('chat not found!')
+  //   }
+  //   return response.ok(chat)
+  // }
+
+  async me({ auth, request, response }: HttpContext)
   {
     const user = auth.user!
-    const chat_user = await ChatUser.query()
-                                    .where('userId', user.id)
-    const friends = await Chat.query()
-                              .where('userId', user.id)
-        
-    return response.ok(friends)
+    const data = await request.only(['friendId'])
+
+    if (!data.friendId)
+    {
+      return response.badRequest("friend id can't be undifined")
+    }
+    if (data.friendId === user.id)
+    {
+      return response.badRequest("user id and friend id can't be the same")
+    }
+    // console.log(`user id : ${user.id}`)
+    const chat = await Chat.query()
+      .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
+      .whereIn('id', ChatUser.query().select('chat_id').where('user_id', data.friendId))
+      .where('num_user', 2)
+      .first()
+
+    if (!chat) {
+      return response.notFound('chat not found')
+    }
+    // console.log(`chat {id: ${chat.id}, author: ${chat.authorId}, userLimit: ${chat.userLimit}}`)
+    return response.ok(chat)
   }
 }

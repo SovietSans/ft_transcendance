@@ -7,8 +7,8 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
 
+      
       table.integer('author_id').nullable().unsigned()
-			.references('id').inTable('chat_users').onDelete('CASCADE')
       table.string('password_hash').nullable()
       table.integer('user_limit').nullable().unsigned()
       table.integer('num_user').notNullable().unsigned()

@@ -1,8 +1,8 @@
-// import env from '#start/env'
+import env from '#start/env'
 import { defineConfig } from '@adonisjs/redis'
 import { InferConnections } from '@adonisjs/redis/types'
 
-const lanHost = process.env.LAN_HOST || 'localhost'
+// const lanHost = process.env.LAN_HOST || 'localhost'
 const redisConfig = defineConfig({
   connection: 'main',
 
@@ -18,9 +18,9 @@ const redisConfig = defineConfig({
     |
     */
     main: {
-      host: `${lanHost}`,
-      port: '6379',
-      password: '',
+      host: env.get("REDIS_HOST"),
+      port: env.get("REDIS_PORT"),
+      password: env.get("DB_PASSWORD"),
       db: 0,
       keyPrefix: '',
       retryStrategy(times) {

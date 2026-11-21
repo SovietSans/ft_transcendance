@@ -1,10 +1,9 @@
 <script setup>
-import { SOCKET } from '@/api'
+import { SOCKET, API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
-
+import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 
 const friendList = ref([])
 
@@ -15,7 +14,9 @@ const friendList = ref([])
 // friendList.value.push(["friend 5", 0])
 // friendList.value.push(["friend 6", 2])
 
-const select = ref(friendList.value[0])
+const userId = ref(0)
+const chatId = ref(0)
+const select = ref(['', 0])
 
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
@@ -39,7 +40,7 @@ const onMessage = (msg) => {
 
 async function get_friends()
 {
-		const response = await fetch(`${API_URL}/friend/me`, 
+	const response = await fetch(`${API_URL}/friend/me`, 
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -67,21 +68,126 @@ async function get_friends()
 		{
 			if (users[i].id === friends[j].friendId)
 			{
-				friendList.value.push([users[i].username, friends[j].id, false])
+				friendList.value.push([users[i].username, friends[j].id])
 			}
 		}
 	}
+	select.value = friendList.value[0]
+	//console.log(`selected friend: ${select.value}`)
+}
+
+async function get_chat_user_id()
+{
+	// console.log(`chat id: ${chatId.value}`)
+	const response = await fetch(`${API_URL}/chat_users/me`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'chatId': chatId.value
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+	const user = await response.json()
+	
+	userId.value = user.id
 }
 
 async function get_messages()
 {
-  
+	// console.log(`chat id: ${chatId.value}`)
+	const response = await fetch(`${API_URL}/messages/chat`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'chatId': chatId.value
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+	const message_list = await response.json()
+
+
+	// console.log(`chat user id: ${userId.value}`)
+	for (let i = 0; message_list && i < message_list.length; i++)
+	{
+		// console.log(`messge chat user id: ${message_list[i].chatUserId}`)
+		if (message_list[i].chatUserId === userId.value)
+		{
+			messages.value.push([message_list[i].message, false, false,])
+		}
+		else
+		{
+			messages.value.push([message_list[i].message, true, false,])
+		}
+	}
+}
+
+async function get_chat()
+{
+	const response = await fetch(`${API_URL}/chats/me`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'friendId': select.value[1]
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+
+	const chat = await response.json()
+
+	// console.log(`chat info: ${chat}`)
+	chatId.value = chat.id
 }
 
 async function sendMessage()
 {
 	messages.value.push([msg.value, false, false])
+	const response = await fetch(`${API_URL}/messages`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'chatUserId': userId.value,
+			'chatId': chatId.value,
+			'message': msg.value
+		})
+	})
 	msg.value = '';
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
 
 	await nextTick()
 
@@ -105,6 +211,29 @@ onMounted(() => {
 onBeforeUnmount(() => {
   SOCKET.off('message:new', onMessage)
 })
+
+watch(select, async () => {
+	if (select.value && select.value[1] !== 0 && select.value[0] !== '')
+	{
+  		await get_chat()
+  		await get_chat_user_id()
+		await get_messages()
+	}
+})
+
+// watch(chatId, async () => {
+// 	if (chatId.value)
+// 	{
+//   	get_chat_user_id()
+// 	}
+// })
+
+// watch(userId, async () => {
+// 	if (userId.value)
+// 	{
+// 		get_messages()
+// 	}
+// })
 
 </script>
 
