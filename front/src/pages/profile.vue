@@ -2,18 +2,81 @@
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 
-import router from '@/router'
-import { ref, onMounted } from 'vue'
+const fileInput = ref(null)
 
-const username = ref('')
-const email = ref('')
-const password = ref('')
-const wallet = ref(0)
+const preview = ref(null)
+const selectedFile = ref(null)
 
-const newUsername = ref('')
-const newEmail = ref('')
-const newPassword = ref('')
-const confirmPassword = ref('')
+const isDragging = ref(false)
+
+const profilePicture = ref(`http://localhost:5173/src/images/profile_picture.webp`)
+
+function selectFile(file)
+{
+	if (!file) return
+
+	if (!file.type.startsWith('image/'))
+	{
+		alert('Veuillez sélectionner une image.')
+		return
+	}
+
+	if (file.size > 5 * 1024 * 1024)
+	{
+		alert('L’image ne doit pas dépasser 5 Mo.')
+		return
+	}
+
+	if (preview.value)
+	{
+		URL.revokeObjectURL(preview.value)
+	}
+
+	selectedFile.value = file
+	preview.value = URL.createObjectURL(file)
+}
+
+function handleDrop(event)
+{
+	isDragging.value = false
+	selectFile(event.dataTransfer.files[0])
+}
+
+function handleFileInput(event)
+{
+	selectFile(event.target.files[0])
+}
+
+function removeImage()
+{
+	if (preview.value)
+	{
+		URL.revokeObjectURL(preview.value)
+	}
+
+	preview.value = null
+	selectedFile.value = null
+
+	if (fileInput.value)
+	{
+		fileInput.value.value = ''
+	}
+}
+
+const showPP = ref(false)
+
+function changePP()
+{
+	if (profilePicture.value)
+	{
+        URL.revokeObjectURL(profilePicture.value)
+    }
+    profilePicture.value = URL.createObjectURL(selectedFile.value)
+
+	removeImage()
+
+	showPP.value = false
+}
 
 const showErrorUsername = ref(false)
 const showErrorEmail = ref(false)
@@ -260,7 +323,7 @@ async function delete_profile()
 
 	<main>
 		<div class="profile">
-			<button class="pp"></button>
+			<button class="pp" @click="showPP = true" :style="{ backgroundImage: `url(${profilePicture})` }"></button>
 			<div>
 				<h2>Thomas</h2>
 				<h3>bob@bob.bob</h3>
@@ -289,6 +352,50 @@ async function delete_profile()
 			<button class="delete" @click="showDelete = true">Delete account</button>
 		</div>
 	</main>
+
+
+
+	<div v-if="showPP" class="overlay">
+		<div class="popup">
+			<h2>change profile picture</h2>
+
+			<div class="upload-zone"
+				:class="{ dragging: isDragging, 'has-image': preview }"
+				@dragover.prevent="isDragging = true"
+				@dragleave.prevent="isDragging = false"
+				@drop.prevent="handleDrop($event)"
+				@click="fileInput.click()">
+
+				<input ref="fileInput"
+					type="file"
+					accept="image/*"
+					hidden
+					@change="handleFileInput($event)"/>
+
+				<div v-if="preview" class="upload-content">
+					<img :src="preview" class="preview"/>
+					<p>{{ selectedFile.name }}</p>
+
+					<div class="buttons">
+						<button type="button" @click.stop="removeImage" class="close">delete image</button>
+					</div>
+				</div>
+
+				<div v-else class="upload-content">
+					<div class="image"></div>
+					<h3>Drag and drop your image here</h3>
+					<p>or click to select a file</p>
+				</div>
+			</div>
+
+			<div class="buttons">
+				<button @click="changePP" class="confirm">Confirm</button>
+				<button @click="showPP = false" class="close">close</button>
+			</div>
+		</div>
+	</div>
+
+
 
 	<div v-if="showUsername" class="overlay">
         <div class="popup">
@@ -433,7 +540,6 @@ div.profile {
 }
 
 button.pp {
-	background-image: url("../images/profile_picture.webp");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -675,5 +781,73 @@ div.popup input {
 	border-radius: 6px;
 
 	font-size: 14px;
+}
+
+
+
+div.upload-zone {
+	min-height: 220px;
+
+	border: 2px dashed #202020;
+	border-radius: 6px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+
+	cursor: pointer;
+
+	padding: 20px;
+
+	margin-bottom: 20px;
+}
+
+div.upload-zone.dragging {
+	border-color: #4c4c4c;
+	background: #4c4c4c40;
+	transition: 0.2s;
+}
+
+div.upload-zone.has-image {
+	flex-direction: column;
+	gap: 12px;
+}
+
+div.upload-zone:hover {
+	border-color: #4c4c4c;
+	background: #4c4c4c40;
+	transition: 0.2s;
+}
+
+img.preview {
+	width: 120px;
+	height: 120px;
+
+	border-radius: 50%;
+}
+
+div.upload-content p {
+	color: white;
+	font-size: 17px;
+
+	margin: 0;
+}
+
+div.upload-content button {
+	margin-top: 10px;
+}
+
+div.image {
+	background-image: url("../images/drag_and_drop.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 50px;
+	width: 50px;
+
+	margin: auto;
+	margin-bottom: 20px;
 }
 </style>

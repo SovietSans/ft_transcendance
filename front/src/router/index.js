@@ -3,7 +3,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import home from '../pages/Home.vue'
 import black_jack from '../pages/black_jack.vue'
 import black_jack_game from '../pages/black_jack_game.vue'
-import roulette from '../pages/roulette.vue'
 import friends from '../pages/friends.vue'
 import chats from '../pages/chats.vue'
 import profile from '../pages/profile.vue'
@@ -30,10 +29,6 @@ const router = createRouter({
             component: black_jack_game
         },
 
-		{
-            path: '/roulette',
-            component: roulette
-        },
         {
             path: '/friends',
             component: friends
