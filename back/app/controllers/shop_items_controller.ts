@@ -92,14 +92,12 @@ export default class ShopItemsController
 				await wallet.useTransaction(trx).save()
 
 				await Transaction.create(
-				{ walletId: wallet.id, amount: -item.price, type: 'purchase' },
-				{ client: trx }
-				)
+					{ walletId: wallet.id, amount: -item.price, type: 'purchase' },
+					{ client: trx })
 
 				const inventory = await UserInventory.create(
-				{ userId, itemId: item.id },
-				{ client: trx }
-				)
+					{ userId, itemId: item.id },
+					{ client: trx })
 
 				return inventory
 			})

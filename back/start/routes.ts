@@ -25,9 +25,12 @@ import SocketsController from '#controllers/sockets_controller'
 import MessagesController from '#controllers/messages_controller'
 import ChatUsersController from '#controllers/chat_users_controller'
 import ChatsController from '#controllers/chats_controller'
+import UsersController from '#controllers/users_controller'
+import BlackjackHandController from '#controllers/blackjack_hand_controller'
+import BlackjackRoundController from '#controllers/blackjack_round_controller'
+
 
 import { middleware } from '#start/kernel'
-import UsersController from '#controllers/users_controller'
 import { apiThrottle, ipThrottle } from './limiter.js'
 
 router.get('/', async () =>
@@ -54,11 +57,13 @@ router.get('/users/:id', [UserControllers, 'show'])
 router.post('/users', [UserControllers, 'store'])
 
 
+
 router.get('/wallets/me', [WalletController, 'me']).use(middleware.auth())
 
 router.get('/wallets', [WalletController, 'index'])
 
 router.get('/wallets/:id', [WalletController, 'show'])
+
 
 
 router.get('/friend/me', [FriendController, 'me']).use(middleware.auth())
@@ -74,6 +79,7 @@ router.delete('/friend/:id', [FriendController, 'destroy']).use(middleware.auth(
 router.get('/friends/search', [FriendController, 'search_friends']).use(middleware.auth())
 
 
+
 router.get('/rooms', [GameRoomController, 'index'])
 
 router.get('/rooms/:id', [GameRoomController, 'show'])
@@ -82,7 +88,34 @@ router.post('/rooms', [GameRoomController, 'store']).use(middleware.auth())
 
 router.delete('/rooms/:id', [GameRoomController, 'destroy']).use(middleware.auth())
 
+router.post('/rooms/:id/join', [GameRoomController, 'join']).use(middleware.auth())
+
 router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
+
+router.get('/rooms/:id/me', [GameRoomController, 'me']).use(middleware.auth())
+
+router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest']).use(middleware.auth())
+
+router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator']).use(middleware.auth())
+
+router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
+
+
+router.post('/hand/:id/hit', [BlackjackHandController, 'hit']).use(middleware.auth())
+
+router.post('/hand/:id/double', [BlackjackHandController, 'double']).use(middleware.auth())
+
+router.post('/hand/:id/stay', [BlackjackHandController, 'stay']).use(middleware.auth())
+
+router.post('/hand/:id/split', [BlackjackHandController, 'split']).use(middleware.auth())
+
+
+
+router.get('/round', [GameRoomController, 'index'])
+
+router.post('/round/:id/start', [BlackjackRoundController, 'start']).use(middleware.auth())
+
+router.get('/round/:id/current', [BlackjackRoundController, 'current']).use(middleware.auth())
 
 
 
@@ -104,6 +137,8 @@ router.get('/participant/:id', [RoomParticipantController, 'show'])
 router.post('/participants', [RoomParticipantController, 'store'])
 
 router.delete('/participant/:id', [RoomParticipantController, 'destroy'])
+
+
 
 
 router.group(() =>

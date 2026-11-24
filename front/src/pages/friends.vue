@@ -304,7 +304,10 @@ async function refuse_friends_request(invitation)
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<p>{{ user.username }}</p>
+							<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ user.username }}</p>
+							</router-link>
 							<button @click="add_friend(user)" class="delete">add friend</button>
 					</div>
 				</div>
@@ -316,7 +319,10 @@ async function refuse_friends_request(invitation)
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
+						 	<router-link to="/user_profile">
+								<div class="pp"></div>
+								<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
+							</router-link>
 							<div class="buttons">
 								<button @click="join(invitation)" v-if="!invitation[2]" class="ok">join</button>
 								<button @click="accept(invitation)" v-if="invitation[2]" class="ok">accept</button>

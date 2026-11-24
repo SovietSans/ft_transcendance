@@ -12,7 +12,7 @@ export default class extends BaseSchema
 
 			table.integer('user_id').unique().notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
-			table.float('balance').notNullable().defaultTo(100)
+			table.decimal('balance', 6, 1).notNullable().defaultTo(100)
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())
 			table.timestamp('updated_at').nullable()

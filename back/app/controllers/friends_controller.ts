@@ -25,7 +25,7 @@ export default class FriendsController {
 		return response.ok(friend)
 	}
 
-	async store({auth, request, response}: HttpContext)
+	async store({auth, request, response}: HttpContext)// il faudrai peut etre mettre sa dans une transaction pour eviter des erreur potentiel
     {
         const {friendId} = await request.validateUsing(addFriendValidator)
         const user = auth.user!

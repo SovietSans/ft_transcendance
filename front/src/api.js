@@ -17,3 +17,8 @@ export const SOCKET = io(`${API_URL}`, {
     cb({ ticket })
   },
 })
+const frontUrl = new URL(window.location.href)
+frontUrl.protocol = 'https:'
+frontUrl.port = '8443'
+
+export const FRONT_URL = frontUrl.origin

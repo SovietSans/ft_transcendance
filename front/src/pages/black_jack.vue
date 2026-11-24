@@ -7,16 +7,50 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import router from '@/router'
 
-import { ref } from 'vue'
+import { ref,  } from 'vue'
+
+const servList = ref([])
 
 const showCreate = ref(false)
 const showJoin = ref(false)
 
-function openJoin() {
+const servChosen = ref(null)
+
+async function openJoin()
+{
+	const response = await fetch(`${API_URL}/rooms`,
+	{
+		method: 'GET'
+	})
+
+	if (!response.ok)
+	{
+		console.error('fail load serv')
+		return
+	}
+	servList.value = await response.json()
+	
 	showJoin.value = true
 }
-function closeJoin() {
-	showJoin.value = false
+
+async function join(list)
+{
+	const response =  await fetch(`${API_URL}/rooms/${list.id}/join`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+	})
+	if (!response.ok)
+	{
+		const data = response.json()
+		console.error('error:', data)
+		return
+	}
+	router.push(`Black_jack_game/${list.id}`)
 }
 
 const showErrorCreate = ref(false)
@@ -59,9 +93,6 @@ async function create_room()
 	}
 }
 
-servList.value.push(["server 1", 3, 5])
-servList.value.push(["server 2", 1, 3])
-servList.value.push(["server 3", 5, 5])
 </script>
 
 <template>
@@ -79,7 +110,7 @@ servList.value.push(["server 3", 5, 5])
 			<h3>Create</h3>
 			<p>create your own public or private game.</p>
 		</button>
-		<button @click="showJoin = true">
+		<button @click="openJoin">
 			<h3>Join</h3>
 			<p>join the game you want, friends or randoms</p>
 		</button>
@@ -138,8 +169,8 @@ servList.value.push(["server 3", 5, 5])
 					 :key="serv"
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
-						<p class="servname">{{ serv[0] }}</p>
-						<p class="players">{{ serv[1] }}/{{ serv[2] }}</p>
+						<p class="servname">{{ serv.name }}</p>
+						<p class="players">{{ serv.players }}/{{ serv.maxPlayers }}</p>
 				</div>
 			</div>
 
@@ -147,7 +178,7 @@ servList.value.push(["server 3", 5, 5])
 				<button class="close" type="button" @click="showJoin = false">
 					Close
 				</button>
-				<button class="confirm" type="submit">
+				<button class="confirm" type="submit" @click="join(servChosen)">
 					Join
 				</button>
 			</div>

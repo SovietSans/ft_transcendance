@@ -5,20 +5,20 @@ import RoomParticipant from '#models/room_participant'
 
 export default class GameRoomsController
 {
-	async index({ response }: HttpContext)
+	async index({ response }: HttpContext) 
 	{
 		const rooms = await GameRoom.query()
-			.where('visibility', false)
 			.where('status', 'waiting')
+			.where('visibility', false)
 			.withCount('participants', (q) => {
-			q.whereNot('role', 'spectator').as('playersCount')
+			q.as('playersCount')
 		})
 
 		const list = rooms.map((room) =>
 		({
 			id: room.id,
+			hostId: room.hostId,
 			name: room.serverName,
-			hostName: room.host.username,
 			maxPlayers: room.maxPlayers,
 			players: Number(room.$extras.playersCount),
 		}))
@@ -75,7 +75,7 @@ export default class GameRoomsController
 	// 	}
 	// 	room.merge(data)
 	// 	await room.save()
-  
+		
 	// 	return response.ok(room)
 	// }
 
@@ -95,6 +95,46 @@ export default class GameRoomsController
 		await room.delete()
 
 		return response.ok("game room destroy")
+	}
+
+	async join({auth, params, response}: HttpContext)
+	{
+		const user = auth.user!
+		const room = await GameRoom.find(params.id)
+
+		if (!room)
+		{
+			return response.notFound("room not found")
+		}
+
+		const alreadyJoined = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.where('userId', user.id)
+			.first()
+		
+		if (alreadyJoined)
+		{
+			return response.conflict("you already joined this room")
+		}
+
+		const result = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.count('* as total')
+
+		const playersCount = Number(result[0].$extras.total)
+
+		if (playersCount >= room.maxPlayers)
+		{ 
+        	return response.conflict("Room is full")
+        }
+
+		const participant = await RoomParticipant.create(
+		{
+			roomId: room.id,
+			userId: user.id,
+		})
+
+		return response.ok({message: 'you joined the game', participant})
 	}
 
 	async leave({ auth, params, response }: HttpContext)
@@ -140,5 +180,152 @@ export default class GameRoomsController
 		})
 
 		return response.noContent()
+	}
+
+	async becomeGuest({ auth, params, response }: HttpContext)
+	{
+		const user = auth.user!
+
+		const participant = await RoomParticipant.query()
+			.where('roomId', params.id)
+			.where('userId', user.id)
+			.first()
+
+		if (!participant)
+		{
+			return response.notFound({ message: 'Participant not found' })
+		}
+
+		if (participant.role !== 'spectator')
+		{
+			return response.badRequest({message: 'Only spectators can become guests',})
+		}
+
+		participant.role = 'guest'
+		await participant.save()
+
+		return response.ok({participant})
+	}
+
+	async becomeSpectator({ auth, params, response }: HttpContext)
+	{
+		const user = auth.user!
+		const roomId = Number(params.id)
+
+		const result = await db.transaction(async (trx) =>
+		{
+			const room = await GameRoom.query({ client: trx })
+				.where('id', roomId)
+				.first()
+
+			if (!room)
+			{
+				return { error: 'room_not_found' as const }
+			}
+
+			const participant = await RoomParticipant.query({ client: trx })
+				.where('roomId', room.id)
+				.where('userId', user.id)
+				.first()
+
+			if (!participant)
+			{
+				return { error: 'participant_not_found' as const }
+			}
+
+			if (participant.role == 'spectator')
+			{
+				return { error: 'invalid_role' as const }
+			}
+
+			if (participant.role === 'host')
+			{
+				const next = await RoomParticipant.query({ client: trx })
+					.where('roomId', room.id)
+					.where('role', 'guest')
+					.whereNot('userId', user.id)
+					.orderBy('id', 'asc')
+					.first()
+
+				if (!next)
+				{
+					await RoomParticipant.query({ client: trx })
+						.where('roomId', room.id)
+						.delete()
+
+					await room.useTransaction(trx).delete()
+
+					return { deleted: true as const }
+				}
+
+				next.role = 'host'
+				await next.useTransaction(trx).save()
+
+				room.hostId = next.userId
+				await room.useTransaction(trx).save()
+			}
+
+			participant.role = 'spectator'
+			await participant.useTransaction(trx).save()
+
+			return {participant, newHostId: room.hostId,}
+		})
+
+		if ('error' in result)
+		{
+			if (result.error === 'room_not_found')
+			{
+				return response.notFound({ message: 'Room not found' })
+			}
+
+			if (result.error === 'participant_not_found')
+			{
+				return response.notFound({ message: 'Participant not found' })
+			}
+
+			return response.badRequest({message: 'Only the host or a guest can become a spectator',})
+		}
+
+		if ('deleted' in result)
+		{
+			return response.abort({message: 'Room deleted because no player could become host',})
+		}
+
+		return response.ok
+		({
+			message: 'You are now a spectator',
+			participant: result.participant,
+			newHostId: result.newHostId,
+		})
+	}
+
+	async me({ auth, params, response }: HttpContext)
+	{
+		const user = auth.user!
+		const room = await GameRoom.find(params.id)
+
+		if (!room)
+		{
+			return response.notFound({message: 'not found'})
+		}
+
+		await user.load('wallet')
+
+		const participant = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.where('userId', user.id)
+			.first()
+
+		if (!participant)
+		{
+			return response.notFound({message: 'user is not in game'})
+		}
+
+		return response.ok
+		({
+			roomId: room.id,
+			user,
+			participant,
+		})
 	}
 }

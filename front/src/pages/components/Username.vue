@@ -58,11 +58,13 @@ onMounted(profile)
 
 <template>
 	<div class="profile">
-		<div>
-			<router-link to="/profile">{{ username }}</router-link>
-			<p>{{ wallet }}</p>
-		</div>
-		<div class="pp"></div>
+		<router-link to="/profile">
+			<div>
+				<h2>{{ username }}</h2>
+				<p>{{ wallet }}</p>
+			</div>
+			<div class="pp"></div>
+		</router-link>
 	</div>
 </template>
 
