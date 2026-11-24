@@ -57,18 +57,17 @@ export default class MessagesController {
 			return response.unauthorized("user chat id don't belong to you")
     }
 
-		const message = await Message.create({
-			chatUserId: user_chat.id,
-			chatId: chat.id,
-			message: data.message,
-		})
+	const message = await Message.create({
+		chatUserId: user_chat.id,
+		chatId: chat.id,
+		message: data.message,
+	})
 
-		await redis.publish('events', JSON.stringify({
-			room: `chat:${message.chatId}`,
-			event: 'message:new',
-			data: message.serialize(),
-		}))
-
+	await redis.publish('events', JSON.stringify({
+		room: `chat:${message.chatId}`,
+		event: 'message:new',
+		data: message.serialize(),
+	}))
     const users = await User.query().whereIn('id', ChatUser.query().select('user_id').where('chat_id', data.chatId))
 		
   	for (let i = 0; users && i < users.length; i++)

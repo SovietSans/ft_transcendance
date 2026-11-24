@@ -17,6 +17,7 @@ const friendList = ref([])
 const userId = ref(0)
 const chatId = ref(0)
 const select = ref(['', 0])
+// const message_send = ref(0)
 
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
@@ -35,7 +36,9 @@ const msg = ref('')
 const autoScroll = ref(null)
 
 const onMessage = (msg) => {
-  messages.value.push([msg, false, false])
+  messages.value.push([msg, true, false]) // [msg, friend msg ?, invite ?]
+  console.log("message receive")
+//   message_send.value++
 }
 
 async function get_friends()
@@ -220,6 +223,10 @@ watch(select, async () => {
 		await get_messages()
 	}
 })
+
+// watch(message_send, async () => {
+
+// })
 
 // watch(chatId, async () => {
 // 	if (chatId.value)
