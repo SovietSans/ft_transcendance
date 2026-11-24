@@ -58,13 +58,10 @@ async function create_room()
 		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}
 }
-<<<<<<< HEAD
-=======
 
 servList.value.push(["server 1", 3, 5])
 servList.value.push(["server 2", 1, 3])
 servList.value.push(["server 3", 5, 5])
->>>>>>> origin/Real-Time-Chat-Features
 </script>
 
 <template>
