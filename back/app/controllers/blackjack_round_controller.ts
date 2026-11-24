@@ -131,12 +131,12 @@ export default class BlackjackRoundsController
 				.forUpdate()
 				.firstOrFail()
 
-			if (wallet.balance < bet)
+			if (Number(wallet.balance) < Number(bet))
 			{
 				return {error: 'You do not have enough in your wallet' as const}
 			}
 
-			wallet.balance -= bet
+			wallet.balance = Number(wallet.balance) - Number(bet)
 			await wallet.useTransaction(trx).save()
 
 			const dealer_cards = [drawCard()]

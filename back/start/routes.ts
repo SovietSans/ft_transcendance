@@ -98,8 +98,6 @@ router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest']).use(m
 
 router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator']).use(middleware.auth())
 
-router.post('/rooms/:id/leave', [GameRoomController, 'leave']).use(middleware.auth())
-
 
 router.post('/hand/:id/hit', [BlackjackHandController, 'hit']).use(middleware.auth())
 

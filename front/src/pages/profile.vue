@@ -325,12 +325,12 @@ async function delete_profile()
 		<div class="profile">
 			<button class="pp" @click="showPP = true" :style="{ backgroundImage: `url(${profilePicture})` }"></button>
 			<div>
-				<h2>Thomas</h2>
-				<h3>bob@bob.bob</h3>
-				<h3>731 ₳</h3>
+				<h2>{{ username }}</h2>
+				<h3>{{ email }}</h3>
+				<h3>{{ wallet }} ₳</h3>
 			</div>
 		</div>
-		<button class="api">Generate API key</button>
+		<button class="api" @click="api">Generate API key</button>
 		<div class="change">
 			<button @click="showUsername = true">change username</button>
 			<button @click="showEmail = true">change mail</button>
@@ -410,7 +410,7 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="showUsername = false">
+					<button class="close" type="button" @click="closeUsername">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -434,7 +434,7 @@ async function delete_profile()
                        required>
 				
 				<div class="buttons">
-					<button class="close" type="button" @click="showEmail = false">
+					<button class="close" type="button" @click="closeEmail">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -472,7 +472,7 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="showPassword = false">
+					<button class="close" type="button" @click="closePassword">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
