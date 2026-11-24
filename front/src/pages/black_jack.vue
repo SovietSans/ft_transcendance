@@ -12,6 +12,13 @@ import { ref } from 'vue'
 const showCreate = ref(false)
 const showJoin = ref(false)
 
+function openJoin() {
+	showJoin.value = true
+}
+function closeJoin() {
+	showJoin.value = false
+}
+
 const showErrorCreate = ref(false)
 
 const serverName = ref('')
@@ -51,6 +58,13 @@ async function create_room()
 		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}
 }
+<<<<<<< HEAD
+=======
+
+servList.value.push(["server 1", 3, 5])
+servList.value.push(["server 2", 1, 3])
+servList.value.push(["server 3", 5, 5])
+>>>>>>> origin/Real-Time-Chat-Features
 </script>
 
 <template>

@@ -56,8 +56,10 @@
     "@adonisjs/cors": "^2.2.1",
     "@adonisjs/limiter": "^2.4.0",
     "@adonisjs/lucid": "^21.6.1",
+    "@adonisjs/redis": "^9.2.0",
     "@adonisjs/session": "^7.7.1",
     "@vinejs/vine": "^3.0.1",
+    "jose": "^6.2.15",
     "luxon": "^3.7.2",
     "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2"

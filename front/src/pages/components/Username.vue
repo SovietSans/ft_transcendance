@@ -72,17 +72,19 @@ div.profile {
 
 	position: absolute;
 	right: 8px;
+}
+
+a {
+	text-decoration: none;
+	color: white;
 
 	display: flex;
 	gap: 10px;
 }
 
-div.profile a {
+div.profile h2 {
 	margin: 0;
 	font-size: 20px;
-	text-decoration: none;
-
-	color: white;
 }
 
 div.profile p {

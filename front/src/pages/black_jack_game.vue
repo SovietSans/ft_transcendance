@@ -5,6 +5,59 @@ import Game_buttons from '@/pages/black_jack-comp/game_button.vue'
 
 import { ref, nextTick } from 'vue'
 
+// ------------ player control ------------
+const betTime = ref(true)
+const playTime = ref(false)
+const ready = ref(false)
+
+function switch_betTime()
+{
+	if (betTime.value === false)
+		betTime.value = true
+	else
+		betTime.value = false
+}
+
+function switch_playTime()
+{
+	if (playTime.value === false)
+		playTime.value = true
+	else
+		playTime.value = false
+}
+
+const playerbet = ref(0)
+const player1Coins = ref([])
+
+async function AddtoBet(value, event)
+{
+	if (ready.value)
+		return
+	playerbet.value += value;
+
+	const image = getComputedStyle(event.currentTarget).backgroundImage
+
+	if (!player1Coins.value.some(coin => coin.value === value))
+	{
+		player1Coins.value.push
+		({
+			value: value,
+			image: image
+		})
+	}
+}
+
+function Reset()
+{
+	playerbet.value = 0
+	player1Coins.value = []
+
+	ready.value = false
+}
+
+
+
+// ------------ animation fuctions ------------
 const drawPile = ref(null)
 const Draw = ref(null)
 const isAnimating = ref(false)
@@ -63,32 +116,55 @@ async function Dealer_Draw() {
 
 
 
+const player1Hands = ref([])
+const index = ref(0)
 
-const player1Cards = ref([])
+async function playerTurn()
+{
+	player1Hands.value.push([])
+	await Player_Draw(0)
+	await Player_Draw(0)
+}
 
-async function Player_Draw() {
+async function Split()
+{
+	player1Hands.value.push([])
+	await Player_Draw(player1Hands.value.length - 1)
+	await Player_Draw(player1Hands.value.length - 1)
+}
+
+async function hit()
+{
+	await Player_Draw(index.value)
+}
+
+function stay()
+{
+	index.value += 1
+}
+
+async function Player_Draw(addindex) {
 	if (isAnimating.value) return
-
 	isAnimating.value = true
-	player1Cards.value.push({})
 
+	player1Hands.value[addindex].push([])
 	await nextTick()
 
 	const pile = drawPile.value.getBoundingClientRect()
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector('.player1-cards').getBoundingClientRect()
+	const container = document.querySelector(`.player1-hand-${addindex}`).getBoundingClientRect()
 
-	const targetCenterX = container.left + container.width / 2 + (player1Cards.value.length - 1) * 5
-	const targetCenterY = container.top + 44 + (player1Cards.value.length - 1) * 15
+	const targetCenterX = container.left + container.width / 2 + (player1Hands.value[addindex].length - 1) * 5
+	const targetCenterY = container.top + 44 + (player1Hands.value[addindex].length - 1) * 15
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
 	
 	Draw.value.style.opacity = '1'
 	
-	Draw.value.animate
+	await Draw.value.animate
 	(
 		[
 			{
@@ -105,7 +181,7 @@ async function Player_Draw() {
 		}
 	).finished.then(() =>
 	{
-		player1Cards.value[player1Cards.value.length - 1].visible = true
+		player1Hands.value[addindex][player1Hands.value[addindex].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
@@ -118,65 +194,6 @@ async function Player_Draw() {
 
 
 
-
-const playerbet = ref(0)
-const player1Coins = ref([])
-
-const PutBet = ref (null)
-
-async function AddtoBet(value, event)
-{
-	playerbet.value += value;
-
-	const image = getComputedStyle(event.currentTarget).backgroundImage
-
-	if (!player1Coins.value.some(coin => coin.value === value))
-	{
-		player1Coins.value.push
-		({
-			value: value,
-			image: image
-		})
-	}
-
-	const start = event.currentTarget.getBoundingClientRect()
-	const startCenterX = start.left + start.width / 2
-	const startCenterY = start.top + start.height / 2
-
-	const end = document.querySelector('.player1-bet').getBoundingClientRect()
-	const endCenterX = end.left + end.width / 2
-	const endCenterY = end.top + end.height / 2
-
-	const x = endCenterX - startCenterX
-	const y = endCenterY - startCenterY
-
-	PutBet.value.style.left = `${startCenterX}px`
-	PutBet.value.style.top = `${startCenterY}px`
-	PutBet.value.style.backgroundImage = image
-	PutBet.value.style.opacity = '1'
-
-	PutBet.value.animate
-	(
-		[
-			{
-				transform: 'translate(-50%, -50%)'
-			},
-			{
-				transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-			}
-		],
-		{
-			duration: 400,
-			easing: 'ease-out',
-			fill: 'forwards'
-		}
-	).finished.then(() =>
-	{
-		PutBet.value.style.opacity = '0'
-
-		PutBet.value.style.transform = 'translate(-50%, -50%)'
-	})
-}
 
 function getCoinPosition(index)
 {
@@ -200,11 +217,11 @@ function getCoinPosition(index)
     }
 }
 
-function Reset()
-{
-	playerbet.value = 0
-	player1Coins.value = []
-}
+// function Reset()
+// {
+// 	playerbet.value = 0
+// 	player1Coins.value = []
+// }
 
 // const started = ref(false) // bool pour pouvoir miser
 </script>
@@ -222,7 +239,9 @@ function Reset()
 
 	<div class="board">
 		<button @click="Dealer_Draw">dealer</button>
-		<button @click="Player_Draw">player1</button>
+		<button @click="playerTurn">player turn</button>
+		<button @click="switch_betTime">switch betTime</button>
+		<button @click="switch_playTime">switch playTime</button>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -241,19 +260,25 @@ function Reset()
 		<div class="player1">
 			<h3>Player 1</h3>
 
-			<TransitionGroup class="player1-cards" tag="div" name="player1-cards-anim">
-				<div
-					v-for="(card, index) in player1Cards"
-					:key="index"
-					class="player1-card-list"
-					:class="{ 'card-hidden': !card.visible }"
-					:style="{ left: `calc(50% - 31.5px + ${(index - (player1Cards.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
-				></div>
-			</TransitionGroup>
+			<div class="player1-cards">
+				<TransitionGroup
+					tag="div" name="player1-cards-anim"
+					v-for="(hand, handIndex) in player1Hands"
+					:key="hand"
+					class="player1-hand"
+					:class="`player1-hand-${handIndex}`">
+					<div
+						v-for="(card, index) in hand"
+						:key="index"
+						class="player1-card-list"
+						:class="{ 'card-hidden': !card.visible }"
+						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 15}px`}"
+					></div>
+				</TransitionGroup>
+			</div>
 
 			<div class="player1-bet">
 				<p>{{ playerbet }}</p>
-				<button @click="Reset">clear</button>
 
 				<div class="coins">
 					<div
@@ -271,7 +296,7 @@ function Reset()
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
 		
-		<div class="bet">
+		<div v-if="betTime" class="bet">
 			<button class="value1" @click="AddtoBet(1, $event)"></button>
 			<button class="value2" @click="AddtoBet(2, $event)"></button>
 			<button class="value5" @click="AddtoBet(5, $event)"></button>
@@ -280,17 +305,21 @@ function Reset()
 			<button class="value50" @click="AddtoBet(50, $event)"></button>
 			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
+	</div>
 
-		<div ref="PutBet" class="put_bet"></div>
+	<div v-if="betTime" class="play">
+		<button class="normal" @click="Reset" >clear bet</button>
+		<button class="green" v-if="!ready" @click="ready = true" >Ready</button>
+		<button class="red" v-else @click="ready = false" >Uneady</button>
 	</div>
 
 
 	
-	<div class="play">
-		<button>Double</button>
-		<button>Hit</button>
-		<button>Stay</button>
-		<button>Split</button>
+	<div v-if="!betTime" class="play">
+		<button :class="{normal: playTime, grayish: !playTime}" >Double</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="hit">Hit</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="stay">Stay</button>
+		<button :class="{normal: playTime, grayish: !playTime}" @click="Split" >Split</button>
 	</div>
 </template>
 
@@ -308,7 +337,6 @@ div.board {
 
 	margin-left: 115px;
 	margin-right: 115px;
-	margin-top: 1cap;
 
 	height: 785px;
 
@@ -387,7 +415,14 @@ div.player1 {
 }
 
 div.player1-cards {
+	display: flex;
+	gap: 10px;
+}
+
+div.player1-hand {
 	position: relative;
+
+	width: 120px;
 }
 
 div.player1 div.player1-card-list {
@@ -437,24 +472,6 @@ div.player1 div.player1-bet {
 div.player1 div.player1-bet p {
 	margin: 0;
 	padding: 2px;
-}
-
-div.player1 div.player1-bet button {
-	position: absolute;
-
-	top: 0;
-	right: 0;
-
-	font-family: inherit;
-	font-size: 15px;
-
-	cursor: pointer;
-	border: none;
-
-	color: white;
-	background-color: #383838;
-
-	border-radius: 6px;
 }
 
 div.player1 div.coins {
@@ -558,9 +575,7 @@ div.bet button {
 
 div.put_bet {
 	position: fixed;
-	
-	width: 60px;
-	max-width: 60px;
+
 	aspect-ratio: 1 / 1;
 	
 	border-radius: 50%;
@@ -617,17 +632,15 @@ div.play {
 	margin-top: 10px;
 	margin-right: 135px;
 	display: flex;
+	justify-content: center;
     gap: 20px;
 }
 
 div.play button {
 	display: block;
-
-	color: white;
-	background-color: #383838;
 	
 	padding: 30px;
-    width: 100%;
+    width: 24%;
 	
 	text-decoration: none;
 	text-align: center;
@@ -641,8 +654,50 @@ div.play button {
     border-radius: 6px;
 }
 
-div.play button:hover {
+div.play button.normal {
+    background-color: #383838;
+    color: white;
+}
+
+div.play button.normal:hover {
 	background-color: #4e4e4e;
 	transition: 0.2s;
+}
+
+div.play button.white {
+    background-color: white;
+    color: black;
+}
+
+div.play button.white:hover {
+	background-color: #979797;
+	transition: 0.2s;
+}
+
+div.play button.red {
+	background-color: rgb(255, 0, 0);
+	color: white;
+}
+
+div.play button.red:hover {
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
+}
+
+div.play button.green {
+	background-color: rgb(8, 170, 8);
+	color: black;
+}
+
+div.play button.green:hover {
+	background-color: rgb(1, 120, 1);
+	transition: 0.2s;
+}
+
+.grayish {
+	background-color: gray;
+	color: rgb(65, 65, 65);
+
+	cursor: not-allowed;
 }
 </style>

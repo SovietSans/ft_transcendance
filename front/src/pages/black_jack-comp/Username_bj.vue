@@ -55,11 +55,8 @@ onMounted(profile)
 
 <template>
 	<div class="profile">
-		<div>
-			<router-link to="/profile">{{ username }}</router-link>
-			<p>{{ wallet }}</p>
-		</div>
-		<div class="pp"></div>
+		<router-link to="/profile">{{ username }}</router-link>
+		<p>{{ wallet }}</p>
 	</div>
 </template>
 
@@ -69,17 +66,19 @@ div.profile {
 
 	position: absolute;
 	right: 123px;
+}
+
+a {
+	text-decoration: none;
+	color: white;
 
 	display: flex;
 	gap: 10px;
 }
 
-div.profile a {
+div.profile h2 {
 	margin: 0;
 	font-size: 20px;
-	text-decoration: none;
-
-	color: white;
 }
 
 div.profile p {

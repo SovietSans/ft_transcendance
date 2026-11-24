@@ -32,16 +32,22 @@ services:
     env_file:
       - .env
     environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
       LAN_HOST: ${LAN_HOST:-localhost}
+      SOCKET_SECRET: ${SOCKET_SECRET}
       HOST: 0.0.0.0
       PORT: 3333
     volumes:
       - backend_cert:/public-cert
     entrypoint: ["sh", "-ec", "cp /cert.crt /public-cert/server.crt; exec ./config.sh"]
+    
 
     depends_on:
       postgres:
         condition: service_healthy
+      redis:
+        condition: service_started
     networks:
       - transcendence
 
@@ -82,7 +88,26 @@ services:
     depends_on:
       - frontend
       - backend
+      - rtc
     restart: unless-stopped
+    networks:
+      - transcendence
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - transcendence
+
+  rtc:
+    build: ./rtc
+    environment:
+      REDIS_URL: redis://redis:6379
+      SOCKET_SECRET: ${SOCKET_SECRET}
+      API_URL: ${LAN_HOST:-localhost}
+    restart: unless-stopped
+    depends_on:
+      - redis
     networks:
       - transcendence
 

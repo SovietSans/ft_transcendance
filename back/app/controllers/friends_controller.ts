@@ -4,6 +4,8 @@ import User from '#models/user'
 import Notification from '#models/notification'
 import { SearchFriendsValidator } from '#validators/friend'
 import { addFriendValidator } from '#validators/addFriend'
+import Chat from '#models/chat'
+import ChatUser from '#models/chat_user'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -108,8 +110,25 @@ export default class FriendsController {
 			  .where('friendId', friend.userId)
 			  .where('status', 'accepted')
 			  .first()
-			  
-		await other_friend?.delete()
+		
+		if (other_friend)
+		{
+			const friend_chat = await Chat.query()
+			  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
+			  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', other_friend.userId))
+			  .where('num_user', 2)
+			  .first()
+			if (friend_chat)
+			{
+				const chat_users = await ChatUser.query().where('chat_id', friend_chat.id)
+				for (let i = 0; chat_users && i < chat_users.length; i++)
+				{
+					chat_users[i].delete()
+				}
+			}
+			await friend_chat?.delete()
+			await other_friend?.delete()
+		}
 		await friend.delete()
 
 		return response.ok("friend destroy")

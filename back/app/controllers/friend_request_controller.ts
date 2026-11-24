@@ -1,10 +1,12 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Friend from '#models/friend'
 import Notification from '#models/notification'
+import Chat from '#models/chat'
+import ChatUser from '#models/chat_user'
 
 export default class FriendRequestController {
-    async store({ request, response }: HttpContext) {
-        const data = await request.only(['requestId', 'status'])
+  async store({ request, response }: HttpContext) {
+    const data = await request.only(['requestId', 'status'])
 		const friend_request = await Friend.find(data.requestId)
         
 		if (!friend_request)
@@ -27,13 +29,29 @@ export default class FriendRequestController {
 									'message': message} )
 		if (data.status === 'accepted')
 		{
-			Friend.create( {'userId': friend_request?.friendId,
+      // doubled Friend request
+			await Friend.create( {'userId': friend_request?.friendId,
 							'friendId': friend_request?.userId,
 							'status': 'accepted'} )
+
+			const chat = await Chat.create( {'userLimit': 2,
+						  'numUser': 2} )
+
+			const chat_user = await ChatUser.create( {'userId': friend_request?.userId,
+              'chatId': chat.id,
+							'status': 'author'} )
+
+      // 2nd chat user
+			await ChatUser.create( {'userId': friend_request?.friendId,
+              'chatId': chat.id,
+							'status': 'author'} )
+      
+      chat.merge( {'authorId': chat_user.id} )
+      await chat.save()
 		}
 
 		return response.ok(data.status)
-    }
+  }
 
 	async me({ auth, response }: HttpContext) {
 		const user = auth.user!

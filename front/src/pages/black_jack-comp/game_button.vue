@@ -54,6 +54,8 @@ async function leave()
 <template>
 	<main>
 		<div class="auth">
+			<button v-if="mode === 'spectator'" class="confirm" @click="mode = 'guest'">play</button>
+			<button v-if="mode === 'guest' || mode === 'host'" class="close" @click="mode = 'spectator'">spectate</button>
 			<button class="confirm" @click="showInvite = true">invite</button>
 			<button class="close"  @click="leave()" >leave</button>
 			<button class="delete" @click="close_game()" >close game</button>
@@ -128,13 +130,13 @@ div.auth button.confirm:hover {
 }
 
 div.auth button.delete {
-	background-color: #c42d2d;
+	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
 div.auth button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
 }
 
 

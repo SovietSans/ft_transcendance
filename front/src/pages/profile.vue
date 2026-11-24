@@ -266,15 +266,11 @@ async function delete_profile()
 	</header>
 
 	<main>
-		<div class="profile">
-			<button class="pp"></button>
-			<div>
-				<h2>{{ username }}</h2>
-				<h3>{{ email }}</h3>
-				<h3>{{ wallet }}</h3>
-			</div>
-		</div>
-		<button class="api">Generate API key</button>
+		<h2>{{ username }}</h2>
+		<h3>{{ email }}</h3>
+		<h3>{{ wallet }} ₳</h3>
+
+		<button class="api" @click="api">Generate API key</button>
 		<div class="change">
 			<button @click="showUsername = true">change username</button>
 			<button @click="showEmail = true">change mail</button>
@@ -310,7 +306,7 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="closeUsername">
+					<button class="close" type="button" @click="showUsername = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -334,7 +330,7 @@ async function delete_profile()
                        required>
 				
 				<div class="buttons">
-					<button class="close" type="button" @click="closeEmail">
+					<button class="close" type="button" @click="showEmail = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -372,7 +368,7 @@ async function delete_profile()
                        required>
 
 				<div class="buttons">
-					<button class="close" type="button" @click="closePassword">
+					<button class="close" type="button" @click="showPassword = false">
 						Give up
 					</button>
 					<button class="confirm" type="submit">
@@ -604,13 +600,13 @@ div.buttons button.confirm:hover {
 }
 
 div.buttons button.delete {
-	background-color: #c42d2d;
+	background-color: rgb(255, 0, 0);
 	color: white;
 }
 
 div.buttons button.delete:hover {
-	background-color: #ff0000;
-	color: white;
+	background-color: rgb(170, 1, 1);
+	transition: 0.2s;
 }
 
 
