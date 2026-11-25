@@ -220,11 +220,15 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	let topping = 15
 	let topmarg = 62
 
+	let height = 88
+	let width = 63
+
 	if (playerNum != 1)
 	{
-		lefting = 3.5
-		topping = 14
-		topmarg = 80
+		lefting = 1.5
+
+		height = 66
+		width = 48
 	}
 
 	const targetCenterX = container.left + container.width / 2 + (playerHands[handIndex].length - 1) * lefting
@@ -236,23 +240,27 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	Draw.value.style.opacity = '1'
 
 	let rotation = 0
-	if (playerNum == 2)
-		rotation = 30
-	if (playerNum == 3)
-		rotation = -30
-	if (playerNum == 4)
-		rotation = 70
-	if (playerNum == 5)
-		rotation = -70
+	// if (playerNum == 2)
+	// 	rotation = 20
+	// if (playerNum == 3)
+	// 	rotation = -20
+	// if (playerNum == 4)
+	// 	rotation = 70
+	// if (playerNum == 5)
+	// 	rotation = -70
 	
 	await Draw.value.animate
 	(
 		[
 			{
-				transform: 'translate(0, 0) rotate(210deg)'
+				transform: 'translate(0, 0) rotate(210deg)',
+				width: '63px',
+				height: '88px'
 			},
 			{
-				transform: `translate(${x}px, ${y}px) rotate(${rotation}deg)`
+				transform: `translate(${x}px, ${y}px) rotate(${rotation}deg)`,
+				width: `${width}px`,
+				height: `${height}px`
 			}
 		],
 		{
@@ -265,7 +273,9 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 		playerHands[handIndex][playerHands[handIndex].length - 1].visible = true
 
 		Draw.value.style.opacity = '0'
-		Draw.value.style.transform = 'translate(0, 0)'
+		Draw.value.style.transform = 'translate(0, 0) rotate(210deg)'
+		Draw.value.style.width = '63px'
+		Draw.value.style.height = `88px`
 		
 		isAnimating.value = false
 	})
@@ -277,60 +287,60 @@ async function playerTurn()
 
 	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
 	await PlayerDraw(player1Hands.value, 1, 0, '10H')
-	// await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 0, '10H')
-	// await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 0, '10H')
+	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 0, '10H')
+	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 0, '10H')
 
-	// player1Hands.value.push([])
+	player1Hands.value.push([])
 
-	// await PlayerDraw(player1Hands.value, 1, 1, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 1, '10H')
+	await PlayerDraw(player1Hands.value, 1, 1, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 1, '10H')
 
-	// player1Hands.value.push([])
+	player1Hands.value.push([])
 
-	// await PlayerDraw(player1Hands.value, 1, 2, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 2, '10H')
+	await PlayerDraw(player1Hands.value, 1, 2, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 2, '10H')
 
-	// player1Hands.value.push([])
+	player1Hands.value.push([])
 
-	// await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 3, '10H')
-	// await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 3, '10H')
-	// await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	// await PlayerDraw(player1Hands.value, 1, 3, '10H')
+	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 3, '10H')
+	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 3, '10H')
+	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
+	await PlayerDraw(player1Hands.value, 1, 3, '10H')
 }
 
-async function player2()
+async function players()
 {
 	player2Hands.value.push([])
 
 	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
 	await PlayerDraw(player2Hands.value, 2, 0, '10H')
-	// await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 0, '10H')
-	// await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 0, '10H')
+	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 0, '10H')
+	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 0, '10H')
 
-	// player2Hands.value.push([])
+	player2Hands.value.push([])
 
-	// await PlayerDraw(player2Hands.value, 2, 1, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 1, '10H')
+	await PlayerDraw(player2Hands.value, 2, 1, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 1, '10H')
 
-	// player2Hands.value.push([])
+	player2Hands.value.push([])
 
-	// await PlayerDraw(player2Hands.value, 2, 2, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 2, '10H')
+	await PlayerDraw(player2Hands.value, 2, 2, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 2, '10H')
 
-	// player2Hands.value.push([])
+	player2Hands.value.push([])
 
-	// await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 3, '10H')
-	// await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 3, '10H')
-	// await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	// await PlayerDraw(player2Hands.value, 2, 3, '10H')
+	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 3, '10H')
+	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 3, '10H')
+	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
+	await PlayerDraw(player2Hands.value, 2, 3, '10H')
 
 	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
 	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
@@ -346,29 +356,29 @@ async function player2()
 
 	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
 	await PlayerDraw(player3Hands.value, 3, 0, '10H')
-	// await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 0, '10H')
-	// await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 0, '10H')
+	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 0, '10H')
+	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 0, '10H')
 
-	// player3Hands.value.push([])
+	player3Hands.value.push([])
 
-	// await PlayerDraw(player3Hands.value, 3, 1, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 1, '10H')
+	await PlayerDraw(player3Hands.value, 3, 1, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 1, '10H')
 
-	// player3Hands.value.push([])
+	player3Hands.value.push([])
 
-	// await PlayerDraw(player3Hands.value, 3, 2, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 2, '10H')
+	await PlayerDraw(player3Hands.value, 3, 2, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 2, '10H')
 
-	// player3Hands.value.push([])
+	player3Hands.value.push([])
 
-	// await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 3, '10H')
-	// await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 3, '10H')
-	// await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	// await PlayerDraw(player3Hands.value, 3, 3, '10H')
+	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 3, '10H')
+	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 3, '10H')
+	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
+	await PlayerDraw(player3Hands.value, 3, 3, '10H')
 
 	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
 	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
@@ -384,29 +394,29 @@ async function player2()
 
 	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
 	await PlayerDraw(player4Hands.value, 4, 0, '10H')
-	// await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 0, '10H')
-	// await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 0, '10H')
+	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 0, '10H')
+	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 0, '10H')
 
-	// player4Hands.value.push([])
+	player4Hands.value.push([])
 
-	// await PlayerDraw(player4Hands.value, 4, 1, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 1, '10H')
+	await PlayerDraw(player4Hands.value, 4, 1, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 1, '10H')
 
-	// player4Hands.value.push([])
+	player4Hands.value.push([])
 
-	// await PlayerDraw(player4Hands.value, 4, 2, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 2, '10H')
+	await PlayerDraw(player4Hands.value, 4, 2, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 2, '10H')
 
-	// player4Hands.value.push([])
+	player4Hands.value.push([])
 
-	// await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 3, '10H')
-	// await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 3, '10H')
-	// await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	// await PlayerDraw(player4Hands.value, 4, 3, '10H')
+	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 3, '10H')
+	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 3, '10H')
+	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
+	await PlayerDraw(player4Hands.value, 4, 3, '10H')
 
 	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
 	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
@@ -422,29 +432,29 @@ async function player2()
 
 	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
 	await PlayerDraw(player5Hands.value, 5, 0, '10H')
-	// await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 0, '10H')
-	// await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 0, '10H')
+	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 0, '10H')
+	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 0, '10H')
 
-	// player5Hands.value.push([])
+	player5Hands.value.push([])
 
-	// await PlayerDraw(player5Hands.value, 5, 1, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 1, '10H')
+	await PlayerDraw(player5Hands.value, 5, 1, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 1, '10H')
 
-	// player5Hands.value.push([])
+	player5Hands.value.push([])
 
-	// await PlayerDraw(player5Hands.value, 5, 2, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 2, '10H')
+	await PlayerDraw(player5Hands.value, 5, 2, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 2, '10H')
 
-	// player5Hands.value.push([])
+	player5Hands.value.push([])
 
-	// await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 3, '10H')
-	// await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 3, '10H')
-	// await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	// await PlayerDraw(player5Hands.value, 5, 3, '10H')
+	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 3, '10H')
+	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 3, '10H')
+	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
+	await PlayerDraw(player5Hands.value, 5, 3, '10H')
 
 	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
 	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
@@ -453,6 +463,17 @@ async function player2()
 	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
 	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
 	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
+}
+
+async function p2draw()
+{
+	player2Hands.value.push([])
+
+	await PlayerDraw(player2Hands.value, 2, 0, '02S')
+	await PlayerDraw(player2Hands.value, 2, 0, '03S')
+	await PlayerDraw(player2Hands.value, 2, 0, '04S')
+	await PlayerDraw(player2Hands.value, 2, 0, '05S')
+	await PlayerDraw(player2Hands.value, 2, 0, '06S')
 }
 
 
@@ -520,7 +541,8 @@ function splitPlayable()
 		<button @click="playerTurn">player turn</button>
 		<button @click="switch_betTime">switch betTime</button>
 		<button @click="switch_playTime">switch playTime</button>
-		<button @click="player2">full p2</button>
+		<button @click="players">full</button>
+		<button @click="p2draw">p2draw</button>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -538,51 +560,53 @@ function splitPlayable()
 
 
 
-		<TransitionGroup
-			tag="div" class="player1"
-			name="player1-anim"
-			:class="{ 'lowered': !betTime }">
-			<div class="profile">
-				<router-link to="/profile">
-					<div class="pp"></div>
-					<div>
-						<h2>name here</h2>
-						<p>wallet</p>
+		<Transition name="player1-anim">
+			<div
+				class="player1"
+				:class="{ 'lowered': !betTime }">
+				<div class="profile">
+					<router-link to="/profile">
+						<div class="pp"></div>
+						<div>
+							<h2>name here</h2>
+							<p>wallet</p>
+						</div>
+					</router-link>
+				</div>
+	
+				<div class="player1-cards">
+					<TransitionGroup
+						tag="div" name="player1-cards-anim"
+						v-for="(hand, handIndex) in player1Hands"
+						:key="handIndex"
+						class="player1-hand"
+						:class="`player1-hand-${handIndex}`"
+					>
+						<p key="handscore">Black Jack</p>
+						<div
+							v-for="(card, index) in hand"
+							:key="index"
+							class="player1-card-list"
+							:class="{ 'card-hidden': !card.visible }"
+							:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 18 + 18}px`, backgroundImage: card.image}"
+						></div>
+					</TransitionGroup>
+				</div>
+	
+				<div class="player1-bet">
+					<p>{{ playerbet }}</p>
+	
+					<div class="player1-coins">
+						<div
+							v-for="(coin, index) in player1Coins"
+							:key="index"
+							class="player1-bet-list"
+							:style="{ backgroundImage: coin.image, ...getCoinPosition(index, 23) }"
+						></div>
 					</div>
-				</router-link>
-			</div>
-
-			<div class="player1-cards">
-				<TransitionGroup
-					tag="div" name="player1-cards-anim"
-					v-for="(hand, handIndex) in player1Hands"
-					:key="hand"
-					class="player1-hand"
-					:class="`player1-hand-${handIndex}`">
-					<p>Black Jack</p>
-					<div
-						v-for="(card, index) in hand"
-						:key="index"
-						class="player1-card-list"
-						:class="{ 'card-hidden': !card.visible }"
-						:style="{ left: `calc(50% - 31.5px + ${(index - (hand.length - 1) / 2) * 10}px)`, top: `${index * 18 + 18}px`, backgroundImage: card.image}"
-					></div>
-				</TransitionGroup>
-			</div>
-
-			<div class="player1-bet">
-				<p>{{ playerbet }}</p>
-
-				<div class="player1-coins">
-					<div
-						v-for="(coin, index) in player1Coins"
-						:key="index"
-						class="player1-bet-list"
-						:style="{ backgroundImage: coin.image, ...getCoinPosition(index, 23) }"
-					></div>
 				</div>
 			</div>
-		</TransitionGroup>
+		</Transition>
 
 
 
@@ -604,7 +628,7 @@ function splitPlayable()
 					:key="hand"
 					class="players-hand"
 					:class="`player2-hand-${handIndex}`">
-					<p>20</p>
+					<p key="handsocre">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -649,7 +673,7 @@ function splitPlayable()
 					:key="hand"
 					class="players-hand"
 					:class="`player3-hand-${handIndex}`">
-					<p>20</p>
+					<p key="handsocre">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -694,7 +718,7 @@ function splitPlayable()
 					:key="hand"
 					class="players-hand"
 					:class="`player4-hand-${handIndex}`">
-					<p>20</p>
+					<p key="handsocre">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -739,7 +763,7 @@ function splitPlayable()
 					:key="hand"
 					class="players-hand"
 					:class="`player5-hand-${handIndex}`">
-					<p>20</p>
+					<p key="handsocre">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1058,6 +1082,8 @@ div.player1 {
 
 	height: 360px;
 	width: 530px;
+
+	transition: bottom 0.5s ease;
 }
 
 div.lowered {
@@ -1138,11 +1164,7 @@ div.player1 div.card-hidden {
 	visibility: hidden;
 }
 
-div.player1-cards-anim-move {
-    transition: transform 0.6s ease-out;
-}
-
-div.player1-anim-move {
+.player1-cards-anim-move {
     transition: transform 0.6s ease-out;
 }
 
@@ -1204,28 +1226,28 @@ div.player2 {
 	bottom: 130px;
 	left: 200px;
 
-	rotate: 20deg;
+	/* rotate: 20deg; */
 }
 
 div.player3 {
 	bottom: 130px;
 	right: 200px;
 
-	rotate: -20deg;
+	/* rotate: -20deg; */
 }
 
 div.player4 {
 	top: 50px;
 	left: 30px;
 
-	rotate: 70deg;
+	/* rotate: 70deg; */
 }
 
 div.player5 {
 	top: 50px;
 	right: 30px;
 
-	rotate: -70deg;
+	/* rotate: -70deg; */
 }
 
 
@@ -1264,7 +1286,7 @@ div.players div.players-card-list {
 	background-repeat: no-repeat;
 
 	height: 66px; 
-	width: 46px;
+	width: 48px;
 
     border-radius: 6px;
 }
@@ -1273,11 +1295,7 @@ div.players div.card-hidden {
 	visibility: hidden;
 }
 
-div.players-cards-anim-move {
-    transition: transform 0.6s ease-out;
-}
-
-div.players-anim-move {
+.players-cards-anim-move {
     transition: transform 0.6s ease-out;
 }
 
