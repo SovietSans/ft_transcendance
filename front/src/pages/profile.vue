@@ -676,5 +676,9 @@ div.image {
 	header {
 		margin-left: 45px;
 	}
+
+	div.profile {
+		margin-top: 50px;
+	}
 }
 </style>

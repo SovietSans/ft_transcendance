@@ -21,7 +21,7 @@ const messages = ref([])
 messages.value.push(["message venant de moi", false, false])
 messages.value.push(["message venant de moi vraiiiiiiiiiiiiiiiiiiiiiiiiiiiiiment looooooooooooooooooooooooooooooooooooong", false, false])
 messages.value.push(["message venant de l'ami", true, false])
-messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooon putain de merde", true, false])
+messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooooooooooooooooooooooooooooooon putain de merde", true, false])
 messages.value.push(["", false, true])
 messages.value.push(["le message ci dessus s'affiche quand tu envoi une invitation (jsp si on doit pouvoir envoyer des invitation depuis ce chat)", false, false])
 messages.value.push(["invite venant de l'ami", true, true])
@@ -271,22 +271,19 @@ div.message {
 	color: white;
 	
 	max-width: 70%;
+
+	overflow-wrap: anywhere;
 	
 	padding: 10px 10px 10px;
 	
 	border-radius: 6px;
+
 	margin-right: auto;
 }
 
 div.your_msg {
 	background-color: #646464;
 	color: black;
-
-	max-width: 70%;
-
-	padding: 10px 10px 10px;
-
-	border-radius: 6px;
 
 	margin-right: inherit;
 	margin-left: auto;
