@@ -202,8 +202,8 @@ function Perr() {
 			</div>
 
 			<div class="buttons">
+				<button @click="showPP = false" class="close">Give up</button>
 				<button @click="changePP" class="confirm">Confirm</button>
-				<button @click="showPP = false" class="close">close</button>
 			</div>
 		</div>
 	</div>
@@ -664,5 +664,17 @@ div.image {
 
 	margin: auto;
 	margin-bottom: 20px;
+}
+
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 45px;
+	}
+
+	header {
+		margin-left: 45px;
+	}
 }
 </style>

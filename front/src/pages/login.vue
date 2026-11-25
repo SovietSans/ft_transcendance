@@ -97,30 +97,34 @@ async function signup()
 
 <style scoped>
 div.container {
-	margin-top: 0;
 	display: flex;
+	gap: 20px;
+
+	margin-top: 0;
+	margin-left: 50px;
+	margin-right: 50px;
 }
 
 div.login {
 	background-color: #383838;
+
 	padding: 20px;
 	padding-top: 0;
-	margin: 20px;
-	margin-left: 50px;
+
     width: 100%;
 	height: 100%;
 
     border-radius: 6px;
-
 }
 
 div.signup {
 	background-color: #383838;
+
 	padding: 20px;
 	padding-top: 0;
-	margin: 20px;
-	margin-right: 50px;
+	
     width: 100%;
+	height: 100%;
 
     border-radius: 6px;
 }
@@ -176,5 +180,13 @@ button {
 
     border-radius: 6px;
 	border: none;
+}
+
+@media screen and (max-width: 800px) {
+	div.container {
+		flex-direction: column;
+
+		margin-left: 30px;
+	}
 }
 </style>

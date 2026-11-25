@@ -68,8 +68,6 @@ div.sections {
 
 	background-color: #383838;
 	border-radius: 6px;
-
-	height: 305px;
 }
 
 div.image {
@@ -82,7 +80,8 @@ div.image {
 div.logo {
 	position: relative;
 
-	width: 200px;
+	width: 240px;
+	height: 300px;
 }
 
 div.card1 {
@@ -180,6 +179,8 @@ div.coin3 {
 	left: 125px;
 }
 
+
+
 div.friend {
 	background-image: url("../images/friends_image.png");
 	background-size: cover;
@@ -194,8 +195,6 @@ div.text {
 	text-align: center;
 
 	color: white;
-
-	padding: 30px;
 
 	width: 100%;
 }
@@ -225,5 +224,17 @@ div.text a {
 div.text a:hover {
 	background-color: #4c4c4c;
 	transition: 0.2s;
+}
+
+
+
+@media screen and (max-width: 800px) {
+	div.sections {
+		flex-direction: column;
+	}
+
+	main {
+    	margin-left: 45px;
+	}
 }
 </style>

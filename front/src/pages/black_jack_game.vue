@@ -817,7 +817,7 @@ function splitPlayable()
 
 <style scoped>
 div.auth {
-	position: absolute;
+	position: fixed;
 	right: 10px;
 	bottom: 10px;
 
@@ -826,6 +826,8 @@ div.auth {
 	display: flex;
 	flex-direction: column;
     gap: 20px;
+
+	z-index: 1001;
 }
 
 div.auth button {
@@ -889,7 +891,7 @@ div.overlay {
 div.popup {
 	padding: 10px;
 
-	width: 550px;
+	width: 450px;
 	max-height: 300px;
 
 	background-color: #383838CC;
@@ -991,6 +993,7 @@ div.board {
 	margin-right: 115px;
 
 	height: 785px;
+	width: 1674px;
 
     border-radius: 6px;
 
@@ -1468,6 +1471,9 @@ div.play {
 	margin-left: 135px;
 	margin-top: 10px;
 	margin-right: 135px;
+
+	width: 1674px;
+
 	display: flex;
 	justify-content: center;
     gap: 20px;
@@ -1477,7 +1483,7 @@ div.play button {
 	display: block;
 	
 	padding: 30px;
-    width: 24%;
+    width: 300px;
 	
 	text-decoration: none;
 	text-align: center;
@@ -1537,5 +1543,33 @@ button.grayish {
 	color: rgb(65, 65, 65);
 
 	cursor: not-allowed;
+}
+
+
+
+@media screen and (max-width: 800px) {
+	div.auth {
+		padding: 10px;
+		right: 0;
+		bottom: 0;
+
+    	background-color: #383838;
+
+		border-radius: 6px;
+	}
+
+	div.overlay {
+		left: 10px;
+	}
+
+	div.board {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+
+	div.play {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
 }
 </style>

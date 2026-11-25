@@ -131,8 +131,6 @@ main {
 	height: 700px;
 }
 
-
-
 div.friend_list {
 	padding: 10px;
 
@@ -148,6 +146,8 @@ div.friend_list {
 	grid-column: 1;
 
 	overflow-y: auto;
+
+	min-width: 100px;
 }
 
 div.friend {
@@ -374,4 +374,27 @@ form button {
     color: white;
 }
 
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 45px;
+	}
+
+	header {
+		margin-left: 45px;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	main {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+
+	header {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+}
 </style>

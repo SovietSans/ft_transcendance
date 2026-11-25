@@ -17,8 +17,9 @@
 div.profile {
 	text-align: right;
 
-	position: absolute;
+	position: fixed;
 	right: 8px;
+	top: 8px;
 }
 
 a {

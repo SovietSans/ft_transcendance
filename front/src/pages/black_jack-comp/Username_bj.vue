@@ -17,8 +17,9 @@
 div.profile {
 	text-align: right;
 
-	position: absolute;
+	position: fixed;
 	right: 123px;
+	top: 8px;
 }
 
 a {
@@ -50,5 +51,11 @@ div.pp {
 	height: 50px;
 
     border-radius: 50%;
+}
+
+@media screen and (max-width: 800px) {
+	div.profile {
+		right: 48px;
+	}
 }
 </style>
