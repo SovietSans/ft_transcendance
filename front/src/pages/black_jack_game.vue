@@ -238,16 +238,6 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	const y = targetCenterY - pileCenterY
 	
 	Draw.value.style.opacity = '1'
-
-	let rotation = 0
-	// if (playerNum == 2)
-	// 	rotation = 20
-	// if (playerNum == 3)
-	// 	rotation = -20
-	// if (playerNum == 4)
-	// 	rotation = 70
-	// if (playerNum == 5)
-	// 	rotation = -70
 	
 	await Draw.value.animate
 	(
@@ -258,7 +248,7 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 				height: '88px'
 			},
 			{
-				transform: `translate(${x}px, ${y}px) rotate(${rotation}deg)`,
+				transform: `translate(${x}px, ${y}px)`,
 				width: `${width}px`,
 				height: `${height}px`
 			}
@@ -1225,29 +1215,21 @@ div.player1 div.player1-bet-list {
 div.player2 {
 	bottom: 130px;
 	left: 200px;
-
-	/* rotate: 20deg; */
 }
 
 div.player3 {
 	bottom: 130px;
 	right: 200px;
-
-	/* rotate: -20deg; */
 }
 
 div.player4 {
 	top: 50px;
 	left: 30px;
-
-	/* rotate: 70deg; */
 }
 
 div.player5 {
 	top: 50px;
 	right: 30px;
-
-	/* rotate: -70deg; */
 }
 
 
