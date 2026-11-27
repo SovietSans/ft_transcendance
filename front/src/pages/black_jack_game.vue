@@ -519,7 +519,10 @@ function splitPlayable()
 				<div class="friend"
 					v-for="friend in friendList"
 					:key="friend">
-						<p>{{ friend }}</p>
+						<router-link class="user" to="/users_profile">
+							<div class="pp"></div>
+							<p>{{ friend }}</p>
+						</router-link>
 						<button>invite</button>
 				</div>
 			</div>
@@ -943,11 +946,33 @@ div.friend {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 3px 3px 3px;
 
 	border-radius: 6px;
 
 	position: relative;
+}
+
+div.friend a.user {
+	display: flex;
+	gap: 5px;
+
+	text-decoration: none;
+	color: white;
+}
+
+div.friend div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 32px;
+	height: 32px;
+
+    border-radius: 50%;
+
+	margin: 0;
 }
 
 div.friend button {
@@ -979,6 +1004,7 @@ div.friend button:hover {
 
 div.friend p {
 	margin: 0;
+	margin-top: 7px;
 }
 
 

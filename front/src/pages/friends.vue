@@ -34,7 +34,7 @@ invitationList.value.push(["name here", true])
 					<div class="friend_list"
 						 v-for="friend in friendList"
 						 :key="friend">
-							<router-link to="/user_profile">
+							<router-link to="/users_profile">
 								<div class="pp"></div>
 								<p>{{ friend[0] }}</p>
 							</router-link>
@@ -61,7 +61,7 @@ invitationList.value.push(["name here", true])
 					<div class="username_list"
 						 v-for="user in userList"
 						 :key="user">
-							<router-link to="/user_profile">
+							<router-link to="/users_profile">
 								<div class="pp"></div>
 								<p>{{ user }}</p>
 							</router-link>
@@ -76,7 +76,7 @@ invitationList.value.push(["name here", true])
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
-							<router-link to="/user_profile">
+							<router-link to="/users_profile">
 								<div class="pp"></div>
 								<p>{{ invitation[0] }} {{ invitation[1] ? 'want to be your friend' : 'invites you to play' }}</p>
 							</router-link>
