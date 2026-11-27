@@ -267,7 +267,7 @@ watch(select, async () => {
 		</div>
 
 		<div class="chat">
-			<router-link class="user" to="/user_profile">
+			<router-link class="user" to="/users_profile">
 				<div class="pp"></div>
 				<p>{{ select[0] }}</p>
 			</router-link>
