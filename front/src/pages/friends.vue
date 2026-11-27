@@ -51,7 +51,7 @@ async function get_invite()
 
 async function get_friends()
 {
-	const response = await fetch(`${API_URL}/friend/me`, 
+	const response = await fetch(`${API_URL}/friends/me`, 
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -61,7 +61,7 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
-	const request_response = await fetch(`${API_URL}/friend_request/me`,
+	const request_response = await fetch(`${API_URL}/friends_request/me`,
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -152,7 +152,7 @@ async function add_friend(friend)
 async function delete_friends(friend)
 {
 	
-	const response = await fetch(`${API_URL}/friend/${friend[1]}`,
+	const response = await fetch(`${API_URL}/friends/${friend[1]}`,
 	{
 		method: 'DELETE',
 		credentials: 'include',
@@ -168,7 +168,7 @@ async function delete_friends(friend)
 
 async function accept(invitation)
 {
-	const response = await fetch(`${API_URL}/friend_request`, 
+	const response = await fetch(`${API_URL}/friends_request`, 
 	{
 		method: 'POST',
 		credentials: 'include',
@@ -236,7 +236,7 @@ async function refuse_invite(invitation)
 
 async function refuse_friends_request(invitation)
 {
-	const response = await fetch(`${API_URL}/friend_request`, 
+	const response = await fetch(`${API_URL}/friends_request`, 
 	{
 		method: 'POST', 
 		credentials: 'include',

@@ -166,12 +166,8 @@ export default class BlackjackHandsController
 			if (wallet.balance < hand.betAmount)
 				return { error: 'you have not money' }
 
-			console.log('avant: ', hand.betAmount, wallet.balance)
-
 			wallet.balance = Number(wallet.balance) - Number(hand.betAmount)
 			hand.betAmount = Number(hand.betAmount) + Number(hand.betAmount)
-
-			console.log('apres: ', hand.betAmount, wallet.balance)
 
 			hand.cards = [...(hand.cards ?? []), drawCard()]
 

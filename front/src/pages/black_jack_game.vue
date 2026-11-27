@@ -222,7 +222,7 @@ async function putPlayerCards(cards)
 	{
 		draw_card(cards[i], 0)
 		await nextTick()
-		await Player_Draw(0)
+		await PlayerDraw(0)
 	}
 }
 // onMounted(putPlayerCards)
@@ -231,7 +231,7 @@ async function addPlayerCard(card, index)
 {
 	draw_card(card, index)
 	await nextTick()
-	await Player_Draw(index)
+	await PlayerDraw(index)
 }
 
 // async function Split()
@@ -586,6 +586,7 @@ async function becomeGuest()
 	const id = route.params.id
 
 	const response = await fetch(`${API_URL}/rooms/${id}/becomeGuest`,
+
 	{
 			method: 'POST',
 			credentials: 'include',

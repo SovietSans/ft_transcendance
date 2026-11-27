@@ -1,6 +1,7 @@
 <script setup>
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
+import { ref, onMounted } from 'vue'
 
 const fileInput = ref(null)
 
@@ -9,7 +10,17 @@ const selectedFile = ref(null)
 
 const isDragging = ref(false)
 
-const profilePicture = ref(`http://localhost:5173/src/images/profile_picture.webp`)
+const profilePicture = ref(`https://localhost:5173/src/images/profile_picture.webp`) //tmp
+
+const username = ref('')
+const email = ref('')
+const password = ref('')
+const wallet = ref(0)
+
+const newUsername = ref('')
+const newEmail = ref('')
+const newPassword = ref('')
+const confirmPassword = ref('')
 
 function selectFile(file)
 {
@@ -221,7 +232,7 @@ async function change_user(change_password)
 
 		if (!response.ok)
 		{
-			const errorData = await response.json()
+			const errorData = await response.json() // a voir
 			throw new Error(response.status)
 		}
 		location.reload()

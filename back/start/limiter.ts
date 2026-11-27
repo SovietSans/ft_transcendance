@@ -14,14 +14,31 @@ import limiter from '@adonisjs/limiter/services/main'
 export const ipThrottle = limiter.define('ip', (ctx) =>
 {
 	return limiter
-	.allowRequests(30)
-	.every('1 minute')
-	.usingKey(`ip_${ctx.request.ip()}`)
+		.allowRequests(30)
+		.every('1 minute')
+		.usingKey(`ip_${ctx.request.ip()}`)
 })
 
-export const apiThrottle = limiter.define('api', (ctx) => {
+export const loginThrottle = limiter.define('login', (ctx) =>
+{
 	return limiter
-	.allowRequests(60)
-	.every('1 minute')
-	.usingKey(`api_user_${ctx.apiUser!.id}`)
+		.allowRequests(5)
+		.every('1 minute')
+		.usingKey(`login_${ctx.request.ip()}`)
+})
+
+export const signupThrottle = limiter.define('signup', (ctx) =>
+{
+	return limiter
+		.allowRequests(3)
+		.every('1 hour')
+		.usingKey(`signup_${ctx.request.ip()}`)
+})
+	
+export const apiThrottle = limiter.define('api', (ctx) =>
+{
+	return limiter
+		.allowRequests(60)
+		.every('1 minute')
+		.usingKey(`api_user_${ctx.apiUser!.id}`)
 })

@@ -7,7 +7,7 @@ import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import router from '@/router'
 
-import { ref,  } from 'vue'
+import { ref } from 'vue'
 
 const servList = ref([])
 
@@ -20,7 +20,8 @@ async function openJoin()
 {
 	const response = await fetch(`${API_URL}/rooms`,
 	{
-		method: 'GET'
+		method: 'GET',
+		credentials: 'include'
 	})
 
 	if (!response.ok)

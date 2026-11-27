@@ -43,7 +43,7 @@ const onMessage = (msg) => {
 
 async function get_friends()
 {
-	const response = await fetch(`${API_URL}/friend/me`, 
+	const response = await fetch(`${API_URL}/friends/me`, 
 	{
 		method: 'GET',
 		credentials: 'include',
@@ -82,7 +82,7 @@ async function get_friends()
 async function get_chat_user_id()
 {
 	// console.log(`chat id: ${chatId.value}`)
-	const response = await fetch(`${API_URL}/chat_users/me`,
+	const response = await fetch(`${API_URL}/chats_users/me`,
 	{
 		method: 'POST',
 		credentials: 'include',
