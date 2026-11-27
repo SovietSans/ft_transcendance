@@ -22,6 +22,7 @@ io.use(async (socket, next) => {
 })
 
 io.on('connection', (socket) => {
+  console.log('client connected', socket.id, socket.data.rooms)
   socket.join(socket.data.rooms)
 })
 
