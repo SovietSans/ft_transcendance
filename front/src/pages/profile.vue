@@ -680,5 +680,9 @@ div.image {
 	div.profile {
 		margin-top: 50px;
 	}
+
+	div.popup {
+		width: 80%;
+	}
 }
 </style>

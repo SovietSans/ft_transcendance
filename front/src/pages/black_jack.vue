@@ -9,15 +9,32 @@ import { ref } from 'vue'
 const showCreate = ref(false)
 const showJoin = ref(false)
 
+const showPassword = ref(false)
+
 const visibility = ref(false)
 const maxPlayers = ref(1)
 
 const servList = ref([])
 const servChosen = ref(null)
 
-servList.value.push(["server 1", 3, 5])
-servList.value.push(["server 2", 1, 3])
-servList.value.push(["server 3", 5, 5])
+function join()
+{
+	if (!servChosen.value)
+	{
+		return // no server selected
+	}
+	if (!servChosen.value[3])
+	{
+		return // auto join cause it's not private
+	}
+
+	showPassword.value = true
+}
+
+servList.value.push(["server 1", 3, 5, true])
+servList.value.push(["server 2", 1, 3, false])
+servList.value.push(["server 3", 5, 5, false])
+servList.value.push(["server 3", 5, 5, true])
 </script>
 
 <template>
@@ -46,12 +63,6 @@ servList.value.push(["server 3", 5, 5])
 		<div class="popup">
 			<h2>Create</h2>
 			<form @submit.prevent="">
-				<label for="server-name">Server name</label>
-				<input type="text"
-					   v-model="serverName"
-					   id="server-name"
-					   placeholder="Enter the server's name here">
-				
 				<p>Server visibility</p>
 				<div class="visibility">
 					<button type="button"
@@ -64,6 +75,18 @@ servList.value.push(["server 3", 5, 5])
 							@click="visibility = true"
 							>Private</button>
 				</div>
+
+				<label for="server-name">Server name</label>
+				<input type="text"
+					   v-model="serverName"
+					   id="server-name"
+					   placeholder="Enter the server's name here">
+
+				<label v-if="visibility" for="server-password">Server password (private)</label>
+				<input  v-if="visibility" type="password"
+						v-model="password"
+						id="server-password"
+						placeholder="Enter the server password here">
 
 				<label for="max-player" class="rangeselect">Select the maximum number of player</label>
 				<input type="range"
@@ -79,7 +102,7 @@ servList.value.push(["server 3", 5, 5])
 						Give up
 					</button>
 					<button class="confirm" type="submit">
-						Confirm
+						Create
 					</button>
 				</div>
 			</form>
@@ -96,6 +119,7 @@ servList.value.push(["server 3", 5, 5])
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
 						<p class="servname">{{ serv[0] }}</p>
+						<div v-if="serv[3]" class="padlock"></div>
 						<p class="players">{{ serv[1] }}/{{ serv[2] }}</p>
 				</div>
 			</div>
@@ -104,10 +128,32 @@ servList.value.push(["server 3", 5, 5])
 				<button class="close" type="button" @click="showJoin = false">
 					Close
 				</button>
-				<button class="confirm" type="submit">
+				<button class="confirm" type="submit" @click="join">
 					Join
 				</button>
 			</div>
+		</div>
+	</div>
+
+	<div v-if="showPassword" class="overlay">
+		<div class="popup">
+			<h2>Join {{ servChosen[0] }} (private)</h2>
+			<form @submit.prevent="">
+				<label for="server-join-password">Enter the server password</label>
+				<input type="password"
+						v-model="joinPassword"
+						id="server-join-password"
+						placeholder="Enter the server password here">
+	
+				<div class="buttons">
+					<button class="close" type="button" @click="showPassword = false">
+						close
+					</button>
+					<button class="confirm" type="submit">
+						Join
+					</button>
+				</div>
+			</form>
 		</div>
 	</div>
 	</main>
@@ -365,22 +411,25 @@ div.popup div.serv:hover {
 }
 
 div.popup div.serv.chosen {
-	background-color: white;
-}
-
-div.popup div.serv.chosen p {
-	color: black;
+    background-color: #808080;
 }
 
 div.popup div.serv p.servname {
 	margin-left: 15px;
 }
 
-div.popup div.serv p.hostname {
+div.padlock {
 	position: absolute;
-	top: 0;
-	left: 50%;
-	transform: translate(-50%, 0);
+	top: 8px;
+	right: 43px;
+
+	background-image: url("../images/padlock.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 22px;
+	width: 20px;
 }
 
 div.popup div.serv p.players {
@@ -451,6 +500,10 @@ div.buttons button.confirm:hover {
 
 	div.play a {
 		padding: 10px;
+	}
+
+	div.popup {
+		width: 80%;
 	}
 }
 </style>
