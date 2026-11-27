@@ -1,5 +1,5 @@
 <script setup>
-import { API_URL, FRONT_URL } from '@/api'
+import { SOCKET, API_URL, FRONT_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
@@ -7,7 +7,74 @@ import { useRoute } from 'vue-router'
 import router from '@/router'
 
 import { ref, nextTick, onMounted } from 'vue'
-// ------------ player games control (leave, invite, ...) ------------
+
+
+
+const onConnect = () => console.log('socket connected', SOCKET.id)
+const onError = (e) => console.log('socket error:', e.message)
+const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
+
+
+onMounted(() => {
+	// getter()
+	SOCKET.on('connect', onConnect)
+	SOCKET.on('connect_error', onError)
+	SOCKET.onAny(onAnyLog)
+	SOCKET.on('message:new', onMessage)
+	if (!SOCKET.connected)
+		SOCKET.connect()
+})
+
+
+onBeforeUnmount(() => {
+	SOCKET.off('connect', onConnect)
+	SOCKET.off('connect_error', onError)
+	SOCKET.offAny(onAnyLog)
+	SOCKET.off('message:new', onMessage)
+})
+
+
+const onMessage = (msg) => {
+	if (msg.chatUserId !== chatId.value)
+	{
+
+	}
+	console.log("message receive")
+//	 message_send.value++
+}
+
+async function sendMessage()
+{
+	const response = await fetch(`${API_URL}/messages`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'chatUserId': userId.value,
+			'chatId': chatId.value,
+			'message': "<les données à envoyer>"
+		})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+}
+
+
+
+
+
+
+
+
+
+
 const showInvite = ref(false)
 
 const friendList = ref ([])
@@ -71,22 +138,22 @@ function Reset()
 
 function getCoinPosition(index, radius)
 {
-    if (index === 0)
-    {
-        return { left: '0px', top: '10px' }
-    }
+		if (index === 0)
+		{
+				return { left: '0px', top: '10px' }
+		}
 
-    const angle = 22.5 + (index - 1) * 60
+		const angle = 22.5 + (index - 1) * 60
 
-    const radians = angle * Math.PI / 180
+		const radians = angle * Math.PI / 180
 
-    const x = Math.sin(radians) * radius
-    const y = -Math.cos(radians) * radius
+		const x = Math.sin(radians) * radius
+		const y = -Math.cos(radians) * radius
 
-    return {
-        left: `${x}px`,
-        top: `${y + 10}px`
-    }
+		return {
+				left: `${x}px`,
+				top: `${y + 10}px`
+		}
 }
 
 const player2bet = ref(115)
@@ -700,7 +767,7 @@ async function hit()
 
 	if (data.isFinished && Array.isArray(data.dealerCards))
 	{
-    	await putDealerCards(data.dealerCards)
+			await putDealerCards(data.dealerCards)
 	}
 }
 
@@ -1154,7 +1221,7 @@ div.auth {
 
 	display: flex;
 	flex-direction: column;
-    gap: 20px;
+	gap: 20px;
 
 	z-index: 1001;
 }
@@ -1162,7 +1229,7 @@ div.auth {
 div.auth button {
 	display: block;
 
-    padding: 10px;
+	padding: 10px;
 	
 	text-decoration: none;
 	text-align: left;
@@ -1170,15 +1237,15 @@ div.auth button {
 	font-family: inherit;
 	font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.auth button.close {
-    background-color: #202020;
-    color: white;
+		background-color: #202020;
+		color: white;
 }
 
 div.auth button.close:hover {
@@ -1187,8 +1254,8 @@ div.auth button.close:hover {
 }
 
 div.auth button.confirm {
-    background-color: white;
-    color: black;
+		background-color: white;
+		color: black;
 }
 
 div.auth button.confirm:hover {
@@ -1228,24 +1295,24 @@ div.popup {
 
 	position: relative;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.popup button {
-    position: absolute;
+	position: absolute;
 
-    top: 10px;
-    right: 10px;
+	top: 10px;
+	right: 10px;
 
-    background-color: #202020CC;
-    color: white;
+	background-color: #202020CC;
+	color: white;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    padding: 8px 12px;
+	padding: 8px 12px;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.popup h2 {
@@ -1264,7 +1331,7 @@ div.friends_list {
 
 	overflow-y: auto;
 
-    border-radius: 6px;
+		border-radius: 6px;
 }
 
 div.friend {
@@ -1290,15 +1357,15 @@ div.friend button {
 	text-align: center;
 
 	font-family: inherit;
-    font-size: inherit;
+		font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+		border: none;
+		cursor: pointer;
 
-    border-radius: 6px;
+		border-radius: 6px;
 
 	background-color: #FFFFFFCC;
-    color: black;
+		color: black;
 }
 
 div.friend button:hover {
@@ -1324,7 +1391,7 @@ div.board {
 	height: 785px;
 	width: 1674px;
 
-    border-radius: 6px;
+		border-radius: 6px;
 
 	position: relative;
 }
@@ -1369,7 +1436,7 @@ div.dealer div.dealer-card-list {
 	height: 88px; /* 63 x 5 */
 	width: 63px; /* 88 x 5 */
 
-    border-radius: 6px;
+		border-radius: 6px;
 
 	padding: 0;
 }
@@ -1379,7 +1446,7 @@ div.dealer div.card-hidden {
 }
 
 div.dealer-cards-anim-move {
-    transition: transform 0.6s ease-out;
+		transition: transform 0.6s ease-out;
 }
 
 div.dealer p {
@@ -1444,7 +1511,7 @@ div.profile div.pp {
 	width: 50px;
 	height: 50px;
 
-    border-radius: 50%;
+		border-radius: 50%;
 }
 
 
@@ -1478,7 +1545,7 @@ div.player1 div.player1-card-list {
 	height: 88px;
 	width: 63px;
 
-    border-radius: 6px;
+		border-radius: 6px;
 }
 
 div.player1 div.card-hidden {
@@ -1486,7 +1553,7 @@ div.player1 div.card-hidden {
 }
 
 .player1-cards-anim-move {
-    transition: transform 0.6s ease-out;
+		transition: transform 0.6s ease-out;
 }
 
 
@@ -1517,10 +1584,10 @@ div.player1 div.player1-bet p {
 }
 
 div.player1 div.player1-coins {
-    position: absolute;
+		position: absolute;
 
-    left: 50%;
-    top: 50%;
+		left: 50%;
+		top: 50%;
 }
 
 div.player1 div.player1-bet-list {
@@ -1601,7 +1668,7 @@ div.players div.players-card-list {
 	height: 66px; 
 	width: 48px;
 
-    border-radius: 6px;
+		border-radius: 6px;
 }
 
 div.players div.card-hidden {
@@ -1609,7 +1676,7 @@ div.players div.card-hidden {
 }
 
 .players-cards-anim-move {
-    transition: transform 0.6s ease-out;
+		transition: transform 0.6s ease-out;
 }
 
 
@@ -1643,10 +1710,10 @@ div.players div.players-bet p {
 }
 
 div.players div.players-coins {
-    position: absolute;
+		position: absolute;
 
-    left: 50%;
-    top: 50%;
+		left: 50%;
+		top: 50%;
 }
 
 div.players div.players-bet-list {
@@ -1681,7 +1748,7 @@ div.draw_pile {
 	height: 88px;
 	width: 63px;
 
-    border-radius: 6px;
+		border-radius: 6px;
 
 	position: absolute;
 	top: 30px;
@@ -1699,7 +1766,7 @@ div.draw {
 	height: 88px;
 	width: 63px;
 
-    border-radius: 6px;
+		border-radius: 6px;
 
 	position: absolute;
 	top: 30px;
@@ -1804,14 +1871,14 @@ div.play {
 
 	display: flex;
 	justify-content: center;
-    gap: 20px;
+		gap: 20px;
 }
 
 div.play button {
 	display: block;
 	
 	padding: 30px;
-    width: 300px;
+		width: 300px;
 	
 	text-decoration: none;
 	text-align: center;
@@ -1819,16 +1886,16 @@ div.play button {
 	font-family: inherit;
 	font-size: 25px;
 
-    border: none;
+		border: none;
 
-    border-radius: 6px;
+		border-radius: 6px;
 }
 
 button.normal {
-    background-color: #383838;
-    color: white;
+		background-color: #383838;
+		color: white;
 
-    cursor: pointer;
+		cursor: pointer;
 }
 
 button.normal:hover {
@@ -1837,8 +1904,8 @@ button.normal:hover {
 }
 
 button.white {
-    background-color: white;
-    color: black;
+		background-color: white;
+		color: black;
 }
 
 button.white:hover {
@@ -1881,7 +1948,7 @@ button.grayish {
 		right: 0;
 		bottom: 0;
 
-    	background-color: #383838;
+			background-color: #383838;
 
 		border-radius: 6px;
 	}

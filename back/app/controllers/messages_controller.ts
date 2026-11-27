@@ -6,7 +6,8 @@ import Message from '#models/message'
 import Notification from '#models/notification'
 import User from '#models/user'
 
-export default class MessagesController {
+export default class MessagesController
+{
 	async index({ response }: HttpContext)
 	{
 		const messages = await Message.all()
@@ -25,20 +26,20 @@ export default class MessagesController {
 	}
 
 	async store({ request, auth, response}: HttpContext)
-  {
+	{
 		const data = await request.only(['chatUserId', 'chatId', 'message'])
 		const chat = await Chat.find(data.chatId)
-    const user = auth.user!
-		
-    if (!data.chatUserId)
-    {
-			return response.badRequest("chat user id can't be undefined")
-    }
-    if (!data.chatId)
-    {
-			return response.badRequest("chat id can't be undefined")
-    }
-    if (!chat)
+		const user = auth.user!
+
+		if (!data.chatUserId)
+		{
+				return response.badRequest("chat user id can't be undefined")
+		}
+		if (!data.chatId)
+		{
+				return response.badRequest("chat id can't be undefined")
+		}
+		if (!chat)
 		{
 			return response.notFound("Chat not found")
 		}
@@ -48,38 +49,38 @@ export default class MessagesController {
 		{
 			return response.notFound("Chat User not found")
 		}
-    if (user_chat.chatId !== chat.id)
-    {
-			return response.notFound("you are not connected to this chat")
-    }
-    if (user_chat.userId !== user.id)
-    {
-			return response.unauthorized("user chat id don't belong to you")
-    }
+		if (user_chat.chatId !== chat.id)
+		{
+				return response.notFound("you are not connected to this chat")
+		}
+		if (user_chat.userId !== user.id)
+		{
+				return response.unauthorized("user chat id don't belong to you")
+		}
 
-	const message = await Message.create({
-		chatUserId: user_chat.id,
-		chatId: chat.id,
-		message: data.message,
-	})
+		const message = await Message.create({
+			chatUserId: user_chat.id,
+			chatId: chat.id,
+			message: data.message,
+		})
 
-	await redis.publish('events', JSON.stringify({
-		room: `chat:${message.chatId}`,
-		event: 'message:new',
-		data: message.serialize(),
-	}))
-    const users = await User.query().whereIn('id', ChatUser.query().select('user_id').where('chat_id', data.chatId))
-		
-  	for (let i = 0; users && i < users.length; i++)
-  	{
-  	  await Notification.create
-  	  ({
-  	      'receiverId': users[i].id,
-  	      'senderId': user_chat.id,
-  	      'type': 'other',
-  	      'message': data.message,
-  	  })
-  	}
+		await redis.publish('events', JSON.stringify({
+			room: `chat:${message.chatId}`,
+			event: 'message:new',
+			data: message.serialize(),
+		}))
+		const users = await User.query().whereIn('id', ChatUser.query().select('user_id').where('chat_id', data.chatId))
+			
+		for (let i = 0; users && i < users.length; i++)
+		{
+		await Notification.create
+		({
+			'receiverId': users[i].id,
+			'senderId': user_chat.id,
+			'type': 'other',
+			'message': data.message,
+		})
+		}
 		return response.created(message)
 	}
 
@@ -123,43 +124,44 @@ export default class MessagesController {
 
 	async me({ auth, request, response }: HttpContext)
 	{
-	  const user = auth.user!
-    const data = await request.only(['chatId'])
-    const chat_user = await ChatUser.query()
-                                    .where('userId', user.id)
-                                    .where('chatId', data.chatId)
-                                    .first()
-    if (!chat_user)
-    {
-      return response.notFound(`User of chat ${data.chatId} not found`)
-    }
-	  const messages = await Message.query()
-                                  .where('chatUserId', chat_user.id)
-		  
-	  return response.ok(messages)
-	}
-  
-	async chat({ auth, request, response }: HttpContext)
-	{
-	  const user = auth.user!
-    const data = await request.only(['chatId'])
+		const user = auth.user!
+		const data = await request.only(['chatId'])
+		const chat_user = await ChatUser.query()
+			.where('userId', user.id)
+			.where('chatId', data.chatId)
+			.first()
 
-    if (!data.chatId)
-    {
-      return response.badRequest(`chat id can't be undefined`)
-    }
-
-    const chat_user = await ChatUser.query()
-                                    .where('userId', user.id)
-                                    .where('chatId', data.chatId)
-                                    .first()
     if (!chat_user)
     {
       return response.notFound(`User of chat ${data.chatId} not found`)
     }
 		const messages = await Message.query()
-                                  .where('chatId', data.chatId)
+			.where('chatUserId', chat_user.id)
 		  
-	  return response.ok(messages)
+		return response.ok(messages)
+	}
+  
+	async chat({ auth, request, response }: HttpContext)
+	{
+		const user = auth.user!
+		const data = await request.only(['chatId'])
+
+		if (!data.chatId)
+		{
+			return response.badRequest(`chat id can't be undefined`)
+		}
+
+		const chat_user = await ChatUser.query()
+								.where('userId', user.id)
+								.where('chatId', data.chatId)
+								.first()
+		if (!chat_user)
+		{
+			return response.notFound(`User of chat ${data.chatId} not found`)
+		}
+		const messages = await Message.query()
+			.where('chatId', data.chatId)
+		  
+		return response.ok(messages)
 	}
 }
