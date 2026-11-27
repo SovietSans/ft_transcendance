@@ -64,12 +64,6 @@ export default class MessagesController {
       message: data.message,
     })
 
-  // await redis.publish('events', JSON.stringify({
-  //   type: 'emit',
-  //   room: `chat:${message.chatId}`,
-  //   event: 'message:new',
-  //   data: message.serialize(),
-  // }))
     await RealtimeService.emit(`chat:${message.chatId}`, 'message:new', message.serialize())
     const users = await User.query().whereIn('id', ChatUser.query().select('user_id').where('chat_id', data.chatId))
     
