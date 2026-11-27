@@ -102,6 +102,7 @@ async function create_room()
 	<Username/>
 	<Header/>
 
+	<main>
 	<div class="play">
 		<RouterLink to="/black_jack_game/1">
 			<h3>Play</h3>
@@ -185,13 +186,17 @@ async function create_room()
 			</div>
 		</div>
 	</div>
+	</main>
 </template>
 
 <style scoped>
-div.play {
+main {
 	margin-left: 155px;
 	margin-top: 415px;
 	margin-right: 155px;
+}
+
+div.play {
 	display: flex;
 	gap: 40px;
 }
@@ -524,5 +529,19 @@ div.buttons button.confirm {
 div.buttons button.confirm:hover {
 	background-color: #979797;
 	transition: 0.2s;
+}
+
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 10px;
+		margin-top: 315px;
+		margin-right: 10px;
+	}
+
+	div.play a {
+		padding: 10px;
+	}
 }
 </style>

@@ -40,6 +40,12 @@ header p {
 
     margin: 0;
 }
+
+@media screen and (max-width: 800px) {
+	header {
+		margin-left: 10px;
+	}
+}
 </style>
 
 

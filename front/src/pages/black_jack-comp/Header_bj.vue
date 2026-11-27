@@ -27,4 +27,12 @@ header h1 {
 header p {
 	margin: 0;
 }
+
+@media screen and (max-width: 800px) {
+	header {
+		margin-left: 10px;
+		margin-top: 30px;
+		margin-right: 10px;
+	}
+}
 </style>

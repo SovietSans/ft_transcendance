@@ -249,4 +249,16 @@ div.popup div.change {
 div.popup div.change button {
 	margin: 0;
 }
+
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 45px;
+	}
+
+	header {
+		margin-left: 45px;
+	}
+}
 </style>

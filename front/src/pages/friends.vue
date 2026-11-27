@@ -655,4 +655,33 @@ div.buttons button.normal:hover {
 	background-color: #979797;
 	transition: 0.2s;
 }
+
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 45px;
+	}
+
+	header {
+		margin-left: 45px;
+	}
+
+	div.container {
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	main {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+
+	header {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+}
 </style>

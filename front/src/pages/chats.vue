@@ -329,8 +329,6 @@ main {
 	height: 700px;
 }
 
-
-
 div.friend_list {
 	padding: 10px;
 
@@ -346,6 +344,8 @@ div.friend_list {
 	grid-column: 1;
 
 	overflow-y: auto;
+
+	min-width: 100px;
 }
 
 div.friend {
@@ -469,22 +469,19 @@ div.message {
 	color: white;
 	
 	max-width: 70%;
+
+	overflow-wrap: anywhere;
 	
 	padding: 10px 10px 10px;
 	
 	border-radius: 6px;
+
 	margin-right: auto;
 }
 
 div.your_msg {
 	background-color: #646464;
 	color: black;
-
-	max-width: 70%;
-
-	padding: 10px 10px 10px;
-
-	border-radius: 6px;
 
 	margin-right: inherit;
 	margin-left: auto;
@@ -572,4 +569,27 @@ form button {
     color: white;
 }
 
+
+
+@media screen and (max-width: 800px) {
+	main {
+		margin-left: 45px;
+	}
+
+	header {
+		margin-left: 45px;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	main {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+
+	header {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+}
 </style>

@@ -34,10 +34,21 @@ onMounted(count_notif)
  
 const nb_notif_friends = ref(1)
 const nb_notif_chats = ref(4)
+
+const showSNav = ref(false)
+
+function toggleSNav()
+{
+	showSNav.value = !showSNav.value
+}
 </script>
 
 <template>
-	<nav>
+	<button @click="toggleSNav" class="open_snav" :class="{ bopen: showSNav }">
+		{{ showSNav ? '<=' : '=>' }}
+	</button>
+
+	<nav :class="{ open: showSNav }">
 		<ul>
 			<li><router-link to="/">
 				<p>Home</p>
@@ -61,8 +72,6 @@ const nb_notif_chats = ref(4)
 				<div class="profile"></div>
 			</router-link></li>
 
-			<li><router-link to="/shop">Shop</router-link></li>
-
 			<li><router-link to="/login">login</router-link></li>
 		</ul>
 		
@@ -72,6 +81,32 @@ const nb_notif_chats = ref(4)
 </template>
 
 <style scoped>
+button.open_snav {
+	position: fixed;
+	top: 0;
+	left: 0;
+
+	display: none;
+
+	color: white;
+	background-color: #383838;
+	
+	padding: 10px;
+	
+	text-decoration: none;
+	text-align: center;
+
+	font-family: inherit;
+	font-size: 20px;
+
+	border: none;
+	cursor: pointer;
+
+	border-radius: 6px;
+
+	z-index: 1000;
+}
+
 nav {
 	position: fixed;
 	top: 0;
@@ -81,6 +116,8 @@ nav {
 	height: 100vh;
 
 	background-color: #383838;
+
+	z-index: 1000;
 } 
 
 nav ul {
@@ -189,5 +226,25 @@ div.notif_chats {
 	left: 90px;
 
     border-radius: 50%;
+}
+
+@media screen and (max-width: 800px) {
+	button.open_snav {
+		display: block;
+	}
+
+	button.bopen {
+		transform: translateX(115px);
+        transition: transform 0.3s ease;
+	}
+
+	nav {
+		transform: translateX(-100%);
+        transition: transform 0.3s ease;
+	}
+
+	nav.open {
+		transform: translateX(0);
+	}
 }
 </style>
