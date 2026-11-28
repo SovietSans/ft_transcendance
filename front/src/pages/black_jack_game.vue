@@ -136,9 +136,14 @@ async function Dealer_Draw(card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
+	const image	= new URL(
+		`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`,
+		import.meta.url
+	).href
+
 	dealerCards.value.push
 	({
-		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${image})`
 	})
 
 	await nextTick()
@@ -197,9 +202,14 @@ async function PlayerDraw(playerHands, playerNum, handIndex, card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
+	const image	= new URL(
+		`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`,
+		import.meta.url
+	).href
+
 	playerHands[handIndex].push
 	({
-		image: `url(http://localhost:5173/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${image})`
 	})
 
 	await nextTick()

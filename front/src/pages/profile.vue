@@ -9,7 +9,9 @@ const selectedFile = ref(null)
 
 const isDragging = ref(false)
 
-const profilePicture = ref(`http://localhost:5173/src/images/profile_picture.webp`)
+const profilePicture = ref(new URL(
+	`../images/profile_picture.webp`,
+	import.meta.url).href)
 
 function selectFile(file)
 {
@@ -124,6 +126,13 @@ function Perr() {
 		showErrorPassword.value = true
 	}
 }
+
+
+
+const rounds = ref([100, 200, 100, 80, 120,
+					135, 120, 100, 50, 100,
+					80, 40, 80, 100, 120,
+					150, 100, 90, 180, 160])
 </script>
 
 <template>
@@ -150,14 +159,16 @@ function Perr() {
 			<button @click="showPassword = true">change password</button>
 		</div>
 
-		<h2>Inventory</h2>
-		<div class="inventory">
-			<p>put inventory here</p>
-		</div>
-
-		<h2>Games history</h2>
+		<h2>Last 20 bets:</h2>
 		<div class="history">
-			<p>put history here</p>
+			<div class="rounds"
+				v-for="round in rounds"
+				:key="round">
+					<p>{{ round }}</p>
+					<div class="lines"
+						:style="{height: `${round / 4}px`}">
+					</div>
+			</div>
 		</div>
 
 		<div class="buttons">
@@ -422,8 +433,6 @@ div.change button {
 	
 	padding: 10px;
     width: 100%;
-
-	margin-bottom: 30px;
 	
 	text-decoration: none;
 	text-align: center;
@@ -444,24 +453,36 @@ div.change button:hover {
 
 
 
-div.inventory {
+div.history {
 	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
 
+	margin: 10px;
 	padding: 10px;
 
     border-radius: 6px;
+
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-around;
+	gap: 10px;
+
+	overflow-x: auto;
 }
 
+div.rounds {
+	width: 100%;
+}
 
+div.rounds p {
+	text-align: center;
+}
 
-div.history {
-	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
+div.lines {
+	width: 100%;
+	min-width: 30px;
+	max-height: 400px;
 
-	padding: 10px;
+	background-color: #383838;
 
     border-radius: 6px;
 }
