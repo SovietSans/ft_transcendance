@@ -130,9 +130,9 @@ function Perr() {
 
 
 const rounds = ref([100, 200, 100, 80, 120,
-					135, 120, 100, 50, 100,
+					135, 100, 100, 50, 100,
 					80, 40, 80, 100, 120,
-					150, 100, 90, 180, 160])
+					150, 100, 90, 180, 180])
 </script>
 
 <template>
@@ -162,11 +162,11 @@ const rounds = ref([100, 200, 100, 80, 120,
 		<h2>Last 20 bets:</h2>
 		<div class="history">
 			<div class="rounds"
-				v-for="round in rounds"
-				:key="round">
+				v-for="(round, index) in rounds"
+				:key="index">
 					<p>{{ round }}</p>
 					<div class="lines"
-						:style="{height: `${round / 4}px`}">
+						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
 					</div>
 			</div>
 		</div>
@@ -481,8 +481,6 @@ div.lines {
 	width: 100%;
 	min-width: 30px;
 	max-height: 400px;
-
-	background-color: #383838;
 
     border-radius: 6px;
 }

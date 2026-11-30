@@ -8,6 +8,11 @@ const friend = ref(false)
 const blocked = ref(false)
 
 const showDelete = ref(false)
+
+const rounds = ref([100, 200, 100, 80, 120,
+					135, 100, 100, 50, 100,
+					80, 40, 80, 100, 120,
+					150, 100, 90, 180, 180])
 </script>
 
 <template>
@@ -36,14 +41,16 @@ const showDelete = ref(false)
 			<button v-else class="delete" @click="showDelete = true">remove friend</button>
 		</div>
 
-		<h2>Inventory</h2>
-		<div class="inventory">
-			<p>put inventory here</p>
-		</div>	
-
-		<h2>Games history</h2>
+		<h2>Last 20 bets:</h2>
 		<div class="history">
-			<p>put history here</p>
+			<div class="rounds"
+				v-for="(round, index) in rounds"
+				:key="index">
+					<p>{{ round }}</p>
+					<div class="lines"
+						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
+					</div>
+			</div>
 		</div>
 	</main>
 
@@ -182,24 +189,34 @@ div.change button.delete:hover {
 
 
 
-div.inventory {
+div.history {
 	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
 
+	margin: 10px;
 	padding: 10px;
 
     border-radius: 6px;
+
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-around;
+	gap: 10px;
+
+	overflow-x: auto;
 }
 
+div.rounds {
+	width: 100%;
+}
 
+div.rounds p {
+	text-align: center;
+}
 
-div.history {
-	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
-
-	padding: 10px;
+div.lines {
+	width: 100%;
+	min-width: 30px;
+	max-height: 400px;
 
     border-radius: 6px;
 }
