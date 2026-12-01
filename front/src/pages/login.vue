@@ -4,6 +4,9 @@ import Title from '@/pages/components/Title.vue'
 import router from '@/router'
 
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const email = ref('')
 const password = ref('')
@@ -46,7 +49,7 @@ async function login()
 	}
 	catch(err)
 	{
-		error.value = "invalid identifier"
+		error.value = t('common.errors.invalidIdentifier')
 
 		showErrorLogin.value = true
 	}
@@ -67,7 +70,7 @@ async function signup()
 	{
 		if (spassword.value !== sconfirmpass.value)
 		{
-			error.value = 'password is not the same'
+			error.value = t('common.errors.passwordMismatch')
 			showErrorSignup.value = true
 			return
 		}
@@ -99,15 +102,15 @@ async function signup()
 	{
 		if (err.message == 500)
 		{
-			error.value = "invalid identifier"
+			error.value = t('common.errors.invalidIdentifier')
 		}
 		else if (err.message == 422)
 		{
-			error.value = "username too long or password too short"
+			error.value = t('login.errors.usernameOrPassword')
 		}
 		else
 		{
-			error.value = "error type unknown"
+			error.value = t('common.errors.unknown')
 		}
 
 		showErrorSignup.value = true
@@ -120,61 +123,61 @@ async function signup()
 	<Title/>
 	<div class="container">
 		<div class="login">
-			<h2>Log in</h2>
+			<h2>{{ $t('login.logIn') }}</h2>
 			<p v-if="showErrorLogin">{{ error }}</p>
 			<form @submit.prevent="login">
-				<label for="login-email">Email</label>
+				<label for="login-email">{{ $t('login.email') }}</label>
 				<input type="email"
 					   v-model="email"
 					   id="login-email"
-					   placeholder="Enter your email here."
+					   :placeholder="$t('login.emailPlaceholder')"
 					   required>
-			
-				<label for="login-password">Password</label>
+
+				<label for="login-password">{{ $t('common.password') }}</label>
 				<input type="password"
 					   v-model="password"
 					   id="login-password"
-					   placeholder="Enter your password here."
+					   :placeholder="$t('common.passwordPlaceholder')"
 					   required>
 
-				<button type="submit">Log in</button>
+				<button type="submit">{{ $t('login.logIn') }}</button>
 			</form>
 		
 		</div>
 
 		<div class="signup">
-			<h2>Sign up</h2>
+			<h2>{{ $t('login.signUp') }}</h2>
 			<p v-if="showErrorSignup">{{ error }}</p>
 			<form @submit.prevent="signup">
-				<label for="signup-username">Create your username</label>
+				<label for="signup-username">{{ $t('login.createUsername') }}</label>
 				<input type="text"
 					   v-model="susername"
 					   id="signup-username"
-					   placeholder="Enter your username here."
+					   :placeholder="$t('login.usernamePlaceholder')"
 					   required>
-			
-				<label for="signup-email">Enter a valid email</label>
+
+				<label for="signup-email">{{ $t('login.validEmail') }}</label>
 				<input type="email"
 					   v-model="semail"
 					   id="signup-email"
-					   placeholder="Enter your email here."
+					   :placeholder="$t('login.emailPlaceholder')"
 					   required>
 
-				<label for="signup-password">Create your password</label>
+				<label for="signup-password">{{ $t('login.createPassword') }}</label>
 				<input type="password"
 					   v-model="spassword"
 					   id="signup-password"
-					   placeholder="Enter your password here."
+					   :placeholder="$t('common.passwordPlaceholder')"
 					   required>
 
-				<label for="signup-confirm-password">Confirm your password</label>
+				<label for="signup-confirm-password">{{ $t('login.confirmPassword') }}</label>
 				<input type="password"
 					   v-model="sconfirmpass"
 					   id="signup-confirm-password"
-					   placeholder="Confirm your password here."
+					   :placeholder="$t('login.confirmPasswordPlaceholder')"
 					   required>
 
-				<button type="submit">Sign up</button>
+				<button type="submit">{{ $t('login.signUp') }}</button>
 			</form>
 		
 		</div>

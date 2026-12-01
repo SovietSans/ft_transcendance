@@ -264,14 +264,14 @@ async function refuse_friends_request(invitation)
 	<Username/>
 	
 	<header>
-		<h1>Friends</h1>
-		<p>search, find, make and manages your friends</p>
+		<h1>{{ $t('friends.title') }}</h1>
+		<p>{{ $t('friends.subtitle') }}</p>
 	</header>
 
 	<main>
 		<div class="container">
 			<div class="container_friend_list">
-				<h2>Friends list</h2>
+				<h2>{{ $t('friends.friendsList') }}</h2>
 
 				<div class="lim">
 					<div class="friend_list"
@@ -282,22 +282,22 @@ async function refuse_friends_request(invitation)
 								<p>{{ friend[0] }}</p>
 							</router-link>
 							<div class="buttons">
-								<button v-if="!friend[2]" @click="friend[2] = true" class="not_ok">remove</button>
-								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">confirm</button>
-								<button v-if="friend[2]" @click="friend[2] = false" class="normal">give up</button>
+								<button v-if="!friend[2]" @click="friend[2] = true" class="not_ok">{{ $t('friends.remove') }}</button>
+								<button v-if="friend[2]" @click="delete_friends(friend)" class="not_ok">{{ $t('common.confirm') }}</button>
+								<button v-if="friend[2]" @click="friend[2] = false" class="normal">{{ $t('common.giveUp') }}</button>
 							</div>
 					</div>
 				</div>
 			</div>
 		
 			<div class="add_friend">
-				<h2>Search friends</h2>
+				<h2>{{ $t('friends.searchTitle') }}</h2>
 				<form @submit.prevent="search_friends">
 					<input type="text"
 						   v-model="username"
 						   id="search-friends"
-						   placeholder="Enter your friends username here">
-					<button type="submit" >search</button>
+						   :placeholder="$t('friends.searchPlaceholder')">
+					<button type="submit" >{{ $t('friends.search') }}</button>
 				</form>
 
 				<div class="lim">
@@ -308,26 +308,26 @@ async function refuse_friends_request(invitation)
 								<div class="pp"></div>
 								<p>{{ user.username }}</p>
 							</router-link>
-							<button @click="add_friend(user)" class="delete">add friend</button>
+							<button @click="add_friend(user)" class="delete">{{ $t('common.addFriend') }}</button>
 					</div>
 				</div>
 			</div>
 	
 			<div class="invitation">
-				<h2>Invitation and friend request</h2>
+				<h2>{{ $t('friends.invitationsTitle') }}</h2>
 
 				<div class="lim">
 					<div class="invitation_list"
 						 v-for="invitation in invitationList">
 						 	<router-link to="/users_profile">
 								<div class="pp"></div>
-								<p>{{ invitation[1] }} {{ invitation[2] ? 'want to be your friend' : 'invites you to play' }}</p>
+								<p>{{ $t(invitation[2] ? 'friends.wantsToBeFriend' : 'friends.invitesToPlay', { name: invitation[1] }) }}</p>
 							</router-link>
 							<div class="buttons">
-								<button @click="join(invitation)" v-if="!invitation[2]" class="ok">join</button>
-								<button @click="accept(invitation)" v-if="invitation[2]" class="ok">accept</button>
-								<button @click="refuse_invite(invitation)" v-if="!invitation[2]" class="not_ok">refuse</button>
-								<button @click="refuse_friends_request(invitation)" v-if="invitation[2]" class="not_ok">refuse</button>
+								<button @click="join(invitation)" v-if="!invitation[2]" class="ok">{{ $t('common.join') }}</button>
+								<button @click="accept(invitation)" v-if="invitation[2]" class="ok">{{ $t('friends.accept') }}</button>
+								<button @click="refuse_invite(invitation)" v-if="!invitation[2]" class="not_ok">{{ $t('common.refuse') }}</button>
+								<button @click="refuse_friends_request(invitation)" v-if="invitation[2]" class="not_ok">{{ $t('common.refuse') }}</button>
 							</div>
 					</div>
 				</div>

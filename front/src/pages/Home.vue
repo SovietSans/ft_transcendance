@@ -24,25 +24,23 @@ import Title from '@/pages/components/Title.vue'
 			</div>
 
 			<div class="text">
-				<h2>Play Blackjack</h2>
+				<h2>{{ $t('home.playTitle') }}</h2>
 				<p>
-					Play black jack alone, whit your friends or with strangers, 
-					make your own server to play or join the one you want.
+					{{ $t('home.playText') }}
 				</p>
-	
-				<router-link to="/black_jack">start playing ></router-link>
+
+				<router-link to="/black_jack">{{ $t('home.playLink') }}</router-link>
 			</div>
 		</div>
 
 		<div class="sections">
 			<div class="text">
-				<h2>Make Friends</h2>
+				<h2>{{ $t('home.friendsTitle') }}</h2>
 				<p>
-					Search, add, accept and make new friends,
-					chat with theme or play together with in game invite.
+					{{ $t('home.friendsText') }}
 				</p>
 
-				<router-link to="/friends">< Search friends</router-link>
+				<router-link to="/friends">{{ $t('home.friendsLink') }}</router-link>
 			</div>
 
 			<div class="image">
