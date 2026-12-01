@@ -61,7 +61,7 @@ export default class MessagesController {
     const message = await Message.create({
       chatUserId: user_chat.id,
       chatId: chat.id,
-      message: data.message,
+      message: `{"isInvite": false, "data": "${data.message}"}`,
     })
 
     await RealtimeService.emit(`chat:${message.chatId}`, 'message:new', message.serialize())

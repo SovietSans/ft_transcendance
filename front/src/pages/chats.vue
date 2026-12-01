@@ -26,10 +26,10 @@ const autoScroll = ref(null)
 const onMessage = (msg) => {
   if (msg.chatUserId !== userId.value)
   {
-    messages.value.push([msg.message, true, false]) // [msg, friend msg ?, invite ?]
+    const data = JSON.parse(messages)
+    messages.value.push([data.data, true, data.isInvite]) // [msg, friend msg ?, invite ?]
   }
   console.log("message receive")
-//   message_send.value++
 }
 
 async function get_friends()
@@ -122,13 +122,15 @@ async function get_messages()
   for (let i = 0; message_list && i < message_list.length; i++)
   {
     // console.log(`messge chat user id: ${message_list[i].chatUserId}`)
+    console.log(message_list[i].message)
+    const data = JSON.parse(message_list[i].message)
     if (message_list[i].chatUserId === userId.value)
     {
-      messages.value.push([message_list[i].message, false, false,])
+      messages.value.push([data.data, false, data.isInvite,])
     }
     else
     {
-      messages.value.push([message_list[i].message, true, false,])
+      messages.value.push([data.data, true, data.isInvite,])
     }
   }
 }
