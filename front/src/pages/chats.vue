@@ -8,11 +8,6 @@ import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 const friendList = ref([])
 
 // friendList.value.push(["friend 1", 0])
-// friendList.value.push(["friend 2", 4])
-// friendList.value.push(["friend 3", 11])
-// friendList.value.push(["friend 4", 0])
-// friendList.value.push(["friend 5", 0])
-// friendList.value.push(["friend 6", 2])
 
 const userId = ref(0)
 const chatId = ref(0)
@@ -23,14 +18,7 @@ const select = ref(['', 0])
 // second bool: if true == invitation a jouer
 const messages = ref([])
 // messages.value.push(["message venant de moi", false, false])
-// messages.value.push(["message venant de moi vraiiiiiiiiiiiiiiiiiiiiiiiiiiiiiment looooooooooooooooooooooooooooooooooooong", false, false])
 // messages.value.push(["message venant de l'ami", true, false])
-// messages.value.push(["message venant de l'ami touuuuuuuuuuut ausiiiiiiiiiiiiiiiiiiiiiiiiiiiiii loooooooooooooooooooooooooon putain de merde", true, false])
-// messages.value.push(["", false, true])
-// messages.value.push(["le message ci dessus s'affiche quand tu envoi une invitation (jsp si on doit pouvoir envoyer des invitation depuis ce chat)", false, false])
-// messages.value.push(["invite venant de l'ami", true, true])
-// messages.value.push(["le message ci dessus est une invitation de la pars de l'amis (oui on peut mettre des message perso, si c'est trop chiant a faire le fait pas)", true, false])
-// messages.value.push(["sasa", true, true])
 
 const msg = ref('')
 const autoScroll = ref(null)
@@ -74,7 +62,7 @@ async function get_friends()
     {
       if (users[i].id === friends[j].friendId)
       {
-        friendList.value.push([users[i].username, friends[j].id])
+        friendList.value.push([users[i].username, friends[j].friendId])
       }
     }
   }
@@ -147,6 +135,7 @@ async function get_messages()
 
 async function get_chat()
 {
+  // console.log(`friend id : ${select.value[1]}`)
   const response = await fetch(`${API_URL}/chats/me`,
   {
     method: 'POST',

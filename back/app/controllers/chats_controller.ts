@@ -93,26 +93,6 @@ export default class ChatsController {
     return response.ok("Chat destroy")
   }
 
-  // async me({ auth, request, response }: HttpContext)
-  // {
-  //   const user = auth.user!
-  //   const chat_users = await ChatUser.query()
-  //                                    .where('userId', user.id)
-  //   const data = await request.only(['chatUserId'])
-  //   const chat = await Chat.query()
-  //                          .where('chatUserId', data.chatUserId)
-  //                          .first()
-  //   if (!chat_users)
-  //   {
-  //     return response.notFound('chat user not found')
-  //   }
-  //   if (!chat)
-  //   {
-  //     return response.notFound('chat not found!')
-  //   }
-  //   return response.ok(chat)
-  // }
-
   async me({ auth, request, response }: HttpContext)
   {
     const user = auth.user!
@@ -126,6 +106,7 @@ export default class ChatsController {
     {
       return response.badRequest("user id and friend id can't be the same")
     }
+    // console.log(`friend id : ${data.friendId}`)
     // console.log(`user id : ${user.id}`)
     const chat = await Chat.query()
       .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))

@@ -72,7 +72,7 @@ export default class MessagesController {
       await Notification.create
       ({
           'receiverId': users[i].id,
-          'senderId': user_chat.id,
+          'senderId': user.id,
           'type': 'other',
           'message': data.message,
       })
