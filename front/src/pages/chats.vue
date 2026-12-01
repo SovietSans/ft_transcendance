@@ -36,7 +36,7 @@ const msg = ref('')
 const autoScroll = ref(null)
 
 const onMessage = (msg) => {
-  if (msg.chatUserId !== chatId.value)
+  if (msg.chatUserId !== userId.value)
   {
     messages.value.push([msg.message, true, false]) // [msg, friend msg ?, invite ?]
   }
@@ -209,12 +209,15 @@ const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
 
 onMounted(() => {
   get_friends()
+  
+  if (!SOCKET.connected)
+  {
+    SOCKET.connect()
+  }
   SOCKET.on('connect', onConnect)
   SOCKET.on('connect_error', onError)
   SOCKET.onAny(onAnyLog)
   SOCKET.on('message:new', onMessage)
-  if (!SOCKET.connected)
-    SOCKET.connect()
 })
 
 onBeforeUnmount(() => {
