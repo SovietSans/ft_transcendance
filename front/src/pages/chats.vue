@@ -56,6 +56,10 @@ async function get_friends()
   const friends = await response.json()
   const users = await users_response.json()
 
+  if (friends.length < 1)
+  {
+	return
+  }
   for (let i = 0; i < users.length; i++)
   {
     for (let j = 0; j < friends.length; j++)
