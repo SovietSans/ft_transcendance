@@ -12,12 +12,72 @@ const showInvite = ref(false)
 
 const friendList = ref ([])
 
-friendList.value.push("friend 1")
-friendList.value.push("friend 2")
-
 const mode = ref('host')
 
+async function get_friends()
+{
+  const response = await fetch(`${API_URL}/friend/me`, 
+  {
+    method: 'GET',
+    credentials: 'include',
+  })
+  const users_response = await fetch(`${API_URL}/users`,
+  {
+    method: 'GET',
+    credentials: 'include',
+  })
+  
+  if (!response.ok)
+  {
+    throw new Error(response.status)
+  }
+  if (!users_response.ok)
+  {
+    throw new Error(users_response.status)
+  }
+  const friends = await response.json()
+  const users = await users_response.json()
 
+  if (friends.length < 1)
+  {
+	return
+  }
+  for (let i = 0; i < users.length; i++)
+  {
+    for (let j = 0; j < friends.length; j++)
+    {
+      if (users[i].id === friends[j].friendId)
+      {
+        friendList.value.push([users[i].username, friends[j].friendId])
+      }
+    }
+  }
+}
+
+async function sendInvite(friend_id)
+{
+	const response = await fetch(`${API_URL}/invites`,
+	{
+    	method: 'POST',
+    	credentials: 'include',
+   		headers:
+    	{
+      		'Content-Type': 'application/json'
+    	},
+    	body: JSON.stringify(
+    	{
+			'roomId': route.params.id,
+			'fromUserId': user.value.id,
+    		'toUserId': friend_id
+    	})
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+}
+
+onMounted(get_friends)
 
 // ------------ player control (when he play) ------------
 const betTime = ref(true) // during time to bet, activate coins, clear and ready button
@@ -836,8 +896,8 @@ onMounted(me)
 				<div class="friend"
 					v-for="friend in friendList"
 					:key="friend">
-						<p>{{ friend }}</p>
-						<button>invite</button>
+						<p>{{ friend[0] }}</p>
+						<button class="invite" @click="sendInvite(friend[1])">invite</button>
 				</div>
 			</div>
 		</div>

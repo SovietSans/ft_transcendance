@@ -71,12 +71,10 @@ async function get_friends()
     }
   }
   select.value = friendList.value[0]
-  //console.log(`selected friend: ${select.value}`)
 }
 
 async function get_chat_user_id()
 {
-  // console.log(`chat id: ${chatId.value}`)
   const response = await fetch(`${API_URL}/chat_users/me`,
   {
     method: 'POST',
@@ -101,7 +99,6 @@ async function get_chat_user_id()
 
 async function get_messages()
 {
-  // console.log(`chat id: ${chatId.value}`)
   const response = await fetch(`${API_URL}/messages/chat`,
   {
     method: 'POST',
@@ -121,12 +118,8 @@ async function get_messages()
   }
   const message_list = await response.json()
 
-
-  // console.log(`chat user id: ${userId.value}`)
   for (let i = 0; message_list && i < message_list.length; i++)
   {
-    // console.log(`messge chat user id: ${message_list[i].chatUserId}`)
-    console.log(message_list[i].message)
     const data = JSON.parse(message_list[i].message)
     if (message_list[i].chatUserId === userId.value)
     {
@@ -141,7 +134,6 @@ async function get_messages()
 
 async function get_chat()
 {
-  // console.log(`friend id : ${select.value[1]}`)
   const response = await fetch(`${API_URL}/chats/me`,
   {
     method: 'POST',
@@ -162,7 +154,6 @@ async function get_chat()
 
   const chat = await response.json()
 
-  // console.log(`chat info: ${chat}`)
   chatId.value = chat.id
 }
 
@@ -195,6 +186,54 @@ async function sendMessage()
   if (autoScroll.value)
   {
     autoScroll.value.scrollTop = autoScroll.value.scrollHeight
+  }
+}
+
+async function join(invite)
+{
+  const data = JSON.parse(invite)
+  const response = await fetch(`${API_URL}/invite_request`,
+  {
+    method: 'POST',
+    credentials: 'include',
+    headers:
+    {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(
+    {
+      'requestId': data.ip,
+      'status': 'accepted'
+    })
+
+  })
+  if (!response.ok)
+  {
+    throw new Error(response.status)
+  }
+}
+
+async function decline(invite)
+{
+  const data = JSON.parse(invite)
+  const response = await fetch(`${API_URL}/invite_request`,
+  {
+    method: 'POST',
+    credentials: 'include',
+    headers:
+    {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(
+    {
+      'requestId': data.ip,
+      'status': 'declined'
+    })
+
+  })
+  if (!response.ok)
+  {
+    throw new Error(response.status)
   }
 }
 
@@ -231,24 +270,6 @@ watch(select, async () => {
     await get_messages()
   }
 })
-
-// watch(message_send, async () => {
-
-// })
-
-// watch(chatId, async () => {
-// 	if (chatId.value)
-// 	{
-//   	get_chat_user_id()
-// 	}
-// })
-
-// watch(userId, async () => {
-// 	if (userId.value)
-// 	{
-// 		get_messages()
-// 	}
-// })
 
 </script>
 
@@ -287,8 +308,8 @@ watch(select, async () => {
             <p v-if="!(!msg[1] && msg[2])">{{ msg[0] }}</p>
             <p class="grayish" v-if="!msg[1] && msg[2]">you send a invitation to play</p>
             <div class="buttons" v-if="msg[1] && msg[2]">
-              <button @click="join(invitation)" class="ok">join</button>
-              <button @click="accept(invitation)" class="not_ok">refuse</button>
+              <button @click="join(msg[0])" class="ok">join</button>
+              <button @click="decline(msg[0])" class="not_ok">refuse</button>
             </div>
         </div>
       </div>
