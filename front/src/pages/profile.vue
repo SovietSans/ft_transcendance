@@ -129,6 +129,8 @@ function Perr() {
 
 
 
+const language = ref('english')
+
 const rounds = ref([100, 200, 100, 80, 120,
 					135, 100, 100, 50, 100,
 					80, 40, 80, 100, 120,
@@ -157,6 +159,20 @@ const rounds = ref([100, 200, 100, 80, 120,
 			<button @click="showUsername = true">change username</button>
 			<button @click="showEmail = true">change mail</button>
 			<button @click="showPassword = true">change password</button>
+		</div>
+		<div class="change">
+			<button :class="{selected: language === 'english'}" @click="language = 'english'">
+				<div class="english"></div>
+				<p>English</p>
+			</button>
+			<button :class="{selected: language === 'french'}" @click="language = 'french'">
+				<div class="french"></div>
+				<p>Français</p>
+			</button>
+			<button :class="{selected: language === 'spanish'}" @click="language = 'spanish'">
+				<div class="spanish"></div>
+				<p>Español</p>
+			</button>
 		</div>
 
 		<h2>Last 20 bets:</h2>
@@ -426,7 +442,9 @@ div.change {
 }
 
 div.change button {
-	display: block;
+	display: flex;
+	justify-content: center;
+	gap: 10px;
 
 	color: white;
 	background-color: #202020;
@@ -449,6 +467,41 @@ div.change button {
 div.change button:hover {
 	background-color: #4c4c4c;
 	transition: 0.2s;
+}
+
+div.change button.selected {
+    background-color: #808080;
+}
+
+div.change div {
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 18px;
+}
+
+div.change div.english {
+	background-image: url("../images/English_flag.webp");
+
+	width: 30px;
+}
+
+div.change div.french {
+	background-image: url("../images/French_flag.webp");
+
+	width: 27px;
+}
+
+div.change div.spanish {
+	background-image: url("../images/Spanish_flag.svg");
+
+	width: 27px;
+}
+
+div.change p {
+	padding: 0;
+	margin: 0;
 }
 
 
