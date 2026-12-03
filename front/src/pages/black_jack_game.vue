@@ -6,7 +6,41 @@ import { useRoute } from 'vue-router'
 
 import router from '@/router'
 
-import { ref, nextTick, onMounted } from 'vue'
+import { ref, nextTick, onMounted,onBeforeUnmount } from 'vue'
+
+
+
+const route = useRoute()
+
+const role = ref('')
+
+const user = ref('')
+
+const participant = ref('')
+
+const participants = ref([])
+
+const player1Hands = ref([])
+const player2Hands = ref([])
+const player3Hands = ref([])
+const player4Hands = ref([])
+const player5Hands = ref([])
+
+const playerHandsSlots =
+[
+	player1Hands,
+	player2Hands,
+	player3Hands,
+	player4Hands,
+	player5Hands
+]
+
+
+const bettingSeconds = ref(0)
+let bettingInterval = null
+const bettingOpen = ref(false)
+const playTime = ref(false)
+
 
 
 
@@ -15,65 +49,92 @@ const onError = (e) => console.log('socket error:', e.message)
 const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
 
 
-onMounted(() => {
-	// getter()
+onMounted(() =>
+{
 	SOCKET.on('connect', onConnect)
 	SOCKET.on('connect_error', onError)
 	SOCKET.onAny(onAnyLog)
-	SOCKET.on('message:new', onMessage)
+
+	SOCKET.on('blackjack:updated', onBlackjackUpdated)
+
 	if (!SOCKET.connected)
 		SOCKET.connect()
 })
 
 
-onBeforeUnmount(() => {
+onBeforeUnmount(() =>
+{
 	SOCKET.off('connect', onConnect)
 	SOCKET.off('connect_error', onError)
 	SOCKET.offAny(onAnyLog)
-	SOCKET.off('message:new', onMessage)
+
+	SOCKET.off('blackjack:updated', onBlackjackUpdated)
+
+	if (bettingInterval)
+		clearInterval(bettingInterval)
+
+	if (betTimeout)
+		clearTimeout(betTimeout)
 })
 
-
-const onMessage = (msg) => {
-	if (msg.chatUserId !== chatId.value)
-	{
-
-	}
-	console.log("message receive")
-//	 message_send.value++
-}
-
-async function sendMessage()
+async function getRoomParticipants()
 {
-	const response = await fetch(`${API_URL}/messages`,
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}/participant`,
 	{
-		method: 'POST',
+		method: 'GET',
 		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'chatUserId': userId.value,
-			'chatId': chatId.value,
-			'message': "<les données à envoyer>"
-		})
 	})
+
+	const data = await response.json()
+
 	if (!response.ok)
 	{
-		throw new Error(response.status)
+		console.error('Erreur récupération participants:', data)
+		return
 	}
+
+	participants.value = data.participants
 }
 
+// function getPlayerSlot(actorUserId, participants, myUserId)
+// {
+// 	const players = participants.filter(
+// 		(p) => p.role !== 'spectator')
 
+// 	const myIndex = players.findIndex(
+// 		(p) => Number(p.userId) === Number(myUserId))
 
+// 	const actorIndex = players.findIndex(
+// 		(p) => Number(p.userId) === Number(actorUserId))
 
+// 	if (myIndex === -1 || actorIndex === -1)
+// 	{
+// 		return null
+// 	}
 
+// 	return ((actorIndex - myIndex + players.length) % players.length) + 1
+// }
 
+function getPlayerSlot(actorUserId, participants, myUserId)
+{
+	const players = participants.filter((p) => p.role !== 'spectator')
 
+	const actorIndex = players.findIndex(
+		(p) => Number(p.userId) === Number(actorUserId))
 
+	if (actorIndex === -1)
+		return null
 
+	let myIndex = players.findIndex(
+		(p) => Number(p.userId) === Number(myUserId))
+
+	if (myIndex === -1)
+		myIndex = 0
+
+	return ((actorIndex - myIndex + players.length) % players.length) + 1
+}
 
 const showInvite = ref(false)
 
@@ -82,38 +143,61 @@ const friendList = ref ([])
 friendList.value.push("friend 1")
 friendList.value.push("friend 2")
 
-const mode = ref('host')
-
-
 
 // ------------ player control (when he play) ------------
-const betTime = ref(true) // during time to bet, activate coins, clear and ready button
-const ready = ref(false)
-const playTime = ref(false) // during the user playing time, activate double, hit, stay and split button (depending on the opportunity)
 
-function switch_betTime()
+function startBettingTimer(endsAt)
 {
-	if (betTime.value === false)
-		betTime.value = true
-	else
-		betTime.value = false
+	if (bettingInterval)
+		clearInterval(bettingInterval)
+
+	bettingOpen.value = true
+
+	const updateTimer = () =>
+	{
+		const remaining = Math.max(
+			0,
+			Math.ceil((new Date(endsAt).getTime() - Date.now()) / 1000))
+
+		bettingSeconds.value = remaining
+
+		if (remaining <= 0)
+		{
+			if (betTimeout)
+			{
+				clearTimeout(betTimeout)
+				betTimeout = null
+			}
+			clearInterval(bettingInterval)
+			bettingInterval = null
+			bettingOpen.value = false
+		}
+	}
+
+	updateTimer()
+	bettingInterval = setInterval(updateTimer, 250)
 }
 
-function switch_playTime()
-{
-	if (playTime.value === false)
-		playTime.value = true
-	else
-		playTime.value = false
-}
 
 const playerbet = ref(0)
 const player1Coins = ref([])
 
+let betTimeout = null
+
+
+function scheduleBet()
+{
+	if (betTimeout)
+		clearTimeout(betTimeout)
+
+	betTimeout = setTimeout(sendBet, 300)
+}
+
 async function AddtoBet(value, event)
 {
-	if (ready.value)
+	if (!bettingOpen.value)
 		return
+
 	playerbet.value += value;
 
 	const image = getComputedStyle(event.currentTarget).backgroundImage
@@ -126,15 +210,84 @@ async function AddtoBet(value, event)
 			image: image
 		})
 	}
+
+	scheduleBet()
 }
 
-function Reset()
+async function sendBet()
 {
+	if (!bettingOpen.value)
+		return
+
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/round/${id}/bet`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+			body: JSON.stringify({
+			bet: playerbet.value
+		})
+	})
+
+	const data = await response.json()
+
+	if (!response.ok) {
+		console.error('Erreur register bet :', data)
+		return
+	}
+
+	console.log('Mise register :', playerbet.value)
+}
+
+async function clearBet()
+{
+	if (!bettingOpen.value)
+		return
+
 	playerbet.value = 0
+
 	player1Coins.value = []
 
-	ready.value = false
+	scheduleBet()
+
+	if (betTimeout)
+	{
+		clearTimeout(betTimeout)
+		betTimeout = null
+	}
+
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/round/${id}/bet`,
+	{
+		method: 'POST',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify
+		({
+			bet: 0
+		})
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.error('Erreur clear bet :', data)
+		return
+	}
+
+	console.log('bet abort')
 }
+
 
 function getCoinPosition(index, radius)
 {
@@ -198,7 +351,7 @@ const isAnimating = ref(false)
 
 const dealerCards = ref([])
 
-async function Dealer_Draw(card)
+async function DealerTurn(card)
 {
 	if (isAnimating.value) return
 
@@ -254,81 +407,12 @@ async function putDealerCards(cards)
 {
 	for (let i = 1; i < cards.length; i++)
 	{
-		await dealerTurn(cards[i])
+		await DealerTurn(cards[i])
 	}
 }
 
-
-
-const player1Hands = ref([])
-const player2Hands = ref([])
-const player3Hands = ref([])
-const player4Hands = ref([])
-const player5Hands = ref([])
-
-
-async function PlayerDraw(playerHands, playerNum, handIndex, card)
+async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
 {
-	const value = `${card[0]}${card[1]}`
-	const suit = card[2]
-
-	playerHands[handIndex].push
-	({
-		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
-	})
-
-	await nextTick()
-	await PlayerDrawAnimation(playerHands, playerNum, handIndex)
-}
-
-async function putPlayerCards(cards)
-{
-	player1Hands.value.push([])
-
-	for (let i = 0; i < cards.length; i++)
-	{
-		draw_card(cards[i], 0)
-		await nextTick()
-		await PlayerDraw(0)
-	}
-}
-// onMounted(putPlayerCards)
-
-async function addPlayerCard(card, index)
-{
-	draw_card(card, index)
-	await nextTick()
-	await PlayerDraw(index)
-}
-
-// async function Split()
-// {
-// 	if (player1Hands.value[playing_index.value].length != 2)
-// 		return
-
-// 	const tmp = player1Hands.value[playing_index.value].pop()
-// 	await nextTick()
-
-// 	player1Hands.value.push([])
-// 	player1Hands.value[player1Hands.value.length - 1].push(tmp)
-
-// 	draw_card('05H', playing_index.value)
-// 	await nextTick()
-// 	await Player_Draw(playing_index.value)
-
-// 	draw_card('QUS', player1Hands.value.length - 1)
-// 	await nextTick()
-// 	await Player_Draw(player1Hands.value.length - 1)
-// }
-
-// async function hit()
-// {
-// 	draw_card('03D', playing_index.value)
-// 	await nextTick()
-// 	await Player_Draw(playing_index.value)
-// }
-
-async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	if (isAnimating.value) return
 	isAnimating.value = true
 
@@ -336,7 +420,26 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	const pileCenterX = pile.left + pile.width / 2
 	const pileCenterY = pile.top + pile.height / 2
 
-	const container = document.querySelector(`.player${playerNum}-hand-${handIndex}`).getBoundingClientRect()
+	const element = document.querySelector
+	(
+		`.player${playerNum}-hand-${handIndex}`
+	)
+
+	console.log('Recherche conteneur :',
+	{
+		playerNum,
+		handIndex,
+		element
+	})
+
+	if (!element)
+	{
+		console.error(`Conteneur player${playerNum}-hand-${handIndex} introuvable`)
+		isAnimating.value = false
+		return
+	}
+
+	const container = element.getBoundingClientRect()
 
 	let lefting = 5
 	let topping = 15
@@ -355,12 +458,12 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 
 	const targetCenterX = container.left + container.width / 2 + (playerHands[handIndex].length - 1) * lefting
 	const targetCenterY = container.top + topmarg + (playerHands[handIndex].length - 1) * topping
-	
+		
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
-	
+		
 	Draw.value.style.opacity = '1'
-	
+		
 	await Draw.value.animate
 	(
 		[
@@ -393,201 +496,213 @@ async function PlayerDrawAnimation(playerHands, playerNum, handIndex) {
 	})
 }
 
-async function playerTurn()
+async function PlayersDraw(playerHands, playerNum, handIndex, card)
 {
-	player1Hands.value.push([])
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
 
-	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 0, '10H')
-	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 0, '10H')
-	await PlayerDraw(player1Hands.value, 1, 0, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 0, '10H')
+	playerHands[handIndex].push
+	({
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+	})
 
-	player1Hands.value.push([])
-
-	await PlayerDraw(player1Hands.value, 1, 1, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 1, '10H')
-
-	player1Hands.value.push([])
-
-	await PlayerDraw(player1Hands.value, 1, 2, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 2, '10H')
-
-	player1Hands.value.push([])
-
-	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 3, '10H')
-	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 3, '10H')
-	await PlayerDraw(player1Hands.value, 1, 3, 'ACC')
-	await PlayerDraw(player1Hands.value, 1, 3, '10H')
+	await nextTick()
+	await PlayersDrawAnimation(playerHands, playerNum, handIndex)
 }
 
-async function players()
+async function PutPlayersHands(playerHands, playerNum, handIndex, cards)
 {
-	player2Hands.value.push([])
+	playerHands.push([])
 
-	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 0, '10H')
-	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 0, '10H')
-	await PlayerDraw(player2Hands.value, 2, 0, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 0, '10H')
+	await nextTick()
 
-	player2Hands.value.push([])
-
-	await PlayerDraw(player2Hands.value, 2, 1, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 1, '10H')
-
-	player2Hands.value.push([])
-
-	await PlayerDraw(player2Hands.value, 2, 2, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 2, '10H')
-
-	player2Hands.value.push([])
-
-	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 3, '10H')
-	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 3, '10H')
-	await PlayerDraw(player2Hands.value, 2, 3, 'ACC')
-	await PlayerDraw(player2Hands.value, 2, 3, '10H')
-
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player2Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-
-
-
-	player3Hands.value.push([])
-
-	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 0, '10H')
-	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 0, '10H')
-	await PlayerDraw(player3Hands.value, 3, 0, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 0, '10H')
-
-	player3Hands.value.push([])
-
-	await PlayerDraw(player3Hands.value, 3, 1, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 1, '10H')
-
-	player3Hands.value.push([])
-
-	await PlayerDraw(player3Hands.value, 3, 2, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 2, '10H')
-
-	player3Hands.value.push([])
-
-	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 3, '10H')
-	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 3, '10H')
-	await PlayerDraw(player3Hands.value, 3, 3, 'ACC')
-	await PlayerDraw(player3Hands.value, 3, 3, '10H')
-
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player3Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-
-
-
-	player4Hands.value.push([])
-
-	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 0, '10H')
-	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 0, '10H')
-	await PlayerDraw(player4Hands.value, 4, 0, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 0, '10H')
-
-	player4Hands.value.push([])
-
-	await PlayerDraw(player4Hands.value, 4, 1, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 1, '10H')
-
-	player4Hands.value.push([])
-
-	await PlayerDraw(player4Hands.value, 4, 2, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 2, '10H')
-
-	player4Hands.value.push([])
-
-	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 3, '10H')
-	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 3, '10H')
-	await PlayerDraw(player4Hands.value, 4, 3, 'ACC')
-	await PlayerDraw(player4Hands.value, 4, 3, '10H')
-
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player4Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-
-
-
-	player5Hands.value.push([])
-
-	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 0, '10H')
-	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 0, '10H')
-	await PlayerDraw(player5Hands.value, 5, 0, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 0, '10H')
-
-	player5Hands.value.push([])
-
-	await PlayerDraw(player5Hands.value, 5, 1, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 1, '10H')
-
-	player5Hands.value.push([])
-
-	await PlayerDraw(player5Hands.value, 5, 2, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 2, '10H')
-
-	player5Hands.value.push([])
-
-	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 3, '10H')
-	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 3, '10H')
-	await PlayerDraw(player5Hands.value, 5, 3, 'ACC')
-	await PlayerDraw(player5Hands.value, 5, 3, '10H')
-
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_1.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_10.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
-	player5Coins.value.push({image: 'url(http://localhost:5173/src/images/coins/Coins_of_100.png)'})
+	for (let i = 0; i < cards.length; i++)
+	{
+		await PlayersDraw(playerHands, playerNum, handIndex, cards[i])
+	}	
 }
 
-async function p2draw()
-{
-	player2Hands.value.push([])
 
-	await PlayerDraw(player2Hands.value, 2, 0, '02S')
-	await PlayerDraw(player2Hands.value, 2, 0, '03S')
-	await PlayerDraw(player2Hands.value, 2, 0, '04S')
-	await PlayerDraw(player2Hands.value, 2, 0, '05S')
-	await PlayerDraw(player2Hands.value, 2, 0, '06S')
+
+
+
+function cardView(card)
+{
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	return {image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`}
 }
 
+function syncPlayerHands(hands, serverHands)
+{
+	hands.value = serverHands.map((h) => h.cards.map(cardView))
+}
+
+function clearTable()
+{
+	dealerCards.value = []
+
+	for (const hands of playerHandsSlots)
+		hands.value = []
+}
+
+function stopBetting()
+{
+	bettingOpen.value = false
+	bettingSeconds.value = 0
+
+	if (bettingInterval)
+	{
+		clearInterval(bettingInterval)
+		bettingInterval = null
+	}
+	if (betTimeout)
+	{
+		clearTimeout(betTimeout)
+		betTimeout = null
+	}
+}
+
+function updatePlayTime(data)
+{
+	console.log('is finished: ', data.isFinished)
+	if (data.isFinished)
+	{
+		playTime.value = false
+		return
+	}
+
+	console.log('updateplaytime: ', data.activeIndex)
+	playTime.value = Number(data.userId) === Number(user.value.id) && data.activeIndex >= 0
+}
+
+async function finishRound(data)
+{
+	if (!data.isFinished)
+		return
+
+	if (Array.isArray(data.dealerCards))
+		await putDealerCards(data.dealerCards)
+
+	await me()
+}
+
+async function applyHandChange(data, slot)
+{
+	const hands = playerHandsSlots[slot - 1]
+
+	if (data.split)
+	{
+		const from = data.splitIndex
+		const newIndex = data.hands.length - 1
+		const source = hands.value[from]
+
+		if (!source || source.length !== 2 || hands.value.length !== newIndex)
+		{
+			syncPlayerHands(hands, data.hands)
+			return
+		}
+
+		const moved = source.pop()
+		hands.value.push([moved])
+		await nextTick()
+
+		await PlayersDraw(hands.value, slot, from, data.hands[from].cards[1])
+		await PlayersDraw(hands.value, slot, newIndex, data.hands[newIndex].cards[1])
+		return
+	}
+
+	if (data.action === 'hand_end')
+		return
+
+	const index = data.handIndex
+	const updated = data.hands[index]
+	const current = hands.value[index]
+
+	if (!updated)
+		return
+
+	if (!current || updated.cards.length !== current.length + 1)
+	{
+		syncPlayerHands(hands, data.hands)
+		return
+	}
+
+	await PlayersDraw(hands.value, slot, index, updated.cards[updated.cards.length - 1])
+}
+
+async function onBlackjackUpdated(data)
+{
+	if (data.action === 'betting_started')
+	{
+		clearTable()
+		playerbet.value = 0
+		player1Coins.value = []
+		playTime.value = false
+		startBettingTimer(data.bettingEndsAt)
+
+		return
+	}
+
+	if (data.action === 'round_cancelled')
+	{
+		stopBetting()
+		playTime.value = false
+		clearTable()
+
+		return
+	}
+
+	if (data.action === 'hand_updated' || data.action === 'hand_end')
+	{
+		if (!user.value?.id)
+			await me()
+
+		if (!participants.value.length)
+			await getRoomParticipants()
+
+		const slot = getPlayerSlot(data.userId, participants.value, user.value.id)
+
+		if (slot !== null)
+			await applyHandChange(data, slot)
+
+		updatePlayTime(data)
+		await finishRound(data)
+
+		return
+	}
+
+	if (data.action !== 'round_started')
+		return
+
+	stopBetting()
+
+	if (!user.value?.id)
+		await me()
+	else
+		await getRoomParticipants()
+
+	clearTable()
+
+	if (Array.isArray(data.dealerCards) && data.dealerCards.length > 0)
+		await DealerTurn(data.dealerCards[0])
+
+	for (const hand of data.hands)
+	{
+		const slot = getPlayerSlot(hand.userId, participants.value, user.value.id)
+
+		if (slot === null)
+			continue
+
+		await PutPlayersHands(playerHandsSlots[slot - 1].value, slot, 0, hand.cards)
+	}
+
+	const mine = data.hands.find((h) => Number(h.userId) === Number(user.value.id))
+	playTime.value = !data.isFinished && mine?.status === 'playing'
+
+	await finishRound(data)
+}
 
 
 function playable()
@@ -617,10 +732,6 @@ function splitPlayable()
 
 
 // ------------ user control ------------
-const route = useRoute()
-
-const role = ref('')
-const user = ref('')
 
 async function close_game()
 {
@@ -678,8 +789,9 @@ async function becomeGuest()
 		return
 	}
 
-	console.log(data.message)
-	role.value = data.role
+	console.log(data)
+	role.value = data.participant.role
+	await getRoomParticipants()
 }
 
 async function becomeSpectator()
@@ -706,6 +818,7 @@ async function becomeSpectator()
 		return
 	}
 	role.value = data.participant.role
+	await getRoomParticipants()
 }
 
 async function start()
@@ -715,36 +828,24 @@ async function start()
 	{
 		method: 'POST',
 		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'bet': playerbet.value
-		})
 	})
 
 	const data = await response.json()
+
 	if (!response.ok)
 	{
 		console.log('error', data)
 		return
 	}
+
 	console.log('game cree', data)
-
-	await putPlayerCards(data.hand.cards)
-
-	if (data.isFinished)
-		await putDealerCards(data.dealerCards)
-	else
-		await dealerTurn(data.dealerCards[0])
 }
 
 async function hit()
 {
-	if (!playable())
-		return
+	// if (!playable())
+	// 	return
+
 	const id = route.params.id
 	const response = await fetch(`${API_URL}/hand/${id}/hit`,
 	{
@@ -753,7 +854,6 @@ async function hit()
 	})
 
 	const data = await response.json()
-	console.log(data)
 
 	if (!response.ok)
 	{
@@ -761,14 +861,7 @@ async function hit()
 		return
 	}
 
-	const played = data.hands[data.playedIndex]
-	await addPlayerCard(played.cards[played.cards.length - 1], data.playedIndex)
-	playing_index.value = data.activeIndex
-
-	if (data.isFinished && Array.isArray(data.dealerCards))
-	{
-			await putDealerCards(data.dealerCards)
-	}
+	console.log('hit: ', data)
 }
 
 async function double()
@@ -781,7 +874,6 @@ async function double()
 	})
 
 	const data = await response.json()
-	console.log(data)
 
 	if (!response.ok)
 	{
@@ -789,12 +881,7 @@ async function double()
 		return
 	}
 
-	const played = data.hands[data.playedIndex]
-	await addPlayerCard(played.cards[played.cards.length - 1], data.playedIndex)
-	playing_index.value = data.activeIndex
-
-	if (data.isFinished)
-		await putDealerCards(data.dealerCards)
+	console.log('double: ', data)
 }
 
 async function split()
@@ -815,19 +902,7 @@ async function split()
 		return
 	}
 
-	const currentIndex = playing_index.value
-	const moved = player1Hands.value[currentIndex].pop()
-	player1Hands.value.push([moved])
-
-	await nextTick()
-
-	await addPlayerCard(data.hands[currentIndex].cards[1], currentIndex)
-	await addPlayerCard(data.hands[data.hands.length - 1].cards[1], data.hands.length - 1)
-
-	playing_index.value = data.activeIndex
-	await nextTick()
-
-	playing_index.value = data.activeIndex
+	console.log('split: ', data)
 }
 
 async function stay()
@@ -848,10 +923,7 @@ async function stay()
 		return
 	}
 
-	playing_index.value = data.activeIndex
-
-	if (data.isFinished)
-		await putDealerCards(data.dealerCards)
+	console.log('stay: ', data)
 }
 
 async function me()
@@ -871,8 +943,11 @@ async function me()
 		return
 	}
 
+	participant.value = data.participant
 	role.value = data.participant.role
 	user.value = data.user
+
+	await getRoomParticipants()
 }
 
 friendList.value.push("friend 1")
@@ -923,12 +998,12 @@ onMounted(me)
 	</div>
 
 	<div class="board">
-		<button @click="dealerTurn('JAS')">dealer</button>
-		<button @click="playerTurn">player turn</button>
-		<button @click="switch_betTime">switch betTime</button>
-		<button @click="switch_playTime">switch playTime</button>
-		<button @click="players">full</button>
-		<button @click="p2draw">p2draw</button>
+		<!-- <button @click="dealerTurn('JAS')">dealer</button> -->
+		<!-- <button @click="playerTurn">player turn</button> -->
+		<!-- <button @click="switch_betTime">switch betTime</button> -->
+		<!-- <button @click="switch_playTime">switch playTime</button> -->
+		<!-- <button @click="players">full</button> -->
+		<!-- <button @click="p2draw">p2draw</button> -->
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -946,10 +1021,10 @@ onMounted(me)
 
 
 
-		<Transition name="player1-anim">
+		<Transition name="player1-anim" v-if="participants[0]">
 			<div
 				class="player1"
-				:class="{ 'lowered': !betTime }">
+				:class="{ 'lowered': !bettingOpen }">
 				<div class="profile">
 					<router-link to="/profile">
 						<div class="pp"></div>
@@ -996,7 +1071,7 @@ onMounted(me)
 
 
 
-		<div class="player2 & players">
+		<div class="player2 players" v-if="participants[1]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
@@ -1011,7 +1086,7 @@ onMounted(me)
 				<TransitionGroup
 					tag="div" name="players-cards-anim"
 					v-for="(hand, handIndex) in player2Hands"
-					:key="hand"
+					:key="handIndex"
 					class="players-hand"
 					:class="`player2-hand-${handIndex}`">
 					<p key="handsocre">20</p>
@@ -1041,7 +1116,7 @@ onMounted(me)
 
 
 
-		<div class="player3 & players">
+		<div class="player3 players" v-if="participants[2]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
@@ -1056,7 +1131,7 @@ onMounted(me)
 				<TransitionGroup
 					tag="div" name="players-cards-anim"
 					v-for="(hand, handIndex) in player3Hands"
-					:key="hand"
+					:key="handIndex"
 					class="players-hand"
 					:class="`player3-hand-${handIndex}`">
 					<p key="handsocre">20</p>
@@ -1086,7 +1161,7 @@ onMounted(me)
 
 
 
-		<div class="player4 & players">
+		<div class="player4 players" v-if="participants[3]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
@@ -1101,7 +1176,7 @@ onMounted(me)
 				<TransitionGroup
 					tag="div" name="players-cards-anim"
 					v-for="(hand, handIndex) in player4Hands"
-					:key="hand"
+					:key="handIndex"
 					class="players-hand"
 					:class="`player4-hand-${handIndex}`">
 					<p key="handsocre">20</p>
@@ -1131,7 +1206,7 @@ onMounted(me)
 
 
 
-		<div class="player5 & players">
+		<div class="player5 players" v-if="participants[4]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
@@ -1146,7 +1221,7 @@ onMounted(me)
 				<TransitionGroup
 					tag="div" name="players-cards-anim"
 					v-for="(hand, handIndex) in player5Hands"
-					:key="hand"
+					:key="handIndex"
 					class="players-hand"
 					:class="`player5-hand-${handIndex}`">
 					<p key="handsocre">20</p>
@@ -1179,7 +1254,7 @@ onMounted(me)
 		<div ref="drawPile" class="draw_pile"></div>
 		<div ref="Draw" class="draw"></div>
 		
-		<div v-if="betTime" class="bet">
+		<div v-if="bettingOpen" class="bet">
 			<button class="value1" @click="AddtoBet(1, $event)"></button>
 			<button class="value2" @click="AddtoBet(2, $event)"></button>
 			<button class="value5" @click="AddtoBet(5, $event)"></button>
@@ -1188,17 +1263,20 @@ onMounted(me)
 			<button class="value50" @click="AddtoBet(50, $event)"></button>
 			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
+		<div v-if="bettingOpen">
+			Mises : {{ bettingSeconds }} secondes
+		</div>
 	</div>
 
-	<div v-if="betTime" class="play">
-		<button class="normal" @click="Reset" >clear bet</button>
-		<button class="green" v-if="!ready" @click="ready = true" >Ready</button>
-		<button class="red" v-else @click="ready = false" >Uneady</button>
+	<div v-if="bettingOpen" class="play">
+		<button class="normal" @click="clearBet" >clear bet</button>
+		<!-- <button class="green" v-if="!ready" @click="ready = true" >Ready</button>
+		<button class="red" v-else @click="ready = false" >Uneady</button> -->
 	</div>
 
 
-	
-	<div v-if="!betTime" class="play">
+
+	<div v-if="!bettingOpen" class="play">
 		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >Double</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >Hit</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >Stay</button>

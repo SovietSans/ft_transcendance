@@ -3,6 +3,7 @@ import RoomParticipant from '#models/room_participant'
 import GameRoom from '#models/game_room'
 import User from '#models/user'
 
+
 export default class RoomsParticipantsController
 {
 	async index({response}: HttpContext)
@@ -23,7 +24,8 @@ export default class RoomsParticipantsController
 
 		const participants = await RoomParticipant.query()
 			.where('roomId', room.id)
-			.preload('user', (u) => u.select('id', 'username'))
+			.orderBy('id', 'asc')
+			.preload('user', (user) => user.select('id', 'username'))
 
 		return response.ok({participants})
 	}
@@ -34,6 +36,7 @@ export default class RoomsParticipantsController
 		const game_room = await GameRoom.find(data.roomId)
 		const user = await User.find(data.userId)
 
+		
 		if (!game_room)
 		{
 			return response.notFound("participant not found")
@@ -42,8 +45,13 @@ export default class RoomsParticipantsController
 		{
 			return response.notFound("user not found")
 		}
-		const participant = await RoomParticipant.create(data)
-	
+				
+		const participant = await RoomParticipant.create
+		({
+			roomId: game_room.id,
+			userId: user.id,
+		})
+
 		return response.created(participant)
 	}
 	

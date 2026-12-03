@@ -19,6 +19,12 @@ export default class BlackjackRounds extends BaseModel
 	@column()
 	declare status: string
 
+	@column.dateTime()
+	declare bettingEndsAt: DateTime | null
+
+	@column.dateTime()
+	declare startedAt: DateTime | null
+
 	@column.dateTime({ autoCreate: true })
 	declare createdAt: DateTime
 

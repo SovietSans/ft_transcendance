@@ -18,6 +18,7 @@ import WalletController from '#controllers/wallets_controller'
 import FriendController from '#controllers/friends_controller'
 import FriendRequestController from '#controllers/friend_request_controller'
 import GameRoomController from '#controllers/game_rooms_controller'
+import RoomsParticipantsController from '#controllers/rooms_participants_controller'
 import RoomInviteController from '#controllers/room_invites_controller'
 import InviteRequestController from '#controllers/invite_request_controller'
 import BlackjackRoundController from '#controllers/blackjack_round_controller'
@@ -68,10 +69,13 @@ router.group(() =>
 	router.post('/rooms/:id/join', [GameRoomController, 'join'])
 	router.post('/rooms/:id/leave', [GameRoomController, 'leave'])
 	router.get('/rooms/:id/me', [GameRoomController, 'me'])
+	router.get('/rooms/:id/participant', [RoomsParticipantsController, 'show'])
 	router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest'])
 	router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator'])
 
+
 	router.post('/round/:id/start', [BlackjackRoundController, 'start'])
+	router.post('/round/:id/bet', [BlackjackRoundController, 'bet'])
 	router.get('/round/:id/current', [BlackjackRoundController, 'current'])
 	
 	router.post('/hand/:id/hit', [BlackjackHandController, 'hit'])

@@ -6,12 +6,13 @@ import BlackjackHands from '#models/blackjack_hand'
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
 import BlackjackRounds from '#models/blackjack_round'
+import Transaction from '#models/transaction'
 
 import { drawCard } from '#services/blackjack/drawCard'
 import { isBust } from '#services/blackjack/isBust'
 import { resolveIfReady } from '#services/blackjack/resolveIfReady'
 import { handValue } from '#services/blackjack/handValue'
-import Transaction from '#models/transaction'
+import RealtimeService from '#services/realtime_service'
 
 
 export default class BlackjackHandsController
@@ -103,8 +104,11 @@ export default class BlackjackHandsController
 				.orderBy('handNumber', 'asc')
 
 			return {
+				roomId: room.id,
+				roundId: round.id,
+				userId: user.id,
 				hands,
-				playedIndex: hands.findIndex((h) => h.id === hand.id),
+				handIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
 				isFinished,
 				dealerCards: isFinished ? round.dealerCards : null,
@@ -113,6 +117,20 @@ export default class BlackjackHandsController
 
 		if ('error' in result)
 			return response.badRequest({ message: result.error })
+
+	  	await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_updated',
+				roundId: result.roundId,
+				userId: result.userId,
+				hands: result.hands,
+				handIndex: result.handIndex,
+				activeIndex: result.activeIndex,
+				isFinished: result.isFinished,
+				dealerCards: result.dealerCards,
+			})
 
 		return response.ok(result)
 	}
@@ -163,11 +181,24 @@ export default class BlackjackHandsController
 			if (!hand)
 				return { error: 'you have finish playing with this hand' }
 
-			if (wallet.balance < hand.betAmount)
-				return { error: 'you have not money' }
+			if ((hand.cards ?? []).length !== 2)
+				return { error: 'double only on two cards' }
 
-			wallet.balance = Number(wallet.balance) - Number(hand.betAmount)
-			hand.betAmount = Number(hand.betAmount) + Number(hand.betAmount)
+			const bet = Number(hand.betAmount)
+
+			if (Number(wallet.balance) < bet)
+				return { error: 'insufficient funds' }
+
+			wallet.balance = Number(wallet.balance) - bet
+			hand.betAmount = bet * 2
+
+			await Transaction.create(
+			{
+				walletId: wallet.id,
+				amount: -bet,
+				type: 'bet'
+			},
+			{ client: trx })
 
 			hand.cards = [...(hand.cards ?? []), drawCard()]
 
@@ -182,24 +213,44 @@ export default class BlackjackHandsController
 			const isFinished = await resolveIfReady(round, trx)
 
 			const hands = await BlackjackHands.query({ client: trx })
-								.where('roundId', round.id)
-								.where('userId', user.id)
-								.orderBy('handNumber', 'asc')
+				.where('roundId', round.id)
+				.where('userId', user.id)
+				.orderBy('handNumber', 'asc')
 
 			const wallets = await Wallet.query({ client: trx })
-								.where('userId', user.id)
-								.firstOrFail()
+				.where('userId', user.id)
+				.firstOrFail()
 
 			return {
+				roomId: room.id,
+				roundId: round.id,
+				userId: user.id,
 				hands,
-				playedIndex: hands.findIndex((h) => h.id === hand.id),
+				handIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
-				// allowed: allowedActions(hands, Number(wallets.balance)),
 				balance: Number(wallets.balance),
 				isFinished,
 				dealerCards: isFinished ? round.dealerCards : null,
 			}
 		})
+
+		if ('error' in result)
+		    return response.badRequest({ message: result.error })
+
+		await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_updated',
+				roundId: result.roundId,
+				userId: result.userId,
+				hands: result.hands,
+				handIndex: result.handIndex,
+				activeIndex: result.activeIndex,
+				isFinished: result.isFinished,
+				dealerCards: result.dealerCards,
+			})
+
 		return response.ok(result)
 	}
 
@@ -275,10 +326,17 @@ export default class BlackjackHandsController
 			},
 			{ client: trx })
 
+			let isFinished = false
+
 			if (handValue([cards[0]]) == 11)
 			{
 				hand.status = 'stay'
 				second.status = 'stay'
+
+				await hand.useTransaction(trx).save()
+				await second.useTransaction(trx).save()
+
+				isFinished = await resolveIfReady(round, trx)
 			}
 			
 			const updatedHands = await BlackjackHands.query({ client: trx })
@@ -286,15 +344,38 @@ export default class BlackjackHandsController
 				.where('userId', user.id)
 				.orderBy('handNumber', 'asc')
 
+			const splitIndex = updatedHands.findIndex((h) => h.id === hand.id)
+
 			return {
+				roomId: room.id,
+				roundId: round.id,
+				userId: user.id,
 				hands: updatedHands,
+				splitIndex,
 				activeIndex: updatedHands.findIndex((h) => h.status === 'playing'),
+				isFinished,
+				dealerCards: isFinished ? round.dealerCards : null,
 				balance: Number(wallet.balance),
 			}
 		})
 
 		if ('error' in result)
 			return response.badRequest({ message: result.error })
+
+		await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_updated',
+				split: true,
+				roundId: result.roundId,
+				userId: result.userId,
+				hands: result.hands,
+				splitIndex: result.splitIndex,
+				activeIndex: result.activeIndex,
+				isFinished: result.isFinished,
+				dealerCards: result.dealerCards,
+			})
 
 		return response.ok(result)
 	}
@@ -354,13 +435,32 @@ export default class BlackjackHandsController
 			const activeIndex = hands.findIndex((h) => h.status === 'playing')
 
 			return {
+				roomId: room.id,
+				roundId: round.id,
+				userId: user.id,
 				hands,
-				playedIndex: hand.handNumber - 1,
 				activeIndex,
 				isFinished,
 				dealerCards: isFinished ? round.dealerCards : null,
 			}
 		})
+
+		if ('error' in result)
+			return response.badRequest({ message: result.error })
+
+		await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_end',
+				roundId: result.roundId,
+				userId: result.userId,
+				hands: result.hands,
+				activeIndex: result.activeIndex,
+				isFinished: result.isFinished,
+				dealerCards: result.dealerCards,
+			})
+
 		return response.ok(result)
 	}
 }

@@ -1,5 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import RealtimeService from '#services/realtime_service'
+
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
 
@@ -9,7 +11,6 @@ export default class GameRoomsController
 	{
 		const rooms = await GameRoom.query()
 			.where('status', 'waiting')
-			.where('visibility', false)
 			.withCount('participants', (q) => {
 			q.as('playersCount')
 		})
@@ -46,7 +47,7 @@ export default class GameRoomsController
 			hostId: user.id,
 			serverName: data.serverName,
 			maxPlayers: data.maxPlayers,
-			visibility: data.visibility
+			visibility: data.visibility,
 		})
 
 		await RoomParticipant.create({
@@ -54,6 +55,8 @@ export default class GameRoomsController
 			userId: user.id,
 			role: 'host'
 		})
+
+		await RealtimeService.join(user.id, `blackjack:${room.id}`)
 
 		return response.created(room)
 	}
@@ -117,22 +120,13 @@ export default class GameRoomsController
 			return response.conflict("you already joined this room")
 		}
 
-		const result = await RoomParticipant.query()
-			.where('roomId', room.id)
-			.count('* as total')
-
-		const playersCount = Number(result[0].$extras.total)
-
-		if (playersCount >= room.maxPlayers)
-		{ 
-        	return response.conflict("Room is full")
-        }
-
 		const participant = await RoomParticipant.create(
 		{
 			roomId: room.id,
 			userId: user.id,
 		})
+
+		await RealtimeService.join(user.id, `blackjack:${room.id}`)
 
 		return response.ok({message: 'you joined the game', participant})
 	}

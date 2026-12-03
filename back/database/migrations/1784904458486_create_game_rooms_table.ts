@@ -15,7 +15,7 @@ export default class extends BaseSchema
 			table.string('server_name').notNullable().unique()
 			table.boolean('visibility').defaultTo(false)
 			table.integer('max_players')
-			table.enum('status', ['waiting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
+			table.enum('status', ['waiting', 'betting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())
 			table.timestamp('updated_at').nullable()

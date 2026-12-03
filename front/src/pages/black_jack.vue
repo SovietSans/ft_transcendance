@@ -79,16 +79,15 @@ async function create_room()
 		})
 	})
 
+	const data = await response.json()
+
 	if (!response.ok)
 	{
-		const errorData = await response.json()
-		console.log('Error', errorData)
-
+		console.log('Error', data)
 		showErrorCreate.value = true
 	}
 	else
 	{
-		const data = await response.json()
 		console.log('room created', data)
 		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}

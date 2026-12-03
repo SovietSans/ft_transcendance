@@ -15,7 +15,10 @@ export default class extends BaseSchema
 	
 			table.json('dealer_cards').notNullable()
 
-			table.enum('status', ['waiting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
+			table.enum('status', ['waiting', 'betting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
+
+			table.timestamp('betting_ends_at').nullable()
+			table.timestamp('started_at').nullable()
 
 			table.timestamp('created_at')
 			table.timestamp('updated_at')

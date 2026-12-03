@@ -1,6 +1,7 @@
 
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import { DateTime } from 'luxon'
 
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
@@ -9,11 +10,13 @@ import BlackjackHands from '#models/blackjack_hand'
 import Wallet from '#models/wallet'
 import Transaction from '#models/transaction'
 
-import { drawCard } from '#services/blackjack/drawCard'
-import { resolveIfReady } from '#services/blackjack/resolveIfReady'
-
 import {betValidator} from '#validators/bet'
+
+import { drawCard } from '#services/blackjack/drawCard'
 import { handValue } from '#services/blackjack/handValue'
+import { resolveIfReady } from '#services/blackjack/resolveIfReady'
+import RealtimeService from '#services/realtime_service'
+
 
 async function isInRoom(roomId: number, userId: number)
 {
@@ -98,130 +101,324 @@ export default class BlackjackRoundsController
 		return response.ok(rounds)
 	}
 
-	async start({auth, params, response, request}: HttpContext)
+	async start({ auth, params, response }: HttpContext)
 	{
 		const user = auth.user!
-		const {bet} = await request.validateUsing(betValidator)
 
 		const result = await db.transaction(async (trx) =>
 		{
-			const room = await GameRoom.query({ client: trx})
+			const room = await GameRoom.query({ client: trx })
 				.where('id', params.id)
 				.forUpdate()
 				.first()
 
 			if (!room)
-				return {error: 'room_not_found' as const}
+				return { error: 'room_not_found' as const }
+
+			if (Number(room.hostId) !== Number(user.id))
+				return { error: 'not_host' as const }
+
+			if (room.status !== 'waiting')
+				return { error: 'room_not_waiting' as const }
 
 			const participant = await RoomParticipant.query({ client: trx })
 				.where('roomId', room.id)
-				.where('userId', user.id)	
+				.where('userId', user.id)
 				.first()
 
-			if (!participant)
-				return { error: 'participant_not_in_room' as const }
+			if (!participant || participant.role !== 'host')
+				return { error: 'not_host' as const }
 
-			if (room.status == 'in_progress')
-				return {error: 'room is in progress' as const}
-			if (room.status == 'finished')
-				return {error: 'room is finished' as const}
-
-			const wallet = await Wallet.query({client: trx})
-				.where('userId', user.id)
-				.forUpdate()
-				.firstOrFail()
-
-			if (Number(wallet.balance) < Number(bet))
-			{
-				return {error: 'You do not have enough in your wallet' as const}
-			}
-
-			wallet.balance = Number(wallet.balance) - Number(bet)
-			await wallet.useTransaction(trx).save()
-
-			const dealer_cards = [drawCard()]
-			const player_cards = [drawCard(), drawCard()]
-
-			await Transaction.create(
-				{walletId: wallet.id, amount: -bet, type: 'bet'},
-				{client: trx})
-	
-			const round = await BlackjackRounds.create({
+			const round = await BlackjackRounds.create
+			({
 				roomId: room.id,
-				dealerCards: dealer_cards,
-				status: 'in_progress',},
-				{client: trx})
+				dealerCards: [],
+				status: 'betting',
+				bettingEndsAt: DateTime.now().plus({ seconds: 5 }),
+			},
+			{ client: trx })
 
-			const hand = await BlackjackHands.create({
-				roundId: round.id,
-				userId: user.id,
-				walletId: wallet.id,
-				cards: player_cards,
-				handNumber: 1,
-				betAmount: bet,
-				status: 'playing'},
-				{client: trx})
-
-			room.status = 'in_progress'
-
-			if (handValue(player_cards) == 21)
-			{
-				hand.status = 'blackjack'
-				await hand.useTransaction(trx).save()
-			}
-
+			room.status = 'betting'
 			await room.useTransaction(trx).save()
 
-			const isFinished = await resolveIfReady(round, trx)
-
-			return {
-				hand,
-				isFinished,
-				dealerCards: round.dealerCards,
-			}
+			return { round }
 		})
 
 		if ('error' in result)
 		{
 			if (result.error === 'room_not_found')
-			{
 				return response.notFound({ message: 'Room not found' })
-			}
 
-			if (result.error === 'participant_not_in_room')
-			{
-				return response.notFound({ message: 'Participant not found' })
-			}
+			if (result.error === 'not_host')
+				return response.forbidden({ message: 'Only the host can start the round' })
 
-			if (result.error === 'room is in progress')
-			{
-				return response.notFound({ message: 'room is in progress' })
-			}
-
-			if (result.error === 'room is finished')
-			{
-				return response.notFound({ message: 'romm is finished' })
-			}
-
-			if (result.error === 'You do not have enough in your wallet')
-			{
-				return response.notFound({ message: 'You do not have enough in your wallet' })
-			}
+			if (result.error === 'room_not_waiting')
+				return response.conflict({ message: 'Room is not waiting' })
 		}
-		// const errors =
-		// {
-		// 	room_not_found: { status: 404, message: 'room not found' },
-		// 	not_in_room: { status: 403, message: 'you are not in this room' },
-		// 	round_in_progress: { status: 409, message: 'a round is already in progress' },
-		// 	insufficient_funds: { status: 400, message: 'not enough money' },
-		// }
 
-		// if ('error' in result)
-		// {
-		// 	const e = errors[result.error]
-		// 	return response.status(e.status).send({ message: e.message })
-		// }
+		await RealtimeService.emit
+		(
+			`blackjack:${params.id}`,
+			'blackjack:updated',
+			{
+				action: 'betting_started',
+				roundId: result.round.id,
+				bettingEndsAt: result.round.bettingEndsAt,
+			}
+		)
 
-		return response.created(result)
+		setTimeout(() =>
+		{
+			this.finishBetting(result.round.id).catch((error) =>
+			{
+				console.error('Error finishing betting:', error)
+			})
+		}, 5_000)
+
+		return response.created
+		({
+			message: 'Betting period started',
+			round: result.round,
+		})
+	}
+
+	async bet({ auth, params, request, response }: HttpContext)
+	{
+		const user = auth.getUserOrFail()
+		const { bet } = await request.validateUsing(betValidator)
+
+		const result = await db.transaction(async (trx) =>
+		{
+			const room = await GameRoom.query({ client: trx })
+				.where('id', params.id)
+				.forUpdate()
+				.first()
+
+			if (!room)
+			{
+				return { error: 'room_not_found' as const }
+			}
+
+			const participant = await RoomParticipant.query({ client: trx })
+				.where('roomId', room.id)
+				.where('userId', user.id)
+				.first()
+
+			if (!participant)
+			{
+				return { error: 'participant_not_in_room' as const }
+			}
+
+			if (participant.role === 'spectator')
+			{
+				return { error: 'spectators_cannot_bet' as const }
+			}
+
+			if (room.status !== 'betting')
+			{
+				return { error: 'betting_not_open' as const }
+			}
+
+			const round = await BlackjackRounds.query({ client: trx })
+				.where('roomId', room.id)
+				.where('status', 'betting')
+				.forUpdate()
+				.first()
+
+			if (!round)
+			{
+				return { error: 'round_not_found' as const }
+			}
+
+			if (!round.bettingEndsAt || round.bettingEndsAt <= DateTime.now())
+			{
+				return { error: 'betting_time_expired' as const }
+			}
+
+			const hand = await BlackjackHands.query({ client: trx })
+				.where('roundId', round.id)
+				.where('userId', user.id)
+				.where('handNumber', 1)
+				.forUpdate()
+				.first()
+
+			if (hand)
+			{
+				hand.betAmount = bet
+				await hand.useTransaction(trx).save()
+			}
+			else
+			{
+				const wallet = await Wallet.query({ client: trx })
+					.where('userId', user.id)
+					.firstOrFail()
+
+				await BlackjackHands.create
+				({
+					roundId: round.id,
+					userId: user.id,
+					walletId: wallet.id,
+					handNumber: 1,
+					betAmount: bet,
+					cards: [],
+					status: 'playing',
+				},
+				{ client: trx })
+			}
+			return { success: true }
+		})
+
+		if ('error' in result)
+		{
+			return response.badRequest(result)
+		}
+
+		return response.ok(result)
+	}
+
+	private async finishBetting(roundId: number)
+	{
+		const existingRound = await BlackjackRounds.find(roundId)
+
+		if (!existingRound)
+			return
+
+		const result = await db.transaction(async (trx) =>
+		{
+			const room = await GameRoom.query({ client: trx })
+				.where('id', existingRound.roomId)
+				.forUpdate()
+				.first()
+
+			if (!room || room.status !== 'betting')
+				return { error: 'room_not_betting' as const }
+
+			const round = await BlackjackRounds.query({ client: trx })
+				.where('id', roundId)
+				.forUpdate()
+				.first()
+
+			if (!round || round.status !== 'betting')
+				return { error: 'round_not_betting' as const }
+
+			if (!round.bettingEndsAt || round.bettingEndsAt > DateTime.now())
+				return { error: 'betting_not_finished' as const }
+
+			const hands = await BlackjackHands.query({ client: trx })
+				.where('roundId', round.id)
+				.where('status', 'playing')
+				.orderBy('userId', 'asc')
+
+			const activeHands = []
+
+			for (const hand of hands)
+			{
+				const wallet = await Wallet.query({ client: trx })
+					.where('id', hand.walletId)
+					.forUpdate()
+					.first()
+
+				const bet = Number(hand.betAmount)
+
+				if (!wallet || Number(wallet.balance) < bet || bet == 0)
+				{
+					hand.status = 'not_playing'
+					await hand.useTransaction(trx).save()
+					continue
+				}
+
+				wallet.balance = Number(wallet.balance) - bet
+				await wallet.useTransaction(trx).save()
+
+				await Transaction.create
+				({
+					walletId: wallet.id,
+					amount: -bet,
+					type: 'bet',
+				}, { client: trx })
+
+				const cards = [drawCard(), drawCard()]
+
+				for (const hand of activeHands)
+				{
+					if (handValue(hand.cards ?? []) === 21)
+					{
+						hand.status = 'blackjack'
+						await hand.useTransaction(trx).save()
+					}
+				}
+
+				hand.cards = cards
+				hand.status = 'playing'
+
+				await hand.useTransaction(trx).save()
+
+				activeHands.push(hand)
+			}
+
+			if (activeHands.length === 0)
+			{
+				round.status = 'finished'
+				room.status = 'waiting'
+
+				await round.useTransaction(trx).save()
+				await room.useTransaction(trx).save()
+
+				return{
+					cancelled: true,
+					roundId: round.id}
+			}
+
+			round.dealerCards = [drawCard()]
+			round.status = 'in_progress'
+			room.status = 'in_progress'
+
+			const resolved = await resolveIfReady(round, trx)
+
+			if (!resolved)
+			{
+				await round.useTransaction(trx).save()
+				await room.useTransaction(trx).save()
+			}
+
+			return {
+				cancelled: false,
+				roundId: round.id,
+				dealerCards: round.dealerCards,
+				hands: activeHands.map((hand) =>
+				({
+					id: hand.id,
+					userId: hand.userId,
+					cards: hand.cards,
+					handNumber: hand.handNumber,
+					status: hand.status,
+				})),
+			}
+		})
+
+		if ('error' in result)
+			return
+
+		if (result.cancelled)
+		{
+			await RealtimeService.emit(
+				`blackjack:${existingRound.roomId}`,
+				'blackjack:updated',
+				{
+					action: 'round_cancelled',
+					roundId: result.roundId,
+				})
+			return
+		}
+
+		await RealtimeService.emit(
+			`blackjack:${existingRound.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'round_started',
+				roundId: result.roundId,
+				dealerCards: result.dealerCards,
+				hands: result.hands,
+			})
 	}
 }
