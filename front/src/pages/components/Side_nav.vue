@@ -102,7 +102,7 @@ nav {
 	left: 0;
 	
 	width: 115px;
-	height: 100vh;
+	height: 100%;
 
 	background-color: #383838;
 

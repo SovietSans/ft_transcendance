@@ -417,28 +417,27 @@ div.buttons button.normal:hover {
 
 @media screen and (max-width: 800px) {
 	main {
-		margin-left: 45px;
+		margin-left: 0px;
+		margin-right: 0px;
+	}
+	
+	header {
+		margin-top: 50px;
+		margin-left: 0px;
+		margin-right: 0px;
+	}
+	
+	header h1 {
+		font-size: 40px;
 	}
 
-	header {
-		margin-left: 45px;
+	header p {
+		font-size: 20px;
 	}
 
 	div.container {
 		display: flex;
 		flex-direction: column;
-	}
-}
-
-@media screen and (max-width: 500px) {
-	main {
-		margin-left: 10px;
-		margin-right: 10px;
-	}
-
-	header {
-		margin-left: 10px;
-		margin-right: 10px;
 	}
 }
 </style>

@@ -29,10 +29,23 @@ header p {
 }
 
 @media screen and (max-width: 800px) {
+	main {
+		margin-left: 0px;
+		margin-right: 0px;
+	}
+
 	header {
-		margin-left: 10px;
-		margin-top: 30px;
-		margin-right: 10px;
+		margin-left: 0px;
+		margin-right: 0px;
+		margin-top: 50px;
+	}
+
+	header h1 {
+		font-size: 40px;
+	}
+
+	header p {
+		font-size: 20px;
 	}
 }
 </style>

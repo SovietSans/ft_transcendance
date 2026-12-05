@@ -45,10 +45,6 @@ servList.value.push(["server 3", 5, 5, true])
 
 	<main>
 	<div class="play">
-		<RouterLink to="/black_jack_game/1">
-			<h3>Play</h3>
-			<p>quick launch, join a random public server</p>
-		</RouterLink>
 		<button @click="showCreate = true">
 			<h3>Create</h3>
 			<p>create your own public or private game.</p>

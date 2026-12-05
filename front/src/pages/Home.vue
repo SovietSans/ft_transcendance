@@ -234,7 +234,7 @@ div.text a:hover {
 	}
 
 	main {
-    	margin-left: 45px;
+    	margin: 0;
 	}
 }
 </style>

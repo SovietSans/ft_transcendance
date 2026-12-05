@@ -895,8 +895,8 @@ div.auth button.delete:hover {
 div.overlay {
 	position: fixed;
 	
-	top: 17px;
-	left: 130px;
+	top: 0px;
+	left: 0px;
 
 	z-index: 1000;
 }
@@ -904,7 +904,8 @@ div.overlay {
 div.popup {
 	padding: 10px;
 
-	width: 450px;
+	max-width: 450px;
+	min-width: 320px;
 	max-height: 300px;
 
 	background-color: #383838CC;

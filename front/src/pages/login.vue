@@ -186,7 +186,8 @@ button {
 	div.container {
 		flex-direction: column;
 
-		margin-left: 30px;
+		margin: 0;
+		margin-right: 40px;
 	}
 }
 </style>
