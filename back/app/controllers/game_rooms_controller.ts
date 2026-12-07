@@ -61,27 +61,6 @@ export default class GameRoomsController
 		return response.created(room)
 	}
 
-	// async update({ params, request, response }: HttpContext)
-	// {
-	// 	const room = await GameRoom.find(params.id)
-	// 	if (!room)
-	// 	{
-	// 		return response.notFound("game room not found")
-	// 	}
-	
-	// 	const data = request.only(['hostId'])
-	// 	const user = await User.find(data.hostId)
-
-	// 	if (!user)
-	// 	{
-	// 		return response.notFound("user not found")
-	// 	}
-	// 	room.merge(data)
-	// 	await room.save()
-		
-	// 	return response.ok(room)
-	// }
-
 	async destroy({auth, params, response}: HttpContext)
 	{
 		const user = auth.user!
@@ -128,6 +107,13 @@ export default class GameRoomsController
 
 		await RealtimeService.join(user.id, `blackjack:${room.id}`)
 
+		await RealtimeService.emit(
+			`blackjack:${room.id}`,
+			'blackjack:updated',
+			{
+				action: 'participants_updated',
+			})
+
 		return response.ok({message: 'you joined the game', participant})
 	}
 
@@ -135,7 +121,7 @@ export default class GameRoomsController
 	{
 		const user = auth.user!
 
-		await db.transaction(async (trx) =>
+		const result = await db.transaction(async (trx) =>
 		{
 			const room = await GameRoom.query({ client: trx })
 				.where('id', params.id)
@@ -171,7 +157,19 @@ export default class GameRoomsController
 			next.role = 'host'
 			await room.save()
 			await next.save()
+
+		    return room.id
 		})
+
+		if (result !== null)
+		{
+			await RealtimeService.emit(
+				`blackjack:${result}`,
+				'blackjack:updated',
+				{
+					action: 'participants_updated',
+				})
+		}
 
 		return response.noContent()
 	}
@@ -190,6 +188,13 @@ export default class GameRoomsController
 			return response.notFound({ message: 'Participant not found' })
 		}
 
+		const room = await GameRoom.find(params.id)
+
+		if (!room)
+		{
+			return response.notFound({ message: 'room not found' })
+		}
+
 		if (participant.role !== 'spectator')
 		{
 			return response.badRequest({message: 'Only spectators can become guests',})
@@ -197,6 +202,13 @@ export default class GameRoomsController
 
 		participant.role = 'guest'
 		await participant.save()
+
+		await RealtimeService.emit(
+			`blackjack:${room.id}`,
+			'blackjack:updated',
+			{
+				action: 'participants_updated',
+			})
 
 		return response.ok({participant})
 	}
@@ -214,7 +226,7 @@ export default class GameRoomsController
 
 			if (!room)
 			{
-				return { error: 'room_not_found' as const }
+				return { error: 'room not found' as const }
 			}
 
 			const participant = await RoomParticipant.query({ client: trx })
@@ -224,12 +236,12 @@ export default class GameRoomsController
 
 			if (!participant)
 			{
-				return { error: 'participant_not_found' as const }
+				return { error: 'participant not found' as const }
 			}
 
 			if (participant.role == 'spectator')
 			{
-				return { error: 'invalid_role' as const }
+				return { error: 'invalid role' as const }
 			}
 
 			if (participant.role === 'host')
@@ -262,17 +274,22 @@ export default class GameRoomsController
 			participant.role = 'spectator'
 			await participant.useTransaction(trx).save()
 
-			return {participant, newHostId: room.hostId,}
+			return { participant, roomId: room.id, newHostId: room.hostId }
 		})
+
+		if (!result)
+		{
+			return response.notFound({ message: 'result if null' })
+		}
 
 		if ('error' in result)
 		{
-			if (result.error === 'room_not_found')
+			if (result.error === 'room not found')
 			{
 				return response.notFound({ message: 'Room not found' })
 			}
 
-			if (result.error === 'participant_not_found')
+			if (result.error === 'participant not found')
 			{
 				return response.notFound({ message: 'Participant not found' })
 			}
@@ -284,6 +301,13 @@ export default class GameRoomsController
 		{
 			return response.abort({message: 'Room deleted because no player could become host',})
 		}
+
+		await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'participants_updated',
+			})
 
 		return response.ok
 		({
