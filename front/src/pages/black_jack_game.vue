@@ -501,6 +501,10 @@ function splitPlayable()
 	else
 		return (false)
 }
+
+
+
+const bettingSeconds = ref(15)
 </script>
 
 
@@ -540,12 +544,11 @@ function splitPlayable()
 	</div>
 
 	<div class="board">
-		<button @click="Dealer_Draw('JAS')">dealer</button>
-		<button @click="playerTurn">player turn</button>
-		<button @click="switch_betTime">switch betTime</button>
-		<button @click="switch_playTime">switch playTime</button>
-		<button @click="players">full</button>
-		<button @click="p2draw">p2draw</button>
+		<button @click="Dealer_Draw('JAS')">Dealer draw</button>
+		<div class="timer">
+			<h2>Time to bet:</h2>
+			<h1>{{ bettingSeconds }}</h1>
+		</div>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -1021,7 +1024,7 @@ div.friend p {
 
 
 div.board {
-	background-image: url("../images/green_carpet.webp");
+	background-image: url("../images/cyan_carpet.webp");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -1047,6 +1050,32 @@ h3 {
 
 p {
 	color: white;
+}
+
+
+
+div.timer {
+	position: absolute;
+
+	top: 135px;
+	left: 50%;
+	transform: translateX(-50%);
+
+	color: #FFFFFFCC;
+	text-align: center;
+}
+
+div.timer h2 {
+	font-size: 40px;
+
+	margin: 0;
+}
+
+div.timer h1 {
+	font-size: 100px;
+	transform: translateY(-20px);
+
+	margin: 0;
 }
 
 
