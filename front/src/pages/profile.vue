@@ -12,8 +12,6 @@ const selectedFile = ref(null)
 
 const isDragging = ref(false)
 
-const profilePicture = ref(`https://localhost:5173/src/images/profile_picture.webp`) //tmp
-
 const username = ref('')
 const email = ref('')
 const password = ref('')
@@ -23,6 +21,10 @@ const newUsername = ref('')
 const newEmail = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
+
+const profilePicture = ref(new URL(
+	`../images/profile_picture.webp`,
+	import.meta.url).href)
 
 function selectFile(file)
 {
@@ -349,15 +351,31 @@ async function delete_profile()
 			<button @click="showEmail = true">change mail</button>
 			<button @click="showPassword = true">change password</button>
 		</div>
-
-		<h2>Inventory</h2>
-		<div class="inventory">
-		<p>put inventory here</p>
+		<div class="change">
+			<button :class="{selected: language === 'english'}" @click="language = 'english'">
+				<div class="english"></div>
+				<p>English</p>
+			</button>
+			<button :class="{selected: language === 'french'}" @click="language = 'french'">
+				<div class="french"></div>
+				<p>Français</p>
+			</button>
+			<button :class="{selected: language === 'spanish'}" @click="language = 'spanish'">
+				<div class="spanish"></div>
+				<p>Español</p>
+			</button>
 		</div>
 
-		<h2>Games history</h2>
+		<h2>Last 20 bets:</h2>
 		<div class="history">
-		<p>put history here</p>
+			<div class="rounds"
+				v-for="(round, index) in rounds"
+				:key="index">
+					<p>{{ round }}</p>
+					<div class="lines"
+						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
+					</div>
+			</div>
 		</div>
 
 		<div class="buttons">
@@ -616,15 +634,15 @@ div.change {
 }
 
 div.change button {
-	display: block;
+	display: flex;
+	justify-content: center;
+	gap: 10px;
 
 	color: white;
 	background-color: #202020;
 	
 	padding: 10px;
     width: 100%;
-
-	margin-bottom: 30px;
 	
 	text-decoration: none;
 	text-align: center;
@@ -643,26 +661,71 @@ div.change button:hover {
 	transition: 0.2s;
 }
 
+div.change button.selected {
+    background-color: #808080;
+}
 
+div.change div {
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 
-div.inventory {
-	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
+	height: 18px;
+}
 
-	padding: 10px;
+div.change div.english {
+	background-image: url("../images/English_flag.webp");
 
-    border-radius: 6px;
+	width: 30px;
+}
+
+div.change div.french {
+	background-image: url("../images/French_flag.webp");
+
+	width: 27px;
+}
+
+div.change div.spanish {
+	background-image: url("../images/Spanish_flag.svg");
+
+	width: 27px;
+}
+
+div.change p {
+	padding: 0;
+	margin: 0;
 }
 
 
 
 div.history {
 	background-color: #202020;
-	margin: 10px;
-	margin-bottom: 30px;
 
+	margin: 10px;
 	padding: 10px;
+
+    border-radius: 6px;
+
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-around;
+	gap: 10px;
+
+	overflow-x: auto;
+}
+
+div.rounds {
+	width: 100%;
+}
+
+div.rounds p {
+	text-align: center;
+}
+
+div.lines {
+	width: 100%;
+	min-width: 30px;
+	max-height: 400px;
 
     border-radius: 6px;
 }
@@ -868,15 +931,30 @@ div.image {
 
 @media screen and (max-width: 800px) {
 	main {
-		margin-left: 45px;
+		margin-left: 0px;
+		margin-right: 0px;
 	}
 
 	header {
-		margin-left: 45px;
+		margin-left: 0px;
+		margin-right: 0px;
+		margin-top: 50px;
+	}
+
+	header h1 {
+		font-size: 40px;
+	}
+
+	header p {
+		font-size: 20px;
 	}
 
 	div.profile {
 		margin-top: 50px;
+	}
+
+	div.popup {
+		width: 80%;
 	}
 }
 </style>

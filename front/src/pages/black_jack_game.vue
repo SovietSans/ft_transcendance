@@ -441,9 +441,14 @@ async function DealerTurn(card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
+	const image	= new URL(
+		`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`,
+		import.meta.url
+	).href
+
 	dealerCards.value.push
 	({
-		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${image})`
 	})
 
 	await nextTick()
@@ -486,10 +491,21 @@ async function DealerTurn(card)
 
 async function putDealerCards(cards)
 {
-	for (let i = 1; i < cards.length; i++)
-	{
-		await DealerTurn(cards[i])
-	}
+	const value = `${card[0]}${card[1]}`
+	const suit = card[2]
+
+	const image	= new URL(
+		`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`,
+		import.meta.url
+	).href
+
+	playerHands[handIndex].push
+	({
+		image: `url(${image})`
+	})
+
+	await nextTick()
+	await PlayerDrawAnimation(playerHands, playerNum, handIndex)
 }
 
 async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
@@ -1079,20 +1095,21 @@ onMounted(me)
 				<div class="friend"
 					v-for="friend in friendList"
 					:key="friend">
+					<router-link class="user" to="/users_profile">
+						<div class="pp"></div>
 						<p>{{ friend[0] }}</p>
-						<button class="invite" @click="sendInvite(friend[1])">invite</button>
+					</router-link>
+					<button class="invite" @click="sendInvite(friend[1])">invite</button>
 				</div>
 			</div>
 		</div>
 	</div>
 
 	<div class="board">
-		<!-- <button @click="dealerTurn('JAS')">dealer</button> -->
-		<!-- <button @click="playerTurn">player turn</button> -->
-		<!-- <button @click="switch_betTime">switch betTime</button> -->
-		<!-- <button @click="switch_playTime">switch playTime</button> -->
-		<!-- <button @click="players">full</button> -->
-		<!-- <button @click="p2draw">p2draw</button> -->
+		<div class="timer">
+			<h2>Time to bet:</h2>
+			<h1>{{ bettingSeconds }}</h1>
+		</div>
 
 		<div class="dealer">
 			<h3>Dealer</h3>
@@ -1445,8 +1462,8 @@ div.auth button.delete:hover {
 div.overlay {
 	position: fixed;
 	
-	top: 17px;
-	left: 130px;
+	top: 0px;
+	left: 0px;
 
 	z-index: 1000;
 }
@@ -1454,7 +1471,8 @@ div.overlay {
 div.popup {
 	padding: 10px;
 
-	width: 450px;
+	max-width: 450px;
+	min-width: 320px;
 	max-height: 300px;
 
 	background-color: #383838CC;
@@ -1506,11 +1524,33 @@ div.friend {
 
 	width: 100% - 10px;
 
-	padding: 10px 10px 10px;
+	padding: 3px 3px 3px;
 
 	border-radius: 6px;
 
 	position: relative;
+}
+
+div.friend a.user {
+	display: flex;
+	gap: 5px;
+
+	text-decoration: none;
+	color: white;
+}
+
+div.friend div.pp {
+	background-image: url("../images/profile_picture.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	width: 32px;
+	height: 32px;
+
+    border-radius: 50%;
+
+	margin: 0;
 }
 
 div.friend button {
@@ -1542,6 +1582,7 @@ div.friend button:hover {
 
 div.friend p {
 	margin: 0;
+	margin-top: 7px;
 }
 
 
@@ -1574,6 +1615,36 @@ h3 {
 p {
 	color: white;
 }
+
+
+
+div.timer {
+	position: absolute;
+
+	top: 135px;
+	left: 50%;
+	transform: translateX(-50%);
+
+	color: #FFFFFFCC;
+	text-align: center;
+}
+
+div.timer h2 {
+	font-size: 40px;
+
+	margin: 0;
+}
+
+div.timer h1 {
+	font-size: 100px;
+	transform: translateY(-20px);
+
+	margin: 0;
+}
+
+
+
+
 
 
 div.dealer {

@@ -41,6 +41,9 @@ function toggleSNav()
 {
 	showSNav.value = !showSNav.value
 }
+
+const showPrivPolicy = ref(false)
+const showTermOService = ref(false)
 </script>
 
 <template>
@@ -71,13 +74,30 @@ function toggleSNav()
 				<p>Profile</p>
 				<div class="profile"></div>
 			</router-link></li>
-
-			<li><router-link to="/login">login</router-link></li>
 		</ul>
 		
 		<div class="notif_friends" v-if="nb_notif_friends != 0">{{ nb_notif_friends < 10 ? nb_notif_friends : '9+' }}</div>
 		<div class="notif_chats" v-if="nb_notif_chats != 0">{{ nb_notif_chats < 10 ? nb_notif_chats : '9+' }}</div>
+
+		<ul class="bottom">
+			<button @click="showPrivPolicy = true">Privacy Policy</button>
+			<button @click="showTermOService = true">Terms of Service</button>
+		</ul>
 	</nav>
+
+	<div v-if="showPrivPolicy" class="overlay">
+		<div class="popup">
+			<button class="close" @click="showPrivPolicy = false">Close</button>
+			<h2>put Privacy Policy here</h2>
+		</div>
+	</div>
+
+	<div v-if="showTermOService" class="overlay">
+		<div class="popup">
+			<button class="close" @click="showTermOService = false">Close</button>
+			<h2>put Terms of Service here</h2>
+		</div>
+	</div>
 </template>
 
 <style scoped>
@@ -113,11 +133,13 @@ nav {
 	left: 0;
 	
 	width: 115px;
-	height: 100vh;
+	height: 100%;
 
 	background-color: #383838;
 
 	z-index: 1000;
+
+	overflow-y: auto;
 } 
 
 nav ul {
@@ -179,8 +201,8 @@ ul div.friends {
 ul div.chats {
 	background-image: url("../../images/side_nav/chats.png");
 
-	height: 22px;
-	width: 23px;
+	height: 18px;
+	width: 20px;
 }
 
 ul div.profile {
@@ -228,6 +250,92 @@ div.notif_chats {
     border-radius: 50%;
 }
 
+ul.bottom {
+	position: absolute;
+
+	bottom: 0;
+
+    transition: transform 0.3s ease;
+}
+
+ul button {
+	color: white;
+	background-color: #202020;
+	
+	padding: 10px;
+	
+	text-decoration: none;
+	text-align: left;
+
+	border: none;
+	cursor: pointer;
+
+	border-radius: 6px;
+
+	margin: 10px;
+
+	z-index: 1000;
+}
+
+ul button:hover {
+	background-color: #4c4c4c;
+	transition: 0.2s;
+}
+
+
+
+div.overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.7);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+div.popup {
+    position: relative;
+
+    width: 500px;
+    max-width: 80%;
+
+    padding: 30px;
+
+    background-color: #383838;
+    color: white;
+
+    border-radius: 6px;
+}
+
+button.close {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    background-color: #202020;
+    color: white;
+
+    border: none;
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+
+
 @media screen and (max-width: 800px) {
 	button.open_snav {
 		display: block;
@@ -245,6 +353,15 @@ div.notif_chats {
 
 	nav.open {
 		transform: translateX(0);
+	}
+}
+
+@media screen and (max-height: 440px) {
+	nav.open ul.bottom {
+		/* transform: translateX(100%); */
+
+		position: inherit;
+		bottom: inherit;
 	}
 }
 </style>

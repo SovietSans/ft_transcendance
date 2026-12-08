@@ -34,3 +34,11 @@ body {
 	border: 3px solid transparent;
     background-clip: content-box;
 }
+
+@media screen and (max-width: 800px) {
+    html, body {
+        height: 100%;
+
+        overflow-x: auto;
+    }
+}

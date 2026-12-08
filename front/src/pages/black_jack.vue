@@ -103,10 +103,6 @@ async function create_room()
 
 	<main>
 	<div class="play">
-		<RouterLink to="/black_jack_game/1">
-			<h3>Play</h3>
-			<p>quick launch, join a random public server</p>
-		</RouterLink>
 		<button @click="showCreate = true">
 			<h3>Create</h3>
 			<p>create your own public or private game.</p>
@@ -122,11 +118,6 @@ async function create_room()
 			<h2>Create</h2>
 			<p class="error" v-if="showErrorCreate">name already in use</p>
 			<form @submit.prevent="create_room">
-				<label for="server-name">Server name</label>
-				<input type="text"
-					   v-model="serverName"
-					   id="server-name"
-					   placeholder="Enter the server's name here">
 				<p>Server visibility</p>
 				<div class="visibility">
 					<button type="button"
@@ -139,6 +130,18 @@ async function create_room()
 							@click="visibility = true"
 							>Private</button>
 				</div>
+
+				<label for="server-name">Server name</label>
+				<input type="text"
+					   v-model="serverName"
+					   id="server-name"
+					   placeholder="Enter the server's name here">
+
+				<label v-if="visibility" for="server-password">Server password (private)</label>
+				<input  v-if="visibility" type="password"
+						v-model="password"
+						id="server-password"
+						placeholder="Enter the server password here">
 
 				<label for="max-player" class="rangeselect">Select the maximum number of player</label>
 				<input type="range"
@@ -154,7 +157,7 @@ async function create_room()
 						Give up
 					</button>
 					<button class="confirm" type="submit">
-						Confirm
+						Create
 					</button>
 				</div>
 			</form>
@@ -171,6 +174,7 @@ async function create_room()
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
 						<p class="servname">{{ serv.name }}</p>
+						<div v-if="serv[3]" class="padlock"></div>
 						<p class="players">{{ serv.players }}/{{ serv.maxPlayers }}</p>
 				</div>
 			</div>
@@ -183,6 +187,28 @@ async function create_room()
 					Join
 				</button>
 			</div>
+		</div>
+	</div>
+
+	<div v-if="showPassword" class="overlay">
+		<div class="popup">
+			<h2>Join {{ servChosen[0] }} (private)</h2>
+			<form @submit.prevent="">
+				<label for="server-join-password">Enter the server password</label>
+				<input type="password"
+						v-model="joinPassword"
+						id="server-join-password"
+						placeholder="Enter the server password here">
+	
+				<div class="buttons">
+					<button class="close" type="button" @click="showPassword = false">
+						close
+					</button>
+					<button class="confirm" type="submit">
+						Join
+					</button>
+				</div>
+			</form>
 		</div>
 	</div>
 	</main>
@@ -455,22 +481,25 @@ div.popup div.serv:hover {
 }
 
 div.popup div.serv.chosen {
-	background-color: white;
-}
-
-div.popup div.serv.chosen p {
-	color: black;
+    background-color: #808080;
 }
 
 div.popup div.serv p.servname {
 	margin-left: 15px;
 }
 
-div.popup div.serv p.hostname {
+div.padlock {
 	position: absolute;
-	top: 0;
-	left: 50%;
-	transform: translate(-50%, 0);
+	top: 8px;
+	right: 43px;
+
+	background-image: url("../images/padlock.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	height: 22px;
+	width: 20px;
 }
 
 div.popup div.serv p.players {
@@ -541,6 +570,10 @@ div.buttons button.confirm:hover {
 
 	div.play a {
 		padding: 10px;
+	}
+
+	div.popup {
+		width: 80%;
 	}
 }
 </style>
