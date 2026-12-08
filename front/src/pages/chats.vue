@@ -305,8 +305,8 @@ watch(select, async () => {
            v-for="msg in messages"
            :key="msg"
            :class="{ your_msg: msg[1] != true }">
-            <p v-if="!(!msg[1] && msg[2])">{{ msg[0] }}</p>
-            <p class="grayish" v-if="!msg[1] && msg[2]">you send a invitation to play</p>
+            <p v-if="!(!msg[1] && msg[2])">{{ select[0] }} send you an invitation to play</p>
+            <p class="grayish" v-if="!msg[1] && msg[2]">you send an invitation to play</p>
             <div class="buttons" v-if="msg[1] && msg[2]">
               <button @click="join(msg[0])" class="ok">join</button>
               <button @click="decline(msg[0])" class="not_ok">refuse</button>

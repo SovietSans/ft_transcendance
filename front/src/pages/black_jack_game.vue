@@ -856,9 +856,6 @@ async function me()
 	user.value = data.user
 }
 
-friendList.value.push("friend 1")
-friendList.value.push("friend 2")
-
 function openInvite()
 {
 	showInvite.value = true
