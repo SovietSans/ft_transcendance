@@ -1055,9 +1055,6 @@ async function me()
 	await getRoomParticipants()
 }
 
-friendList.value.push("friend 1")
-friendList.value.push("friend 2")
-
 function openInvite()
 {
 	showInvite.value = true

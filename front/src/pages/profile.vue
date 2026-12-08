@@ -3,8 +3,6 @@ import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref, onMounted } from 'vue'
 
-import { ref, onMounted } from 'vue'
-
 const fileInput = ref(null)
 
 const preview = ref(null)
