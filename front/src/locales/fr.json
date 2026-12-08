@@ -1,0 +1,176 @@
+{
+	"common": {
+		"close": "Fermer",
+		"confirm": "Confirmer",
+		"giveUp": "Annuler",
+		"join": "Rejoindre",
+		"refuse": "Refuser",
+		"invite": "Inviter",
+		"leave": "Quitter",
+		"addFriend": "Ajouter en ami",
+		"yesIDo": "Oui, je confirme",
+		"noIDont": "Non, j'annule",
+		"inventory": "Inventaire",
+		"gamesHistory": "Historique des parties",
+		"inventoryTodo": "Mettre l'inventaire ici",
+		"historyTodo": "Mettre l'historique ici",
+		"password": "Mot de passe",
+		"passwordPlaceholder": "Entrez votre mot de passe ici.",
+		"errors": {
+			"invalidIdentifier": "Identifiants invalides",
+			"passwordMismatch": "Les mots de passe ne correspondent pas",
+			"unknown": "Erreur inconnue"
+		}
+	},
+	"sideNav": {
+		"home": "Accueil",
+		"blackjack": "Black Jack",
+		"friends": "Amis",
+		"chats": "Discussions",
+		"profile": "Profil",
+		"login": "Connexion"
+	},
+	"title": {
+		"heading": "Seuls les perdants perdent",
+		"line1": "Bienvenue sur notre site de Blackjack,",
+		"line2": "où vous pouvez tenter de battre notre honnête croupier",
+		"line3": "où vous voulez, quand vous voulez, avec qui vous voulez,",
+		"line4": "avec des mises allant d'une à plus de mille pièces."
+	},
+	"home": {
+		"playTitle": "Jouer au Blackjack",
+		"playText": "Jouez au blackjack seul, avec vos amis ou avec des inconnus, créez votre propre serveur ou rejoignez celui de votre choix.",
+		"playLink": "Commencer à jouer >",
+		"friendsTitle": "Se faire des amis",
+		"friendsText": "Cherchez, ajoutez, acceptez et faites-vous de nouveaux amis, discutez avec eux ou jouez ensemble grâce aux invitations en jeu.",
+		"friendsLink": "< Chercher des amis"
+	},
+	"login": {
+		"logIn": "Se connecter",
+		"signUp": "S'inscrire",
+		"email": "E-mail",
+		"emailPlaceholder": "Entrez votre e-mail ici.",
+		"createUsername": "Créez votre nom d'utilisateur",
+		"usernamePlaceholder": "Entrez votre nom d'utilisateur ici.",
+		"validEmail": "Entrez un e-mail valide",
+		"createPassword": "Créez votre mot de passe",
+		"confirmPassword": "Confirmez votre mot de passe",
+		"confirmPasswordPlaceholder": "Confirmez votre mot de passe ici.",
+		"errors": {
+			"usernameOrPassword": "Nom d'utilisateur trop long ou mot de passe trop court"
+		}
+	},
+	"blackjackHeader": {
+		"title": "Black Jack",
+		"goal": "Le but est de battre le croupier en s'approchant le plus possible de 21 sans le dépasser."
+	},
+	"blackjackSideNav": {
+		"tutorial": "Tutoriel",
+		"rules": "Règles",
+		"tutorialText": "Mettre le tutoriel du black jack ici",
+		"rulesText": "Mettre les règles du black jack ici"
+	},
+	"blackjack": {
+		"play": "Jouer",
+		"playDesc": "Lancement rapide : rejoignez un serveur public au hasard",
+		"create": "Créer",
+		"createDesc": "Créez votre propre partie publique ou privée.",
+		"joinDesc": "Rejoignez la partie de votre choix, entre amis ou avec des inconnus",
+		"nameInUse": "Ce nom est déjà utilisé",
+		"serverName": "Nom du serveur",
+		"serverNamePlaceholder": "Entrez le nom du serveur ici",
+		"visibility": "Visibilité du serveur",
+		"public": "Public",
+		"private": "Privé",
+		"maxPlayers": "Choisissez le nombre maximum de joueurs",
+		"playerCount": "{count} joueur | {count} joueurs"
+	},
+	"blackjackGame": {
+		"start": "Lancer",
+		"play": "Jouer",
+		"spectate": "Regarder",
+		"closeGame": "Fermer la partie",
+		"inviteFriends": "Invitez vos amis",
+		"dealer": "Croupier",
+		"blackjack": "Black Jack",
+		"clearBet": "Effacer la mise",
+		"ready": "Prêt",
+		"unready": "Pas prêt",
+		"double": "Doubler",
+		"hit": "Tirer",
+		"stay": "Rester",
+		"split": "Séparer",
+		"debug": {
+			"dealer": "dealer",
+			"playerTurn": "player turn",
+			"switchBetTime": "switch betTime",
+			"switchPlayTime": "switch playTime",
+			"full": "full",
+			"p2draw": "p2draw"
+		}
+	},
+	"chats": {
+		"title": "Discussions",
+		"subtitle": "Discutez avec vos amis, invitez-les ou bloquez-les",
+		"invitationSent": "Vous avez envoyé une invitation à jouer",
+		"messagePlaceholder": "Envoyer un message...",
+		"send": "Envoyer"
+	},
+	"friends": {
+		"title": "Amis",
+		"subtitle": "Cherchez, trouvez, ajoutez et gérez vos amis",
+		"friendsList": "Liste d'amis",
+		"remove": "Retirer",
+		"searchTitle": "Chercher des amis",
+		"searchPlaceholder": "Entrez le nom d'utilisateur de votre ami ici",
+		"search": "Chercher",
+		"invitationsTitle": "Invitations et demandes d'ami",
+		"wantsToBeFriend": "{name} vous a envoyé une demande d'ami",
+		"invitesToPlay": "{name} vous invite à jouer",
+		"accept": "Accepter"
+	},
+	"profile": {
+		"title": "Profil",
+		"subtitle": "Gérez votre profil",
+		"generateApiKey": "Générer une clé API",
+		"changeUsername": "Changer de nom d'utilisateur",
+		"changeEmail": "Changer d'e-mail",
+		"changePassword": "Changer de mot de passe",
+		"logOut": "Se déconnecter",
+		"deleteAccount": "Supprimer le compte",
+		"changePicture": "Changer de photo de profil",
+		"deleteImage": "Supprimer l'image",
+		"dragDrop": "Glissez-déposez votre image ici",
+		"clickToSelect": "ou cliquez pour choisir un fichier",
+		"newUsername": "Nouveau nom d'utilisateur",
+		"newUsernamePlaceholder": "Entrez votre nouveau nom d'utilisateur ici",
+		"newEmail": "Nouvel e-mail",
+		"newEmailPlaceholder": "Entrez votre nouvel e-mail ici",
+		"newPassword": "Nouveau mot de passe",
+		"newPasswordPlaceholder": "Entrez votre nouveau mot de passe ici",
+		"confirmNewPassword": "Confirmez le nouveau mot de passe",
+		"confirmNewPasswordPlaceholder": "Confirmez votre nouveau mot de passe ici",
+		"deleteConfirm": "Voulez-vous vraiment supprimer votre profil ?",
+		"alerts": {
+			"imageOnly": "Veuillez sélectionner une image.",
+			"imageTooBig": "L'image ne doit pas dépasser 5 Mo."
+		},
+		"errors": {
+			"passwordTooShort": "Mot de passe trop court",
+			"usernameTooLong": "Nom d'utilisateur trop long",
+			"wrongPassword": "Mot de passe incorrect",
+			"connectionFailed": "Échec de la connexion",
+			"logoutFailed": "Échec de la déconnexion",
+			"deletionFailed": "Échec de la suppression du compte"
+		}
+	},
+	"usersProfile": {
+		"title": "Profil",
+		"subtitle": "Consultez le profil, l'historique et l'inventaire d'un utilisateur",
+		"sendMessage": "Envoyer un message",
+		"block": "Bloquer",
+		"unblock": "Débloquer",
+		"removeFriend": "Retirer des amis",
+		"removeConfirm": "Voulez-vous vraiment retirer cette personne de vos amis ?"
+	}
+}

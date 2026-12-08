@@ -3,8 +3,8 @@
 
 <template>
 	<header>
-		<h1>Black Jack</h1>
-		<p>the goal is to beat the dealer, by getting as close as possible to 21 without busting.</p>
+		<h1>{{ $t('blackjackHeader.title') }}</h1>
+		<p>{{ $t('blackjackHeader.goal') }}</p>
 	</header>
 </template>
 

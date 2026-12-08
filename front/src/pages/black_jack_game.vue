@@ -1075,18 +1075,18 @@ onMounted(me)
 	<Side_nav_game/>
 
 	<div class="auth">
-		<button class="confirm" @click="start" >start </button>
-		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >play </button>
-		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >spectate </button>
-		<button class="confirm" @click="openInvite" >invite </button>
-		<button class="close" @click="leave" >leave </button>
-		<button v-if="role === 'host'" class="delete" @click="close_game" >close game </button>
+		<button class="confirm" @click="start" >{{ $t('blackjackGame.start') }} </button>
+		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >{{ $t('blackjackGame.play') }} </button>
+		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >{{ $t('blackjackGame.spectate') }} </button>
+		<button class="confirm" @click="openInvite" >{{ $t('common.invite') }} </button>
+		<button class="close" @click="leave" >{{ $t('common.leave') }} </button>
+		<button v-if="role === 'host'" class="delete" @click="close_game" >{{ $t('blackjackGame.closeGame') }} </button>
 	</div>
 
 	<div v-if="showInvite" class="overlay">
 		<div class="popup">
-			<button @click="showInvite = false">close</button>
-			<h2>Invite your friends</h2>
+			<button @click="showInvite = false">{{ $t('common.close') }}</button>
+			<h2>{{ $t('blackjackGame.inviteFriends') }}</h2>
 	
 			<div class="friends_list">
 				<div class="friend"
@@ -1096,7 +1096,7 @@ onMounted(me)
 						<div class="pp"></div>
 						<p>{{ friend[0] }}</p>
 					</router-link>
-					<button class="invite" @click="sendInvite(friend[1])">invite</button>
+					<button class="invite" @click="sendInvite(friend[1])">{{ $t('common.invite') }}</button>
 				</div>
 			</div>
 		</div>
@@ -1109,7 +1109,7 @@ onMounted(me)
 		</div>
 
 		<div class="dealer">
-			<h3>Dealer</h3>
+			<h3>{{ $t('blackjackGame.dealer') }}</h3>
 			<TransitionGroup class="dealer-cards" tag="div" name="dealer-cards-anim">
 				<div
 					v-for="(card, index) in dealerCards"
@@ -1372,17 +1372,15 @@ onMounted(me)
 	</div>
 
 	<div v-if="bettingOpen" class="play">
-		<button class="normal" @click="clearBet" >clear bet</button>
-		<!-- <button class="green" v-if="!ready" @click="ready = true" >Ready</button>
-		<button class="red" v-else @click="ready = false" >Uneady</button> -->
+		<button class="normal" @click="clearBet" >{{ $t('blackjackGame.clearBet') }}</button>
 	</div>
 
 
 
 	<div v-if="!bettingOpen" class="play">
-		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >Double</button>
-		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >Hit</button>
-		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >Stay</button>
+		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >{{ $t('blackjackGame.double') }}</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >{{ $t('blackjackGame.hit') }}</button>
+		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >{{ $t('blackjackGame.stay') }}</button>
 		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="split" >Split</button>
 	</div>
 </template>

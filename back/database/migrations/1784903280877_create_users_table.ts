@@ -16,6 +16,7 @@ export default class extends BaseSchema
 			table.string('api_key_prefix').nullable().unique()
 			table.string('api_key_hash').nullable()
 
+			table.enum('type', ['en', 'fr', 'es']).notNullable().defaultTo('en')
 			table.string('avatar_url')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())

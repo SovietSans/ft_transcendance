@@ -1,0 +1,176 @@
+{
+	"common": {
+		"close": "Close",
+		"confirm": "Confirm",
+		"giveUp": "Give up",
+		"join": "Join",
+		"refuse": "Refuse",
+		"invite": "Invite",
+		"leave": "Leave",
+		"addFriend": "Add friend",
+		"yesIDo": "Yes, I do",
+		"noIDont": "No, I don't",
+		"inventory": "Inventory",
+		"gamesHistory": "Games history",
+		"inventoryTodo": "Put inventory here",
+		"historyTodo": "Put history here",
+		"password": "Password",
+		"passwordPlaceholder": "Enter your password here.",
+		"errors": {
+			"invalidIdentifier": "Invalid identifier",
+			"passwordMismatch": "Passwords do not match",
+			"unknown": "Unknown error"
+		}
+	},
+	"sideNav": {
+		"home": "Home",
+		"blackjack": "Black Jack",
+		"friends": "Friends",
+		"chats": "Chats",
+		"profile": "Profile",
+		"login": "Log in"
+	},
+	"title": {
+		"heading": "Only losers lose",
+		"line1": "Welcome to our Blackjack website,",
+		"line2": "where you can try to beat our honest croupier",
+		"line3": "wherever you want, whenever you want, with whoever you want,",
+		"line4": "with bets going from one to more than a thousand coins."
+	},
+	"home": {
+		"playTitle": "Play Blackjack",
+		"playText": "Play blackjack alone, with your friends or with strangers, make your own server to play or join the one you want.",
+		"playLink": "Start playing >",
+		"friendsTitle": "Make Friends",
+		"friendsText": "Search, add, accept and make new friends, chat with them or play together with in-game invites.",
+		"friendsLink": "< Search friends"
+	},
+	"login": {
+		"logIn": "Log in",
+		"signUp": "Sign up",
+		"email": "Email",
+		"emailPlaceholder": "Enter your email here.",
+		"createUsername": "Create your username",
+		"usernamePlaceholder": "Enter your username here.",
+		"validEmail": "Enter a valid email",
+		"createPassword": "Create your password",
+		"confirmPassword": "Confirm your password",
+		"confirmPasswordPlaceholder": "Confirm your password here.",
+		"errors": {
+			"usernameOrPassword": "Username too long or password too short"
+		}
+	},
+	"blackjackHeader": {
+		"title": "Black Jack",
+		"goal": "The goal is to beat the dealer by getting as close as possible to 21 without busting."
+	},
+	"blackjackSideNav": {
+		"tutorial": "Tutorial",
+		"rules": "Rules",
+		"tutorialText": "Put the blackjack tutorial here",
+		"rulesText": "Put the blackjack rules here"
+	},
+	"blackjack": {
+		"play": "Play",
+		"playDesc": "Quick launch, join a random public server",
+		"create": "Create",
+		"createDesc": "Create your own public or private game.",
+		"joinDesc": "Join the game you want, with friends or strangers",
+		"nameInUse": "Name already in use",
+		"serverName": "Server name",
+		"serverNamePlaceholder": "Enter the server's name here",
+		"visibility": "Server visibility",
+		"public": "Public",
+		"private": "Private",
+		"maxPlayers": "Select the maximum number of players",
+		"playerCount": "{count} player | {count} players"
+	},
+	"blackjackGame": {
+		"start": "Start",
+		"play": "Play",
+		"spectate": "Spectate",
+		"closeGame": "Close game",
+		"inviteFriends": "Invite your friends",
+		"dealer": "Dealer",
+		"blackjack": "Black Jack",
+		"clearBet": "Clear bet",
+		"ready": "Ready",
+		"unready": "Unready",
+		"double": "Double",
+		"hit": "Hit",
+		"stay": "Stay",
+		"split": "Split",
+		"debug": {
+			"dealer": "dealer",
+			"playerTurn": "player turn",
+			"switchBetTime": "switch betTime",
+			"switchPlayTime": "switch playTime",
+			"full": "full",
+			"p2draw": "p2draw"
+		}
+	},
+	"chats": {
+		"title": "Chats",
+		"subtitle": "Chat, invite or block your friends",
+		"invitationSent": "You sent an invitation to play",
+		"messagePlaceholder": "Send a message...",
+		"send": "Send"
+	},
+	"friends": {
+		"title": "Friends",
+		"subtitle": "Search, find, make and manage your friends",
+		"friendsList": "Friends list",
+		"remove": "Remove",
+		"searchTitle": "Search friends",
+		"searchPlaceholder": "Enter your friend's username here",
+		"search": "Search",
+		"invitationsTitle": "Invitations and friend requests",
+		"wantsToBeFriend": "{name} wants to be your friend",
+		"invitesToPlay": "{name} invites you to play",
+		"accept": "Accept"
+	},
+	"profile": {
+		"title": "Profile",
+		"subtitle": "Manage your profile",
+		"generateApiKey": "Generate API key",
+		"changeUsername": "Change username",
+		"changeEmail": "Change email",
+		"changePassword": "Change password",
+		"logOut": "Log out",
+		"deleteAccount": "Delete account",
+		"changePicture": "Change profile picture",
+		"deleteImage": "Delete image",
+		"dragDrop": "Drag and drop your image here",
+		"clickToSelect": "or click to select a file",
+		"newUsername": "New username",
+		"newUsernamePlaceholder": "Enter your new username here",
+		"newEmail": "New email",
+		"newEmailPlaceholder": "Enter your new email here",
+		"newPassword": "New password",
+		"newPasswordPlaceholder": "Enter your new password here",
+		"confirmNewPassword": "Confirm new password",
+		"confirmNewPasswordPlaceholder": "Confirm your new password here",
+		"deleteConfirm": "Do you really want to delete your profile?",
+		"alerts": {
+			"imageOnly": "Please select an image.",
+			"imageTooBig": "The image must not be larger than 5 MB."
+		},
+		"errors": {
+			"passwordTooShort": "Password too short",
+			"usernameTooLong": "Username too long",
+			"wrongPassword": "Incorrect password",
+			"connectionFailed": "Connection failed",
+			"logoutFailed": "Log out failed",
+			"deletionFailed": "Account deletion failed"
+		}
+	},
+	"usersProfile": {
+		"title": "Profile",
+		"subtitle": "Watch a user's profile, history and inventory",
+		"sendMessage": "Send message",
+		"block": "Block",
+		"unblock": "Unblock",
+		"removeFriend": "Remove friend",
+		"removeConfirm": "Do you really want to remove this friend?"
+	}
+}

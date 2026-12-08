@@ -20,8 +20,8 @@ const rounds = ref([100, 200, 100, 80, 120,
 	<Username/>
 
 	<header>
-		<h1>Profile</h1>
-		<p>Wacth a users profile, history and inventory</p>
+		<h1>{{ $t('usersProfile.title') }}</h1>
+		<p>{{ $t('usersProfile.subtitle') }}</p>
 	</header>
 
 	<main>
@@ -34,11 +34,11 @@ const rounds = ref([100, 200, 100, 80, 120,
 		</div>
 
 		<div class="change">
-			<button class="close" @click="">send message</button>
-			<button v-if="!blocked" class="delete" @click="blocked = true">block</button>
-			<button v-else class="close" @click="blocked = false">unblock</button>
-			<button v-if="!friend" class="confirm" @click="friend = true">add friend</button>
-			<button v-else class="delete" @click="showDelete = true">remove friend</button>
+			<button class="close" @click="">{{ $t('usersProfile.sendMessage') }}</button>
+			<button v-if="!blocked" class="delete" @click="blocked = true">{{ $t('usersProfile.block') }}</button>
+			<button v-else class="close" @click="blocked = false">{{ $t('usersProfile.unblock') }}</button>
+			<button v-if="!friend" class="confirm" @click="friend = true">{{ $t('common.addFriend') }}</button>
+			<button v-else class="delete" @click="showDelete = true">{{ $t('usersProfile.removeFriend') }}</button>
 		</div>
 
 		<h2>Last 20 bets:</h2>
@@ -56,10 +56,10 @@ const rounds = ref([100, 200, 100, 80, 120,
 
 	<div v-if="showDelete" class="overlay">
         <div class="popup">
-			<h2 >Do you realy want to remove this friend ?</h2>
+			<h2 >{{ $t('usersProfile.removeConfirm') }}</h2>
 			<div class="change">
-				<button class="close" @click="showDelete = false">No i don't</button>
-				<button class="delete" @click="friend = false, showDelete = false">Yes i do</button>
+				<button class="close" @click="showDelete = false">{{ $t('common.noIDont') }}</button>
+				<button class="delete" @click="friend = false, showDelete = false">{{ $t('common.yesIDo') }}</button>
 			</div>
         </div>
     </div>

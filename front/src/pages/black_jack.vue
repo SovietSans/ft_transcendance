@@ -104,38 +104,38 @@ async function create_room()
 	<main>
 	<div class="play">
 		<button @click="showCreate = true">
-			<h3>Create</h3>
-			<p>create your own public or private game.</p>
+			<h3>{{ $t('blackjack.create') }}</h3>
+			<p>{{ $t('blackjack.createDesc') }}</p>
 		</button>
 		<button @click="openJoin">
-			<h3>Join</h3>
-			<p>join the game you want, friends or randoms</p>
+			<h3>{{ $t('common.join') }}</h3>
+			<p>{{ $t('blackjack.joinDesc') }}</p>
 		</button>
 	</div>
 
 	<div v-if="showCreate" class="overlay">
 		<div class="popup">
-			<h2>Create</h2>
-			<p class="error" v-if="showErrorCreate">name already in use</p>
+			<h2>{{ $t('blackjack.create') }}</h2>
+			<p class="error" v-if="showErrorCreate">{{ $t('blackjack.nameInUse') }}</p>
 			<form @submit.prevent="create_room">
-				<p>Server visibility</p>
+				<p>{{ $t('blackjack.visibility') }}</p>
 				<div class="visibility">
 					<button type="button"
 							:class="{ selected: visibility === false }"
 							@click="visibility = false"
-							>Public</button>
+							>{{ $t('blackjack.public') }}</button>
 
 					<button type="button"
 							:class="{ selected: visibility === true }"
 							@click="visibility = true"
-							>Private</button>
+							>{{ $t('blackjack.private') }}</button>
 				</div>
 
-				<label for="server-name">Server name</label>
+				<label for="server-name">{{ $t('blackjack.serverName') }}</label>
 				<input type="text"
 					   v-model="serverName"
 					   id="server-name"
-					   placeholder="Enter the server's name here">
+					   :placeholder="$t('blackjack.serverNamePlaceholder')">
 
 				<label v-if="visibility" for="server-password">Server password (private)</label>
 				<input  v-if="visibility" type="password"
@@ -143,21 +143,21 @@ async function create_room()
 						id="server-password"
 						placeholder="Enter the server password here">
 
-				<label for="max-player" class="rangeselect">Select the maximum number of player</label>
+				<label for="max-player" class="rangeselect">{{ $t('blackjack.maxPlayers') }}</label>
 				<input type="range"
 						v-model="maxPlayers"
 						id="max-player"
 						min="1"
 						max="5"
 						class="range">
-				<span>{{ maxPlayers }} player{{ maxPlayers > 1 ? 's' : '' }}</span>
+				<span>{{ $t('blackjack.playerCount', Number(maxPlayers)) }}</span>
 				
 				<div class="buttons">
 					<button class="close" type="button" @click="showCreate = false">
-						Give up
+						{{ $t('common.giveUp') }}
 					</button>
 					<button class="confirm" type="submit">
-						Create
+						{{ $t('common.confirm') }}
 					</button>
 				</div>
 			</form>
@@ -166,7 +166,7 @@ async function create_room()
 
 	<div v-if="showJoin" class="overlay">
 		<div class="popup">
-			<h2>Join</h2>
+			<h2>{{ $t('common.join') }}</h2>
 			<div class="serv_list">
 				<div class="serv"
 					 v-for="serv in servList"
@@ -181,10 +181,10 @@ async function create_room()
 
 			<div class="buttons">
 				<button class="close" type="button" @click="showJoin = false">
-					Close
+					{{ $t('common.close') }}
 				</button>
 				<button class="confirm" type="submit" @click="join(servChosen)">
-					Join
+					{{ $t('common.join') }}
 				</button>
 			</div>
 		</div>

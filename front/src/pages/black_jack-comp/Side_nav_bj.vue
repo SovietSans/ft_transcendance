@@ -21,12 +21,12 @@ function toggleSNav()
 		<ul>
 			<li>
 				<button @click="showTuto = true">
-					tutorial
+					{{ $t('blackjackSideNav.tutorial') }}
 				</button>
 			</li>
 			<li>
 				<button @click="showRules = true">
-					rules
+					{{ $t('blackjackSideNav.rules') }}
 				</button>
 			</li>
 		</ul>
@@ -35,7 +35,7 @@ function toggleSNav()
 	<div v-if="showTuto" class="overlay">
         <div class="popup">
             <button class="close" @click="showTuto = false">
-                Close
+                {{ $t('common.close') }}
             </button>
             <h2>Tutorial</h2>
             <p>How to join, create, bet and play BlackJack</p>
@@ -127,11 +127,11 @@ function toggleSNav()
 	<div v-if="showRules" class="overlay">
         <div class="popup">
             <button class="close" @click="showRules = false">
-                Close
+                {{ $t('common.close') }}
             </button>
-            <h2>Rules</h2>
+            <h2>{{ $t('blackjackSideNav.rules') }}</h2>
             <p>
-                mettre les Rules black jack
+                {{ $t('blackjackSideNav.rulesText') }}
             </p>
         </div>
     </div>

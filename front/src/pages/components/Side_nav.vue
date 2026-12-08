@@ -54,24 +54,24 @@ const showTermOService = ref(false)
 	<nav :class="{ open: showSNav }">
 		<ul>
 			<li><router-link to="/">
-				<p>Home</p>
+				<p>{{ $t('sideNav.home') }}</p>
 				<div class="home"></div>
 			</router-link></li>
 
-			<li><router-link to="/black_jack">Black Jack</router-link></li>
+			<li><router-link to="/black_jack">{{ $t('sideNav.blackjack') }}</router-link></li>
 			
 			<li><router-link to="/friends">
-				<p>Friends</p>
+				<p>{{ $t('sideNav.friends') }}</p>
 				<div class="friends"></div>
 			</router-link></li>
 
 			<li><router-link to="/chats">
-				<p>Chats</p>
+				<p>{{ $t('sideNav.chats') }}</p>
 				<div class="chats"></div>
 			</router-link></li>
 
 			<li><router-link to="/profile">
-				<p>Profile</p>
+				<p>{{ $t('sideNav.profile') }}</p>
 				<div class="profile"></div>
 			</router-link></li>
 		</ul>

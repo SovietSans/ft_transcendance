@@ -2,6 +2,9 @@
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const fileInput = ref(null)
 
@@ -30,13 +33,13 @@ function selectFile(file)
 
 	if (!file.type.startsWith('image/'))
 	{
-		alert('Veuillez sélectionner une image.')
+		alert(t('profile.alerts.imageOnly'))
 		return
 	}
 
 	if (file.size > 5 * 1024 * 1024)
 	{
-		alert('L’image ne doit pas dépasser 5 Mo.')
+		alert(t('profile.alerts.imageTooBig'))
 		return
 	}
 
@@ -129,7 +132,7 @@ async function profile()
 		if (!response_wallet.ok)
 		{
 			const errorData = await response_wallet.json()
-			throw new Error(errorData.message || 'conexion failed')
+			throw new Error(errorData.message || t('profile.errors.connectionFailed'))
 		}
 
 		const data2 = await response_wallet.json()
@@ -206,7 +209,7 @@ async function change_user(change_password)
 		{
 			if (newPassword.value !== confirmPassword.value)
 			{
-				error.value = 'password is not the same'
+				error.value = t('common.errors.passwordMismatch')
 				showErrorPassword.value = true
 				return
 			}
@@ -243,23 +246,23 @@ async function change_user(change_password)
 	{
 		if (err.message == 500)
 		{
-			error.value = "invalid identifier"
+			error.value = t('common.errors.invalidIdentifier')
 		}
 		else if (err.message == 422 && change_password)
 		{
-			error.value = "password too short"
+			error.value = t('profile.errors.passwordTooShort')
 		}
 		else if (err.message == 422)
 		{
-			error.value = "username too long"
+			error.value = t('profile.errors.usernameTooLong')
 		}
 		else if (err.message == 401)
 		{
-			error.value = "password incorect"
+			error.value = t('profile.errors.wrongPassword')
 		}
 		else
 		{
-			error.value = "error type unknown"
+			error.value = t('common.errors.unknown')
 		}
 
 		showErrorUsername.value = true
@@ -283,7 +286,7 @@ async function logout()
 		if (!response.ok)
 		{
 			const errorData = await response.json()
-			throw new Error(errorData.message || 'log out failed')
+			throw new Error(errorData.message || t('profile.errors.logoutFailed'))
 		}
 		router.push('/login')
 	}
@@ -312,7 +315,7 @@ async function delete_profile()
 		if (!response.ok)
 		{
 			const errorData = await response.json()
-			throw new Error(errorData.message || 'deletion failed')
+			throw new Error(errorData.message || t('profile.errors.deletionFailed'))
 		}
 		router.push('/login')
 	}
@@ -330,8 +333,8 @@ async function delete_profile()
 	<Side_nav/>
 
 	<header>
-		<h1>Profile</h1>
-		<p>manage your profile</p>
+		<h1>{{ $t('profile.title') }}</h1>
+		<p>{{ $t('profile.subtitle') }}</p>
 	</header>
 
 	<main>
@@ -343,11 +346,11 @@ async function delete_profile()
 				<h3>{{ wallet }} ₳</h3>
 			</div>
 		</div>
-		<button class="api" @click="api">Generate API key</button>
+		<button class="api" @click="api">{{ $t('profile.generateApiKey') }}</button>
 		<div class="change">
-			<button @click="showUsername = true">change username</button>
-			<button @click="showEmail = true">change mail</button>
-			<button @click="showPassword = true">change password</button>
+			<button @click="showUsername = true">{{ $t('profile.changeUsername') }}</button>
+			<button @click="showEmail = true">{{ $t('profile.changeEmail') }}</button>
+			<button @click="showPassword = true">{{ $t('profile.changePassword') }}</button>
 		</div>
 		<div class="change">
 			<button :class="{selected: language === 'english'}" @click="language = 'english'">
@@ -377,8 +380,8 @@ async function delete_profile()
 		</div>
 
 		<div class="buttons">
-			<button class="confirm" @click="logout">Log out</button>
-			<button class="delete" @click="showDelete = true">Delete account</button>
+			<button class="confirm" @click="logout">{{ $t('profile.logOut') }}</button>
+			<button class="delete" @click="showDelete = true">{{ $t('profile.deleteAccount') }}</button>
 		</div>
 	</main>
 
@@ -386,7 +389,7 @@ async function delete_profile()
 
 	<div v-if="showPP" class="overlay">
 		<div class="popup">
-			<h2>change profile picture</h2>
+			<h2>{{ $t('profile.changePicture') }}</h2>
 
 			<div class="upload-zone"
 				:class="{ dragging: isDragging, 'has-image': preview }"
@@ -406,20 +409,20 @@ async function delete_profile()
 					<p>{{ selectedFile.name }}</p>
 
 					<div class="buttons">
-						<button type="button" @click.stop="removeImage" class="close">delete image</button>
+						<button type="button" @click.stop="removeImage" class="close">{{ $t('profile.deleteImage') }}</button>
 					</div>
 				</div>
 
 				<div v-else class="upload-content">
 					<div class="image"></div>
-					<h3>Drag and drop your image here</h3>
-					<p>or click to select a file</p>
+					<h3>{{ $t('profile.dragDrop') }}</h3>
+					<p>{{ $t('profile.clickToSelect') }}</p>
 				</div>
 			</div>
 
 			<div class="buttons">
-				<button @click="showPP = false" class="close">Give up</button>
-				<button @click="changePP" class="confirm">Confirm</button>
+				<button @click="showPP = false" class="close">{{ $t('common.giveUp') }}</button>
+				<button @click="changePP" class="confirm">{{ $t('common.confirm') }}</button>
 			</div>
 		</div>
 	</div>
@@ -428,22 +431,22 @@ async function delete_profile()
 
 	<div v-if="showUsername" class="overlay">
         <div class="popup">
-            <h2>Change username</h2>
+            <h2>{{ $t('profile.changeUsername') }}</h2>
 			<p v-if="showErrorUsername">{{ error }}</p>
             <form @submit.prevent="change_user(false)">
-                <label for="new-username">New username</label>
+                <label for="new-username">{{ $t('profile.newUsername') }}</label>
                 <input type="text"
                        v-model="newUsername"
                        id="new-username"
-                       placeholder="Enter your new username here"
+                       :placeholder="$t('profile.newUsernamePlaceholder')"
                        required>
 
 				<div class="buttons">
 					<button class="close" type="button" @click="closeUsername">
-						Give up
+						{{ $t('common.giveUp') }}
 					</button>
 					<button class="confirm" type="submit">
-						Confirm
+						{{ $t('common.confirm') }}
 					</button>
 				</div>
             </form>
@@ -452,22 +455,22 @@ async function delete_profile()
 
     <div v-if="showEmail" class="overlay">
         <div class="popup">
-            <h2>Change email</h2>
+            <h2>{{ $t('profile.changeEmail') }}</h2>
 			<p v-if="showErrorEmail">{{ error }}</p>
             <form @submit.prevent="change_user(false)">
-                <label for="new-email">New email</label>
+                <label for="new-email">{{ $t('profile.newEmail') }}</label>
                 <input type="email"
                        v-model="newEmail"
                        id="new-email"
-                       placeholder="Enter your new email here"
+                       :placeholder="$t('profile.newEmailPlaceholder')"
                        required>
-				
+
 				<div class="buttons">
 					<button class="close" type="button" @click="closeEmail">
-						Give up
+						{{ $t('common.giveUp') }}
 					</button>
 					<button class="confirm" type="submit">
-						Confirm
+						{{ $t('common.confirm') }}
 					</button>
 				</div>
             </form>
@@ -476,36 +479,36 @@ async function delete_profile()
 
 	<div v-if="showPassword" class="overlay">
         <div class="popup">
-            <h2>Change password</h2>
+            <h2>{{ $t('profile.changePassword') }}</h2>
 			<p v-if="showErrorPassword">{{ error }}</p>
             <form @submit.prevent="change_user(true)">
-                <label for="password">password</label>
+                <label for="password">{{ $t('common.password') }}</label>
                 <input type="password"
                        v-model="password"
                        id="password"
-                       placeholder="Enter your password here"
+                       :placeholder="$t('common.passwordPlaceholder')"
                        required>
 
-                <label for="new-password">New password</label>
+                <label for="new-password">{{ $t('profile.newPassword') }}</label>
                 <input type="password"
                        v-model="newPassword"
                        id="new-password"
-                       placeholder="Enter your new password here"
+                       :placeholder="$t('profile.newPasswordPlaceholder')"
                        required>
 
-                <label for="confirm-new-password">Confirm new password</label>
+                <label for="confirm-new-password">{{ $t('profile.confirmNewPassword') }}</label>
                 <input type="password"
                        v-model="confirmPassword"
                        id="confirm-new-password"
-                       placeholder="Confirm your new password here"
+                       :placeholder="$t('profile.confirmNewPasswordPlaceholder')"
                        required>
 
 				<div class="buttons">
 					<button class="close" type="button" @click="closePassword">
-						Give up
+						{{ $t('common.giveUp') }}
 					</button>
 					<button class="confirm" type="submit">
-						Confirm
+						{{ $t('common.confirm') }}
 					</button>
 				</div>
             </form>
@@ -514,13 +517,13 @@ async function delete_profile()
 
     <div v-if="showDelete" class="overlay">
         <div class="popup">
-            <h2 >Do you realy want to delete your profile ?</h2>
+            <h2 >{{ $t('profile.deleteConfirm') }}</h2>
             <div class="buttons">
                 <button class="close" @click="showDelete = false">
-                    No i don't
+                    {{ $t('common.noIDont') }}
                 </button>
                 <button class="delete" @click="delete_profile">
-                    Yes i do
+                    {{ $t('common.yesIDo') }}
                 </button>
             </div>
         </div>

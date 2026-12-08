@@ -278,8 +278,8 @@ watch(select, async () => {
   <Username/>
 
   <header>
-    <h1>Chats</h1>
-    <p>chat, invite or block your friends</p>
+    <h1>{{ $t('chats.title') }}</h1>
+    <p>{{ $t('chats.subtitle') }}</p>
   </header>
 
   <main>
@@ -306,10 +306,10 @@ watch(select, async () => {
            :key="msg"
            :class="{ your_msg: msg[1] != true }">
             <p v-if="!(!msg[1] && msg[2])">{{ msg[0] }}</p>
-            <p class="grayish" v-if="!msg[1] && msg[2]">you send a invitation to play</p>
+            <p class="grayish" v-if="!msg[1] && msg[2]">{{ $t('chats.invitationSent') }}</p>
             <div class="buttons" v-if="msg[1] && msg[2]">
-              <button @click="join(msg[0])" class="ok">join</button>
-              <button @click="decline(msg[0])" class="not_ok">refuse</button>
+              <button @click="join(msg[0])" class="ok">{{ $t('common.join') }}</button>
+              <button @click="decline(msg[0])" class="not_ok">{{ $t('common.refuse') }}</button>
             </div>
         </div>
       </div>
@@ -317,11 +317,11 @@ watch(select, async () => {
         <input type="text"
              v-model="msg"
              id="send-message"
-             placeholder="Envoyer un message...">
-        <button type="submit" >send</button>
+             placeholder="$t('chats.messagePlaceholder')">
+        <button type="submit" >{{ $t('chats.send') }}</button>
       </form>
     </div>
-  </main>
+	</main>
 </template>
 
 <style scoped>

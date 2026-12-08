@@ -3,12 +3,12 @@
 
 <template>
 	<header>
-		<h1>Only loosers loose</h1>
+		<h1>{{ $t('title.heading') }}</h1>
 		<p>
-			wellcome to our Blackjack websit,<br>
-			where you can try to beat our honest croupier<br>
-			where ever you want, when ever you want, with who ever you want,<br>
-			with bet going from one to more than a thousand coins.<br>
+			{{ $t('title.line1') }}<br>
+			{{ $t('title.line2') }}<br>
+			{{ $t('title.line3') }}<br>
+			{{ $t('title.line4') }}<br>
 		</p>
 	</header>
 </template>
