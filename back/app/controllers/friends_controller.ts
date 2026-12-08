@@ -6,6 +6,7 @@ import { SearchFriendsValidator } from '#validators/friend'
 import { addFriendValidator } from '#validators/addFriend'
 import Chat from '#models/chat'
 import ChatUser from '#models/chat_user'
+import RealtimeService from '#services/realtime_service'
 
 export default class FriendsController {
 	async index({response}: HttpContext)
@@ -123,7 +124,8 @@ export default class FriendsController {
 				const chat_users = await ChatUser.query().where('chat_id', friend_chat.id)
 				for (let i = 0; chat_users && i < chat_users.length; i++)
 				{
-					chat_users[i].delete()
+    				await RealtimeService.leave(chat_users[i].id, `chat:${friend_chat.id}`)
+					await chat_users[i].delete()
 				}
 			}
 			await friend_chat?.delete()

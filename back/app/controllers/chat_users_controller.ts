@@ -3,6 +3,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import Chat from '#models/chat'
 import User from '#models/user'
 import ChatUser from '#models/chat_user'
+import RealtimeService from '#services/realtime_service'
 // import { messages } from '@vinejs/vine/defaults'
 // import { onErrorCaptured } from 'vue'
 
@@ -37,15 +38,11 @@ export default class ChatUsersController {
     {
       return response.unauthorized("Chat User limit reached for this chat")
     }
-    // redis.subscribe("user:add", 
-    //   (message) => 
-    //   {
-    //     console.log(message)
-    //   })
     const chat_user = await ChatUser.create({'userId': user.id, 'chatId': data.chatId, 'status': data.status})
     chat.merge({'numUser': chat.numUser + 1})
     await chat.save()
 
+    await RealtimeService.join(chat_user.id, `chat:${chat.id}`)
     
     return response.created(chat_user)
   }
@@ -74,8 +71,14 @@ export default class ChatUsersController {
     {
       old_chat.merge({'numUser': old_chat.numUser - 1})
       await old_chat.save()
+
+      await RealtimeService.leave(chat_user.id, `chat:${old_chat.id}`)
+
       new_chat.merge({'numUser': old_chat.numUser + 1})
       await new_chat.save()
+
+      await RealtimeService.join(chat_user.id, `chat:${new_chat.id}`)
+
     }
     chat_user.merge(data)
     await chat_user.save()
@@ -98,6 +101,9 @@ export default class ChatUsersController {
     }
     chat.merge({'numUser': chat.numUser - 1})
     await chat.save()
+
+    await RealtimeService.leave(chat_user.id, `chat:${chat.id}`)
+
     await chat_user.delete()
 
     return response.ok("Chat User destroy")

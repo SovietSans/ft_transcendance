@@ -89,7 +89,7 @@ export default class NotificationsController {
 	{
 		const user = auth.user!
 		const notifications = await Notification.query()
-										  .where('receiverId', user.id)
+										.where('receiverId', user.id)
 		
 		return response.ok(notifications)
 	}

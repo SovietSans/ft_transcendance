@@ -3,6 +3,7 @@ import Chat from '#models/chat'
 import User from '#models/user'
 import ChatUser from '#models/chat_user'
 import hash from '@adonisjs/core/services/hash'
+import RealtimeService from '#services/realtime_service'
 
 export default class ChatsController {
   async index({response}: HttpContext)
@@ -42,6 +43,8 @@ export default class ChatsController {
 
     chat.merge({'authorId': chat_user.id})
     await chat.save()
+
+    await RealtimeService.join(author.id, `chat:${chat.id}`)
     return response.created(chat)
   }
 
@@ -82,32 +85,13 @@ export default class ChatsController {
     const chat_users = await ChatUser.query().where('chat_id', chat.id)
     for (let i = 0; chat_users && i < chat_users.length; i++)
     {
+      await RealtimeService.leave(chat_users[i].id, `chat:${chat.id}`)
       await chat_users[i].delete()
     }
     await chat.delete()
 
     return response.ok("Chat destroy")
   }
-
-  // async me({ auth, request, response }: HttpContext)
-  // {
-  //   const user = auth.user!
-  //   const chat_users = await ChatUser.query()
-  //                                    .where('userId', user.id)
-  //   const data = await request.only(['chatUserId'])
-  //   const chat = await Chat.query()
-  //                          .where('chatUserId', data.chatUserId)
-  //                          .first()
-  //   if (!chat_users)
-  //   {
-  //     return response.notFound('chat user not found')
-  //   }
-  //   if (!chat)
-  //   {
-  //     return response.notFound('chat not found!')
-  //   }
-  //   return response.ok(chat)
-  // }
 
   async me({ auth, request, response }: HttpContext)
   {
@@ -122,6 +106,7 @@ export default class ChatsController {
     {
       return response.badRequest("user id and friend id can't be the same")
     }
+    // console.log(`friend id : ${data.friendId}`)
     // console.log(`user id : ${user.id}`)
     const chat = await Chat.query()
       .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
