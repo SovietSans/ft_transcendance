@@ -11,6 +11,7 @@ import { drawCard } from './drawCard.js'
 import { handValue } from './handValue.js'
 import { isBust } from './isBust.js'
 import { settleHand } from './settleHand.js'
+import RealtimeService from '#services/realtime_service'
 
 export async function resolveRound(round: BlackjackRounds, trx: TransactionClientContract)
 {
@@ -77,4 +78,16 @@ export async function resolveRound(round: BlackjackRounds, trx: TransactionClien
 	await GameRoom.query({ client: trx })
 		.where('id', round.roomId)
 		.update({ status: 'waiting' })
+
+	await RealtimeService.emit(
+		`blackjack:${round.roomId}`,
+		'blackjack:updated',
+		{
+			action: 'hand_end',
+			dealer:
+			{
+				cards: round.dealerCards,
+				value: handValue(round.dealerCards ?? []),
+			},
+		})
 }

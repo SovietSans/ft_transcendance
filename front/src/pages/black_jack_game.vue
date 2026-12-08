@@ -6,7 +6,7 @@ import { useRoute } from 'vue-router'
 
 import router from '@/router'
 
-import { ref, nextTick, onMounted,onBeforeUnmount } from 'vue'
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
 
 
@@ -35,14 +35,34 @@ const playerHandsSlots =
 	player5Hands
 ]
 
+const player1Scores = ref([])
+const player2Scores = ref([])
+const player3Scores = ref([])
+const player4Scores = ref([])
+const player5Scores = ref([])
+
+const dealerValue = ref(0)
+
+const playerScoresSlots =
+[
+    player1Scores,
+    player2Scores,
+    player3Scores,
+    player4Scores,
+    player5Scores
+]
+
+const playerSlots = ref({})
 
 const bettingSeconds = ref(0)
 let bettingInterval = null
 const bettingOpen = ref(false)
 const playTime = ref(false)
 
+const playerbet = ref(0)
+const player1Coins = ref([])
 
-
+let betTimeout = null
 
 const onConnect = () => console.log('socket connected', SOCKET.id)
 const onError = (e) => console.log('socket error:', e.message)
@@ -60,7 +80,6 @@ onMounted(() =>
 	if (!SOCKET.connected)
 		SOCKET.connect()
 })
-
 
 onBeforeUnmount(() =>
 {
@@ -96,26 +115,8 @@ async function getRoomParticipants()
 	}
 
 	participants.value = data.participants
+	calculatePlayerSlots()
 }
-
-// function getPlayerSlot(actorUserId, participants, myUserId)
-// {
-// 	const players = participants.filter(
-// 		(p) => p.role !== 'spectator')
-
-// 	const myIndex = players.findIndex(
-// 		(p) => Number(p.userId) === Number(myUserId))
-
-// 	const actorIndex = players.findIndex(
-// 		(p) => Number(p.userId) === Number(actorUserId))
-
-// 	if (myIndex === -1 || actorIndex === -1)
-// 	{
-// 		return null
-// 	}
-
-// 	return ((actorIndex - myIndex + players.length) % players.length) + 1
-// }
 
 function getPlayerSlot(actorUserId, participants, myUserId)
 {
@@ -135,6 +136,33 @@ function getPlayerSlot(actorUserId, participants, myUserId)
 
 	return ((actorIndex - myIndex + players.length) % players.length) + 1
 }
+
+function calculatePlayerSlots()
+{
+    const slots = {}
+
+    for (const player of participants.value)
+    {
+        if (player.role === 'spectator')
+            continue
+
+        slots[player.userId] = getPlayerSlot(
+            player.userId,
+            participants.value,
+            user.value.id
+        )
+    }
+
+    playerSlots.value = slots
+}
+
+const playersBySlot = computed(() =>
+{
+    return participants.value
+        .filter((player) => player.role !== 'spectator')
+        .sort((a, b) =>
+            (playerSlots.value[a.userId] ?? 99) - (playerSlots.value[b.userId] ?? 99))
+})
 
 const showInvite = ref(false)
 
@@ -241,13 +269,6 @@ function startBettingTimer(endsAt)
 	bettingInterval = setInterval(updateTimer, 250)
 }
 
-
-const playerbet = ref(0)
-const player1Coins = ref([])
-
-let betTimeout = null
-
-
 function scheduleBet()
 {
 	if (betTimeout)
@@ -351,7 +372,6 @@ async function clearBet()
 	console.log('bet abort')
 }
 
-
 function getCoinPosition(index, radius)
 {
 		if (index === 0)
@@ -372,7 +392,7 @@ function getCoinPosition(index, radius)
 		}
 }
 
-const player2bet = ref(115)
+const player2bet = ref(0)
 const player2Coins = ref([])
 const player3bet = ref(115)
 const player3Coins = ref([])
@@ -380,9 +400,6 @@ const player4bet = ref(115)
 const player4Coins = ref([])
 const player5bet = ref(115)
 const player5Coins = ref([])
-
-
-
 
 // ------------ animation/cards fuctions ------------
 const cardValues = {
@@ -416,7 +433,8 @@ const dealerCards = ref([])
 
 async function DealerTurn(card)
 {
-	if (isAnimating.value) return
+	while (isAnimating.value)
+	    await new Promise(resolve => setTimeout(resolve, 10))
 
 	isAnimating.value = true
 
@@ -476,7 +494,9 @@ async function putDealerCards(cards)
 
 async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
 {
-	if (isAnimating.value) return
+	while (isAnimating.value)
+	    await new Promise(resolve => setTimeout(resolve, 10))
+
 	isAnimating.value = true
 
 	const pile = drawPile.value.getBoundingClientRect()
@@ -487,13 +507,6 @@ async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
 	(
 		`.player${playerNum}-hand-${handIndex}`
 	)
-
-	console.log('Recherche conteneur :',
-	{
-		playerNum,
-		handIndex,
-		element
-	})
 
 	if (!element)
 	{
@@ -585,10 +598,6 @@ async function PutPlayersHands(playerHands, playerNum, handIndex, cards)
 	}	
 }
 
-
-
-
-
 function cardView(card)
 {
 	const value = `${card[0]}${card[1]}`
@@ -605,6 +614,8 @@ function syncPlayerHands(hands, serverHands)
 function clearTable()
 {
 	dealerCards.value = []
+
+	dealerValue.value = 0
 
 	for (const hands of playerHandsSlots)
 		hands.value = []
@@ -629,14 +640,12 @@ function stopBetting()
 
 function updatePlayTime(data)
 {
-	console.log('is finished: ', data.isFinished)
 	if (data.isFinished)
 	{
 		playTime.value = false
 		return
 	}
 
-	console.log('updateplaytime: ', data.activeIndex)
 	playTime.value = Number(data.userId) === Number(user.value.id) && data.activeIndex >= 0
 }
 
@@ -644,9 +653,6 @@ async function finishRound(data)
 {
 	if (!data.isFinished)
 		return
-
-	if (Array.isArray(data.dealerCards))
-		await putDealerCards(data.dealerCards)
 
 	await me()
 }
@@ -717,6 +723,13 @@ async function onBlackjackUpdated(data)
 		return
 	}
 
+	if (data.action === 'participants_updated')
+	{
+		await getRoomParticipants()
+		calculatePlayerSlots()
+		return
+	}
+
 	if (data.action === 'hand_updated' || data.action === 'hand_end')
 	{
 		if (!user.value?.id)
@@ -726,9 +739,25 @@ async function onBlackjackUpdated(data)
 			await getRoomParticipants()
 
 		const slot = getPlayerSlot(data.userId, participants.value, user.value.id)
+		
+		if (slot !== null && Array.isArray(data.hands))
+		{
+			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
+		}
 
 		if (slot !== null)
 			await applyHandChange(data, slot)
+
+		if (data.action === 'hand_end')
+		{
+			if (Array.isArray(data.dealer?.cards))
+			{
+				await new Promise(resolve => setTimeout(resolve, 10))
+				await putDealerCards(data.dealer.cards)
+			}
+
+			dealerValue.value = data.dealer.value
+		}
 
 		updatePlayTime(data)
 		await finishRound(data)
@@ -748,8 +777,11 @@ async function onBlackjackUpdated(data)
 
 	clearTable()
 
-	if (Array.isArray(data.dealerCards) && data.dealerCards.length > 0)
-		await DealerTurn(data.dealerCards[0])
+	if (Array.isArray(data.dealer.cards) && data.dealer.cards.length > 0)
+	{
+		await DealerTurn(data.dealer.cards[0])
+		dealerValue.value = data.dealer.value
+	}
 
 	for (const hand of data.hands)
 	{
@@ -757,6 +789,9 @@ async function onBlackjackUpdated(data)
 
 		if (slot === null)
 			continue
+
+		playerScoresSlots[slot - 1].value = hand.hands
+        	? hand.hands.map((h) => h.value) : [hand.value]
 
 		await PutPlayersHands(playerHandsSlots[slot - 1].value, slot, 0, hand.cards)
 	}
@@ -766,7 +801,6 @@ async function onBlackjackUpdated(data)
 
 	await finishRound(data)
 }
-
 
 function playable()
 {
@@ -791,8 +825,6 @@ function splitPlayable()
 	else
 		return (false)
 }
-
-
 
 // ------------ user control ------------
 
@@ -854,6 +886,7 @@ async function becomeGuest()
 
 	console.log(data)
 	role.value = data.participant.role
+	participant.value = data.participant
 	await getRoomParticipants()
 }
 
@@ -867,13 +900,6 @@ async function becomeSpectator()
 	})
 
 	const data = await response.json()
-
-	// if (response abort) avec socket.io
-	// {
-	// 	alert('abort')
-	// 	router.push('/black_jack')
-	// 	return
-	// }
 
 	if (!response.ok)
 	{
@@ -1079,12 +1105,12 @@ onMounted(me)
 					:style="{backgroundImage: card.image}"
 				></div>
 			</TransitionGroup>
-			<p>20</p>
+			<p>{{ dealerValue }}</p>
 		</div>
 
 
 
-		<Transition name="player1-anim" v-if="participants[0]">
+		<Transition name="player1-anim" v-if="playersBySlot[0]">
 			<div
 				class="player1"
 				:class="{ 'lowered': !bettingOpen }">
@@ -1092,8 +1118,8 @@ onMounted(me)
 					<router-link to="/profile">
 						<div class="pp"></div>
 						<div>
-							<h2>{{ user.username }}</h2>
-							<p>{{ user?.wallet?.balance ?? 0 }}</p>
+							<h2>{{ playersBySlot[0]?.user?.username }}</h2>
+							<p>{{ playersBySlot[0]?.user?.wallet?.balance ?? 0 }}</p>
 						</div>
 					</router-link>
 				</div>
@@ -1106,7 +1132,7 @@ onMounted(me)
 						class="player1-hand"
 						:class="`player1-hand-${handIndex}`"
 					>
-						<p key="handscore">Black Jack</p>
+						<p key="handscore">{{ player1Scores[handIndex] ?? 0 }}</p>
 						<div
 							v-for="(card, index) in hand"
 							:key="index"
@@ -1134,13 +1160,13 @@ onMounted(me)
 
 
 
-		<div class="player2 players" v-if="participants[1]">
+		<div class="player2 players" v-if="playersBySlot[1]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
 					<div>
-						<h2>player 2</h2>
-						<p>wallet 2</p>
+						<h2>{{ playersBySlot[1]?.user?.username }}</h2>
+						<p>{{ playersBySlot[1]?.user?.wallet?.balance ?? 0 }}</p>
 					</div>
 				</router-link>
 			</div>
@@ -1152,7 +1178,7 @@ onMounted(me)
 					:key="handIndex"
 					class="players-hand"
 					:class="`player2-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre">{{ player2Scores[handIndex] ?? 0 }}</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1179,13 +1205,13 @@ onMounted(me)
 
 
 
-		<div class="player3 players" v-if="participants[2]">
+		<div class="player3 players" v-if="playersBySlot[2]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
 					<div>
-						<h2>player 3</h2>
-						<p>wallet 3</p>
+						<h2>{{ playersBySlot[2]?.user?.username }}</h2>
+						<p>{{ playersBySlot[2]?.user?.wallet?.balance ?? 0 }}</p>
 					</div>
 				</router-link>
 			</div>
@@ -1197,7 +1223,7 @@ onMounted(me)
 					:key="handIndex"
 					class="players-hand"
 					:class="`player3-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre">{{ player3Scores[handIndex] ?? 0 }}</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1224,13 +1250,13 @@ onMounted(me)
 
 
 
-		<div class="player4 players" v-if="participants[3]">
+		<div class="player4 players" v-if="playersBySlot[3]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
 					<div>
-						<h2>player 4</h2>
-						<p>wallet 4</p>
+						<h2>{{ playersBySlot[3]?.user?.username }}</h2>
+						<p>{{ playersBySlot[3]?.user?.wallet?.balance ?? 0 }}</p>
 					</div>
 				</router-link>
 			</div>
@@ -1242,7 +1268,7 @@ onMounted(me)
 					:key="handIndex"
 					class="players-hand"
 					:class="`player4-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre">{{ player4Scores[handIndex] ?? 0 }}</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1269,13 +1295,13 @@ onMounted(me)
 
 
 
-		<div class="player5 players" v-if="participants[4]">
+		<div class="player5 players" v-if="playersBySlot[4]">
 			<div class="profile">
 				<router-link to="/profile">
 					<div class="pp"></div>
 					<div>
-						<h2>player 5</h2>
-						<p>wallet 5</p>
+						<h2>{{ playersBySlot[4]?.user?.username }}</h2>
+						<p>{{ playersBySlot[4]?.user?.wallet?.balance ?? 0 }}</p>
 					</div>
 				</router-link>
 			</div>
@@ -1287,7 +1313,7 @@ onMounted(me)
 					:key="handIndex"
 					class="players-hand"
 					:class="`player5-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre">{{ player5Scores[handIndex] ?? 0 }}</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1550,10 +1576,6 @@ p {
 }
 
 
-
-
-
-
 div.dealer {
 	position: absolute;
 
@@ -1561,7 +1583,6 @@ div.dealer {
 	left: 50%;
 	transform: translate(-50%, 0);
 }
-
 
 div.dealer-cards {
 	display: flex;

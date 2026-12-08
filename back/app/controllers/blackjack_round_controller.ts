@@ -364,7 +364,7 @@ export default class BlackjackRoundsController
 				await round.useTransaction(trx).save()
 				await room.useTransaction(trx).save()
 
-				return{
+				return {
 					cancelled: true,
 					roundId: round.id}
 			}
@@ -384,12 +384,18 @@ export default class BlackjackRoundsController
 			return {
 				cancelled: false,
 				roundId: round.id,
-				dealerCards: round.dealerCards,
+				dealer:
+				{
+					cards: round.dealerCards,
+					value: handValue(round.dealerCards),
+				},
 				hands: activeHands.map((hand) =>
 				({
 					id: hand.id,
 					userId: hand.userId,
+					bet: hand.betAmount,
 					cards: hand.cards,
+					value: handValue(hand.cards ?? []),
 					handNumber: hand.handNumber,
 					status: hand.status,
 				})),
@@ -417,7 +423,7 @@ export default class BlackjackRoundsController
 			{
 				action: 'round_started',
 				roundId: result.roundId,
-				dealerCards: result.dealerCards,
+				dealer: result.dealer,
 				hands: result.hands,
 			})
 	}

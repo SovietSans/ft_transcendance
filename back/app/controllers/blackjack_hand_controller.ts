@@ -107,7 +107,11 @@ export default class BlackjackHandsController
 				roomId: room.id,
 				roundId: round.id,
 				userId: user.id,
-				hands,
+				hands: hands.map((h) =>
+				({
+					...h.serialize(),
+					value: handValue(h.cards ?? []),
+				})),
 				handIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
 				isFinished,
@@ -225,7 +229,11 @@ export default class BlackjackHandsController
 				roomId: room.id,
 				roundId: round.id,
 				userId: user.id,
-				hands,
+				hands: hands.map((h) =>
+				({
+					...h.serialize(),
+					value: handValue(h.cards ?? []),
+				})),
 				handIndex: hands.findIndex((h) => h.id === hand.id),
 				activeIndex: hands.findIndex((h) => h.status === 'playing'),
 				balance: Number(wallets.balance),
@@ -350,7 +358,11 @@ export default class BlackjackHandsController
 				roomId: room.id,
 				roundId: round.id,
 				userId: user.id,
-				hands: updatedHands,
+				hands: updatedHands.map((h) =>
+				({
+					...h.serialize(),
+					value: handValue(h.cards ?? []),
+				})),
 				splitIndex,
 				activeIndex: updatedHands.findIndex((h) => h.status === 'playing'),
 				isFinished,
@@ -438,7 +450,11 @@ export default class BlackjackHandsController
 				roomId: room.id,
 				roundId: round.id,
 				userId: user.id,
-				hands,
+				hands: hands.map((h) =>
+				({
+					...h.serialize(),
+					value: handValue(h.cards ?? []),
+				})),
 				activeIndex,
 				isFinished,
 				dealerCards: isFinished ? round.dealerCards : null,
@@ -447,19 +463,6 @@ export default class BlackjackHandsController
 
 		if ('error' in result)
 			return response.badRequest({ message: result.error })
-
-		await RealtimeService.emit(
-			`blackjack:${result.roomId}`,
-			'blackjack:updated',
-			{
-				action: 'hand_end',
-				roundId: result.roundId,
-				userId: result.userId,
-				hands: result.hands,
-				activeIndex: result.activeIndex,
-				isFinished: result.isFinished,
-				dealerCards: result.dealerCards,
-			})
 
 		return response.ok(result)
 	}

@@ -25,7 +25,15 @@ export default class RoomsParticipantsController
 		const participants = await RoomParticipant.query()
 			.where('roomId', room.id)
 			.orderBy('id', 'asc')
-			.preload('user', (user) => user.select('id', 'username'))
+			.preload('user', (user) =>
+			{
+				user
+					.select('id', 'username')
+					.preload('wallet', (wallet) =>
+					{
+						wallet.select('id', 'balance')
+					})
+			})
 
 		return response.ok({participants})
 	}
