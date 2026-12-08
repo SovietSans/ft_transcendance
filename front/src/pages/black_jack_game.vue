@@ -681,6 +681,16 @@ async function onBlackjackUpdated(data)
 			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
 		}
 
+		// console.log('(normalement 2)test de con: ', data.hands[data.handIndex].betAmou
+ 
+		// if (data.hands[data.handIndex].betAmount)
+		// {
+		// 	const player = participants.value.find(
+		// 		(p) => Number(p.userId) === Number(data.userId))
+
+		// 	playerScoresSlots[player].value = data.hands[data.handIndex].betAmount
+		// }
+
 		if (slot !== null)
 			await applyHandChange(data, slot)
 
