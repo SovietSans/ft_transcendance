@@ -228,7 +228,7 @@ async function join(invite)
   {
     throw new Error(response.status)
   }
-  const room_response = await fetch(`${API_URL}/${data.roomId}`,
+  const room_response = await fetch(`${API_URL}/rooms/${data.roomId}`,
   {
     method: 'GET',
     credentials: 'include'
@@ -236,11 +236,13 @@ async function join(invite)
 
   if (!room_response.ok)
   {
-    // console.log("room not found")
     location.reload()
+	console.log("no rooms found")
+	// console.log(`room id: ${data.roomId}`)
     return
   }
-  router.push({ name: 'black_jack_game', params: {id : data.roomId}})
+  const status = await router.push({ name: 'black_jack_game', params: {id : data.roomId}})
+  console.log(status)
 }
 
 async function decline(invite)
