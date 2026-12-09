@@ -144,7 +144,7 @@ export default class FriendsController {
 									.where('status', 'accepted')
 		
 		 	return response.ok(friends)
-		}
+	}
 
 	async search_friends({ auth, request, response }: HttpContext)
 	{
