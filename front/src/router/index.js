@@ -42,7 +42,8 @@ const router = createRouter({
         },
         {
             path: '/users_profile',
-            component: users_profile
+            component: users_profile,
+            component: () => import('@/pages/users_profile.vue')
         },
         {
             path: '/login',

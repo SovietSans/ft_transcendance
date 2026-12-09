@@ -2,12 +2,43 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref } from 'vue'
+import { ref, onMounted, useRoute } from 'vue'
+
+const route = useRoute()
+const userId = route.params.id
 
 const friend = ref(false)
 const blocked = ref(false)
 
 const showDelete = ref(false)
+
+const username = ref('')
+const wallet = ref(0)
+const profile_picture = ref('')
+
+async function other()
+{
+	const response = await fetch(`${API_URL}/users/${userId}`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.error('Erreur récupération profil :', data)
+		return
+	}
+	console.log(data)
+
+	username.value = data.username
+	wallet.value = data.wallet
+	profile_picture.value = data.profile_picture
+}
+onMounted(other)
+
 </script>
 
 <template>
@@ -23,8 +54,8 @@ const showDelete = ref(false)
 		<div class="profile">
 			<div class="pp"></div>
 			<div>
-				<h2>Username</h2>
-				<h3>waaAAAAAALLlleet ₳</h3>
+				<h2>{{ username }}</h2>
+				<h3> {{ wallet }}₳</h3>
 			</div>
 		</div>
 

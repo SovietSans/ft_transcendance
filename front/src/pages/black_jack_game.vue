@@ -54,6 +54,8 @@ const playerScoresSlots =
 
 const playerSlots = ref({})
 
+const playing1Hand = ref(0)
+
 const bettingSeconds = ref(0)
 let bettingInterval = null
 const bettingOpen = ref(false)
@@ -624,6 +626,9 @@ async function applyHandChange(data, slot)
 	const index = data.handIndex
 	const updated = data.hands[index]
 	const current = hands.value[index]
+	if (data.activeIndex == -1)
+		playing1Hand = -1
+	playing1Hand = index
 
 	if (!updated)
 		return
@@ -681,8 +686,6 @@ async function onBlackjackUpdated(data)
 			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
 		}
 
-		// console.log('(normalement 2)test de con: ', data.hands[data.handIndex].betAmou
- 
 		// if (data.hands[data.handIndex].betAmount)
 		// {
 		// 	const player = participants.value.find(
@@ -703,6 +706,12 @@ async function onBlackjackUpdated(data)
 			}
 
 			dealerValue.value = data.dealer.value
+		}
+
+		if (data.action === 'room_closed')
+		{
+			router.push('/black_jack')
+			return
 		}
 
 		updatePlayTime(data)
@@ -1078,7 +1087,9 @@ onMounted(me)
 						class="player1-hand"
 						:class="`player1-hand-${handIndex}`"
 					>
-						<p key="handscore">{{ player1Scores[handIndex] ?? 0 }}</p>
+					<p key="handscore" :class="{playing: handIndex == playing1Hand,
+                                                    finished: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] <= 21,
+                                                    busted: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] > 21}">{{ player1Scores[handIndex] ?? 0 }}</p>
 						<div
 							v-for="(card, index) in hand"
 							:key="index"
@@ -1108,7 +1119,7 @@ onMounted(me)
 
 		<div class="player2 players" v-if="playersBySlot[1]">
 			<div class="profile">
-				<router-link to="/profile">
+				<router-link to="`/users_profile/${playersBySlot[1]?.user?.id}`">
 					<div class="pp"></div>
 					<div>
 						<h2>{{ playersBySlot[1]?.user?.username }}</h2>
@@ -1638,9 +1649,25 @@ div.player1-hand {
 }
 
 div.player1-hand p {
-	margin: 0;
+    margin: 0;
 
-	text-align: center;
+    text-align: center;
+
+    color: white;
+    background-color: #979797;
+
+}
+
+div.player1-hand p.playing {
+    background-color: orange;
+}
+
+div.player1-hand p.busted {
+    background-color: red;
+}
+
+div.player1-hand p.finished {
+    background-color: rgb(0, 50, 255);
 }
 
 div.player1 div.player1-card-list {
@@ -1761,9 +1788,13 @@ div.players-hand {
 }
 
 div.players-hand p {
-	margin: 0;
+    margin: 0;
 
-	text-align: center;
+    text-align: center;
+
+    color: white;
+    background-color: #979797;
+
 }
 
 div.players div.players-card-list {
