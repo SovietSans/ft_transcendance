@@ -27,7 +27,7 @@ export default class User extends BaseModel
 	declare langage: string
 
 	@column()
-	declare avatarUrl: string | null
+	declare avatarUrl: string
 
 	@column.dateTime({ autoCreate: true })
 	declare createdAt: DateTime

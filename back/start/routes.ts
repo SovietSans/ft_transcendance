@@ -29,11 +29,9 @@ import ChatUsersController from '#controllers/chat_users_controller'
 import MessagesController from '#controllers/messages_controller'
 import SocketsController from '#controllers/sockets_controller'
 
-
 import ApiProfileController from '#controllers/api/api_profile_controller'
 import ApiFriendsController from '#controllers/api/api_friends_controller'
 import ApiWalletController from '#controllers/api/api_wallet_controller'
-
 
 
 router.where('id', router.matchers.number())
@@ -47,6 +45,7 @@ router.post('/users', [UsersController, 'store']).use(signupThrottle)
 router.group(() =>
 {
 	router.get('/users', [UsersController, 'index'])
+	router.get('/users:id', [UsersController, 'show'])
 	router.get('/users/me', [UsersController, 'me'])
 	router.put('/users/me', [UsersController, 'update'])
 	router.delete('/users/me', [UsersController, 'destroy'])
@@ -72,7 +71,6 @@ router.group(() =>
 	router.get('/rooms/:id/participant', [RoomsParticipantsController, 'show'])
 	router.post('/rooms/:id/becomeGuest', [GameRoomController, 'becomeGuest'])
 	router.post('/rooms/:id/becomeSpectator', [GameRoomController, 'becomeSpectator'])
-
 
 	router.post('/round/:id/start', [BlackjackRoundController, 'start'])
 	router.post('/round/:id/bet', [BlackjackRoundController, 'bet'])

@@ -81,13 +81,33 @@ function removeImage()
 
 const showPP = ref(false)
 
-function changePP()
+async function changePP()
 {
+	const response = await fetch(`${API_URL}/users`,
+	{
+		method: 'PUT',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'avatarUrl': selectedFile.value
+		})
+	})
+
+	if (!response.ok)
+	{
+		console.error('change pp failed')
+		return
+	}
+
 	if (profilePicture.value)
 	{
         URL.revokeObjectURL(profilePicture.value)
     }
-    profilePicture.value = URL.createObjectURL(selectedFile.value)
+    profilePicture.value = URL.createObjectURL(data.avatarUrl)
 
 	removeImage()
 

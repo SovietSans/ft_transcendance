@@ -5,7 +5,7 @@ export const changeUserValidator = vine.compile(
 	({
 		username: vine.string().minLength(1).maxLength(15).optional(),
 		email: vine.string().email().optional(),
-		// avatarUrl: vine.string().avatarUrl().optional(),
+		avatarUrl: vine.string().minLength(1).optional(),
 		oldPassword: vine.string().optional(),
 		password: vine.string().minLength(8).optional(),
 	})

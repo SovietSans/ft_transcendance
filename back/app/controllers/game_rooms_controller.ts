@@ -1,9 +1,13 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import hash from '@adonisjs/core/services/hash'
 import RealtimeService from '#services/realtime_service'
 
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
+
+import {createGameRoomValidator} from '#validators/createGameRoom'
+
 
 export default class GameRoomsController
 {
@@ -11,9 +15,12 @@ export default class GameRoomsController
 	{
 		const rooms = await GameRoom.query()
 			.where('status', 'waiting')
-			.withCount('participants', (q) => {
-			q.as('playersCount')
-		})
+			.withCount('participants', (q) =>
+			{
+				q
+					.whereNot('role', 'spectator')
+					.as('playersCount')
+			})
 
 		const list = rooms.map((room) =>
 		({
@@ -40,12 +47,15 @@ export default class GameRoomsController
 	async store({auth, request, response}: HttpContext)
 	{
 		const user = auth.user!
-		const data = request.only(['serverName', 'maxPlayers', 'visibility'])
+		const data = await request.validateUsing(createGameRoomValidator)
+		const passwordHash = data.visibility ? await hash.make(data.password) : null
+		// const data = request.only(['serverName', 'maxPlayers', 'visibility'])
 
 		const room = await GameRoom.create
 		({
 			hostId: user.id,
 			serverName: data.serverName,
+			passwordHash: passwordHash,
 			maxPlayers: data.maxPlayers,
 			visibility: data.visibility,
 		})
@@ -74,15 +84,29 @@ export default class GameRoomsController
 		{
 			return response.unauthorized("you are not host")
 		}
+
+		if (room.betting || room.in_progress)
+		{
+			return response.badRequest("wait for the game to end")
+		}
+
+		await RealtimeService.emit(
+			`blackjack:${room.id}`,
+			'blackjack:updated',
+        	{
+				action: 'room_closed',
+        	})
+
 		await room.delete()
 
 		return response.ok("game room destroy")
 	}
 
-	async join({auth, params, response}: HttpContext)
+	async join({auth, params, request, response}: HttpContext)
 	{
 		const user = auth.user!
 		const room = await GameRoom.find(params.id)
+		const data = request.only('password')
 
 		if (!room)
 		{
@@ -93,10 +117,27 @@ export default class GameRoomsController
 			.where('roomId', room.id)
 			.where('userId', user.id)
 			.first()
-		
+
 		if (alreadyJoined)
 		{
 			return response.conflict("you already joined this room")
+		}
+
+		if (room.visibility)
+		{
+			if (!room.passwordHash || !data.password)
+			{
+				return response.unauthorized({message: 'Invalid password'})
+			}
+
+			const isValid = await hash.verify(
+				room.passwordHash,
+				data.password)
+
+			if (!isValid)
+			{
+				return response.unauthorized({message: 'Invalid password'}) 
+			}
 		}
 
 		const participant = await RoomParticipant.create(
@@ -198,6 +239,18 @@ export default class GameRoomsController
 		if (participant.role !== 'spectator')
 		{
 			return response.badRequest({message: 'Only spectators can become guests',})
+		}
+
+		const playersCount = await RoomParticipant.query()
+			.where('roomId', room.id)
+			.whereNot('role', 'spectator')
+			.count('* as total')
+
+		const currentPlayers = Number(playersCount[0].$extras.total)
+
+		if (currentPlayers >= room.maxPlayers)
+		{
+			return response.badRequest({message: 'Room is full'})
 		}
 
 		participant.role = 'guest'
