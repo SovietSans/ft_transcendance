@@ -83,6 +83,8 @@ router.group(() =>
 	router.post('/hand/:id/stay', [BlackjackHandController, 'stay'])
 	router.post('/hand/:id/split', [BlackjackHandController, 'split'])
 
+	router.post('/invites', [RoomInviteController, 'store'])
+	router.post('/invite/:id', [RoomInviteController, 'show'])
 	router.get('/invite/me', [RoomInviteController, 'me'])
 	router.post('/invite_request', [InviteRequestController, 'store'])
 	router.get('/notification/me', [NotificationsController, 'me'])
@@ -90,8 +92,8 @@ router.group(() =>
 
 	router.post('/chats/me', [ChatsController, 'me'])
 	router.post('/chats', [ChatsController, 'store'])
-	router.post('/chats_users/me', [ChatUsersController, 'me'])
-	router.post('/chats_users', [ChatUsersController, 'store'])
+	router.post('/chat_users/me', [ChatUsersController, 'me'])
+	router.post('/chat_users', [ChatUsersController, 'store'])
 	router.post('/messages/me', [MessagesController, 'me'])
 	router.post('/messages/chat', [MessagesController, 'chat'])
 	router.post('/messages', [MessagesController, 'store'])

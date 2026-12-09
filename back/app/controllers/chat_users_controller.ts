@@ -123,7 +123,7 @@ export default class ChatUsersController {
                     .where('userId', user.id)
                     .where('chatId', chat.id)
                     .first()
-    // redis.unsubscribe("user:add")
+
     return response.ok(chat_user)
   }
 }

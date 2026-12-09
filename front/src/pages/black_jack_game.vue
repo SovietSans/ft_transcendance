@@ -172,7 +172,7 @@ const mode = ref('host')
 
 async function get_friends()
 {
-  const response = await fetch(`${API_URL}/friend/me`, 
+  const response = await fetch(`${API_URL}/friends/me`, 
   {
     method: 'GET',
     credentials: 'include',
