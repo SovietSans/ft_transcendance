@@ -318,7 +318,6 @@ async function logout()
 	}
 }
 
-
 const showDelete = ref(false)
 
 async function delete_profile()

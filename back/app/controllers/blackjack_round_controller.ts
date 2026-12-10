@@ -339,17 +339,12 @@ export default class BlackjackRoundsController
 
 				const cards = [drawCard(), drawCard()]
 
-				for (const hand of activeHands)
-				{
-					if (handValue(hand.cards ?? []) === 21)
-					{
-						hand.status = 'blackjack'
-						await hand.useTransaction(trx).save()
-					}
-				}
-
 				hand.cards = cards
-				hand.status = 'playing'
+
+				if (handValue(cards) === 21)
+					hand.status = 'blackjack'
+				else
+					hand.status = 'playing'
 
 				await hand.useTransaction(trx).save()
 
@@ -381,9 +376,12 @@ export default class BlackjackRoundsController
 				await room.useTransaction(trx).save()
 			}
 
+			const activeIndex = activeHands.findIndex((hand) => hand.status === 'playing')
+
 			return {
 				cancelled: false,
 				roundId: round.id,
+				activeIndex,
 				dealer:
 				{
 					cards: round.dealerCards,
@@ -425,6 +423,7 @@ export default class BlackjackRoundsController
 				roundId: result.roundId,
 				dealer: result.dealer,
 				hands: result.hands,
+				activeIndex: result.activeIndex,
 			})
 	}
 }

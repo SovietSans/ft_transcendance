@@ -28,6 +28,7 @@ export default class GameRoomsController
 			hostId: room.hostId,
 			name: room.serverName,
 			maxPlayers: room.maxPlayers,
+			visibility: room.visibility,
 			players: Number(room.$extras.playersCount),
 		}))
 
@@ -49,13 +50,13 @@ export default class GameRoomsController
 		const user = auth.user!
 		const data = await request.validateUsing(createGameRoomValidator)
 
-		if (data.visibility && !data.passwordHash)
+		if (data.visibility && !data.password)
 		{
 			return response.badRequest({Message: 'A password is required for a private room'})
 		}
 
-		const passwordHash = data.visibility && data.passwordHash
-			? await hash.make(data.passwordHash)
+		const passwordHash = data.visibility && data.password
+			? await hash.make(data.password)
 			: null
 
 		const room = await GameRoom.create

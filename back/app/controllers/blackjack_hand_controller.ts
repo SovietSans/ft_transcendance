@@ -464,6 +464,19 @@ export default class BlackjackHandsController
 		if ('error' in result)
 			return response.badRequest({ message: result.error })
 
+		await RealtimeService.emit(
+			`blackjack:${result.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_updated',
+				roundId: result.roundId,
+				userId: result.userId,
+				hands: result.hands,
+				activeIndex: result.activeIndex,
+				isFinished: result.isFinished,
+				dealerCards: result.dealerCards,
+			})
+
 		return response.ok(result)
 	}
 }

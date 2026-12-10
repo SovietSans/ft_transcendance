@@ -54,15 +54,12 @@ const playerScoresSlots =
 
 const playerSlots = ref({})
 
-const playing1Hand = ref(0)
+const playing1Hand = ref(-1)
 
 const bettingSeconds = ref(0)
 let bettingInterval = null
 const bettingOpen = ref(false)
 const playTime = ref(false)
-
-const playerbet = ref(0)
-const player1Coins = ref([])
 
 let betTimeout = null
 
@@ -169,8 +166,6 @@ const playersBySlot = computed(() =>
 const showInvite = ref(false)
 
 const friendList = ref ([])
-
-const mode = ref('host')
 
 async function get_friends()
 {
@@ -284,7 +279,7 @@ async function AddtoBet(value, event)
 	if (!bettingOpen.value)
 		return
 
-	playerbet.value += value;
+	player1bet.value += value;
 
 	const image = getComputedStyle(event.currentTarget).backgroundImage
 
@@ -316,7 +311,7 @@ async function sendBet()
 			'Content-Type': 'application/json'
 		},
 			body: JSON.stringify({
-			bet: playerbet.value
+			bet: player1bet.value
 		})
 	})
 
@@ -327,7 +322,7 @@ async function sendBet()
 		return
 	}
 
-	console.log('Mise register :', playerbet.value)
+	// console.log('Mise register :', player1bet.value)
 }
 
 async function clearBet()
@@ -335,7 +330,7 @@ async function clearBet()
 	if (!bettingOpen.value)
 		return
 
-	playerbet.value = 0
+	player1bet.value = 0
 
 	player1Coins.value = []
 
@@ -394,13 +389,25 @@ function getCoinPosition(index, radius)
 		}
 }
 
+const player1bet = ref(0)
 const player2bet = ref(0)
+const player3bet = ref(0)
+const player4bet = ref(0)
+const player5bet = ref(0)
+
+const playerBetsSlots =
+[
+	player1bet,
+	player2bet,
+	player3bet,
+	player4bet,
+	player5bet,
+]
+
+const player1Coins = ref([])
 const player2Coins = ref([])
-const player3bet = ref(115)
 const player3Coins = ref([])
-const player4bet = ref(115)
 const player4Coins = ref([])
-const player5bet = ref(115)
 const player5Coins = ref([])
 
 // ------------ animation/cards fuctions ------------
@@ -493,21 +500,10 @@ async function DealerTurn(card)
 
 async function putDealerCards(cards)
 {
-	const value = `${card[0]}${card[1]}`
-	const suit = card[2]
-
-	const image	= new URL(
-		`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`,
-		import.meta.url
-	).href
-
-	playerHands[handIndex].push
-	({
-		image: `url(${image})`
-	})
-
-	await nextTick()
-	await PlayerDrawAnimation(playerHands, playerNum, handIndex)
+	for (let i = 1; i < cards.length; i++)
+	{
+		await DealerTurn(cards[i])
+	}
 }
 
 async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
@@ -700,15 +696,12 @@ async function applyHandChange(data, slot)
 		return
 	}
 
-	if (data.action === 'hand_end')
-		return
-
 	const index = data.handIndex
 	const updated = data.hands[index]
 	const current = hands.value[index]
-	if (data.activeIndex == -1)
-		playing1Hand = -1
-	playing1Hand = index
+
+	if (data.action === 'hand_end')
+		return
 
 	if (!updated)
 		return
@@ -727,7 +720,7 @@ async function onBlackjackUpdated(data)
 	if (data.action === 'betting_started')
 	{
 		clearTable()
-		playerbet.value = 0
+		player1bet.value = 0
 		player1Coins.value = []
 		playTime.value = false
 		startBettingTimer(data.bettingEndsAt)
@@ -751,6 +744,9 @@ async function onBlackjackUpdated(data)
 		return
 	}
 
+	console.log('activeindex', data.activeIndex)
+	console.log('action', data.action)
+
 	if (data.action === 'hand_updated' || data.action === 'hand_end')
 	{
 		if (!user.value?.id)
@@ -760,23 +756,23 @@ async function onBlackjackUpdated(data)
 			await getRoomParticipants()
 
 		const slot = getPlayerSlot(data.userId, participants.value, user.value.id)
-		
+
+		if (slot === 1)
+		{
+			if (data.isFinished)
+				playing1Hand.value = -1
+			else if (data.activeIndex !== undefined)
+				playing1Hand.value = data.activeIndex
+		}
+		console.log('hand', playing1Hand)
+
 		if (slot !== null && Array.isArray(data.hands))
 		{
 			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
-		}
 
-		if (data.hands?.[data.handIndex]?.betAmount !== undefined)
-		{
-			const slot = getPlayerSlot(
-				data.userId,
-				participants.value,
-				user.value.id)
+			const totalBet = data.hands.reduce((total, hand) => total + Number(hand.betAmount ?? 0), 0)
 
-			if (slot !== null)
-			{
-				playerScoresSlots[slot - 1].value = data.hands[data.handIndex].betAmount
-			}
+			playerBetsSlots[slot - 1].value = totalBet
 		}
 
 		if (slot !== null)
@@ -793,20 +789,22 @@ async function onBlackjackUpdated(data)
 			dealerValue.value = data.dealer.value
 		}
 
-		if (data.action === 'room_closed')
-		{
-			router.push('/black_jack')
-			return
-		}
-
 		updatePlayTime(data)
 		await finishRound(data)
 
 		return
 	}
 
+	if (data.action === 'room_closed')
+	{
+		router.push('/black_jack')
+		return
+	}
+
 	if (data.action !== 'round_started')
 		return
+
+	playing1Hand.value = data.activeIndex ?? -1
 
 	stopBetting()
 
@@ -1127,7 +1125,7 @@ onMounted(me)
 	</div>
 
 	<div class="board">
-		<div class="timer">
+		<div class="timer" v-if="bettingSeconds != 0">
 			<h2>Time to bet:</h2>
 			<h1>{{ bettingSeconds }}</h1>
 		</div>
@@ -1157,7 +1155,7 @@ onMounted(me)
 						<div class="pp"></div>
 						<div>
 							<h2>{{ playersBySlot[0]?.user?.username }}</h2>
-							<p>{{ playersBySlot[0]?.user?.wallet?.balance ?? 0 }}</p>
+							<p>{{ playersBySlot[0]?.user?.wallet?.balance ?? 0 }} ₳</p>
 						</div>
 					</router-link>
 				</div>
@@ -1171,8 +1169,8 @@ onMounted(me)
 						:class="`player1-hand-${handIndex}`"
 					>
 					<p key="handscore" :class="{playing: handIndex == playing1Hand,
-                                                    finished: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] <= 21,
-                                                    busted: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] > 21}">{{ player1Scores[handIndex] ?? 0 }}</p>
+												finished: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] <= 21,
+												busted: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] > 21}">{{ player1Scores[handIndex] ?? 0 }}</p>
 						<div
 							v-for="(card, index) in hand"
 							:key="index"
@@ -1184,7 +1182,7 @@ onMounted(me)
 				</div>
 	
 				<div class="player1-bet">
-					<p>{{ playerbet }}</p>
+					<p>{{ player1bet }}</p>
 	
 					<div class="player1-coins">
 						<div
@@ -1206,7 +1204,7 @@ onMounted(me)
 					<div class="pp"></div>
 					<div>
 						<h2>{{ playersBySlot[1]?.user?.username }}</h2>
-						<p>{{ playersBySlot[1]?.user?.wallet?.balance ?? 0 }}</p>
+						<p>{{ playersBySlot[1]?.user?.wallet?.balance ?? 0 }} ₳</p>
 					</div>
 				</router-link>
 			</div>
@@ -1251,7 +1249,7 @@ onMounted(me)
 					<div class="pp"></div>
 					<div>
 						<h2>{{ playersBySlot[2]?.user?.username }}</h2>
-						<p>{{ playersBySlot[2]?.user?.wallet?.balance ?? 0 }}</p>
+						<p>{{ playersBySlot[2]?.user?.wallet?.balance ?? 0 }} ₳</p>
 					</div>
 				</router-link>
 			</div>
@@ -1296,7 +1294,7 @@ onMounted(me)
 					<div class="pp"></div>
 					<div>
 						<h2>{{ playersBySlot[3]?.user?.username }}</h2>
-						<p>{{ playersBySlot[3]?.user?.wallet?.balance ?? 0 }}</p>
+						<p>{{ playersBySlot[3]?.user?.wallet?.balance ?? 0 }} ₳</p>
 					</div>
 				</router-link>
 			</div>
@@ -1341,7 +1339,7 @@ onMounted(me)
 					<div class="pp"></div>
 					<div>
 						<h2>{{ playersBySlot[4]?.user?.username }}</h2>
-						<p>{{ playersBySlot[4]?.user?.wallet?.balance ?? 0 }}</p>
+						<p>{{ playersBySlot[4]?.user?.wallet?.balance ?? 0 }} ₳</p>
 					</div>
 				</router-link>
 			</div>

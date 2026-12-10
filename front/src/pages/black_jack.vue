@@ -17,6 +17,8 @@ const showPassword = ref(false)
 
 const servChosen = ref(null)
 
+const joinPassword = ref('')
+
 async function openJoin()
 {
 	const response = await fetch(`${API_URL}/rooms`,
@@ -45,7 +47,12 @@ async function join(list)
 		{
 			'Content-Type': 'application/json'
 		},
+		body: JSON.stringify(
+		{
+			password: joinPassword.value,
+		})
 	})
+
 	if (!response.ok)
 	{
 		const data = response.json()
@@ -53,6 +60,21 @@ async function join(list)
 		return
 	}
 	router.push(`Black_jack_game/${list.id}`)
+}
+
+function checkjoin(list)
+{
+	if (!servChosen.value)
+	{
+		return
+	}
+	if (!servChosen.value.visibility)
+	{
+		join(list)
+		return
+	}
+
+	showPassword.value = true
 }
 
 const showErrorCreate = ref(false)
@@ -177,7 +199,7 @@ async function create_room()
 					 :class="{ chosen: servChosen === serv}"
 					 @click="servChosen = serv">
 						<p class="servname">{{ serv.name }}</p>
-						<div v-if="serv[3]" class="padlock"></div>
+						<div v-if="serv.visibility" class="padlock"></div>
 						<p class="players">{{ serv.players }}/{{ serv.maxPlayers }}</p>
 				</div>
 			</div>
@@ -186,7 +208,7 @@ async function create_room()
 				<button class="close" type="button" @click="showJoin = false">
 					{{ $t('common.close') }}
 				</button>
-				<button class="confirm" type="submit" @click="join(servChosen)">
+				<button class="confirm" type="submit" @click="checkjoin(servChosen)">
 					{{ $t('common.join') }}
 				</button>
 			</div>
@@ -207,7 +229,7 @@ async function create_room()
 					<button class="close" type="button" @click="showPassword = false">
 						close
 					</button>
-					<button class="confirm" type="submit">
+					<button class="confirm" type="submit" @click="join(servChosen)">
 						Join
 					</button>
 				</div>
@@ -364,7 +386,7 @@ div.popup p {
 }
 
 div.popup p.error {
-    text-align: center;
+	text-align: center;
     font-size: 20px;
     color: red;
 
