@@ -20,11 +20,9 @@ export default class InviteRequestController {
 	
 		invite_request?.merge( {'status': data.status} )
 		await invite_request?.save()
-		const message: string = 'invite request ' + data.status
-		await Notification.create( {'receiverId': invite_request?.fromUserId,
-									'senderId': invite_request?.toUserId,
-									'type': 'other',
-									'message': message} )
+
+    const notif = await Notification.find(invite_request.notificationId)
+    await notif?.delete()
 
 		return response.ok(invite_request)
 	}

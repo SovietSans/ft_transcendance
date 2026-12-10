@@ -11,6 +11,7 @@ export default class extends BaseSchema {
       table.integer('chat_id').notNullable().unsigned()
       .references('id').inTable('chats').onDelete('CASCADE')
       table.string('message').notNullable()
+      table.integer('notification_id').nullable().unsigned()
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

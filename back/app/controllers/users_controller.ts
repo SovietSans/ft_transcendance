@@ -5,6 +5,9 @@ import crypto from 'node:crypto'
 
 import {createUserValidator} from '#validators/creatUser'
 import {changeUserValidator} from '#validators/changeUser'
+import Chat from '#models/chat'
+import ChatUser from '#models/chat_user'
+import RealtimeService from '#services/realtime_service'
 
 
 export default class UsersController
@@ -34,6 +37,11 @@ export default class UsersController
 		const user = await User.create({username: data.username, email: data.email, passwordHash})
 		await user.related('wallet').create({balance: 100})
 		await auth.use('web').login(user)
+
+		const chat = await Chat.firstOrCreate({'numUser': 1})
+		await ChatUser.create({'userId': user.id, 'chatId': chat.id, 'status': 'user'})
+		await RealtimeService.join(user.id, `room:${chat.id}`)
+
 		return response.created(user)
 	}
 
@@ -67,6 +75,9 @@ export default class UsersController
 	async destroy({auth, response}: HttpContext)
 	{
 		const user = auth.user!
+		const chats = await Chat.query()
+							              .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
+    
 		await user.load('wallet')
 
 		if (user.wallet)
@@ -76,6 +87,10 @@ export default class UsersController
 
 		await auth.use('web').logout()
 
+    for (let i = 0; chats && i < chats.length; i++)
+    {
+      RealtimeService.leave(user.id, `chat:${chats[i]}`)
+    }
 		await user.delete()
 		return response.ok("user deleted")
 	}

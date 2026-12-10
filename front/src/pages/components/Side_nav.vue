@@ -1,14 +1,31 @@
 <script setup>
-import { API_URL } from '@/api'
-import { ref, onMounted } from 'vue'
+import { API_URL, SOCKET } from '@/api'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-const nb_notif = ref(0)
+const nb_notif_friends = ref(0)
+const nb_notif_chats = ref(0)
+const userId = ref(0)
+
+async function me()
+{
+	const response = await fetch(`${API_URL}/users/me`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+	if (!response.ok)
+	{
+		throw new Error(response.status)
+	}
+
+	const user = await response.json()
+	userId.value = user.id
+}
 
 async function count_notif()
 {
-	let count = 0
-
-	nb_notif.value = 0
+	nb_notif_chats.value = 0
+	nb_notif_friends.value = 0
 	const response = await fetch(`${API_URL}/notification/me`,
 	{
 		method: 'GET',
@@ -22,18 +39,26 @@ async function count_notif()
 	const notifications = await response.json()
 	for (let i = 0; i < notifications.length; i++)
 	{
-		if (notifications[i].type !== 'other')
+		switch (notifications[i].type)
 		{
-			count++
+			case 'message' :
+				nb_notif_chats.value = nb_notif_chats.value + 1
+				break ;
+			case 'friend_request' :
+				nb_notif_friends.value = nb_notif_friends.value + 1
+				break ;
+			case 'invite_request' :
+				nb_notif_friends.value = nb_notif_friends.value + 1
+				nb_notif_chats.value = nb_notif_chats.value + 1
+				break ;
+			default :
+				break ;
 		}
 	}
-	nb_notif.value = count
 }
 
+onMounted(me)
 onMounted(count_notif)
- 
-const nb_notif_friends = ref(1)
-const nb_notif_chats = ref(4)
 
 const showSNav = ref(false)
 
@@ -44,6 +69,50 @@ function toggleSNav()
 
 const showPrivPolicy = ref(false)
 const showTermOService = ref(false)
+
+async function onNotification(notif)
+{
+	if (notif.toUserId === userId.value)
+	{
+		switch (notif[i].type)
+		{
+			case 'message' :
+				nb_notif_chats.value = nb_notif_chats.value + 1
+				break ;
+			case 'friend_request' :
+				nb_notif_friends.value = nb_notif_friends.value + 1
+				break ;
+			case 'invite_request' :
+				nb_notif_friends.value = nb_notif_friends.value + 1
+				nb_notif_chats.value = nb_notif_chats.value + 1
+				break ;
+			default :
+				break ;
+		}
+	}
+}
+
+const onConnect = () => console.log('socket connected', SOCKET.id)
+const onError = (e) => console.log('socket error:', e.message)
+const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
+
+onMounted(() => {
+  if (!SOCKET.connected)
+  {
+    SOCKET.connect()
+  }
+  SOCKET.on('connect', onConnect)
+  SOCKET.on('connect_error', onError)
+  SOCKET.onAny(onAnyLog)
+  SOCKET.on('message:new', onNotification)
+})
+
+onBeforeUnmount(() => {
+  SOCKET.off('connect', onConnect)
+  SOCKET.off('connect_error', onError)
+  SOCKET.offAny(onAnyLog)
+  SOCKET.off('message:new', onNotification)
+})
 </script>
 
 <template>

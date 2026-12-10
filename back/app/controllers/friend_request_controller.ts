@@ -1,9 +1,9 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Friend from '#models/friend'
-import Notification from '#models/notification'
 import Chat from '#models/chat'
 import ChatUser from '#models/chat_user'
 import RealtimeService from '#services/realtime_service'
+import Notification from '#models/notification'
 
 export default class FriendRequestController {
   async store({ request, response }: HttpContext) {
@@ -23,11 +23,6 @@ export default class FriendRequestController {
   
     friend_request?.merge( {'status': data.status} )
     await friend_request?.save()
-    const message: string = 'friend request ' + data.status
-    await Notification.create( {'receiverId': friend_request?.userId,
-                  'senderId': friend_request?.friendId,
-                  'type': 'other',
-                  'message': message} )
     if (data.status === 'accepted')
     {
       // doubled Friend request
@@ -52,8 +47,10 @@ export default class FriendRequestController {
       
       chat.merge( {'authorId': chat_user.id} )
       await chat.save()
-    }
 
+      const notif = await Notification.find(friend_request.notificationId)
+      await notif?.delete()
+    }
     return response.ok(data.status)
   }
 

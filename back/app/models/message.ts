@@ -16,6 +16,9 @@ export default class Message extends BaseModel {
   @column()
   declare message: string
 
+  @column()
+  declare notificationId: number | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
