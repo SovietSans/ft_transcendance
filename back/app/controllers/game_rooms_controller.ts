@@ -244,6 +244,11 @@ export default class GameRoomsController
 			return response.notFound({ message: 'room not found' })
 		}
 
+		if (room.status === 'in_progress' || room.status === 'betting')
+		{
+			return response.badRequest({message: 'room is in progress'})
+		}
+
 		if (participant.role !== 'spectator')
 		{
 			return response.badRequest({message: 'Only spectators can become guests',})
