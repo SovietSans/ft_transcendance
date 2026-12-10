@@ -58,7 +58,7 @@ async function get_friends()
 
   if (friends.length < 1)
   {
-	  return
+    return
   }
   for (let i = 0; i < users.length; i++)
   {
@@ -160,15 +160,15 @@ async function get_chat()
 async function get_invite_status(invite)
 {
   const data = JSON.parse(invite)
-	const response = await fetch(`${API_URL}/invite/${data.id}`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-	if (!response.ok)
-	{
-		throw new Error(response.status)
-	}
+  const response = await fetch(`${API_URL}/invite/${data.id}`,
+  {
+    method: 'GET',
+    credentials: 'include',
+  })
+  if (!response.ok)
+  {
+    throw new Error(response.status)
+  }
   const invite_data = await response.json()
 
   return invite_data.status
@@ -237,10 +237,25 @@ async function join(invite)
   if (!room_response.ok)
   {
     location.reload()
-	console.log("no rooms found")
-	// console.log(`room id: ${data.roomId}`)
+    console.log("no rooms found")
     return
   }
+
+  const join_response = await fetch(`${API_URL}/rooms/${data.roomId}/join`, 
+  {
+    method: 'POST',
+    credentials: 'include',
+    headers:
+    {
+      'Content-Type': 'application/json'
+    },
+  })
+
+  if (!join_response.ok)
+  {
+    throw new Error(response.status)
+  }
+
   const status = await router.push({ name: 'black_jack_game', params: {id : data.roomId}})
   console.log(status)
 }
@@ -354,7 +369,7 @@ watch(select, async () => {
         <button type="submit" >{{ $t('chats.send') }}</button>
       </form>
     </div>
-	</main>
+  </main>
 </template>
 
 <style scoped>
@@ -405,9 +420,9 @@ div.friend_list {
 
   grid-column: 1;
 
-	overflow-y: auto;
+  overflow-y: auto;
 
-	min-width: 100px;
+  min-width: 100px;
 }
 
 div.friend {
@@ -527,26 +542,26 @@ div.messages::-webkit-scrollbar {
 }
 
 div.message {
-	background-color: #202020;
-	color: white;
-	
-	max-width: 70%;
+  background-color: #202020;
+  color: white;
+  
+  max-width: 70%;
 
-	overflow-wrap: anywhere;
-	
-	padding: 10px 10px 10px;
-	
-	border-radius: 6px;
+  overflow-wrap: anywhere;
+  
+  padding: 10px 10px 10px;
+  
+  border-radius: 6px;
 
-	margin-right: auto;
+  margin-right: auto;
 }
 
 div.your_msg {
   background-color: #646464;
   color: black;
 
-	margin-right: inherit;
-	margin-left: auto;
+  margin-right: inherit;
+  margin-left: auto;
 }
 
 div.buttons {
@@ -634,23 +649,23 @@ form button {
 
 
 @media screen and (max-width: 800px) {
-	main {
-		margin-left: 0px;
-		margin-right: 0px;
-	}
+  main {
+    margin-left: 0px;
+    margin-right: 0px;
+  }
 
-	header {
-		margin-left: 0px;
-		margin-right: 0px;
-		margin-top: 50px;
-	}
+  header {
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-top: 50px;
+  }
 
-	header h1 {
-		font-size: 40px;
-	}
+  header h1 {
+    font-size: 40px;
+  }
 
-	header p {
-		font-size: 20px;
-	}
+  header p {
+    font-size: 20px;
+  }
 }
 </style>

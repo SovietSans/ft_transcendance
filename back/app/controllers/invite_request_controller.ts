@@ -26,7 +26,7 @@ export default class InviteRequestController {
 									'type': 'other',
 									'message': message} )
 
-		return response.ok(data.status)
+		return response.ok(invite_request)
 	}
 
 }
