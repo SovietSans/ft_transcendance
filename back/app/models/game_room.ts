@@ -16,7 +16,7 @@ export default class GameRoom extends BaseModel
 	declare serverName: string
 
 	@column({serializeAs: null})
-	declare passwordHash: string
+	declare passwordHash: string | null
 
 	@column()
 	declare visibility: boolean

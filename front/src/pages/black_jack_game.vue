@@ -766,13 +766,18 @@ async function onBlackjackUpdated(data)
 			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
 		}
 
-		// if (data.hands[data.handIndex].betAmount)
-		// {
-		// 	const player = participants.value.find(
-		// 		(p) => Number(p.userId) === Number(data.userId))
+		if (data.hands?.[data.handIndex]?.betAmount !== undefined)
+		{
+			const slot = getPlayerSlot(
+				data.userId,
+				participants.value,
+				user.value.id)
 
-		// 	playerScoresSlots[player].value = data.hands[data.handIndex].betAmount
-		// }
+			if (slot !== null)
+			{
+				playerScoresSlots[slot - 1].value = data.hands[data.handIndex].betAmount
+			}
+		}
 
 		if (slot !== null)
 			await applyHandChange(data, slot)

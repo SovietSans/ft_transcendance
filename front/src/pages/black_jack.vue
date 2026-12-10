@@ -13,6 +13,7 @@ const servList = ref([])
 
 const showCreate = ref(false)
 const showJoin = ref(false)
+const showPassword = ref(false)
 
 const servChosen = ref(null)
 
@@ -57,6 +58,7 @@ async function join(list)
 const showErrorCreate = ref(false)
 
 const serverName = ref('')
+const password = ref('')
 
 const visibility = ref(false)
 const maxPlayers = ref(1)
@@ -74,6 +76,7 @@ async function create_room()
 		body: JSON.stringify(
 		{
 			'serverName': serverName.value,
+			'password': password.value,
 			'maxPlayers': maxPlayers.value,
 			'visibility': visibility.value
 		})

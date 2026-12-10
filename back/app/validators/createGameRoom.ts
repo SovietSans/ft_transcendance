@@ -3,7 +3,9 @@ import vine from '@vinejs/vine'
 export const createGameRoomValidator = vine.compile(
 	vine.object
 	({
-		name: vine.string().minLength(1).maxLength(15),
-		password: vine.string().minLength(8),
+		serverName: vine.string().minLength(1).maxLength(15),
+		passwordHash: vine.string().minLength(8).optional(),
+		maxPlayers: vine.number().min(1).max(5),
+		visibility: vine.boolean(),
 	})
 )

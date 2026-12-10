@@ -23,9 +23,9 @@ const newEmail = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
 
-const profilePicture = ref(new URL(
-	`../images/profile_picture.webp`,
-	import.meta.url).href)
+const profilePicture = ref('')
+
+const language = ref('english')
 
 function selectFile(file)
 {
@@ -142,6 +142,7 @@ async function profile()
 
 		username.value = data.username
 		email.value = data.email
+		profilePicture.value = (new URL(data.avatarUrl, import.meta.url).href)
 
 		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
@@ -387,7 +388,7 @@ async function delete_profile()
 			</button>
 		</div>
 
-		<h2>Last 20 bets:</h2>
+		<!-- <h2>Last 20 bets:</h2>
 		<div class="history">
 			<div class="rounds"
 				v-for="(round, index) in rounds"
@@ -397,7 +398,7 @@ async function delete_profile()
 						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
 					</div>
 			</div>
-		</div>
+		</div> -->
 
 		<div class="buttons">
 			<button class="confirm" @click="logout">{{ $t('profile.logOut') }}</button>

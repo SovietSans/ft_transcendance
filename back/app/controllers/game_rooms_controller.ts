@@ -48,14 +48,21 @@ export default class GameRoomsController
 	{
 		const user = auth.user!
 		const data = await request.validateUsing(createGameRoomValidator)
-		const passwordHash = data.visibility ? await hash.make(data.password) : null
-		// const data = request.only(['serverName', 'maxPlayers', 'visibility'])
+
+		if (data.visibility && !data.passwordHash)
+		{
+			return response.badRequest({Message: 'A password is required for a private room'})
+		}
+
+		const passwordHash = data.visibility && data.passwordHash
+			? await hash.make(data.passwordHash)
+			: null
 
 		const room = await GameRoom.create
 		({
 			hostId: user.id,
 			serverName: data.serverName,
-			passwordHash: passwordHash,
+			passwordHash,
 			maxPlayers: data.maxPlayers,
 			visibility: data.visibility,
 		})
@@ -85,7 +92,7 @@ export default class GameRoomsController
 			return response.unauthorized("you are not host")
 		}
 
-		if (room.betting || room.in_progress)
+		if (room.status === 'betting' || room.status === 'in_progress')
 		{
 			return response.badRequest("wait for the game to end")
 		}
@@ -106,7 +113,7 @@ export default class GameRoomsController
 	{
 		const user = auth.user!
 		const room = await GameRoom.find(params.id)
-		const data = request.only('password')
+		const data = request.only(['password'])
 
 		if (!room)
 		{
@@ -180,7 +187,7 @@ export default class GameRoomsController
 			await me.delete()
 
 			if (room.hostId !== user.id)
-				return
+				return room.id
 
 			const next = await RoomParticipant.query({ client: trx })
 				.where('roomId', room.id)
@@ -202,7 +209,7 @@ export default class GameRoomsController
 		    return room.id
 		})
 
-		if (result !== null)
+		if (result !== undefined)
 		{
 			await RealtimeService.emit(
 				`blackjack:${result}`,
