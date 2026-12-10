@@ -129,10 +129,49 @@ function toggleSNav()
             <button class="close" @click="showRules = false">
                 Close
             </button>
-            <h2>Rules</h2>
-            <p>
-                mettre les Rules black jack
-            </p>
+            <h2>Blackjack Rules</h2>
+			<h3>Objective of the Game</h3>
+			<p>Beat the dealer by getting as close to 21 as possible without going over.
+				You play only against the dealer, not against the other players.
+			</p>
+
+			<h3>Card Values</h3>
+			<p><b>- 2 through 10: </b> their face value <br>
+				<b>- Jack, Queen, King:</b> 10 <br>
+				<b>- Ace:</b> 11, or 1 if counting it as 11 would cause your total to exceed 21 <br>
+			</p>
+
+			<h3>An Infinite Number of Decks</h3>
+			<p>Each card is drawn at random, regardless of which cards have already been dealt:
+				it's like playing with an infinite number of decks. The odds never change:
+				a card worth 10 always has a 4 in 13 chance of being dealt.
+				Counting cards is pointless. The same card can be dealt multiple times,
+				even in a single hand.
+			</p>
+
+			<h3>The Dealer</h3>
+			<p>The dealer receives a single card at the start and draws the rest after the players have played their hands.
+				The dealer draws as long as the total is 16 or less, and stops at 17.
+				If the dealer has blackjack, it beats all hands except other blackjacks.
+			</p>
+
+			<h3>Your Actions</h3>
+			<p>You can :
+				<b>- Hit:</b> Take as many card as you want. At 21, the hand automatically stands. <br>
+				<b>- Stay:</b> Keep your hand as is. <br>
+				<b>- Double:</b> Double your bet and take one card. Only possible with two cards in your hand. <br>
+				<b>- Split</b> With two cards of the same value, split them into two hands, each with the same bet.
+				Two split Aces receive only one card each. <br>
+			</p>
+
+			<h3>Payouts</h3>
+			<p>the options are:
+				<b>- Blackjack (21 with your first two cards):</b> you win 2.5 times your bet <br>
+				<b>- Win:</b> You win 2 times your bet <br>
+				<b>- Tie:</b> Your bet is returned <br>
+				<b>- Loss or bust (over 21)</b> You lose your bet <br>
+				A 21 made with two cards after a split counts as a normal win, not as a blackjack.
+			</p>
         </div>
     </div>
 </template>

@@ -17,7 +17,7 @@ const maxPlayers = ref(1)
 const servList = ref([])
 const servChosen = ref(null)
 
-function join()
+function checkjoin()
 {
 	if (!servChosen.value)
 	{

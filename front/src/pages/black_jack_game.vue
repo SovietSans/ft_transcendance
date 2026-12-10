@@ -544,7 +544,6 @@ const bettingSeconds = ref(15)
 	</div>
 
 	<div class="board">
-		<button @click="Dealer_Draw('JAS')">Dealer draw</button>
 		<div class="timer">
 			<h2>Time to bet:</h2>
 			<h1>{{ bettingSeconds }}</h1>
@@ -588,7 +587,9 @@ const bettingSeconds = ref(15)
 						class="player1-hand"
 						:class="`player1-hand-${handIndex}`"
 					>
-						<p key="handscore">Black Jack</p>
+						<p key="handscore" :class="{playing: handIndex == playingHand,
+													finished: (handIndex < playingHand || playingHand == -1) && handscore <= 21,
+													busted: (handIndex < playingHand || playingHand == -1) && handscore > 21}">15</p>
 						<div
 							v-for="(card, index) in hand"
 							:key="index"
@@ -634,7 +635,9 @@ const bettingSeconds = ref(15)
 					:key="hand"
 					class="players-hand"
 					:class="`player2-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre" :class="{playing: handIndex == playingHand,
+												finished: (handIndex < playingHand || playingHand == -1) && handscore <= 21,
+												busted: (handIndex < playingHand || playingHand == -1) && handscore > 21}">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -679,7 +682,9 @@ const bettingSeconds = ref(15)
 					:key="hand"
 					class="players-hand"
 					:class="`player3-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre" :class="{playing: handIndex == playingHand,
+												finished: (handIndex < playingHand || playingHand == -1) && handscore <= 21,
+												busted: (handIndex < playingHand || playingHand == -1) && handscore > 21}">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -724,7 +729,9 @@ const bettingSeconds = ref(15)
 					:key="hand"
 					class="players-hand"
 					:class="`player4-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre" :class="{playing: handIndex == playingHand,
+												finished: (handIndex < playingHand || playingHand == -1) && handscore <= 21,
+												busted: (handIndex < playingHand || playingHand == -1) && handscore > 21}">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -769,7 +776,9 @@ const bettingSeconds = ref(15)
 					:key="hand"
 					class="players-hand"
 					:class="`player5-hand-${handIndex}`">
-					<p key="handsocre">20</p>
+					<p key="handsocre" :class="{playing: handIndex == playingHand,
+												finished: (handIndex < playingHand || playingHand == -1) && handscore <= 21,
+												busted: (handIndex < playingHand || playingHand == -1) && handscore > 21}">20</p>
 					<div
 						v-for="(card, index) in hand"
 						:key="index"
@@ -1204,6 +1213,22 @@ div.player1-hand p {
 	margin: 0;
 
 	text-align: center;
+
+	color: white;
+	background-color: #979797;
+
+}
+
+div.player1-hand p.playing {
+	background-color: orange;
+}
+
+div.player1-hand p.busted {
+	background-color: red;
+}
+
+div.player1-hand p.finished {
+	background-color: rgb(0, 50, 255);
 }
 
 div.player1 div.player1-card-list {
@@ -1327,6 +1352,10 @@ div.players-hand p {
 	margin: 0;
 
 	text-align: center;
+
+	color: white;
+	background-color: #979797;
+
 }
 
 div.players div.players-card-list {
