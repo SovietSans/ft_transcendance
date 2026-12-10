@@ -1,0 +1,44 @@
+# Reglas del blackjack
+
+## Objetivo del juego
+
+Ganar al crupier acercándote lo más posible a 21 sin pasarte.
+Solo juegas contra el crupier, no contra los demás jugadores.
+
+## Valores de las cartas
+
+- **Del 2 al 10:** su valor nominal
+- **Jota, reina, rey:** 10
+- **As:** 11, o 1 si contarlo como 11 haría que tu total superara 21
+
+## Un número infinito de barajas
+
+Cada carta se reparte al azar, independientemente de las cartas que ya se hayan repartido: es como jugar con un número infinito de barajas.
+
+- Las probabilidades nunca cambian: una carta de valor 10 siempre tiene una probabilidad de 4 entre 13 de ser repartida.
+- No tiene sentido contar cartas.
+- Una misma carta puede repartirse varias veces, incluso en una misma mano.
+
+## El crupier
+
+- El crupier recibe una sola carta al principio y roba el resto después de que los jugadores hayan jugado sus manos.
+- El crupier roba mientras su total sea 16 o menos, y se planta con 17.
+- Si el crupier tiene blackjack, gana a todas las manos excepto a otros blackjacks.
+
+## Tus acciones
+
+- **Pedir:** Coger una carta. Al llegar a 21, la mano se planta automáticamente.
+- **Plantar:** Mantener la mano tal y como está.
+- **Doblar la apuesta:** Duplicar la apuesta y coger una carta. Solo es posible con dos cartas en la mano.
+- **Dividir:** Si tienes dos cartas del mismo valor, dividirlas en dos manos, cada una con la misma apuesta. Dos ases divididos reciben solo una carta cada uno.
+
+## Pagos
+
+- **Blackjack (21 con las dos primeras cartas):** ganas 2,5 veces tu apuesta
+- **Ganancia:** ganas 2 veces tu apuesta
+- **Empate:** se te devuelve tu apuesta
+- **Pérdida o más de 21:** pierdes tu apuesta
+
+Un 21 conseguido con dos cartas tras una división cuenta como una ganancia normal, no como un blackjack.
+
+

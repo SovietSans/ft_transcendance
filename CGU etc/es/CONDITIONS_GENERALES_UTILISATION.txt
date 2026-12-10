@@ -1,0 +1,146 @@
+# Términos y Condiciones de Uso — Ft_casino
+
+**Última actualización: 9 de diciembre de 2026**
+
+## Artículo 1 — Objeto
+
+Los presentes Términos y Condiciones regulan el acceso y el uso del sitio web Ft_casino.
+
+Ft_casino es un sitio web de blackjack multijugador en línea que utiliza exclusivamente moneda virtual, sin valor en el mundo real.
+
+**Ft_casino no es un sitio web de juegos de azar con dinero real**: no se puede apostar, ganar ni perder ninguna cantidad de dinero real en la plataforma.
+
+## Artículo 2 — Editor y contacto
+
+Ft_casino es un proyecto estudiantil (ft_transcendence).
+
+- Equipo responsable: [ttremel, maregnie, Ugbrouar, Thphilip]
+
+## Artículo 3 — Aceptación de los Términos
+
+Al crear una cuenta o utilizar el Sitio, usted acepta sin reservas los presentes Términos y Condiciones.
+
+Si no está de acuerdo con ellos, no debe utilizar el Sitio.
+
+## Artículo 4 — Cuenta de usuario
+
+### 4.1 Creación de la cuenta
+
+Para jugar, debe crear una cuenta con:
+
+- Un nombre de usuario de entre 1 y 15 caracteres;
+- Una dirección de correo electrónico válida;
+- Una contraseña de al menos 8 caracteres.
+
+Usted se compromete a proporcionar información veraz y a crear una sola cuenta.
+
+### 4.2 Seguridad
+
+Usted es responsable de mantener la confidencialidad de su contraseña y de todas las actividades realizadas desde su cuenta.
+
+Las contraseñas se almacenan de forma cifrada y nunca son visibles para el equipo.
+
+Para proteger las cuentas, se limita el número de intentos de inicio de sesión y de creación de cuentas.
+
+### 4.3 Modificación de la cuenta
+
+Desde su perfil, puede modificar en cualquier momento su nombre de usuario, dirección de correo electrónico y contraseña.
+
+### 4.4 Eliminación de la cuenta
+
+Puede eliminar su cuenta en cualquier momento desde su perfil ("Eliminar cuenta"). Esta eliminación es definitiva e implica la supresión de:
+
+- Su perfil y su monedero, incluido todo su saldo;
+- Su historial de partidas y transacciones;
+- Sus amigos, solicitudes de amistad, invitaciones y notificaciones;
+- Las mesas de las que sea anfitrión.
+
+Los mensajes que haya enviado pueden seguir siendo visibles en las conversaciones, pero dejarán de estar vinculados a su cuenta.
+
+## Artículo 5 — Moneda virtual
+
+- El Sitio utiliza una moneda virtual denominada ficha (₳).
+- Las fichas **no tienen ningún valor monetario**. No pueden comprarse, venderse ni intercambiarse por dinero real, bienes o servicios, ni transferirse a otro usuario.
+
+## Artículo 6 — El juego
+
+### 6.1 Reglas
+
+Las partidas siguen las reglas descritas en el documento "Reglas del Blackjack", disponible desde el propio juego.
+
+El servidor reparte las cartas mediante un generador de números aleatorios basado en un número infinito de barajas. Por lo tanto, las probabilidades de obtener determinadas cartas son diferentes de las de una baraja real, tal y como se explica en las reglas.
+
+### 6.2 Apuestas
+
+- Una apuesta es definitiva desde el momento en que se descuenta de su monedero, al finalizar la fase de apuestas.
+- Una apuesta realizada no será reembolsada si abandona la mesa o se desconecta durante una ronda.
+- Las ganancias se ingresan automáticamente en su monedero al finalizar la ronda.
+
+### 6.3 Mesas
+
+- Cualquier usuario puede crear una mesa pública, abierta a todos, o una mesa privada, protegida mediante contraseña.
+- El nombre de una mesa es visible para todos los usuarios, independientemente de su configuración de visibilidad. Debe respetar las normas de conducta establecidas en el Artículo 9.
+- El anfitrión de una mesa puede iniciar las rondas y cerrar la mesa.
+
+## Artículo 7 — Funciones sociales
+
+El Sitio le permite buscar a otros usuarios, agregarlos o eliminarlos de su lista de amigos, chatear con sus amigos e invitarlos a unirse a una mesa.
+
+Puede rechazar una solicitud de amistad o una invitación, así como bloquear a un usuario.
+
+## Artículo 8 — Normas de conducta
+
+Al utilizar el Sitio, usted se compromete a no:
+
+- Elegir un nombre de usuario, un nombre de mesa o una foto de perfil, ni escribir mensajes que sean insultantes, discriminatorios, violentos, de carácter sexual, de odio o ilegales;
+- Acosar, amenazar, insultar o molestar a otros usuarios;
+- Enviar mensajes no solicitados o publicitarios (spam);
+- Hacerse pasar por otra persona o por un miembro del equipo;
+- Aprovecharse de errores del sistema, hacer trampas, utilizar varias cuentas o automatizar el juego para obtener una ventaja;
+- Intentar acceder a cuentas, datos o partes del Sitio para los que no tenga autorización, ni alterar su funcionamiento.
+
+El equipo puede eliminar cualquier contenido que no respete estas normas.
+
+## Artículo 9 — Datos personales y cookies
+
+Para garantizar el funcionamiento del Sitio, almacenamos:
+
+- Su nombre de usuario, dirección de correo electrónico y contraseña en forma de hash;
+- Su saldo, sus apuestas, sus manos jugadas y sus transacciones;
+- Sus amigos, solicitudes de amistad, invitaciones, notificaciones y mensajes.
+
+Estos datos se utilizan exclusivamente para el funcionamiento del Sitio. No se venden ni se transmiten a terceros.
+
+El Sitio utiliza una cookie de sesión, indispensable para mantener su sesión iniciada. No utiliza ninguna cookie publicitaria ni de medición de audiencia.
+
+Puede consultar y modificar su información desde su perfil y eliminar su cuenta en cualquier momento (Artículo 5.4).
+
+Para obtener más información, consulte la Política de Privacidad.
+
+## Artículo 10 — Propiedad intelectual
+
+El Sitio y su contenido (código, textos, gráficos, imágenes y logotipos) pertenecen al equipo editor o a sus respectivos autores.
+
+Queda prohibida cualquier reproducción o reutilización sin autorización.
+
+## Artículo 11 — Disponibilidad y responsabilidad
+
+Al tratarse de un proyecto estudiantil, el Sitio se proporciona "tal cual", sin garantía de disponibilidad ni de funcionamiento continuo.
+
+El equipo puede interrumpir, modificar o restablecer los datos del Sitio en cualquier momento, incluidas las cuentas y los saldos.
+
+El equipo no podrá ser considerado responsable de:
+
+- Las interrupciones del Sitio o la pérdida de datos;
+- La pérdida de fichas virtuales, cualquiera que sea su causa;
+- Los contenidos publicados por los usuarios.
+
+## Artículo 12 — Juego responsable
+
+Incluso sin dinero real, el juego debe seguir siendo una actividad de ocio.
+
+Si cree que puede tener un problema con los juegos de azar, puede ponerse en contacto con Joueurs Info Service en el 09 74 75 13 13 (llamada con tarifa estándar en Francia).
+
+## Artículo 13 — Legislación aplicable
+
+Los presentes Términos y Condiciones se rigen por la legislación francesa.

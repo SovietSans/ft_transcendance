@@ -1,176 +1,180 @@
+
 {
-	"common": {
-		"close": "Cerrar",
-		"confirm": "Confirmar",
-		"giveUp": "Cancelar",
-		"join": "Unirse",
-		"refuse": "Rechazar",
-		"invite": "Invitar",
-		"leave": "Salir",
-		"addFriend": "Añadir amigo",
-		"yesIDo": "Sí, lo confirmo",
-		"noIDont": "No, cancelar",
-		"inventory": "Inventario",
-		"gamesHistory": "Historial de partidas",
-		"inventoryTodo": "Poner el inventario aquí",
-		"historyTodo": "Poner el historial aquí",
-		"password": "Contraseña",
-		"passwordPlaceholder": "Introduce tu contraseña aquí.",
-		"errors": {
-			"invalidIdentifier": "Identificador no válido",
-			"passwordMismatch": "Las contraseñas no coinciden",
-			"unknown": "Error desconocido"
-		}
-	},
-	"sideNav": {
-		"home": "Inicio",
-		"blackjack": "Black Jack",
-		"friends": "Amigos",
-		"chats": "Chats",
-		"profile": "Perfil",
-		"login": "Iniciar sesión"
-	},
-	"title": {
-		"heading": "Solo pierden los perdedores",
-		"line1": "Bienvenido a nuestra web de Blackjack,",
-		"line2": "donde puedes intentar ganar a nuestro honesto crupier",
-		"line3": "donde quieras, cuando quieras, con quien quieras,",
-		"line4": "con apuestas que van desde una hasta más de mil monedas."
-	},
-	"home": {
-		"playTitle": "Jugar al Blackjack",
-		"playText": "Juega al blackjack solo, con tus amigos o con desconocidos, crea tu propio servidor o únete al que quieras.",
-		"playLink": "Empezar a jugar >",
-		"friendsTitle": "Hacer amigos",
-		"friendsText": "Busca, añade, acepta y haz nuevos amigos, chatea con ellos o jugad juntos con invitaciones en el juego.",
-		"friendsLink": "< Buscar amigos"
-	},
-	"login": {
-		"logIn": "Iniciar sesión",
-		"signUp": "Registrarse",
-		"email": "Correo electrónico",
-		"emailPlaceholder": "Introduce tu correo electrónico aquí.",
-		"createUsername": "Crea tu nombre de usuario",
-		"usernamePlaceholder": "Introduce tu nombre de usuario aquí.",
-		"validEmail": "Introduce un correo electrónico válido",
-		"createPassword": "Crea tu contraseña",
-		"confirmPassword": "Confirma tu contraseña",
-		"confirmPasswordPlaceholder": "Confirma tu contraseña aquí.",
-		"errors": {
-			"usernameOrPassword": "Nombre de usuario demasiado largo o contraseña demasiado corta"
-		}
-	},
-	"blackjackHeader": {
-		"title": "Black Jack",
-		"goal": "El objetivo es ganar al crupier acercándose lo más posible a 21 sin pasarse."
-	},
-	"blackjackSideNav": {
-		"tutorial": "Tutorial",
-		"rules": "Reglas",
-		"tutorialText": "Poner aquí el tutorial del blackjack",
-		"rulesText": "Poner aquí las reglas del blackjack"
-	},
-	"blackjack": {
-		"play": "Jugar",
-		"playDesc": "Inicio rápido: únete a un servidor público al azar",
-		"create": "Crear",
-		"createDesc": "Crea tu propia partida pública o privada.",
-		"joinDesc": "Únete a la partida que quieras, con amigos o desconocidos",
-		"nameInUse": "Ese nombre ya está en uso",
-		"serverName": "Nombre del servidor",
-		"serverNamePlaceholder": "Introduce aquí el nombre del servidor",
-		"visibility": "Visibilidad del servidor",
-		"public": "Pública",
-		"private": "Privada",
-		"maxPlayers": "Selecciona el número máximo de jugadores",
-		"playerCount": "{count} jugador | {count} jugadores"
-	},
-	"blackjackGame": {
-		"start": "Empezar",
-		"play": "Jugar",
-		"spectate": "Mirar",
-		"closeGame": "Cerrar partida",
-		"inviteFriends": "Invita a tus amigos",
-		"dealer": "Crupier",
-		"blackjack": "Black Jack",
-		"clearBet": "Borrar apuesta",
-		"ready": "Listo",
-		"unready": "No listo",
-		"double": "Doblar",
-		"hit": "Pedir",
-		"stay": "Plantarse",
-		"split": "Dividir",
-		"debug": {
-			"dealer": "dealer",
-			"playerTurn": "player turn",
-			"switchBetTime": "switch betTime",
-			"switchPlayTime": "switch playTime",
-			"full": "full",
-			"p2draw": "p2draw"
-		}
-	},
-	"chats": {
-		"title": "Chats",
-		"subtitle": "Chatea con tus amigos, invítalos o bloquéalos",
-		"invitationSent": "Has enviado una invitación para jugar",
-		"messagePlaceholder": "Enviar un mensaje...",
-		"send": "Enviar"
-	},
-	"friends": {
-		"title": "Amigos",
-		"subtitle": "Busca, encuentra, añade y gestiona a tus amigos",
-		"friendsList": "Lista de amigos",
-		"remove": "Eliminar",
-		"searchTitle": "Buscar amigos",
-		"searchPlaceholder": "Introduce aquí el nombre de usuario de tu amigo",
-		"search": "Buscar",
-		"invitationsTitle": "Invitaciones y solicitudes de amistad",
-		"wantsToBeFriend": "{name} te ha enviado una solicitud de amistad",
-		"invitesToPlay": "{name} te invita a jugar",
-		"accept": "Aceptar"
-	},
-	"profile": {
-		"title": "Perfil",
-		"subtitle": "Gestiona tu perfil",
-		"generateApiKey": "Generar clave API",
-		"changeUsername": "Cambiar nombre de usuario",
-		"changeEmail": "Cambiar correo electrónico",
-		"changePassword": "Cambiar contraseña",
-		"logOut": "Cerrar sesión",
-		"deleteAccount": "Eliminar cuenta",
-		"changePicture": "Cambiar foto de perfil",
-		"deleteImage": "Eliminar imagen",
-		"dragDrop": "Arrastra y suelta tu imagen aquí",
-		"clickToSelect": "o haz clic para seleccionar un archivo",
-		"newUsername": "Nuevo nombre de usuario",
-		"newUsernamePlaceholder": "Introduce aquí tu nuevo nombre de usuario",
-		"newEmail": "Nuevo correo electrónico",
-		"newEmailPlaceholder": "Introduce aquí tu nuevo correo electrónico",
-		"newPassword": "Nueva contraseña",
-		"newPasswordPlaceholder": "Introduce aquí tu nueva contraseña",
-		"confirmNewPassword": "Confirma la nueva contraseña",
-		"confirmNewPasswordPlaceholder": "Confirma aquí tu nueva contraseña",
-		"deleteConfirm": "¿Seguro que quieres eliminar tu perfil?",
-		"alerts": {
-			"imageOnly": "Selecciona una imagen.",
-			"imageTooBig": "La imagen no debe superar los 5 MB."
-		},
-		"errors": {
-			"passwordTooShort": "Contraseña demasiado corta",
-			"usernameTooLong": "Nombre de usuario demasiado largo",
-			"wrongPassword": "Contraseña incorrecta",
-			"connectionFailed": "Error de conexión",
-			"logoutFailed": "Error al cerrar sesión",
-			"deletionFailed": "Error al eliminar la cuenta"
-		}
-	},
-	"usersProfile": {
-		"title": "Perfil",
-		"subtitle": "Mira el perfil, el historial y el inventario de un usuario",
-		"sendMessage": "Enviar mensaje",
-		"block": "Bloquear",
-		"unblock": "Desbloquear",
-		"removeFriend": "Eliminar amigo",
-		"removeConfirm": "¿Seguro que quieres eliminar a esta persona de tus amigos?"
-	}
+  "common": {
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "giveUp": "Cancelar",
+    "join": "Unirse",
+    "refuse": "Rechazar",
+    "invite": "Invitar",
+    "leave": "Salir",
+    "addFriend": "Añadir amigo",
+    "yesIDo": "Sí, lo confirmo",
+    "noIDont": "No, cancelar",
+    "inventory": "Inventario",
+    "gamesHistory": "Historial de partidas",
+    "inventoryTodo": "Poner el inventario aquí",
+    "historyTodo": "Poner el historial aquí",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Introduce tu contraseña aquí.",
+    "errors": {
+      "invalidIdentifier": "Identificador no válido",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "unknown": "Error desconocido"
+    }
+  },
+  "sideNav": {
+    "home": "Inicio",
+    "blackjack": "Black Jack",
+    "friends": "Amigos",
+    "chats": "Chats",
+    "profile": "Perfil",
+    "login": "Iniciar sesión",
+    "privacy": "# Política de Privacidad — Ft_casino\n\n**Última actualización: 9 de diciembre de 2026**\n\nEsta Política de Privacidad explica qué datos personales recopila el sitio web Ft_casino (el «Sitio»), por qué se recopilan, durante cuánto tiempo se conservan y cuáles son sus derechos.\n\nCumple con el Reglamento General de Protección de Datos (RGPD, Reglamento (UE) 2016/679) y con la Ley francesa de Protección de Datos (Loi Informatique et Libertés).\n\nEsta política complementa los Términos y Condiciones de Uso.\n\n## 1. Responsable del tratamiento\n\nFt_casino es un proyecto estudiantil realizado en el marco del programa académico de la escuela 42 (proyecto ft_transcendence).\n\n- Responsable del tratamiento: [nombres de los miembros del equipo]\n- Contacto: [dirección de correo electrónico de contacto]\n\n## 2. Datos recopilados\n\n<table>\n<tr><th>Categoría</th><th>Datos</th></tr>\n<tr><td>Cuenta</td><td>Nombre de usuario, dirección de correo electrónico, contraseña</td></tr>\n<tr><td>Clave API</td><td>Inicio de la clave y versión hash de su parte secreta</td></tr>\n<tr><td>Juego</td><td>Saldo de fichas virtuales, apuestas, cartas, resultados y ganancias de cada mano, mesas creadas o a las que se ha unido, función en la mesa (anfitrión, invitado, espectador), historial de transacciones</td></tr>\n<tr><td>Social</td><td>Amigos, solicitudes de amistad, invitaciones para jugar, notificaciones, conversaciones y mensajes</td></tr>\n<tr><td>Técnico</td><td>Cookie de sesión, dirección IP</td></tr>\n</table>\n\nNo recopilamos:\n\n- Su nombre real, dirección postal ni número de teléfono;\n- Datos bancarios (el Sitio no utiliza dinero real);\n- Su ubicación geográfica;\n- Datos con fines publicitarios.\n\n## 3. Por qué utilizamos sus datos\n\n<table>\n<tr><th>Finalidad</th><th>Datos utilizados</th><th>Base jurídica</th></tr>\n<tr><td>Crear y gestionar su cuenta, permitirle iniciar sesión</td><td>Cuenta, cookie de sesión</td><td>Ejecución de los Términos y Condiciones (art. 6.1.b del RGPD)</td></tr>\n<tr><td>Hacer funcionar el juego: apuestas, reparto de cartas, pago de ganancias, historial de sus últimas 20 apuestas</td><td>Juego</td><td>Ejecución de los Términos y Condiciones (art. 6.1.b del RGPD)</td></tr>\n<tr><td>Gestionar amigos, invitaciones, conversaciones y notificaciones</td><td>Social</td><td>Ejecución de los Términos y Condiciones (art. 6.1.b del RGPD)</td></tr>\n<tr><td>Proporcionarle acceso a la API</td><td>Clave API</td><td>Ejecución de los Términos y Condiciones (art. 6.1.b del RGPD)</td></tr>\n<tr><td>Proteger el Sitio y las cuentas: limitar los intentos de inicio de sesión y registro, las solicitudes abusivas a la API y combatir las trampas</td><td>Dirección IP, datos de cuenta y de juego</td><td>Interés legítimo (art. 6.1.f del RGPD)</td></tr>\n</table>\n\nSus datos no se utilizan para publicidad, nunca se venden y no son objeto de ningún tipo de elaboración de perfiles.\n\nLas cartas son repartidas aleatoriamente por el servidor y nunca dependen de sus datos personales.\n\n## 4. Quién puede acceder a sus datos\n\n### Otros usuarios\n\n- Cualquier usuario conectado puede encontrar su nombre de usuario mediante la función de búsqueda de amigos.\n- Las personas presentes en una mesa pueden ver su nombre de usuario, saldo, apuestas, cartas y resultados.\n- Los nombres de las mesas que cree son visibles para todos los usuarios.\n- Sus mensajes son visibles para los miembros de la conversación.\n\nSu dirección de correo electrónico, contraseña y clave API nunca se muestran a otros usuarios.\n\n### El equipo\n\nLos miembros del equipo solo acceden a los datos cuando es necesario para mantener, proteger y corregir el funcionamiento del Sitio.\n\n### Terceros\n\nEl Sitio no utiliza ningún servicio externo: ni publicidad, ni herramientas de medición de audiencia, ni fuentes tipográficas o scripts cargados desde otros sitios web.\n\nSus datos no se transmiten a ningún tercero, salvo cuando la ley lo exija (por ejemplo, a raíz de una solicitud de una autoridad judicial).\n\n## 5. Dónde se almacenan sus datos\n\nLos datos se almacenan en una base de datos alojada por [proveedor de alojamiento y país].\n\nLa base de datos no es accesible directamente desde Internet.\n\nLos eventos en tiempo real (acciones del juego, mensajes y notificaciones) se transmiten a través de un servicio interno, sin almacenarse en él.\n\nNingún dato se transfiere fuera de la Unión Europea.\n\n## 6. Plazo de conservación de los datos\n\n<table>\n<tr><th>Datos</th><th>Plazo de conservación</th></tr>\n<tr><td>Cuenta, juego, amigos, invitaciones y notificaciones</td><td>Mientras exista su cuenta</td></tr>\n<tr><td>Mensajes enviados</td><td>Mientras exista la conversación. Tras eliminar su cuenta, los mensajes dejan de estar vinculados a usted.</td></tr>\n<tr><td>Cookie de sesión</td><td>2 horas</td></tr>\n<tr><td>Dirección IP utilizada para limitar los intentos</td><td>De 1 minuto a 1 hora, según el límite correspondiente</td></tr>\n</table>\n\nCuando elimina su cuenta, su perfil, monedero, historial de juego y transacciones, amigos, invitaciones, notificaciones y mesas de las que sea anfitrión se eliminan inmediatamente.\n\n## 7. Cookies\n\nEl Sitio utiliza una sola cookie:\n\n<table>\n<tr><th>Nombre</th><th>Función</th><th>Duración</th></tr>\n<tr><td><code>adonis-session</code></td><td>Mantener su sesión iniciada. Su contenido está cifrado y no puede ser leído por los scripts de la página.</td><td>2 horas</td></tr>\n</table>\n\nEsta cookie es estrictamente necesaria para el funcionamiento del Sitio y, por lo tanto, no requiere su consentimiento.\n\nEl Sitio no utiliza cookies publicitarias, de redes sociales ni de medición de audiencia.\n\n## 8. Seguridad\n\nPara proteger sus datos:\n\n- Todas las comunicaciones con el Sitio están cifradas (HTTPS);\n- Las contraseñas y las claves API se procesan mediante hash utilizando el algoritmo scrypt y nunca se almacenan en texto plano;\n- La cookie de sesión está protegida (atributos `HttpOnly` y `Secure`);\n- El número de intentos está limitado: 5 intentos de inicio de sesión por minuto y 3 registros por hora desde una misma dirección IP. Para la API, el límite es de 30 solicitudes por minuto por dirección IP y 60 por clave API;\n- Las conexiones en tiempo real utilizan un token válido durante solo 60 segundos.\n\nEn caso de una violación de datos personales que suponga un riesgo para usted, el equipo notificará a la CNIL y a las personas afectadas, tal y como exige el RGPD.\n\n## 9. Sus derechos\n\nUsted dispone de los siguientes derechos sobre sus datos personales:\n\n- **Derecho de acceso**: saber qué datos tenemos sobre usted y obtener una copia;\n- **Derecho de rectificación**: corregir los datos inexactos;\n- **Derecho de supresión**: solicitar la eliminación de sus datos;\n- **Derecho a la limitación del tratamiento**: solicitar que se suspenda el uso de sus datos;\n- **Derecho de oposición**: oponerse al tratamiento basado en nuestro interés legítimo;\n- **Derecho a la portabilidad**: recibir sus datos en un formato legible por máquina.\n\nPuede ejercer algunos de estos derechos directamente desde su perfil:\n\n- Modificar su nombre de usuario, dirección de correo electrónico y contraseña;\n- Eliminar su cuenta.\n\nPara otras solicitudes, escriba a [dirección de correo electrónico de contacto]. Responderemos en un plazo de un mes y podremos pedirle que demuestre su identidad.\n\nSi considera que sus derechos no han sido respetados, puede presentar una reclamación ante la CNIL (www.cnil.fr).\n\n## 10. Modificaciones de esta Política de Privacidad\n\nEsta Política de Privacidad puede modificarse en cualquier momento. La fecha de actualización figura en la parte superior de este documento.",
+    "cgu": "# Términos y Condiciones de Uso — Ft_casino\n\n**Última actualización: 9 de diciembre de 2026**\n\n## Artículo 1 — Objeto\n\nLos presentes Términos y Condiciones regulan el acceso y el uso del sitio web Ft_casino.\n\nFt_casino es un sitio web de blackjack multijugador en línea que utiliza exclusivamente moneda virtual, sin valor en el mundo real.\n\n**Ft_casino no es un sitio web de juegos de azar con dinero real**: no se puede apostar, ganar ni perder ninguna cantidad de dinero real en la plataforma.\n\n## Artículo 2 — Editor y contacto\n\nFt_casino es un proyecto estudiantil (ft_transcendence).\n\n- Equipo responsable: [ttremel, maregnie, Ugbrouar, Thphilip]\n\n## Artículo 3 — Aceptación de los Términos\n\nAl crear una cuenta o utilizar el Sitio, usted acepta sin reservas los presentes Términos y Condiciones.\n\nSi no está de acuerdo con ellos, no debe utilizar el Sitio.\n\n## Artículo 4 — Cuenta de usuario\n\n### 4.1 Creación de la cuenta\n\nPara jugar, debe crear una cuenta con:\n\n- Un nombre de usuario de entre 1 y 15 caracteres;\n- Una dirección de correo electrónico válida;\n- Una contraseña de al menos 8 caracteres.\n\nUsted se compromete a proporcionar información veraz y a crear una sola cuenta.\n\n### 4.2 Seguridad\n\nUsted es responsable de mantener la confidencialidad de su contraseña y de todas las actividades realizadas desde su cuenta.\n\nLas contraseñas se almacenan de forma cifrada y nunca son visibles para el equipo.\n\nPara proteger las cuentas, se limita el número de intentos de inicio de sesión y de creación de cuentas.\n\n### 4.3 Modificación de la cuenta\n\nDesde su perfil, puede modificar en cualquier momento su nombre de usuario, dirección de correo electrónico y contraseña.\n\n### 4.4 Eliminación de la cuenta\n\nPuede eliminar su cuenta en cualquier momento desde su perfil (\"Eliminar cuenta\"). Esta eliminación es definitiva e implica la supresión de:\n\n- Su perfil y su monedero, incluido todo su saldo;\n- Su historial de partidas y transacciones;\n- Sus amigos, solicitudes de amistad, invitaciones y notificaciones;\n- Las mesas de las que sea anfitrión.\n\nLos mensajes que haya enviado pueden seguir siendo visibles en las conversaciones, pero dejarán de estar vinculados a su cuenta.\n\n## Artículo 5 — Moneda virtual\n\n- El Sitio utiliza una moneda virtual denominada ficha (₳).\n- Las fichas **no tienen ningún valor monetario**. No pueden comprarse, venderse ni intercambiarse por dinero real, bienes o servicios, ni transferirse a otro usuario.\n\n## Artículo 6 — El juego\n\n### 6.1 Reglas\n\nLas partidas siguen las reglas descritas en el documento \"Reglas del Blackjack\", disponible desde el propio juego.\n\nEl servidor reparte las cartas mediante un generador de números aleatorios basado en un número infinito de barajas. Por lo tanto, las probabilidades de obtener determinadas cartas son diferentes de las de una baraja real, tal y como se explica en las reglas.\n\n### 6.2 Apuestas\n\n- Una apuesta es definitiva desde el momento en que se descuenta de su monedero, al finalizar la fase de apuestas.\n- Una apuesta realizada no será reembolsada si abandona la mesa o se desconecta durante una ronda.\n- Las ganancias se ingresan automáticamente en su monedero al finalizar la ronda.\n\n### 6.3 Mesas\n\n- Cualquier usuario puede crear una mesa pública, abierta a todos, o una mesa privada, protegida mediante contraseña.\n- El nombre de una mesa es visible para todos los usuarios, independientemente de su configuración de visibilidad. Debe respetar las normas de conducta establecidas en el Artículo 9.\n- El anfitrión de una mesa puede iniciar las rondas y cerrar la mesa.\n\n## Artículo 7 — Funciones sociales\n\nEl Sitio le permite buscar a otros usuarios, agregarlos o eliminarlos de su lista de amigos, chatear con sus amigos e invitarlos a unirse a una mesa.\n\nPuede rechazar una solicitud de amistad o una invitación, así como bloquear a un usuario.\n\n## Artículo 8 — Normas de conducta\n\nAl utilizar el Sitio, usted se compromete a no:\n\n- Elegir un nombre de usuario, un nombre de mesa o una foto de perfil, ni escribir mensajes que sean insultantes, discriminatorios, violentos, de carácter sexual, de odio o ilegales;\n- Acosar, amenazar, insultar o molestar a otros usuarios;\n- Enviar mensajes no solicitados o publicitarios (spam);\n- Hacerse pasar por otra persona o por un miembro del equipo;\n- Aprovecharse de errores del sistema, hacer trampas, utilizar varias cuentas o automatizar el juego para obtener una ventaja;\n- Intentar acceder a cuentas, datos o partes del Sitio para los que no tenga autorización, ni alterar su funcionamiento.\n\nEl equipo puede eliminar cualquier contenido que no respete estas normas.\n\n## Artículo 9 — Datos personales y cookies\n\nPara garantizar el funcionamiento del Sitio, almacenamos:\n\n- Su nombre de usuario, dirección de correo electrónico y contraseña en forma de hash;\n- Su saldo, sus apuestas, sus manos jugadas y sus transacciones;\n- Sus amigos, solicitudes de amistad, invitaciones, notificaciones y mensajes.\n\nEstos datos se utilizan exclusivamente para el funcionamiento del Sitio. No se venden ni se transmiten a terceros.\n\nEl Sitio utiliza una cookie de sesión, indispensable para mantener su sesión iniciada. No utiliza ninguna cookie publicitaria ni de medición de audiencia.\n\nPuede consultar y modificar su información desde su perfil y eliminar su cuenta en cualquier momento (Artículo 5.4).\n\nPara obtener más información, consulte la Política de Privacidad.\n\n## Artículo 10 — Propiedad intelectual\n\nEl Sitio y su contenido (código, textos, gráficos, imágenes y logotipos) pertenecen al equipo editor o a sus respectivos autores.\n\nQueda prohibida cualquier reproducción o reutilización sin autorización.\n\n## Artículo 11 — Disponibilidad y responsabilidad\n\nAl tratarse de un proyecto estudiantil, el Sitio se proporciona \"tal cual\", sin garantía de disponibilidad ni de funcionamiento continuo.\n\nEl equipo puede interrumpir, modificar o restablecer los datos del Sitio en cualquier momento, incluidas las cuentas y los saldos.\n\nEl equipo no podrá ser considerado responsable de:\n\n- Las interrupciones del Sitio o la pérdida de datos;\n- La pérdida de fichas virtuales, cualquiera que sea su causa;\n- Los contenidos publicados por los usuarios.\n\n## Artículo 12 — Juego responsable\n\nIncluso sin dinero real, el juego debe seguir siendo una actividad de ocio.\n\nSi cree que puede tener un problema con los juegos de azar, puede ponerse en contacto con Joueurs Info Service en el 09 74 75 13 13 (llamada con tarifa estándar en Francia).\n\n## Artículo 13 — Legislación aplicable\n\nLos presentes Términos y Condiciones se rigen por la legislación francesa.",
+    "rulesText": "Poner aquí las reglas del blackjack"
+  },
+  "title": {
+    "heading": "Solo pierden los perdedores",
+    "line1": "Bienvenido a nuestra web de Blackjack,",
+    "line2": "donde puedes intentar ganar a nuestro honesto crupier",
+    "line3": "donde quieras, cuando quieras, con quien quieras,",
+    "line4": "con apuestas que van desde una hasta más de mil monedas."
+  },
+  "home": {
+    "playTitle": "Jugar al Blackjack",
+    "playText": "Juega al blackjack solo, con tus amigos o con desconocidos, crea tu propio servidor o únete al que quieras.",
+    "playLink": "Empezar a jugar >",
+    "friendsTitle": "Hacer amigos",
+    "friendsText": "Busca, añade, acepta y haz nuevos amigos, chatea con ellos o jugad juntos con invitaciones en el juego.",
+    "friendsLink": "< Buscar amigos"
+  },
+  "login": {
+    "logIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Introduce tu correo electrónico aquí.",
+    "createUsername": "Crea tu nombre de usuario",
+    "usernamePlaceholder": "Introduce tu nombre de usuario aquí.",
+    "validEmail": "Introduce un correo electrónico válido",
+    "createPassword": "Crea tu contraseña",
+    "confirmPassword": "Confirma tu contraseña",
+    "confirmPasswordPlaceholder": "Confirma tu contraseña aquí.",
+    "errors": {
+      "usernameOrPassword": "Nombre de usuario demasiado largo o contraseña demasiado corta"
+    }
+  },
+  "blackjackHeader": {
+    "title": "Black Jack",
+    "goal": "El objetivo es ganar al crupier acercándose lo más posible a 21 sin pasarse."
+  },
+  "blackjackSideNav": {
+    "tutorial": "Tutorial",
+    "rules": "Reglas",
+    "tutorialText": "Poner aquí el tutorial del blackjack",
+    "rulesText": "# Reglas del blackjack\n\n## Objetivo del juego\n\nGanar al crupier acercándote lo más posible a 21 sin pasarte.\nSolo juegas contra el crupier, no contra los demás jugadores.\n\n## Valores de las cartas\n\n- **Del 2 al 10:** su valor nominal\n- **Jota, reina, rey:** 10\n- **As:** 11, o 1 si contarlo como 11 haría que tu total superara 21\n\n## Un número infinito de barajas\n\nCada carta se reparte al azar, independientemente de las cartas que ya se hayan repartido: es como jugar con un número infinito de barajas.\n\n- Las probabilidades nunca cambian: una carta de valor 10 siempre tiene una probabilidad de 4 entre 13 de ser repartida.\n- No tiene sentido contar cartas.\n- Una misma carta puede repartirse varias veces, incluso en una misma mano.\n\n## El crupier\n\n- El crupier recibe una sola carta al principio y roba el resto después de que los jugadores hayan jugado sus manos.\n- El crupier roba mientras su total sea 16 o menos, y se planta con 17.\n- Si el crupier tiene blackjack, gana a todas las manos excepto a otros blackjacks.\n\n## Tus acciones\n\n- **Pedir:** Coger una carta. Al llegar a 21, la mano se planta automáticamente.\n- **Plantar:** Mantener la mano tal y como está.\n- **Doblar la apuesta:** Duplicar la apuesta y coger una carta. Solo es posible con dos cartas en la mano.\n- **Dividir:** Si tienes dos cartas del mismo valor, dividirlas en dos manos, cada una con la misma apuesta. Dos ases divididos reciben solo una carta cada uno.\n\n## Pagos\n\n- **Blackjack (21 con las dos primeras cartas):** ganas 2,5 veces tu apuesta\n- **Ganancia:** ganas 2 veces tu apuesta\n- **Empate:** se te devuelve tu apuesta\n- **Pérdida o más de 21:** pierdes tu apuesta\n\nUn 21 conseguido con dos cartas tras una división cuenta como una ganancia normal, no como un blackjack."
+  },
+  "blackjack": {
+    "play": "Jugar",
+    "playDesc": "Inicio rápido: únete a un servidor público al azar",
+    "create": "Crear",
+    "createDesc": "Crea tu propia partida pública o privada.",
+    "joinDesc": "Únete a la partida que quieras, con amigos o desconocidos",
+    "nameInUse": "Ese nombre ya está en uso",
+    "serverName": "Nombre del servidor",
+    "serverNamePlaceholder": "Introduce aquí el nombre del servidor",
+    "visibility": "Visibilidad del servidor",
+    "public": "Pública",
+    "private": "Privada",
+    "maxPlayers": "Selecciona el número máximo de jugadores",
+    "playerCount": "{count} jugador | {count} jugadores"
+  },
+  "blackjackGame": {
+    "start": "Empezar",
+    "play": "Jugar",
+    "spectate": "Mirar",
+    "closeGame": "Cerrar partida",
+    "inviteFriends": "Invita a tus amigos",
+    "dealer": "Crupier",
+    "blackjack": "Black Jack",
+    "clearBet": "Borrar apuesta",
+    "ready": "Listo",
+    "unready": "No listo",
+    "double": "Doblar",
+    "hit": "Pedir",
+    "stay": "Plantarse",
+    "split": "Dividir",
+    "debug": {
+      "dealer": "dealer",
+      "playerTurn": "player turn",
+      "switchBetTime": "switch betTime",
+      "switchPlayTime": "switch playTime",
+      "full": "full",
+      "p2draw": "p2draw"
+    }
+  },
+  "chats": {
+    "title": "Chats",
+    "subtitle": "Chatea con tus amigos, invítalos o bloquéalos",
+    "invitationSent": "Has enviado una invitación para jugar",
+    "messagePlaceholder": "Enviar un mensaje...",
+    "send": "Enviar"
+  },
+  "friends": {
+    "title": "Amigos",
+    "subtitle": "Busca, encuentra, añade y gestiona a tus amigos",
+    "friendsList": "Lista de amigos",
+    "remove": "Eliminar",
+    "searchTitle": "Buscar amigos",
+    "searchPlaceholder": "Introduce aquí el nombre de usuario de tu amigo",
+    "search": "Buscar",
+    "invitationsTitle": "Invitaciones y solicitudes de amistad",
+    "wantsToBeFriend": "{name} te ha enviado una solicitud de amistad",
+    "invitesToPlay": "{name} te invita a jugar",
+    "accept": "Aceptar"
+  },
+  "profile": {
+    "title": "Perfil",
+    "subtitle": "Gestiona tu perfil",
+    "generateApiKey": "Generar clave API",
+    "changeUsername": "Cambiar nombre de usuario",
+    "changeEmail": "Cambiar correo electrónico",
+    "changePassword": "Cambiar contraseña",
+    "logOut": "Cerrar sesión",
+    "deleteAccount": "Eliminar cuenta",
+    "changePicture": "Cambiar foto de perfil",
+    "deleteImage": "Eliminar imagen",
+    "dragDrop": "Arrastra y suelta tu imagen aquí",
+    "clickToSelect": "o haz clic para seleccionar un archivo",
+    "newUsername": "Nuevo nombre de usuario",
+    "newUsernamePlaceholder": "Introduce aquí tu nuevo nombre de usuario",
+    "newEmail": "Nuevo correo electrónico",
+    "newEmailPlaceholder": "Introduce aquí tu nuevo correo electrónico",
+    "newPassword": "Nueva contraseña",
+    "newPasswordPlaceholder": "Introduce aquí tu nuevo contraseña",
+    "confirmNewPassword": "Confirma la nueva contraseña",
+    "confirmNewPasswordPlaceholder": "Confirma aquí tu nueva contraseña",
+    "deleteConfirm": "¿Seguro que quieres eliminar tu perfil?",
+    "alerts": {
+      "imageOnly": "Selecciona una imagen.",
+      "imageTooBig": "La imagen no debe superar los 5 MB."
+    },
+    "errors": {
+      "passwordTooShort": "Contraseña demasiado corta",
+      "usernameTooLong": "Nombre de usuario demasiado largo",
+      "wrongPassword": "Contraseña incorrecta",
+      "connectionFailed": "Error de conexión",
+      "logoutFailed": "Error al cerrar sesión",
+      "deletionFailed": "Error al eliminar la cuenta"
+    }
+  },
+  "usersProfile": {
+    "title": "Perfil",
+    "subtitle": "Mira el perfil, el historial y el inventario de un usuario",
+    "sendMessage": "Enviar mensaje",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "removeFriend": "Eliminar amigo",
+    "removeConfirm": "¿Seguro que quieres eliminar a esta persona de tus amigos?"
+  }
 }

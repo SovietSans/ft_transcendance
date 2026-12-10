@@ -88,14 +88,14 @@ const showTermOService = ref(false)
 	<div v-if="showPrivPolicy" class="overlay">
 		<div class="popup">
 			<button class="close" @click="showPrivPolicy = false">Close</button>
-			<h2>put Privacy Policy here</h2>
+			<h2>{{ $t('sideNav.privacy') }}</h2>
 		</div>
 	</div>
 
 	<div v-if="showTermOService" class="overlay">
 		<div class="popup">
 			<button class="close" @click="showTermOService = false">Close</button>
-			<h2>put Terms of Service here</h2>
+			<h2>{{ $t('sideNav.cgu') }}</h2>
 		</div>
 	</div>
 </template>

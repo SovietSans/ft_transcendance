@@ -1,0 +1,137 @@
+# Privacy Policy — Ft_casino
+
+**Last updated: December 9, 2026**
+
+This Privacy Policy explains what personal data the Ft_casino website (the "Website") collects, why it is collected, how long it is retained, and what rights you have.
+
+It complies with the General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and the French Data Protection Act (Loi Informatique et Libertés).
+
+It supplements the Terms and Conditions of Use.
+
+## 1. Data Controller
+
+Ft_casino is a student project developed as part of the 42 school's curriculum (ft_transcendence project).
+
+- Data controller: [team members' names]
+- Contact: [contact email address]
+
+## 2. Data Collected
+
+| Category | Data |
+|---|---|
+| Account | Username, email address, password |
+| API key | Beginning of the key and hashed version of its secret part |
+| Game | Virtual chip balance, bets, cards, results and winnings for each hand, tables created or joined, role at the table (host, guest, spectator), transaction history |
+| Social | Friends, friend requests, game invitations, notifications, conversations and messages |
+| Technical | Session cookie, IP address |
+
+We do not collect:
+
+- Your real name, postal address, or phone number;
+- Banking details (the Website does not use real money);
+- Your geographical location;
+- Data for advertising purposes.
+
+## 3. Why We Use Your Data
+
+| Purpose | Data Used | Legal Basis |
+|---|---|---|
+| Creating and managing your account, logging you in | Account, session cookie | Performance of the Terms and Conditions (Art. 6(1)(b) GDPR) |
+| Operating the game: bets, dealing cards, paying out winnings, history of your last 20 bets | Game | Performance of the Terms and Conditions (Art. 6(1)(b) GDPR) |
+| Operating friends, invitations, chats and notifications | Social | Performance of the Terms and Conditions (Art. 6(1)(b) GDPR) |
+| Providing you with API access | API key | Performance of the Terms and Conditions (Art. 6(1)(b) GDPR) |
+| Protecting the Website and accounts: limiting login and registration attempts and abusive API requests, preventing cheating | IP address, account and game data | Legitimate interest (Art. 6(1)(f) GDPR) |
+
+Your data is never used for advertising, is never sold, and is not subject to profiling.
+
+Cards are drawn randomly by the server and never depend on your personal data.
+
+## 4. Who Can Access Your Data
+
+### Other Users
+
+- Any logged-in user can find your username through the friend search feature.
+- Users at the same table can see your username, balance, bets, cards, and results.
+- The names of tables you create are visible to all users.
+- Your messages are visible to members of the conversation.
+
+Your email address, password, and API key are never shown to other users.
+
+### The Team
+
+Team members access data only when necessary to operate, secure, and fix the Website.
+
+### Third Parties
+
+The Website does not use any external services: no advertising, audience measurement tools, fonts, or scripts loaded from another website.
+
+Your data is not shared with any third party, unless required by law (for example, following a request from a judicial authority).
+
+## 5. Where Your Data Is Stored
+
+Data is stored in a database hosted by [hosting provider and country].
+
+The database is not directly accessible from the Internet.
+
+Real-time events (game actions, messages, notifications) are transmitted through an internal service and are not stored there.
+
+No data is transferred outside the European Union.
+
+## 6. Data Retention Period
+
+| Data | Retention Period |
+|---|---|
+| Account, game, friends, invitations, notifications | As long as your account exists |
+| Sent messages | As long as the conversation exists. After your account is deleted, they are no longer linked to you. |
+| Session cookie | 2 hours |
+| IP address used to limit attempts | From 1 minute to 1 hour, depending on the applicable limit |
+
+When you delete your account, your profile, wallet, game and transaction history, friends, invitations, notifications, and tables you host are deleted immediately.
+
+## 7. Cookies
+
+The Website uses only one cookie:
+
+| Name | Purpose | Duration |
+|---|---|---|
+| `adonis-session` | Keeps you logged in. Its contents are encrypted and cannot be read by page scripts. | 2 hours |
+
+This cookie is strictly necessary for the Website to function and therefore does not require your consent.
+
+The Website does not use advertising, social media, or audience measurement cookies.
+
+## 8. Security
+
+To protect your data:
+
+- All communications with the Website are encrypted (HTTPS);
+- Passwords and API keys are hashed using the scrypt algorithm and are never stored in plaintext;
+- The session cookie is protected (`HttpOnly` and `Secure` attributes);
+- The number of attempts is limited: 5 login attempts per minute and 3 registrations per hour from the same IP address. For the API, the limit is 30 requests per minute per IP address and 60 per API key;
+- Real-time connections use a token that is valid for only 60 seconds.
+
+In the event of a personal data breach that poses a risk to you, the team will notify the CNIL and the affected individuals, as required by the GDPR.
+
+## 9. Your Rights
+
+You have the following rights regarding your personal data:
+
+- **Right of access**: to know what data we hold about you and obtain a copy;
+- **Right to rectification**: to correct inaccurate data;
+- **Right to erasure**: to have your data deleted;
+- **Right to restriction of processing**: to request that the use of your data be suspended;
+- **Right to object**: to object to processing based on our legitimate interests;
+- **Right to data portability**: to receive your data in a machine-readable format.
+
+You can exercise some of these rights directly through your profile:
+
+- Change your username, email address, and password;
+- Delete your account.
+
+For other requests, please contact us at [contact email address]. We will respond within one month and may ask you to verify your identity.
+
+If you believe your rights have not been respected, you can file a complaint with the CNIL (www.cnil.fr).
+
+## 10. Changes to This Privacy Policy
+
+This Privacy Policy may be modified at any time. The update date is displayed at the top of this document.

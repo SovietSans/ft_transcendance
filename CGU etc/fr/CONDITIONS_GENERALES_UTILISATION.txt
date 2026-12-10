@@ -1,0 +1,138 @@
+# Conditions générales d'utilisation — Ft_casino
+
+Dernière mise à jour : 9 décembre 2026
+
+## Article 1 — Objet
+
+Les conditions générales d'utilisation encadrent l'accès et l'utilisation du site Ft_casino.
+
+Ft_casino est un site de blackjack multijoueur en ligne qui utilise uniquement une monnaie virtuelle, sans valeur réelle.
+
+**Ft_casino n'est pas un site de jeux d'argent** : aucune somme d'argent réel ne peut y être misée, gagnée ou perdue.
+
+## Article 2 — Éditeur et contact
+
+Ft_casino est un projet étudiant (ft_transcendence).
+
+- Équipe éditrice : [ttremel, maregnie, Ugbrouar, Thphilip]
+
+## Article 3 — Acceptation des CGU
+
+En créant un compte ou en utilisant le Site, vous acceptez sans réserve les présentes CGU.
+Si vous ne les acceptez pas, vous ne devez pas utiliser le Site.
+
+## Article 4 — Compte utilisateur
+
+### 4.1 Création
+
+Pour jouer, vous devez créer un compte avec :
+
+- un nom d'utilisateur de 1 à 15 caractères ;
+- une adresse e-mail valide ;
+- un mot de passe d'au moins 8 caractères.
+
+Vous vous engagez à fournir des informations exactes et à ne créer qu'un seul compte.
+
+### 4.2 Sécurité
+
+Vous êtes responsable de la confidentialité de votre mot de passe et de toute activité réalisée depuis votre compte.
+Les mots de passe sont enregistrés sous forme chiffrée et ne sont jamais visibles par l'équipe.
+Pour protéger les comptes, le nombre de tentatives de connexion et de créations de compte est limité.
+
+### 4.3 Modification
+
+Depuis votre profil, vous pouvez à tout moment modifier votre nom d'utilisateur, votre adresse e-mail et votre mot de passe.
+
+### 4.4 Suppression
+
+Vous pouvez supprimer votre compte à tout moment depuis votre profil (« Supprimer le compte »). Cette suppression est définitive et entraîne la suppression de :
+
+- votre profil et votre portefeuille, avec tout son solde ;
+- votre historique de jeu et de transactions ;
+- vos amis, demandes d'ami, invitations et notifications ;
+- les tables dont vous êtes l'hôte.
+
+Les messages que vous avez envoyés peuvent rester visibles dans les conversations, mais ne sont plus rattachés à votre compte.
+
+## Article 5 — Monnaie virtuelle
+
+- Le Site utilise une monnaie virtuelle, la pièce (₳).
+- Les pièces n'ont **aucune valeur monétaire**. Elles ne peuvent être ni achetées, ni vendues, ni échangées contre de l'argent réel, des biens ou des services, ni transférées à un autre utilisateur.
+
+## Article 6 — Le jeu
+
+### 6.1 Règles
+
+Les parties suivent les règles décrites dans le document « Règles du Blackjack », accessible depuis le jeu.
+Les cartes sont tirées par le serveur avec un générateur de nombres aléatoires, à partir d'un nombre infini de paquets. Les probabilités de tirage sont donc différentes de celles d'un vrai paquet de cartes, comme expliqué dans les règles.
+
+### 6.2 Mises
+
+- Une mise est définitive dès qu'elle a été retirée de votre portefeuille, à la fin de la phase de mise.
+- Une mise engagée n'est pas remboursée si vous quittez la table ou si vous vous déconnectez pendant la manche.
+- Les gains sont versés automatiquement sur votre portefeuille à la fin de la manche.
+
+### 6.3 Tables
+
+- Tout utilisateur peut créer une table publique, ouverte à tous, ou privée, protégée par un mot de passe.
+- Le nom d'une table est visible par tous les utilisateurs, quelle que soit sa visibilité. Il doit respecter les règles de conduite de l'article 9.
+- L'hôte d'une table peut lancer les manches et fermer la table.
+
+
+## Article 7 — Fonctionnalités sociales
+
+Le Site vous permet de rechercher d'autres utilisateurs, de les ajouter en ami ou de les retirer, de discuter avec vos amis et de les inviter à rejoindre une table.
+Vous pouvez refuser une demande d'ami ou une invitation, et bloquer un utilisateur.
+
+## Article 8 — Règles de conduite
+
+En utilisant le Site, vous vous engagez à ne pas :
+
+- choisir un nom d'utilisateur, un nom de table, une photo de profil ou écrire un message injurieux, haineux, discriminatoire, violent, à caractère sexuel ou illégal ;
+- harceler, menacer, insulter ou importuner d'autres utilisateurs ;
+- envoyer des messages indésirables (spam) ou publicitaires ;
+- vous faire passer pour une autre personne ou pour un membre de l'équipe ;
+- exploiter un bug, tricher, utiliser plusieurs comptes ou automatiser le jeu pour obtenir un avantage ;
+- tenter d'accéder à des comptes, des données ou des parties du Site qui ne vous sont pas destinés, ou perturber son fonctionnement.
+
+L'équipe peut supprimer tout contenu qui ne respecte pas ces règles.
+
+## Article 9 — Données personnelles et cookies
+
+Pour faire fonctionner le Site, nous enregistrons :
+
+- votre nom d'utilisateur, votre adresse e-mail et votre mot de passe sous forme hachée ;
+- votre solde, vos mises, vos mains jouées et vos transactions ;
+- vos amis, vos demandes d'ami, vos invitations, vos notifications et vos messages.
+
+Ces données servent uniquement au fonctionnement du Site. Elles ne sont ni vendues ni transmises à des tiers.
+
+Le Site utilise un cookie de session, indispensable pour rester connecté. Il n'utilise aucun cookie publicitaire ni de mesure d'audience.
+
+Vous pouvez consulter et modifier vos informations depuis votre profil, et supprimer votre compte à tout moment (article 5.4).
+Pour plus de détails, consultez la Politique de confidentialité.
+
+## Article 10 — Propriété intellectuelle
+
+Le Site et son contenu (code, textes, graphismes, images, logos) appartiennent à l'équipe éditrice ou à leurs auteurs respectifs.
+Toute reproduction ou réutilisation sans autorisation est interdite.
+
+## Article 11 — Disponibilité et responsabilité
+
+Le Site étant un projet étudiant, il est fourni « en l'état », sans garantie de disponibilité ni de fonctionnement continu.
+L'équipe peut à tout moment interrompre le Site, le modifier ou réinitialiser ses données, y compris les comptes et les soldes.
+
+L'équipe ne peut pas être tenue responsable :
+
+- d'une interruption du Site ou d'une perte de données ;
+- de la perte de pièces virtuelles, quelle qu'en soit la cause ;
+- des contenus publiés par les utilisateurs.
+
+## Article 12 — Jeu responsable
+
+Même sans argent réel, le jeu doit rester un loisir.
+Si vous pensez avoir un problème avec les jeux de hasard, vous pouvez contacter Joueurs Info Service au 09 74 75 13 13 (appel non surtaxé).
+
+## Article 13 — Droit applicable
+
+Les présentes CGU sont soumises au droit français.

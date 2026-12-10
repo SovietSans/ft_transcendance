@@ -1,8 +1,10 @@
+
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
-import { ref, onMounted, useRoute } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
 const route = useRoute()
 const userId = route.params.id

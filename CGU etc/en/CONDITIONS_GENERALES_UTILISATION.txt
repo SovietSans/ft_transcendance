@@ -1,0 +1,146 @@
+# Terms and Conditions of Use — Ft_casino
+
+**Last updated: December 9, 2026**
+
+## Article 1 — Purpose
+
+These Terms and Conditions govern access to and use of the Ft_casino website.
+
+Ft_casino is an online multiplayer blackjack website that uses virtual currency only, with no real-world monetary value.
+
+**Ft_casino is not a gambling website**: no real money can be wagered, won, or lost on the platform.
+
+## Article 2 — Publisher and Contact
+
+Ft_casino is a student project (ft_transcendence).
+
+- Development team: [ttremel, maregnie, Ugbrouar, Thphilip]
+
+## Article 3 — Acceptance of the Terms
+
+By creating an account or using the Website, you agree to these Terms and Conditions without reservation.
+
+If you do not agree to them, you must not use the Website.
+
+## Article 4 — User Account
+
+### 4.1 Account Creation
+
+To play, you must create an account using:
+
+- A username between 1 and 15 characters;
+- A valid email address;
+- A password of at least 8 characters.
+
+You agree to provide accurate information and to create only one account.
+
+### 4.2 Security
+
+You are responsible for keeping your password confidential and for all activity carried out through your account.
+
+Passwords are stored in encrypted form and are never visible to the team.
+
+To protect accounts, the number of login attempts and account creation attempts is limited.
+
+### 4.3 Account Modification
+
+You can change your username, email address, and password at any time through your profile.
+
+### 4.4 Account Deletion
+
+You can delete your account at any time through your profile ("Delete Account"). This deletion is permanent and results in the removal of:
+
+- Your profile and wallet, including its entire balance;
+- Your game and transaction history;
+- Your friends, friend requests, invitations, and notifications;
+- Any tables you are hosting.
+
+Messages you have sent may remain visible in conversations, but they will no longer be linked to your account.
+
+## Article 5 — Virtual Currency
+
+- The Website uses a virtual currency called the chip (₳).
+- Chips have **no monetary value**. They cannot be purchased, sold, or exchanged for real money, goods, or services, nor transferred to another user.
+
+## Article 6 — The Game
+
+### 6.1 Rules
+
+Games follow the rules described in the "Blackjack Rules" document, accessible from within the game.
+
+Cards are drawn by the server using a random number generator based on an infinite number of decks. Consequently, the drawing probabilities differ from those of a real deck of cards, as explained in the rules.
+
+### 6.2 Bets
+
+- A bet becomes final as soon as it has been deducted from your wallet at the end of the betting phase.
+- A bet that has been placed will not be refunded if you leave the table or disconnect during a round.
+- Winnings are automatically credited to your wallet at the end of the round.
+
+### 6.3 Tables
+
+- Any user can create either a public table, open to everyone, or a private table, protected by a password.
+- A table's name is visible to all users, regardless of its visibility settings. It must comply with the code of conduct set out in Article 9.
+- The host of a table can start rounds and close the table.
+
+## Article 7 — Social Features
+
+The Website allows you to search for other users, add or remove them as friends, chat with your friends, and invite them to join a table.
+
+You can decline a friend request or an invitation, and block a user.
+
+## Article 8 — Code of Conduct
+
+By using the Website, you agree not to:
+
+- Choose a username, table name, or profile picture, or write a message that is insulting, hateful, discriminatory, violent, sexually explicit, or illegal;
+- Harass, threaten, insult, or bother other users;
+- Send unsolicited or advertising messages (spam);
+- Impersonate another person or a member of the team;
+- Exploit bugs, cheat, use multiple accounts, or automate gameplay to gain an advantage;
+- Attempt to access accounts, data, or parts of the Website that you are not authorized to access, or disrupt its operation.
+
+The team may remove any content that does not comply with these rules.
+
+## Article 9 — Personal Data and Cookies
+
+To operate the Website, we store:
+
+- Your username, email address, and password in hashed form;
+- Your balance, bets, hands played, and transactions;
+- Your friends, friend requests, invitations, notifications, and messages.
+
+This data is used solely for the operation of the Website. It is neither sold nor shared with third parties.
+
+The Website uses a session cookie, which is essential for keeping you logged in. It does not use any advertising or audience measurement cookies.
+
+You can view and modify your information through your profile, and delete your account at any time (Article 5.4).
+
+For further details, please refer to the Privacy Policy.
+
+## Article 10 — Intellectual Property
+
+The Website and its content (code, text, graphics, images, and logos) belong to the publishing team or their respective authors.
+
+Any reproduction or reuse without authorization is prohibited.
+
+## Article 11 — Availability and Liability
+
+As this is a student project, the Website is provided "as is", without any guarantee of availability or continuous operation.
+
+The team may suspend, modify, or reset the Website's data at any time, including accounts and balances.
+
+The team cannot be held liable for:
+
+- Website interruptions or data loss;
+- Loss of virtual chips, regardless of the cause;
+- Content published by users.
+
+## Article 12 — Responsible Gaming
+
+Even without real money, gaming should remain a leisure activity.
+
+If you believe you may have a gambling problem, you can contact Joueurs Info Service at 09 74 75 13 13 (standard-rate call in France).
+
+## Article 13 — Applicable Law
+
+These Terms and Conditions are governed by French law.
