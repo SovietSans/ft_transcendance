@@ -40,18 +40,6 @@ const rounds = ref([100, 200, 100, 80, 120,
 			<button v-if="!friend" class="confirm" @click="friend = true">add friend</button>
 			<button v-else class="delete" @click="showDelete = true">remove friend</button>
 		</div>
-
-		<h2>Last 20 bets:</h2>
-		<div class="history">
-			<div class="rounds"
-				v-for="(round, index) in rounds"
-				:key="index">
-					<p>{{ round }}</p>
-					<div class="lines"
-						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
-					</div>
-			</div>
-		</div>
 	</main>
 
 	<div v-if="showDelete" class="overlay">
@@ -142,8 +130,6 @@ div.change button {
 	
 	padding: 10px;
     width: 100%;
-
-	margin-bottom: 30px;
 	
 	text-decoration: none;
 	text-align: center;
@@ -287,6 +273,10 @@ div.popup div.change button {
 
 	header p {
 		font-size: 20px;
+	}
+
+	div.change {
+		flex-direction: column;
 	}
 }
 </style>

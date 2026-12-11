@@ -20,22 +20,6 @@ const betTime = ref(true) // during time to bet, activate coins, clear and ready
 const ready = ref(false)
 const playTime = ref(false) // during the user playing time, activate double, hit, stay and split button (depending on the opportunity)
 
-function switch_betTime()
-{
-	if (betTime.value === false)
-		betTime.value = true
-	else
-		betTime.value = false
-}
-
-function switch_playTime()
-{
-	if (playTime.value === false)
-		playTime.value = true
-	else
-		playTime.value = false
-}
-
 const playerbet = ref(0)
 const player1Coins = ref([])
 

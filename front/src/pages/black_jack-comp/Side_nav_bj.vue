@@ -165,7 +165,7 @@ function toggleSNav()
 			</p>
 
 			<h3>Payouts</h3>
-			<p>the options are:
+			<p>the options are: <br>
 				<b>- Blackjack (21 with your first two cards):</b> you win 2.5 times your bet <br>
 				<b>- Win:</b> You win 2 times your bet <br>
 				<b>- Tie:</b> Your bet is returned <br>

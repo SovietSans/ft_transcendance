@@ -2,83 +2,33 @@
 import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref } from 'vue'
 
-const fileInput = ref(null)
+const choices = ref([
+	`../images/cards/Spades/Ace_of_Spades.png`,
+	`../images/cards/Spades/Jack_of_Spades.png`,
+	`../images/cards/Hearts/Queen_of_Hearts.png`,
+	`../images/cards/Diamonds/King_of_Diamonds.png`,
+	`../images/cards/Clubs/King_of_Clubs.png`
+])
 
-const preview = ref(null)
-const selectedFile = ref(null)
+const choicesUrl = ref([])
 
-const isDragging = ref(false)
-
-const profilePicture = ref(new URL(
-	`../images/profile_picture.webp`,
-	import.meta.url).href)
-
-function selectFile(file)
+for(let i = 0; i < 5; i++)
 {
-	if (!file) return
-
-	if (!file.type.startsWith('image/'))
-	{
-		alert('Veuillez sélectionner une image.')
-		return
-	}
-
-	if (file.size > 5 * 1024 * 1024)
-	{
-		alert('L’image ne doit pas dépasser 5 Mo.')
-		return
-	}
-
-	if (preview.value)
-	{
-		URL.revokeObjectURL(preview.value)
-	}
-
-	selectedFile.value = file
-	preview.value = URL.createObjectURL(file)
+	choicesUrl.value.push(
+		new URL(choices.value[i], import.meta.url).href
+	)
 }
 
-function handleDrop(event)
-{
-	isDragging.value = false
-	selectFile(event.dataTransfer.files[0])
-}
-
-function handleFileInput(event)
-{
-	selectFile(event.target.files[0])
-}
-
-function removeImage()
-{
-	if (preview.value)
-	{
-		URL.revokeObjectURL(preview.value)
-	}
-
-	preview.value = null
-	selectedFile.value = null
-
-	if (fileInput.value)
-	{
-		fileInput.value.value = ''
-	}
-}
-
+const profilePicture = ref(new URL(choices.value[0], import.meta.url).href)
 const showPP = ref(false)
 
-function changePP()
+function changePP(choice)
 {
-	if (profilePicture.value)
-	{
-        URL.revokeObjectURL(profilePicture.value)
-    }
-    profilePicture.value = URL.createObjectURL(selectedFile.value)
+	profilePicture.value = new URL(choice, import.meta.url).href
 
-	removeImage()
-
-	showPP.value = false
+	showPP.value = false;
 }
+
 
 const showUsername = ref(false)
 const showEmail = ref(false)
@@ -130,11 +80,6 @@ function Perr() {
 
 
 const language = ref('english')
-
-const rounds = ref([100, 200, 100, 80, 120,
-					135, 100, 100, 50, 100,
-					80, 40, 80, 100, 120,
-					150, 100, 90, 180, 180])
 </script>
 
 <template>
@@ -175,18 +120,6 @@ const rounds = ref([100, 200, 100, 80, 120,
 			</button>
 		</div>
 
-		<h2>Last 20 bets:</h2>
-		<div class="history">
-			<div class="rounds"
-				v-for="(round, index) in rounds"
-				:key="index">
-					<p>{{ round }}</p>
-					<div class="lines"
-						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
-					</div>
-			</div>
-		</div>
-
 		<div class="buttons">
 			<button class="confirm" @click="logout">Log out</button>
 			<button class="delete" @click="showDelete = true">Delete account</button>
@@ -198,39 +131,16 @@ const rounds = ref([100, 200, 100, 80, 120,
 	<div v-if="showPP" class="overlay">
 		<div class="popup">
 			<h2>change profile picture</h2>
-
-			<div class="upload-zone"
-				:class="{ dragging: isDragging, 'has-image': preview }"
-				@dragover.prevent="isDragging = true"
-				@dragleave.prevent="isDragging = false"
-				@drop.prevent="handleDrop($event)"
-				@click="fileInput.click()">
-
-				<input ref="fileInput"
-					type="file"
-					accept="image/*"
-					hidden
-					@change="handleFileInput($event)"/>
-
-				<div v-if="preview" class="upload-content">
-					<img :src="preview" class="preview"/>
-					<p>{{ selectedFile.name }}</p>
-
-					<div class="buttons">
-						<button type="button" @click.stop="removeImage" class="close">delete image</button>
-					</div>
-				</div>
-
-				<div v-else class="upload-content">
-					<div class="image"></div>
-					<h3>Drag and drop your image here</h3>
-					<p>or click to select a file</p>
+			<div class="choices">
+				<div class="choice"
+					 v-for="choice in choicesUrl"
+					 :key="choice"
+					 @click="changePP(choice)"
+					 :style="{backgroundImage: `url(${choice})`}">
 				</div>
 			</div>
-
 			<div class="buttons">
 				<button @click="showPP = false" class="close">Give up</button>
-				<button @click="changePP" class="confirm">Confirm</button>
 			</div>
 		</div>
 	</div>
@@ -622,14 +532,18 @@ div.overlay {
 div.popup {
     position: relative;
 
-    width: 40%;
+    width: 600px;
+    max-width: 80%;
+	max-height: 700px;
 
     padding: 30px;
 
     background-color: #383838;
     color: white;
 
-    border-radius: 10px;
+    border-radius: 6px;
+
+	overflow-y: auto;
 }
 
 div.popup h2 {
@@ -668,6 +582,31 @@ div.popup input {
 	border-radius: 6px;
 
 	font-size: 14px;
+}
+
+div.choices {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+
+	margin-bottom: 20px;
+}
+
+div.choice {
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	border: none;
+    cursor: pointer;
+
+	width: 100px;
+	height: 100px;
+
+	min-width: 100px;
+	min-height: 100px;
+
+    border-radius: 50%;
 }
 
 
@@ -760,12 +699,25 @@ div.image {
 		font-size: 20px;
 	}
 
+	div.change {
+		flex-direction: column;
+		margin-bottom: 30px;
+	}
+
+	div.buttons {
+		flex-direction: column;
+	}
+
 	div.profile {
 		margin-top: 50px;
 	}
 
 	div.popup {
 		width: 80%;
+	}
+
+	div.choices {
+		overflow-x: auto;
 	}
 }
 </style>
