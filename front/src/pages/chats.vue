@@ -1,13 +1,13 @@
 <script setup>
-import { SOCKET, API_URL } from '@/api'
+import { SOCKET, API_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
+import router from '@/router'
 
-import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, nextTick, onMounted, watch } from 'vue'
 
 const friendList = ref([])
-
-// friendList.value.push(["friend 1", 0])
+// friendList.value.push(["name", <friend id>])
 
 const userId = ref(0)
 const chatId = ref(0)
@@ -17,8 +17,7 @@ const select = ref(['', 0])
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
 const messages = ref([])
-// messages.value.push(["message venant de moi", false, false])
-// messages.value.push(["message venant de l'ami", true, false])
+// messages.value.push(["message", <is friend ?>, <is invite ?>])
 
 const msg = ref('')
 const autoScroll = ref(null)
@@ -26,15 +25,14 @@ const autoScroll = ref(null)
 const onMessage = (msg) => {
   if (msg.chatUserId !== userId.value)
   {
-    const data = JSON.parse(messages)
+    const data = JSON.parse(msg.message)
     messages.value.push([data.data, true, data.isInvite]) // [msg, friend msg ?, invite ?]
   }
-  console.log("message receive")
 }
 
 async function get_friends()
 {
-  const response = await fetch(`${API_URL}/friend/me`, 
+  const response = await fetch(`${API_URL}/friends/me`, 
   {
     method: 'GET',
     credentials: 'include',
@@ -58,8 +56,9 @@ async function get_friends()
 
   if (friends.length < 1)
   {
-	return
+    return
   }
+
   for (let i = 0; i < users.length; i++)
   {
     for (let j = 0; j < friends.length; j++)
@@ -157,6 +156,23 @@ async function get_chat()
   chatId.value = chat.id
 }
 
+async function get_invite_status(invite)
+{
+  const data = JSON.parse(invite)
+  const response = await fetch(`${API_URL}/invite/${data.id}`,
+  {
+    method: 'GET',
+    credentials: 'include',
+  })
+  if (!response.ok)
+  {
+    throw new Error(response.status)
+  }
+  const invite_data = await response.json()
+
+  return invite_data.status
+}
+
 async function sendMessage()
 {
   messages.value.push([msg.value, false, false])
@@ -202,15 +218,45 @@ async function join(invite)
     },
     body: JSON.stringify(
     {
-      'requestId': data.ip,
+      'requestId': data.id,
       'status': 'accepted'
     })
-
   })
+
   if (!response.ok)
   {
     throw new Error(response.status)
   }
+  const room_response = await fetch(`${API_URL}/rooms/${data.roomId}`,
+  {
+    method: 'GET',
+    credentials: 'include'
+  })
+
+  if (!room_response.ok)
+  {
+    location.reload()
+    console.log("no rooms found")
+    return
+  }
+
+  const join_response = await fetch(`${API_URL}/rooms/${data.roomId}/join`, 
+  {
+    method: 'POST',
+    credentials: 'include',
+    headers:
+    {
+      'Content-Type': 'application/json'
+    },
+  })
+
+  if (!join_response.ok)
+  {
+    throw new Error(response.status)
+  }
+
+  const status = await router.push({ name: 'black_jack_game', params: {id : data.roomId}})
+  console.log(status)
 }
 
 async function decline(invite)
@@ -226,40 +272,27 @@ async function decline(invite)
     },
     body: JSON.stringify(
     {
-      'requestId': data.ip,
+      'requestId': data.id,
       'status': 'declined'
     })
-
   })
   if (!response.ok)
   {
     throw new Error(response.status)
   }
+  location.reload()
 }
 
 const onConnect = () => console.log('socket connected', SOCKET.id)
 const onError = (e) => console.log('socket error:', e.message)
-const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
 
 onMounted(() => {
   get_friends()
-  
-  if (!SOCKET.connected)
-  {
-    SOCKET.connect()
-  }
-  SOCKET.on('connect', onConnect)
-  SOCKET.on('connect_error', onError)
-  SOCKET.onAny(onAnyLog)
-  SOCKET.on('message:new', onMessage)
 })
 
-onBeforeUnmount(() => {
-  SOCKET.off('connect', onConnect)
-  SOCKET.off('connect_error', onError)
-  SOCKET.offAny(onAnyLog)
-  SOCKET.off('message:new', onMessage)
-})
+useSocketEvent('connect', onConnect)
+useSocketEvent('connect_error', onError)
+useSocketEvent('message:new', onMessage)
 
 watch(select, async () => {
   if (select.value && select.value[1] !== 0 && select.value[0] !== '')
@@ -291,7 +324,6 @@ watch(select, async () => {
          @click="select = friend">
           <div class="pp"></div>
           <p>{{ friend[0] }}</p>
-          <div class="notif" v-if="friend[1] != 0">{{ friend[1] < 10 ? friend[1] : '9+' }}</div>
       </div>
     </div>
 
@@ -305,7 +337,8 @@ watch(select, async () => {
            v-for="msg in messages"
            :key="msg"
            :class="{ your_msg: msg[1] != true }">
-            <p v-if="!(!msg[1] && msg[2])">{{ select[0] }} send you an invitation to play</p>
+            <p v-if="!msg[2]">{{ msg[0] }}</p>
+            <p v-if="msg[1] && msg[2]">{{ select[0] }} sent you an invitation to play</p>
             <p class="grayish" v-if="!msg[1] && msg[2]">{{ $t('chats.invitationSent') }}</p>
             <div class="buttons" v-if="msg[1] && msg[2]">
               <button @click="join(msg[0])" class="ok">{{ $t('common.join') }}</button>
@@ -321,7 +354,7 @@ watch(select, async () => {
         <button type="submit" >{{ $t('chats.send') }}</button>
       </form>
     </div>
-	</main>
+  </main>
 </template>
 
 <style scoped>
@@ -343,8 +376,6 @@ header h1 {
 p {
   margin: 0;
 }
-
-
 
 main {
   margin-left: 155px;
@@ -372,9 +403,9 @@ div.friend_list {
 
   grid-column: 1;
 
-	overflow-y: auto;
+  overflow-y: auto;
 
-	min-width: 100px;
+  min-width: 100px;
 }
 
 div.friend {
@@ -416,25 +447,6 @@ div.pp {
 
 div.friend p {
   margin: 5px 0;
-}
-
-div.notif {
-  position: absolute;
-
-  background-color: red;
-  color: white;
-
-  text-align: center;
-
-  width: 20px;
-  padding: 1px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-
-  top: -9px;
-  right: -8px;
-
-    border-radius: 50%;
 }
 
 
@@ -494,26 +506,26 @@ div.messages::-webkit-scrollbar {
 }
 
 div.message {
-	background-color: #202020;
-	color: white;
-	
-	max-width: 70%;
+  background-color: #202020;
+  color: white;
+  
+  max-width: 70%;
 
-	overflow-wrap: anywhere;
-	
-	padding: 10px 10px 10px;
-	
-	border-radius: 6px;
+  overflow-wrap: anywhere;
+  
+  padding: 10px 10px 10px;
+  
+  border-radius: 6px;
 
-	margin-right: auto;
+  margin-right: auto;
 }
 
 div.your_msg {
   background-color: #646464;
   color: black;
 
-	margin-right: inherit;
-	margin-left: auto;
+  margin-right: inherit;
+  margin-left: auto;
 }
 
 div.buttons {
@@ -601,23 +613,23 @@ form button {
 
 
 @media screen and (max-width: 800px) {
-	main {
-		margin-left: 0px;
-		margin-right: 0px;
-	}
+  main {
+    margin-left: 0px;
+    margin-right: 0px;
+  }
 
-	header {
-		margin-left: 0px;
-		margin-right: 0px;
-		margin-top: 50px;
-	}
+  header {
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-top: 50px;
+  }
 
-	header h1 {
-		font-size: 40px;
-	}
+  header h1 {
+    font-size: 40px;
+  }
 
-	header p {
-		font-size: 20px;
-	}
+  header p {
+    font-size: 20px;
+  }
 }
 </style>

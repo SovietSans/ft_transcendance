@@ -82,7 +82,7 @@ export default class ChatsController {
       return response.notFound("Chat not found")
     }
 
-    const chat_users = await ChatUser.query().where('chat_id', chat.id)
+    const chat_users = await ChatUser.query().where('chatId', chat.id)
     for (let i = 0; chat_users && i < chat_users.length; i++)
     {
       await RealtimeService.leave(chat_users[i].id, `chat:${chat.id}`)
@@ -109,8 +109,8 @@ export default class ChatsController {
     // console.log(`friend id : ${data.friendId}`)
     // console.log(`user id : ${user.id}`)
     const chat = await Chat.query()
-      .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
-      .whereIn('id', ChatUser.query().select('chat_id').where('user_id', data.friendId))
+      .whereIn('id', ChatUser.query().select('chatId').where('userId', user.id))
+      .whereIn('id', ChatUser.query().select('chatId').where('userId', data.friendId))
       .where('num_user', 2)
       .first()
 

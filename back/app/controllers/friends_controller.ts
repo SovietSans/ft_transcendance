@@ -55,16 +55,19 @@ export default class FriendsController {
         ({
             userId: user.id,
             friendId: user_friend.id,
-            status: 'pending',    
+            status: 'pending',
         })
         
-        await Notification.create
+        const notification = await Notification.create
         ({
             'receiverId': user_friend.id,
             'senderId': user.id,
             'type': 'friend_request',
             'message': '',
+			'requestId': friend.id
         })
+
+		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
 
         return response.created(friend)
     }
@@ -143,7 +146,7 @@ export default class FriendsController {
 									.where('userId', user.id)
 									.where('status', 'accepted')
 		
-		 	return response.ok(friends)
+		return response.ok(friends)
 	}
 
 	async search_friends({ auth, request, response }: HttpContext)

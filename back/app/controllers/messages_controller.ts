@@ -61,7 +61,7 @@ export default class MessagesController {
     const message = await Message.create({
       chatUserId: user_chat.id,
       chatId: chat.id,
-      message: `{"isInvite": false, "data": "${data.message}"}`,
+      message: JSON.stringify({'isInvite': false, 'data': data.message}),
     })
 
     await RealtimeService.emit(`chat:${message.chatId}`, 'message:new', message.serialize())
@@ -69,13 +69,18 @@ export default class MessagesController {
     
     for (let i = 0; users && i < users.length; i++)
     {
-      await Notification.create
-      ({
-          'receiverId': users[i].id,
-          'senderId': user.id,
-          'type': 'other',
-          'message': data.message,
-      })
+      if (users[i].id !== user.id)
+      {
+        const notification = await Notification.create
+        ({
+            'receiverId': users[i].id,
+            'senderId': user.id,
+            'type': 'message',
+            'message': '',
+            'requestId': message.id,
+        })
+        RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
+      }
     }
     return response.created(message)
   }
@@ -156,7 +161,15 @@ export default class MessagesController {
     }
     const messages = await Message.query()
                                   .where('chatId', data.chatId)
-      
+
+    const notifs = await Notification.query()
+                                     .whereIn('request_id', Message.query().select('id').where('chat_id', data.chatId))
+                                     .where('receiver_id', user.id)
+
+    for (let i = 0; i < notifs.length; i++)
+    {
+      await notifs[i].delete()
+    }
     return response.ok(messages)
   }
 }
