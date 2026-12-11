@@ -1,5 +1,5 @@
 <script setup>
-import { SOCKET, API_URL, FRONT_URL } from '@/api'
+import { SOCKET, API_URL, FRONT_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
@@ -63,31 +63,10 @@ const playTime = ref(false)
 
 let betTimeout = null
 
-const onConnect = () => console.log('socket connected', SOCKET.id)
-const onError = (e) => console.log('socket error:', e.message)
-const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
-
-
-onMounted(() =>
-{
-	SOCKET.on('connect', onConnect)
-	SOCKET.on('connect_error', onError)
-	SOCKET.onAny(onAnyLog)
-
-	SOCKET.on('blackjack:updated', onBlackjackUpdated)
-
-	if (!SOCKET.connected)
-		SOCKET.connect()
-})
+useSocketEvent('blackjack:updated', onBlackjackUpdated)
 
 onBeforeUnmount(() =>
 {
-	SOCKET.off('connect', onConnect)
-	SOCKET.off('connect_error', onError)
-	SOCKET.offAny(onAnyLog)
-
-	SOCKET.off('blackjack:updated', onBlackjackUpdated)
-
 	if (bettingInterval)
 		clearInterval(bettingInterval)
 

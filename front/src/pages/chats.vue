@@ -283,15 +283,10 @@ async function decline(invite)
   location.reload()
 }
 
-const onConnect = () => console.log('socket connected', SOCKET.id)
-const onError = (e) => console.log('socket error:', e.message)
-
 onMounted(() => {
   get_friends()
 })
 
-useSocketEvent('connect', onConnect)
-useSocketEvent('connect_error', onError)
 useSocketEvent('message:new', onMessage)
 
 watch(select, async () => {
