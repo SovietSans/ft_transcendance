@@ -29,6 +29,8 @@
 		"chats": "Chats",
 		"profile": "Profile",
 		"login": "Log in",
+		"privacyPolicy": "Privacy Policy",
+		"termsOfService": "Terms of Service",
 		"privacy1": "Privacy Policy — Only loosers loose",
 		"privacy2": "Last updated: December 9, 2026",
 		"privacy3": "This Privacy Policy explains what personal data the casino website collects,",
@@ -221,8 +223,9 @@
 		"cgu80": "If you believe you may have a gambling problem, you can contact Joueurs Info Service at 09 74 75 13 13 (standard-rate call in France).",
 
 		"cgu81": "Article 13 — Applicable Law",
-		"cgu82": "These Terms and Conditions are governed by French law.",
-
+		"cgu82": "These Terms and Conditions are governed by French law."
+	},
+	"title": {
 		"heading": "Only losers lose",
 		"line1": "Welcome to our Blackjack website,",
 		"line2": "where you can try to beat our honest croupier",
