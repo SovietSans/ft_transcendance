@@ -1,8 +1,26 @@
 import { io } from 'socket.io-client'
+import { onMounted, onBeforeUnmount } from 'vue'
 
 const apiUrl = new URL(window.location.href)
 apiUrl.protocol = 'https:'
 apiUrl.port = '9443'
+
+export function useSocketEvent(event, handler) {
+	const safe = (...args) => {
+		try { handler(...args) }
+		catch (e) { console.error(`socket handler "${event}" failed:`, e) }
+	}
+
+	onMounted(() => {
+		SOCKET.on(event, safe)
+		if (!SOCKET.active)
+			SOCKET.connect()
+	})
+
+	onBeforeUnmount(() => {
+		SOCKET.off(event, safe)
+	})
+}
 
 export const API_URL = apiUrl.origin
 

@@ -28,7 +28,7 @@ io.on('connection', (socket) => {
 
 cmd.subscribe('socket:cmd')
 cmd.on('message', (_ch, raw) => {
-  // console.log(raw)
+  console.log(raw)
   const c = JSON.parse(raw)
   if (c.type === 'emit')
   {

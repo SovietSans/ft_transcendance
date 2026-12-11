@@ -1,7 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Notification from '#models/notification'
 import User from '#models/user'
-import Chat from '#models/chat'
 import RealtimeService from '#services/realtime_service'
 
 export default class NotificationsController {
@@ -26,7 +25,6 @@ export default class NotificationsController {
 	{
 		const data = await request.only(['receiverId', 'senderId', 'message', 'type'])
 		const receiver = await User.find(data.receiverId)
-		const notif_chat = await Chat.first()
 
 		if (!receiver)
 		{
@@ -41,8 +39,7 @@ export default class NotificationsController {
 			}
 		}
 		const notification = await Notification.create(data)
-		if (notif_chat)
-			RealtimeService.emit(`chat:${notif_chat.id}`, 'message:new', notification.serialize())
+		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
 		
 		return response.created(notification)
 	}

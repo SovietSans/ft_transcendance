@@ -17,7 +17,6 @@ export default class extends BaseSchema
 			table.integer('to_user_id').notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
 			table.enum('status', ['pending', 'accepted', 'declined']).notNullable().defaultTo('pending')
-			table.integer('notification_id').nullable().unsigned()
 
 			table.timestamp('created_at')
 			table.timestamp('updated_at')

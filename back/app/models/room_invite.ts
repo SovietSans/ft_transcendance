@@ -20,9 +20,6 @@ export default class RoomInvite extends BaseModel
 
   @column()
   declare status: string
-  
-  @column()
-  declare notificationId: number | null
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

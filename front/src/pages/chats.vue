@@ -1,13 +1,13 @@
 <script setup>
-import { SOCKET, API_URL } from '@/api'
+import { SOCKET, API_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 import router from '@/router'
 
-import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, nextTick, onMounted, watch } from 'vue'
 
 const friendList = ref([])
-// friendList.value.push(["friend 1", 0])
+// friendList.value.push(["name", <friend id>])
 
 const userId = ref(0)
 const chatId = ref(0)
@@ -17,8 +17,7 @@ const select = ref(['', 0])
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
 const messages = ref([])
-// messages.value.push(["message venant de moi", false, false])
-// messages.value.push(["message venant de l'ami", true, false])
+// messages.value.push(["message", <is friend ?>, <is invite ?>])
 
 const msg = ref('')
 const autoScroll = ref(null)
@@ -29,7 +28,6 @@ const onMessage = (msg) => {
     const data = JSON.parse(msg.message)
     messages.value.push([data.data, true, data.isInvite]) // [msg, friend msg ?, invite ?]
   }
-  console.log("message receive")
 }
 
 async function get_friends()
@@ -60,6 +58,7 @@ async function get_friends()
   {
     return
   }
+
   for (let i = 0; i < users.length; i++)
   {
     for (let j = 0; j < friends.length; j++)
@@ -286,27 +285,14 @@ async function decline(invite)
 
 const onConnect = () => console.log('socket connected', SOCKET.id)
 const onError = (e) => console.log('socket error:', e.message)
-const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
 
 onMounted(() => {
   get_friends()
-  
-  if (!SOCKET.connected)
-  {
-    SOCKET.connect()
-  }
-  SOCKET.on('connect', onConnect)
-  SOCKET.on('connect_error', onError)
-  SOCKET.onAny(onAnyLog)
-  SOCKET.on('message:new', onMessage)
 })
 
-onBeforeUnmount(() => {
-  SOCKET.off('connect', onConnect)
-  SOCKET.off('connect_error', onError)
-  SOCKET.offAny(onAnyLog)
-  SOCKET.off('message:new', onMessage)
-})
+useSocketEvent('connect', onConnect)
+useSocketEvent('connect_error', onError)
+useSocketEvent('message:new', onMessage)
 
 watch(select, async () => {
   if (select.value && select.value[1] !== 0 && select.value[0] !== '')
@@ -338,7 +324,6 @@ watch(select, async () => {
          @click="select = friend">
           <div class="pp"></div>
           <p>{{ friend[0] }}</p>
-          <div class="notif" v-if="friend[1] != 0">{{ friend[1] < 10 ? friend[1] : '9+' }}</div>
       </div>
     </div>
 
@@ -391,8 +376,6 @@ header h1 {
 p {
   margin: 0;
 }
-
-
 
 main {
   margin-left: 155px;
@@ -464,25 +447,6 @@ div.pp {
 
 div.friend p {
   margin: 5px 0;
-}
-
-div.notif {
-  position: absolute;
-
-  background-color: red;
-  color: white;
-
-  text-align: center;
-
-  width: 20px;
-  padding: 1px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-
-  top: -9px;
-  right: -8px;
-
-    border-radius: 50%;
 }
 
 

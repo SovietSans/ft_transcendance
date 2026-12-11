@@ -88,6 +88,7 @@ router.group(() =>
 	router.get('/invite/me', [RoomInviteController, 'me'])
 	router.post('/invite_request', [InviteRequestController, 'store'])
 	router.get('/notification/me', [NotificationsController, 'me'])
+	router.get('/notification', [NotificationsController, 'index'])
 	router.delete('/notification/:id', [NotificationsController, 'destroy'])
 
 	router.post('/chats/me', [ChatsController, 'me'])

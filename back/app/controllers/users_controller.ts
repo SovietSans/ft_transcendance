@@ -38,10 +38,6 @@ export default class UsersController
 		await user.related('wallet').create({balance: 100})
 		await auth.use('web').login(user)
 
-		const chat = await Chat.firstOrCreate({'numUser': 1})
-		await ChatUser.create({'userId': user.id, 'chatId': chat.id, 'status': 'user'})
-		await RealtimeService.join(user.id, `room:${chat.id}`)
-
 		return response.created(user)
 	}
 
@@ -87,6 +83,7 @@ export default class UsersController
 
 		await auth.use('web').logout()
 
+	  RealtimeService.leave(user.id, 'notification')
     for (let i = 0; chats && i < chats.length; i++)
     {
       RealtimeService.leave(user.id, `chat:${chats[i]}`)

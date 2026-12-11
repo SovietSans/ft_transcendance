@@ -31,7 +31,6 @@ export default class FriendsController {
         const {friendId} = await request.validateUsing(addFriendValidator)
         const user = auth.user!
         const user_friend = await User.find(friendId)
-		const notif_chat = await Chat.first()
 
         if (!user || !user_friend)
         {
@@ -56,7 +55,7 @@ export default class FriendsController {
         ({
             userId: user.id,
             friendId: user_friend.id,
-            status: 'pending',    
+            status: 'pending',
         })
         
         const notification = await Notification.create
@@ -65,9 +64,10 @@ export default class FriendsController {
             'senderId': user.id,
             'type': 'friend_request',
             'message': '',
+			'requestId': friend.id
         })
-		if (notif_chat)
-			RealtimeService.emit(`chat:${notif_chat.id}`, 'message:new', notification.serialize())
+
+		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
 
         return response.created(friend)
     }

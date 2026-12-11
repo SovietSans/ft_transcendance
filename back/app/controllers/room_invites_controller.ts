@@ -32,7 +32,6 @@ export default class RoomInvitesController {
 		const game_room = await GameRoom.find(data.roomId)
 		const from_user = await User.find(data.fromUserId)
 		const to_user = await User.find(data.toUserId)
-		const notif_chat = await Chat.first()
 
 		if (!game_room)
 		{
@@ -69,9 +68,9 @@ export default class RoomInvitesController {
 		const notification = await Notification.create( {'receiverId': to_user.id,
 									'senderId': from_user.id,
 									'type': 'invite_request',
-									'message': ''} )
-		if (notif_chat)
-			RealtimeService.emit(`chat:${notif_chat.id}`, 'message:new', notification.serialize())
+									'message': '',
+									'requestId': invite.id} )
+		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
 	
 		return response.created(invite)
 	}

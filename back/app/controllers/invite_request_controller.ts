@@ -21,8 +21,8 @@ export default class InviteRequestController {
 		invite_request?.merge( {'status': data.status} )
 		await invite_request?.save()
 
-    const notif = await Notification.find(invite_request.notificationId)
-    await notif?.delete()
+    	const notif = await Notification.query().where('request_id', invite_request.id).first()
+    	await notif?.delete()
 
 		return response.ok(invite_request)
 	}

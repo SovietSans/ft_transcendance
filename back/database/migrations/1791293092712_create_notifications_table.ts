@@ -13,6 +13,7 @@ export default class extends BaseSchema {
 		  .references('id').inTable('users').onDelete('CASCADE')
       table.string('message').nullable()
       table.enum('type', ['friend_request', 'invite_request', 'message', 'other']).notNullable().defaultTo('other')
+      table.integer('request_id').nullable().unsigned()
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

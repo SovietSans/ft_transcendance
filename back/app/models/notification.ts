@@ -19,6 +19,9 @@ export default class Notification extends BaseModel {
   @column()
   declare type: string
 
+  @column()
+  declare requestId: number | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 

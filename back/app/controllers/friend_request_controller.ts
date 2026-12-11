@@ -48,7 +48,7 @@ export default class FriendRequestController {
       chat.merge( {'authorId': chat_user.id} )
       await chat.save()
 
-      const notif = await Notification.find(friend_request.notificationId)
+      const notif = await Notification.query().where('request_id', friend_request.id).first()
       await notif?.delete()
     }
     return response.ok(data.status)

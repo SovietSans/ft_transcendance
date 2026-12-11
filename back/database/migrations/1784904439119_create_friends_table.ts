@@ -15,7 +15,6 @@ export default class extends BaseSchema
 			table.integer('friend_id').notNullable().unsigned()
 			.references('id').inTable('users').onDelete('CASCADE')
 			table.enum('status', ['pending', 'accepted', 'refused']).notNullable().defaultTo('pending')
-			table.integer('notification_id').nullable().unsigned()
 
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())
