@@ -5,6 +5,6 @@ export const apiProfileValidator = vine.compile(
 	({
 		username: vine.string().minLength(1).maxLength(15).optional(),
 		email: vine.string().email().optional(),
-		// avatarUrl: vine.string().avatarUrl().optional(),
+		avatar: vine.string().optional(),
 	})
 )

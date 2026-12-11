@@ -24,7 +24,7 @@ export default class ApiProfileController
 			id: user.id,
 			username: user.username,
 			email: user.email,
-			avatarUrl: user.avatarUrl,
+			avatar: user.avatar,
 		})
 	}
 }

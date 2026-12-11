@@ -24,10 +24,10 @@ export default class User extends BaseModel
 	declare apiKeyHash: string
 
 	@column()
-	declare langage: string
+	declare language: string
 
 	@column()
-	declare avatarUrl: string
+	declare avatar: string
 
 	@column.dateTime({ autoCreate: true })
 	declare createdAt: DateTime

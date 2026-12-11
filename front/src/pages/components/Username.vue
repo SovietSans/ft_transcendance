@@ -5,6 +5,7 @@ import router from '@/router'
 
 const username = ref('')
 const wallet = ref(0)
+const profilePicture = ref('')
 
 async function profile()
 {
@@ -26,7 +27,10 @@ async function profile()
 		// console.log('connected', data)
 
 		username.value = data.username
+		profilePicture.value = (new URL(data.avatar, window.location.origin).href)
 
+		console.log('avatr', data.avatar)
+		console.log('pp', profilePicture.value)
 		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
 			method: 'GET',
@@ -63,7 +67,7 @@ onMounted(profile)
 				<h2>{{ username }}</h2>
 				<p>{{ wallet }}</p>
 			</div>
-			<div class="pp"></div>
+			<div class="pp" :style="{ backgroundImage: `url(${profilePicture})` }"></div>
 		</router-link>
 	</div>
 </template>
@@ -97,7 +101,6 @@ div.profile p {
 }
 
 div.pp {
-	background-image: url("../../images/profile_picture.webp");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;

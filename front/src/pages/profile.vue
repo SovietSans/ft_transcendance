@@ -4,14 +4,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
-
-const fileInput = ref(null)
-
-const preview = ref(null)
-const selectedFile = ref(null)
-
-const isDragging = ref(false)
+const { t, locale } = useI18n()
 
 const username = ref('')
 const email = ref('')
@@ -23,96 +16,34 @@ const newEmail = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
 
-const profilePicture = ref('')
-
 const language = ref('english')
 
-function selectFile(file)
+const choices = ref([
+    `../images/cards/Spades/Ace_of_Spades.png`,
+    `../images/cards/Spades/Jack_of_Spades.png`,
+    `../images/cards/Hearts/Queen_of_Hearts.png`,
+    `../images/cards/Diamonds/King_of_Diamonds.png`,
+    `../images/cards/Clubs/King_of_Clubs.png`
+])
+
+const choicesUrl = ref([])
+
+for(let i = 0; i < 5; i++)
 {
-	if (!file) return
-
-	if (!file.type.startsWith('image/'))
-	{
-		alert(t('profile.alerts.imageOnly'))
-		return
-	}
-
-	if (file.size > 5 * 1024 * 1024)
-	{
-		alert(t('profile.alerts.imageTooBig'))
-		return
-	}
-
-	if (preview.value)
-	{
-		URL.revokeObjectURL(preview.value)
-	}
-
-	selectedFile.value = file
-	preview.value = URL.createObjectURL(file)
+    choicesUrl.value.push(new URL(choices.value[i], import.meta.url).href)
 }
 
-function handleDrop(event)
+const profilePicture = ref(new URL(choices.value[0], import.meta.url).href)
+
+function changePP(index)
 {
-	isDragging.value = false
-	selectFile(event.dataTransfer.files[0])
-}
+    console.log(choices.value[index])
+    profilePicture.value = choicesUrl.value[index]
 
-function handleFileInput(event)
-{
-	selectFile(event.target.files[0])
-}
-
-function removeImage()
-{
-	if (preview.value)
-	{
-		URL.revokeObjectURL(preview.value)
-	}
-
-	preview.value = null
-	selectedFile.value = null
-
-	if (fileInput.value)
-	{
-		fileInput.value.value = ''
-	}
+    showPP.value = false;
 }
 
 const showPP = ref(false)
-
-async function changePP()
-{
-	const response = await fetch(`${API_URL}/users`,
-	{
-		method: 'PUT',
-		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'avatarUrl': selectedFile.value
-		})
-	})
-
-	if (!response.ok)
-	{
-		console.error('change pp failed')
-		return
-	}
-
-	if (profilePicture.value)
-	{
-        URL.revokeObjectURL(profilePicture.value)
-    }
-    profilePicture.value = URL.createObjectURL(data.avatarUrl)
-
-	removeImage()
-
-	showPP.value = false
-}
 
 const showErrorUsername = ref(false)
 const showErrorEmail = ref(false)
@@ -142,7 +73,11 @@ async function profile()
 
 		username.value = data.username
 		email.value = data.email
-		profilePicture.value = (new URL(data.avatarUrl, import.meta.url).href)
+		profilePicture.value = (new URL(data.avatar, API_URL).href)
+		locale.value = data.language
+		language.value = data.language
+
+		console.log('pp', profilePicture.value)
 
 		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
@@ -292,6 +227,35 @@ async function change_user(change_password)
 	}
 }
 
+async function change_lang(params)
+{
+	const response = await fetch(`${API_URL}/users/me`,
+	{
+		method: 'PUT',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'language': params
+		})
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.log('error: ', data)
+		return
+	}
+
+	locale.value = params
+
+	language.value = params
+}
+
 async function logout()
 {
 	error.value = null
@@ -373,15 +337,15 @@ async function delete_profile()
 			<button @click="showPassword = true">{{ $t('profile.changePassword') }}</button>
 		</div>
 		<div class="change">
-			<button :class="{selected: language === 'english'}" @click="language = 'english'">
+			<button :class="{selected: language === 'en'}" @click="change_lang('en')">
 				<div class="english"></div>
 				<p>English</p>
 			</button>
-			<button :class="{selected: language === 'french'}" @click="language = 'french'">
+			<button :class="{selected: language === 'fr'}" @click="change_lang('fr')">
 				<div class="french"></div>
 				<p>Français</p>
 			</button>
-			<button :class="{selected: language === 'spanish'}" @click="language = 'spanish'">
+			<button :class="{selected: language === 'es'}" @click="change_lang('es')">
 				<div class="spanish"></div>
 				<p>Español</p>
 			</button>
@@ -408,46 +372,21 @@ async function delete_profile()
 
 
 	<div v-if="showPP" class="overlay">
-		<div class="popup">
-			<h2>{{ $t('profile.changePicture') }}</h2>
-
-			<div class="upload-zone"
-				:class="{ dragging: isDragging, 'has-image': preview }"
-				@dragover.prevent="isDragging = true"
-				@dragleave.prevent="isDragging = false"
-				@drop.prevent="handleDrop($event)"
-				@click="fileInput.click()">
-
-				<input ref="fileInput"
-					type="file"
-					accept="image/*"
-					hidden
-					@change="handleFileInput($event)"/>
-
-				<div v-if="preview" class="upload-content">
-					<img :src="preview" class="preview"/>
-					<p>{{ selectedFile.name }}</p>
-
-					<div class="buttons">
-						<button type="button" @click.stop="removeImage" class="close">{{ $t('profile.deleteImage') }}</button>
-					</div>
-				</div>
-
-				<div v-else class="upload-content">
-					<div class="image"></div>
-					<h3>{{ $t('profile.dragDrop') }}</h3>
-					<p>{{ $t('profile.clickToSelect') }}</p>
-				</div>
-			</div>
-
-			<div class="buttons">
-				<button @click="showPP = false" class="close">{{ $t('common.giveUp') }}</button>
-				<button @click="changePP" class="confirm">{{ $t('common.confirm') }}</button>
-			</div>
-		</div>
-	</div>
-
-
+        <div class="popup">
+            <h2>change profile picture</h2>
+            <div class="choices">
+                <div class="choice"
+                     v-for="(choice, index) in choicesUrl"
+                     :key="index"
+                     @click="changePP(index)"
+                     :style="{backgroundImage: `url(${choice})`}">
+                </div>
+            </div>
+            <div class="buttons">
+                <button @click="showPP = false" class="close">Give up</button>
+            </div>
+        </div>
+    </div>
 
 	<div v-if="showUsername" class="overlay">
         <div class="popup">
@@ -878,6 +817,31 @@ div.popup input {
 	border-radius: 6px;
 
 	font-size: 14px;
+}
+
+div.choices {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+div.choice {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: none;
+    cursor: pointer;
+
+    width: 100px;
+    height: 100px;
+
+    min-width: 100px;
+    min-height: 100px;
+
+    border-radius: 50%;
 }
 
 
