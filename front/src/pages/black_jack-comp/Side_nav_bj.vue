@@ -21,12 +21,12 @@ function toggleSNav()
 		<ul>
 			<li>
 				<button @click="showTuto = true">
-					{{ $t('blackjackSideNav.tutorial') }}
+					tutorial
 				</button>
 			</li>
 			<li>
 				<button @click="showRules = true">
-					{{ $t('blackjackSideNav.rules') }}
+					rules
 				</button>
 			</li>
 		</ul>
@@ -35,104 +35,147 @@ function toggleSNav()
 	<div v-if="showTuto" class="overlay">
         <div class="popup">
             <button class="close" @click="showTuto = false">
-                {{ $t('common.close') }}
+                Close
             </button>
-            <h2>Tutorial</h2>
-            <p>How to join, create, bet and play BlackJack</p>
 
-			<h3>Join or Create</h3>
-			<p><b>--- Click on 'create' ---</b> <br> to open the game creation popup,
-				in which you can chose the visibility of your game: <br>
-				<b>- a 'public' server </b> can be join by anyone as long as it's not full, <br>
-				<b>- a 'private' server </b> can only be join with the right password
-				set durring the server creation.
-				<br> <br>
-				In the 'Server name' section you have to put a unique name for your server,
-				it will be visible by every users no matter the visibility of the server,
-				please do not put something hurtful or offensive.
-				<br> <br>
-				Next you have to choose the number of players in your server,
-				minimum 1 and maximum 5, it's not important if it's not full.
-				<br> <br>
-				To finish click on 'create' to create and automaticly join the game
-				as the host of the server.
-				<br> <br>
-				<b>--- Click on 'Join' ---</b> <br> to see the list of server currently open,
-				you can see the server names, the number of players in it over the maximum
-				and if there is a padlock, it indicate if the server is private
-				and it will ask you the password before joining.
-				<br> <br>
-				Select the server you want to join and click on 'join',
-				if the server is public it will instantly join the server,
-				if it's private it will open a new popup and ask you the password,
-				you can join only with the right one obviously.
+			<h2>{{ $t('blackjackSideNav.tutorialText0') }}</h2>
+			<p>{{ $t('blackjackSideNav.tutorialText1') }}</p>
+
+			<h3>{{ $t('blackjackSideNav.tutorialText2') }}</h3>
+			<p>
+				<b>{{ $t('blackjackSideNav.tutorialText3') }}</b><br>
+				{{ $t('blackjackSideNav.tutorialText4') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText5') }}</b>
+				{{ $t('blackjackSideNav.tutorialText6') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText7') }}</b>
+				{{ $t('blackjackSideNav.tutorialText8') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText9') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText10') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText11') }}
+				<br><br>
+				<b>{{ $t('blackjackSideNav.tutorialText12') }}</b><br>
+				{{ $t('blackjackSideNav.tutorialText13') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText14') }}
 			</p>
 
-			<h3>In game Roles</h3>
-			<p>In a game there is 3 roles: <br>
-				<b>- 'Host' </b> manage the server, he created it and can close it when he want,
-				if he leave or become spectator, a new host is choose
-				and if there is nobody left in the server, it close automaticly <br>
-				<b>- 'Guest' </b> juste play the game, and can leave or become spectator at anytime, <br>
-				<b>- 'Spectator' </b> juste see the game and can become a guest if there is room.
-				<br> <br>
-				To change your role from guest/host to spectator you can click on 'spectate'
-				and click on 'play' to go from spectator to guest only.
+			<h3>{{ $t('blackjackSideNav.tutorialText15') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.tutorialText16') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText17') }}</b>
+				{{ $t('blackjackSideNav.tutorialText18') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText19') }}</b>
+				{{ $t('blackjackSideNav.tutorialText20') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText21') }}</b>
+				{{ $t('blackjackSideNav.tutorialText22') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText23') }}
 			</p>
 
-			<h3>Time to Bet</h3>
-			<p>After the host start the game, a new round is started, at the start of every rounds,
-				you have 15 seconds to click on the coins at the bottom of the board to bet,
-				each coins has a value, in Roman numerals: <br>
-				<b>- ' I ' equals 1 </b> <br>
-				<b>- ' II ' equals 2 </b> <br>
-				<b>- ' V ' equals 5 </b> <br>
-				<b>- ' X ' equals 10 </b> <br>
-				<b>- ' XX ' equals 20 </b> <br>
-				<b>- ' L ' equals 50 </b> <br>
-				<b>- ' C ' equals 100 </b>
-				<br> <br>
-				You can click on 'clear bet' to remove every things you've bet,
-				at the end of the 15 seconds your bet is locked, if you leave before the end of the round,
-				in any way whatsoever, your bet is lost, debited from your account,
-				if you didn't bet anything you don't play the round.
-				<br> <br>
-				At the end of the round, depending if you have lost, draw, win or gets a BlackJack
-				you respectively lose, get back, double or multiply by 2.5 your bet, directly put into your account.
+			<h3>{{ $t('blackjackSideNav.tutorialText24') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.tutorialText25') }}
+				{{ $t('blackjackSideNav.tutorialText26') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText27') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText28') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText29') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText30') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText31') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText32') }}</b><br>
+				<b>{{ $t('blackjackSideNav.tutorialText33') }}</b>
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText34') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText35') }}
 			</p>
 
-			<h3>How to Play</h3>
-			<p>After the bets, each player receve their 2 card and the dealer get only 1,
-				one by one in order (from the host point of view), players have 40 seconds to play,
-				if you dont play, you lose your bet and become a spetator.
-				<br> <br>
-				When it's your turn, the buttons to play goes from greyish to normal (dark grey),
-				each buttons respect their action in the rules of the classic blackjack for the hand in play: <br>
-				<b>- 'Stay' </b> finish your turn with your actual score <br>
-				<b>- 'hit' </b> draw a card and your turn continue <br>
-				<b>- 'double' </b> double your bet, draw a card single and finish your turn <br>
-				<b>- 'split' </b> split your 2 cards into 2 hand with 2 bet each equal the value of the initial bet,
-				a new card is draw on each, then you play each hand in order,
-				if you bust (go over 21) your turn is automatically finish
-				<br> <br>
-				When everyone's turn is finish, the dealer play, following the classic blackjack rules,
-				draw at 16 stay at 17, then depending on your score, you lose, draw or win and get what you won.
-				<br> <br>
-				<b>If you don't know how to play the rules of the classic blackjack that we implemented
-					can be found in 'rules' right under the tutorial</b>
+			<h3>{{ $t('blackjackSideNav.tutorialText36') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.tutorialText37') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText38') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText39') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText40') }}</b>
+				{{ $t('blackjackSideNav.tutorialText41') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText42') }}</b>
+				{{ $t('blackjackSideNav.tutorialText43') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText44') }}</b>
+				{{ $t('blackjackSideNav.tutorialText45') }}<br>
+				<b>{{ $t('blackjackSideNav.tutorialText46') }}</b>
+				{{ $t('blackjackSideNav.tutorialText47') }}
+				<br><br>
+				{{ $t('blackjackSideNav.tutorialText48') }}
+				<br><br>
+				<b>{{ $t('blackjackSideNav.tutorialText49') }}</b>
 			</p>
+
         </div>
     </div>
 
 	<div v-if="showRules" class="overlay">
         <div class="popup">
             <button class="close" @click="showRules = false">
-                {{ $t('common.close') }}
+                Close
             </button>
-            <h2>{{ $t('blackjackSideNav.rules') }}</h2>
-            <p>
-                {{ $t('blackjackSideNav.rulesText') }}
-            </p>
+			<h2>{{ $t('blackjackSideNav.rulesText1') }}</h2>
+
+			<h3>{{ $t('blackjackSideNav.rulesText2') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.rulesText3') }}
+				{{ $t('blackjackSideNav.rulesText4') }}
+			</p>
+
+			<h3>{{ $t('blackjackSideNav.rulesText5') }}</h3>
+			<p>
+				<b>{{ $t('blackjackSideNav.rulesText6') }}</b>
+				<b>{{ $t('blackjackSideNav.rulesText7') }}</b>
+				<b>{{ $t('blackjackSideNav.rulesText8') }}</b>
+			</p>
+
+			<h3>{{ $t('blackjackSideNav.rulesText9') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.rulesText10') }}
+				{{ $t('blackjackSideNav.rulesText11') }}
+				{{ $t('blackjackSideNav.rulesText12') }}
+				{{ $t('blackjackSideNav.rulesText13') }}
+				{{ $t('blackjackSideNav.rulesText14') }}
+			</p>
+
+			<h3>{{ $t('blackjackSideNav.rulesText15') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.rulesText16') }}
+				{{ $t('blackjackSideNav.rulesText17') }}
+				{{ $t('blackjackSideNav.rulesText18') }}
+			</p>
+
+			<h3>{{ $t('blackjackSideNav.rulesText19') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.rulesText20') }}
+				<b>{{ $t('blackjackSideNav.rulesText21') }}</b>
+				{{ $t('blackjackSideNav.rulesText22') }}
+				<b>{{ $t('blackjackSideNav.rulesText23') }}</b>
+				<b>{{ $t('blackjackSideNav.rulesText24') }}</b>
+				<b>{{ $t('blackjackSideNav.rulesText25') }}</b>
+				{{ $t('blackjackSideNav.rulesText26') }}
+			</p>
+
+			<h3>{{ $t('blackjackSideNav.rulesText27') }}</h3>
+			<p>
+				{{ $t('blackjackSideNav.rulesText28') }}
+				<b>{{ $t('blackjackSideNav.rulesText29') }}</b>
+				{{ $t('blackjackSideNav.rulesText30') }}
+				<b>{{ $t('blackjackSideNav.rulesText31') }}</b>
+				{{ $t('blackjackSideNav.rulesText32') }}
+				<b>{{ $t('blackjackSideNav.rulesText33') }}</b>
+				{{ $t('blackjackSideNav.rulesText34') }}
+				<b>{{ $t('blackjackSideNav.rulesText35') }}</b>
+				{{ $t('blackjackSideNav.rulesText36') }}
+				{{ $t('blackjackSideNav.rulesText37') }}
+			</p>
         </div>
     </div>
 </template>

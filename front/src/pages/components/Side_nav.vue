@@ -1,36 +1,5 @@
 <script setup>
-import { API_URL } from '@/api'
-import { ref, onMounted } from 'vue'
-
-const nb_notif = ref(0)
-
-async function count_notif()
-{
-	let count = 0
-
-	nb_notif.value = 0
-	const response = await fetch(`${API_URL}/notification/me`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-	if (!response.ok)
-	{
-		throw new Error(response.status)
-	}
-
-	const notifications = await response.json()
-	for (let i = 0; i < notifications.length; i++)
-	{
-		if (notifications[i].type !== 'other')
-		{
-			count++
-		}
-	}
-	nb_notif.value = count
-}
-
-onMounted(count_notif)
+import { ref } from 'vue'
  
 const nb_notif_friends = ref(1)
 const nb_notif_chats = ref(4)
@@ -54,24 +23,24 @@ const showTermOService = ref(false)
 	<nav :class="{ open: showSNav }">
 		<ul>
 			<li><router-link to="/">
-				<p>{{ $t('sideNav.home') }}</p>
+				<p>Home</p>
 				<div class="home"></div>
 			</router-link></li>
 
-			<li><router-link to="/black_jack">{{ $t('sideNav.blackjack') }}</router-link></li>
+			<li><router-link to="/black_jack">Black Jack</router-link></li>
 			
 			<li><router-link to="/friends">
-				<p>{{ $t('sideNav.friends') }}</p>
+				<p>Friends</p>
 				<div class="friends"></div>
 			</router-link></li>
 
 			<li><router-link to="/chats">
-				<p>{{ $t('sideNav.chats') }}</p>
+				<p>Chats</p>
 				<div class="chats"></div>
 			</router-link></li>
 
 			<li><router-link to="/profile">
-				<p>{{ $t('sideNav.profile') }}</p>
+				<p>Profile</p>
 				<div class="profile"></div>
 			</router-link></li>
 		</ul>
@@ -88,14 +57,282 @@ const showTermOService = ref(false)
 	<div v-if="showPrivPolicy" class="overlay">
 		<div class="popup">
 			<button class="close" @click="showPrivPolicy = false">Close</button>
-			<h2>put Privacy Policy here</h2>
+			<h2>{{ $t('sideNav.privacy1') }}</h2>
+			<h3>{{ $t('sideNav.privacy2') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy3') }}
+				{{ $t('sideNav.privacy4') }}
+				{{ $t('sideNav.privacy5') }}
+				{{ $t('sideNav.privacy6') }}
+				{{ $t('sideNav.privacy7') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy8') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy9') }}
+				{{ $t('sideNav.privacy10') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy11') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.privacy12') }}</b> {{ $t('sideNav.privacy13') }}
+				<b>{{ $t('sideNav.privacy14') }}</b> {{ $t('sideNav.privacy15') }}
+				<b>{{ $t('sideNav.privacy16') }}</b> {{ $t('sideNav.privacy17') }}
+				<b>{{ $t('sideNav.privacy18') }}</b> {{ $t('sideNav.privacy19') }}
+				<br><br>
+				{{ $t('sideNav.privacy20') }}
+				{{ $t('sideNav.privacy21') }}
+				{{ $t('sideNav.privacy22') }}
+				{{ $t('sideNav.privacy23') }}
+				{{ $t('sideNav.privacy24') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy25') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.privacy26') }}</b> {{ $t('sideNav.privacy27') }}
+				<b>{{ $t('sideNav.privacy28') }}</b> {{ $t('sideNav.privacy29') }}
+				<b>{{ $t('sideNav.privacy30') }}</b> {{ $t('sideNav.privacy31') }}
+				<b>{{ $t('sideNav.privacy32') }}</b> {{ $t('sideNav.privacy33') }}
+				<b>{{ $t('sideNav.privacy34') }}</b> {{ $t('sideNav.privacy35') }}
+				<br><br>
+				<b>{{ $t('sideNav.privacy36') }}</b> {{ $t('sideNav.privacy37') }}
+				<br><br>
+				{{ $t('sideNav.privacy38') }}
+				{{ $t('sideNav.privacy39') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy40') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.privacy41') }}</b>
+				<br>
+				{{ $t('sideNav.privacy42') }}
+				{{ $t('sideNav.privacy43') }}
+				{{ $t('sideNav.privacy44') }}
+				{{ $t('sideNav.privacy45') }}
+				<br><br>
+				<b>{{ $t('sideNav.privacy46') }}</b>
+				<br>
+				{{ $t('sideNav.privacy47') }}
+				<br><br>
+				<b>{{ $t('sideNav.privacy48') }}</b>
+				<br>
+				{{ $t('sideNav.privacy49') }}
+				{{ $t('sideNav.privacy50') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy51') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy52') }}
+				{{ $t('sideNav.privacy53') }}
+				{{ $t('sideNav.privacy54') }}
+				{{ $t('sideNav.privacy55') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy56') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.privacy57') }}</b> {{ $t('sideNav.privacy58') }}
+				<b>{{ $t('sideNav.privacy59') }}</b> {{ $t('sideNav.privacy60') }}
+				<b>{{ $t('sideNav.privacy61') }}</b> {{ $t('sideNav.privacy62') }}
+				<b>{{ $t('sideNav.privacy63') }}</b> {{ $t('sideNav.privacy64') }}
+				<br><br>
+				{{ $t('sideNav.privacy65') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy66') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy67') }}
+				<b>{{ $t('sideNav.privacy68') }}</b>
+				{{ $t('sideNav.privacy69') }}
+				{{ $t('sideNav.privacy70') }}
+				{{ $t('sideNav.privacy71') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy72') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy73') }}
+				{{ $t('sideNav.privacy74') }}
+				{{ $t('sideNav.privacy75') }}
+				{{ $t('sideNav.privacy76') }}
+				{{ $t('sideNav.privacy77') }}
+				{{ $t('sideNav.privacy78') }}
+				<br><br>
+				{{ $t('sideNav.privacy79') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy80') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy81') }}
+				{{ $t('sideNav.privacy82') }}
+			</p>
+
+			<h3>{{ $t('sideNav.privacy83') }}</h3>
+			<p>
+				{{ $t('sideNav.privacy84') }}
+				{{ $t('sideNav.privacy85') }}
+				{{ $t('sideNav.privacy86') }}
+				{{ $t('sideNav.privacy87') }}
+				{{ $t('sideNav.privacy88') }}
+				{{ $t('sideNav.privacy89') }}
+				{{ $t('sideNav.privacy90') }}
+				{{ $t('sideNav.privacy91') }}
+				<br><br>
+				{{ $t('sideNav.privacy92') }}
+				{{ $t('sideNav.privacy93') }}
+				{{ $t('sideNav.privacy94') }}
+				
+				<br><br>
+				{{ $t('sideNav.privacy95') }}
+				{{ $t('sideNav.privacy96') }}
+				{{ $t('sideNav.privacy97') }}
+			</p>
 		</div>
 	</div>
 
 	<div v-if="showTermOService" class="overlay">
 		<div class="popup">
 			<button class="close" @click="showTermOService = false">Close</button>
-			<h2>put Terms of Service here</h2>
+
+			<h2>{{ $t('sideNav.cgu1') }}</h2>
+			<p><b>{{ $t('sideNav.cgu2') }}</b></p>
+
+			<h3>{{ $t('sideNav.cgu3') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu4') }}
+				{{ $t('sideNav.cgu5') }}
+				<br>
+				<b>{{ $t('sideNav.cgu6') }}</b>
+			</p>
+
+			<h3>{{ $t('sideNav.cgu7') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu8') }}
+				{{ $t('sideNav.cgu9') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu10') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu11') }}
+				{{ $t('sideNav.cgu12') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu13') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.cgu14') }}</b>
+				<br>
+				{{ $t('sideNav.cgu15') }}
+				{{ $t('sideNav.cgu16') }}
+				{{ $t('sideNav.cgu17') }}
+				{{ $t('sideNav.cgu18') }}
+				<br><br>
+				<b>{{ $t('sideNav.cgu19') }}</b>
+				<br>
+				{{ $t('sideNav.cgu20') }}
+				{{ $t('sideNav.cgu21') }}
+				{{ $t('sideNav.cgu22') }}
+				<br><br>
+				<b>{{ $t('sideNav.cgu23') }}</b>
+				<br>
+				{{ $t('sideNav.cgu24') }}
+				<br><br>
+				<b>{{ $t('sideNav.cgu25') }}</b>
+				<br>
+				{{ $t('sideNav.cgu26') }}
+				{{ $t('sideNav.cgu27') }}
+				{{ $t('sideNav.cgu28') }}
+				{{ $t('sideNav.cgu29') }}
+				{{ $t('sideNav.cgu30') }}
+				<br><br>
+				{{ $t('sideNav.cgu31') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu32') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu33') }}
+				{{ $t('sideNav.cgu34') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu35') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.cgu36') }}</b>
+				<br>
+				{{ $t('sideNav.cgu37') }}
+				{{ $t('sideNav.cgu38') }}
+				<br><br>
+				<b>{{ $t('sideNav.cgu39') }}</b>
+				<br>
+				{{ $t('sideNav.cgu40') }}
+				{{ $t('sideNav.cgu41') }}
+				{{ $t('sideNav.cgu42') }}
+				<br><br>
+				<b>{{ $t('sideNav.cgu43') }}</b>
+				<br>
+				{{ $t('sideNav.cgu44') }}
+				{{ $t('sideNav.cgu45') }}
+				{{ $t('sideNav.cgu46') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu47') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu48') }}
+				{{ $t('sideNav.cgu49') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu50') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.cgu51') }}</b>
+				<br>
+				{{ $t('sideNav.cgu52') }}
+				{{ $t('sideNav.cgu53') }}
+				{{ $t('sideNav.cgu54') }}
+				{{ $t('sideNav.cgu55') }}
+				{{ $t('sideNav.cgu56') }}
+				{{ $t('sideNav.cgu57') }}
+				<br><br>
+				{{ $t('sideNav.cgu58') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu59') }}</h3>
+			<p>
+				<b>{{ $t('sideNav.cgu60') }}</b>
+				<br>
+				{{ $t('sideNav.cgu61') }}
+				{{ $t('sideNav.cgu62') }}
+				{{ $t('sideNav.cgu63') }}
+				<br><br>
+				{{ $t('sideNav.cgu64') }}
+				{{ $t('sideNav.cgu65') }}
+				{{ $t('sideNav.cgu66') }}
+				{{ $t('sideNav.cgu67') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu68') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu69') }}
+				{{ $t('sideNav.cgu70') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu71') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu72') }}
+				{{ $t('sideNav.cgu73') }}
+				{{ $t('sideNav.cgu74') }}
+				<br>
+				{{ $t('sideNav.cgu75') }}
+				{{ $t('sideNav.cgu76') }}
+				{{ $t('sideNav.cgu77') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu78') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu79') }}
+				{{ $t('sideNav.cgu80') }}
+			</p>
+
+			<h3>{{ $t('sideNav.cgu81') }}</h3>
+			<p>
+				{{ $t('sideNav.cgu82') }}
+			</p>
+
 		</div>
 	</div>
 </template>
@@ -305,8 +542,9 @@ div.overlay {
 div.popup {
     position: relative;
 
-    width: 500px;
+    width: 600px;
     max-width: 80%;
+	max-height: 700px;
 
     padding: 30px;
 
@@ -314,6 +552,20 @@ div.popup {
     color: white;
 
     border-radius: 6px;
+
+	overflow-y: auto;
+}
+
+div.popup h2 {
+	margin: 0;
+
+	font-size: 45px;
+}
+
+div.popup h3 {
+	margin: 0;
+
+	font-size: 35px;
 }
 
 button.close {

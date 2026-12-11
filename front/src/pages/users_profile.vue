@@ -1,3 +1,4 @@
+
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
