@@ -1,3 +1,4 @@
+
 {
     auto_https disable_redirects
     default_sni {$LAN_HOST}
@@ -9,6 +10,20 @@
         transport http {
             tls_trust_pool file /trust/frontend/server.crt
             tls_server_name frontend
+        }
+    }
+}
+
+(backend_proxy) {
+    handle /socket.io/* {
+        reverse_proxy rtc:3334
+    }
+
+    reverse_proxy https://backend:3333 {
+        header_up Host {http.request.hostport}
+        transport http {
+            tls_trust_pool file /trust/backend/server.crt
+            tls_server_name backend
         }
     }
 }
@@ -28,16 +43,11 @@ https://{$LAN_HOST} {
 
 https://{$LAN_HOST}:8443 {
     tls internal
-
-	handle /socket.io/* {
-        reverse_proxy rtc:3334
-    }
-
-    reverse_proxy https://backend:3333 {
-        header_up Host {http.request.hostport}
-        transport http {
-            tls_trust_pool file /trust/backend/server.crt
-            tls_server_name backend
-        }
-    }
+    import backend_proxy
 }
+
+https://localhost:8443 {
+    tls internal
+    import backend_proxy
+}
+

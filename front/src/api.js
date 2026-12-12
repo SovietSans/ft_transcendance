@@ -3,6 +3,7 @@ import { onMounted, onBeforeUnmount } from 'vue'
 
 const apiUrl = new URL(window.location.href)
 apiUrl.protocol = 'https:'
+apiUrl.hostname = 'localhost'
 apiUrl.port = '9443'
 
 export function useSocketEvent(event, handler) {

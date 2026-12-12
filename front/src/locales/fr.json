@@ -32,7 +32,7 @@
     "login": "Connexion",
     "privacyPolicy": "Politique de confidentialité",
     "termsOfService": "Conditions d'utilisation",
-    "privacy1": "Politique de confidentialité — Only loosers loose",
+    "privacy1": "Politique de confidentialité — Only losers loose",
     "privacy2": "Dernière mise à jour : 9 décembre 2026",
     "privacy3": "Cette politique de confidentialité explique quelles données personnelles le site de casino collecte,",
     "privacy4": "pourquoi elles sont collectées, combien de temps elles sont conservées et quels sont vos droits.",
@@ -40,7 +40,7 @@
     "privacy6": "et la loi Informatique et Libertés.",
     "privacy7": "Elle complète les Conditions générales d'utilisation.",
     "privacy8": "1. Responsable du traitement",
-    "privacy9": "Only loosers loose est un projet étudiant réalisé dans le cadre du cursus de l'école 42 (projet ft_transcendence).",
+    "privacy9": "Only losers loose est un projet étudiant réalisé dans le cadre du cursus de l'école 42 (projet ft_transcendence).",
     "privacy10": "Responsables du traitement : Thomas PHILIPPE, Ugo BROUARD, Téodoric TREMEL, Mathis REGNIER LEROY",
     "privacy11": "2. Données collectées",
     "privacy12": "Compte :",
@@ -215,7 +215,7 @@
   },
 
   "title": {
-    "heading": "Seuls les perdants perdent",
+    "heading": "Only Losers loose",
     "line1": "Bienvenue sur notre site de Blackjack,",
     "line2": "où vous pouvez tenter de battre notre honnête croupier",
     "line3": "où vous voulez, quand vous voulez, avec qui vous voulez,",
