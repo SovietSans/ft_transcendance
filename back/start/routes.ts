@@ -82,6 +82,7 @@ router.group(() =>
 	router.post('/hand/:id/stay', [BlackjackHandController, 'stay'])
 	router.post('/hand/:id/split', [BlackjackHandController, 'split'])
 
+	router.get('/invites', [RoomInviteController, 'index'])
 	router.post('/invites', [RoomInviteController, 'store'])
 	router.post('/invite/:id', [RoomInviteController, 'show'])
 	router.get('/invite/me', [RoomInviteController, 'me'])
