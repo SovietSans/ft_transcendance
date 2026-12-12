@@ -1,7 +1,7 @@
 <script setup>
 import { SOCKET, API_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/User.vue'
 import router from '@/router'
 
 import { getAvatarUrl } from '@/utils/avatar.js'

@@ -1,6 +1,6 @@
 <script setup>
 import Side_nav from '@/pages/components/Side_nav.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/User.vue'
 import Title from '@/pages/components/Title.vue'
 
 </script>

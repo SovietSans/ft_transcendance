@@ -6,7 +6,6 @@ import black_jack_game from '../pages/black_jack_game.vue'
 import friends from '../pages/friends.vue'
 import chats from '../pages/chats.vue'
 import profile from '../pages/profile.vue'
-import users_profile from '../pages/users_profile.vue'
 import login from '../pages/login.vue'
 
 
@@ -41,8 +40,7 @@ const router = createRouter({
             component: profile
         },
         {
-            path: '/users_profile',
-            component: users_profile,
+            path: '/users_profile/:id',
             component: () => import('@/pages/users_profile.vue')
         },
         {

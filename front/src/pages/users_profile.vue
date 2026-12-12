@@ -1,13 +1,15 @@
 
 <script setup>
+import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/User.vue'
 
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { getAvatarUrl } from '@/utils/avatar.js'
+
 
 const route = useRoute()
-const userId = route.params.id
 
 const friend = ref(false)
 const blocked = ref(false)
@@ -20,6 +22,8 @@ const profile_picture = ref('')
 
 async function other()
 {
+	const userId = route.params.id
+
 	const response = await fetch(`${API_URL}/users/${userId}`,
 	{
 		method: 'GET',
@@ -33,11 +37,24 @@ async function other()
 		console.error('Erreur récupération profil :', data)
 		return
 	}
-	console.log(data)
+
+	const response2 = await fetch(`${API_URL}/wallets/${userId}`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+
+	const data2 = await response2.json()
+
+	if (!response2.ok)
+	{
+		console.error('Erreur récupération profil :', data2)
+		return
+	}
 
 	username.value = data.username
-	wallet.value = data.wallet
-	profile_picture.value = data.profile_picture
+	wallet.value = data2.wallet
+	profile_picture.value = getAvatarUrl(data.avatar)
 }
 onMounted(other)
 
@@ -54,10 +71,11 @@ onMounted(other)
 
 	<main>
 		<div class="profile">
-			<div class="pp"></div>
+			 <div class="pp" :style="{backgroundImage: `url(${profile_picture})`}"></div>
+                <p>{{ friend[0] }}</p>
 			<div>
 				<h2>{{ username }}</h2>
-				<h3> {{ wallet }}₳</h3>
+				<h3> {{ wallet }} ₳</h3>
 			</div>
 		</div>
 
@@ -67,18 +85,6 @@ onMounted(other)
 			<button v-else class="close" @click="blocked = false">{{ $t('usersProfile.unblock') }}</button>
 			<button v-if="!friend" class="confirm" @click="friend = true">{{ $t('common.addFriend') }}</button>
 			<button v-else class="delete" @click="showDelete = true">{{ $t('usersProfile.removeFriend') }}</button>
-		</div>
-
-		<h2>Last 20 bets:</h2>
-		<div class="history">
-			<div class="rounds"
-				v-for="(round, index) in rounds"
-				:key="index">
-					<p>{{ round }}</p>
-					<div class="lines"
-						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
-					</div>
-			</div>
 		</div>
 	</main>
 

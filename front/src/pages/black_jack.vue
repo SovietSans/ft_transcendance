@@ -2,7 +2,7 @@
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
-import Username from '@/pages/black_jack-comp/Username_bj.vue'
+import Username from '@/pages/components/User.vue'
 import Header from '@/pages/black_jack-comp/Header_bj.vue'
 
 import router from '@/router'
@@ -123,7 +123,7 @@ async function create_room()
 <template>
 	<Side_nav/>
 	<Side_nav_game/>
-	<Username/>
+	<div class="User"><Username/></div>
 	<Header/>
 
 	<main>
@@ -244,6 +244,10 @@ main {
 	margin-left: 155px;
 	margin-top: 415px;
 	margin-right: 155px;
+}
+
+div.User {
+    transform: translateX(-115px);
 }
 
 div.play {
@@ -587,6 +591,10 @@ div.buttons button.confirm:hover {
 
 
 @media screen and (max-width: 800px) {
+	div.User {
+        transform: translate(-48px, -50px);
+    }
+
 	main {
 		margin-left: 10px;
 		margin-top: 315px;

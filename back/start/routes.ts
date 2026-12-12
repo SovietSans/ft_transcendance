@@ -45,7 +45,7 @@ router.post('/users', [UsersController, 'store']).use(signupThrottle)
 router.group(() =>
 {
 	router.get('/users', [UsersController, 'index'])
-	router.get('/users:id', [UsersController, 'show'])
+	router.get('/users/:id', [UsersController, 'show'])
 	router.get('/users/me', [UsersController, 'me'])
 	router.put('/users/me', [UsersController, 'update'])
 	router.delete('/users/me', [UsersController, 'destroy'])
@@ -53,6 +53,7 @@ router.group(() =>
 	router.post('/users/api_key', [UsersController, 'generateApiKey'])
 
 	router.get('/wallets/me', [WalletController, 'me'])
+	router.get('/wallets/:id', [WalletController, 'show'])
 
 	router.get('/friends/search', [FriendController, 'search_friends'])
 	router.get('/friends/me', [FriendController, 'me'])

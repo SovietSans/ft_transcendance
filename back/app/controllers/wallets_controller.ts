@@ -12,10 +12,10 @@ export default class WalletsController
 
 	async show({params, response}: HttpContext)
 	{
-	  const wallet = await Wallet.find(params.id)
+		const wallet = await Wallet.find(params.id)
 		if (!wallet)
 		{
-	  	return response.notFound("wallet not found")
+	  		return response.notFound("wallet not found")
 		}
 		return response.ok(wallet)
 	}

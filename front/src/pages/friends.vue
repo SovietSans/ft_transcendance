@@ -1,7 +1,7 @@
 <script setup>
 import { API_URL } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
-import Username from '@/pages/components/Username.vue'
+import Username from '@/pages/components/User.vue'
 
 import { ref, onMounted } from 'vue'
 import { getAvatarUrl } from '@/utils/avatar.js'
