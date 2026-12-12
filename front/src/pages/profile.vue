@@ -361,18 +361,6 @@ async function delete_profile()
 			</button>
 		</div>
 
-		<!-- <h2>Last 20 bets:</h2>
-		<div class="history">
-			<div class="rounds"
-				v-for="(round, index) in rounds"
-				:key="index">
-					<p>{{ round }}</p>
-					<div class="lines"
-						:style="{height: `${round / 4}px`, backgroundColor: index - 1 >= 0 ? (round > rounds[index - 1] ? 'green' : (round === rounds[index - 1] ? '#383838' : 'red')) : '#383838'}">
-					</div>
-			</div>
-		</div> -->
-
 		<div class="buttons">
 			<button class="confirm" @click="logout">{{ $t('profile.logOut') }}</button>
 			<button class="delete" @click="showDelete = true">{{ $t('profile.deleteAccount') }}</button>

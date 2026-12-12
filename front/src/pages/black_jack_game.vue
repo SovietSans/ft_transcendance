@@ -1384,9 +1384,6 @@ onMounted(me)
 			<button class="value50" @click="AddtoBet(50, $event)"></button>
 			<button class="value100" @click="AddtoBet(100, $event)"></button>
 		</div>
-		<div v-if="bettingOpen">
-			Mises : {{ bettingSeconds }} secondes
-		</div>
 	</div>
 
 	<div v-if="bettingOpen" class="play">
