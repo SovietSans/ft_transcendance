@@ -21,12 +21,12 @@ function toggleSNav()
 		<ul>
 			<li>
 				<button @click="showTuto = true">
-					tutorial
+					{{ $t('blackjackSideNav.tutorial') }}
 				</button>
 			</li>
 			<li>
 				<button @click="showRules = true">
-					rules
+					{{ $t('blackjackSideNav.rules') }}
 				</button>
 			</li>
 		</ul>

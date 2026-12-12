@@ -162,11 +162,11 @@ async function create_room()
 					   id="server-name"
 					   :placeholder="$t('blackjack.serverNamePlaceholder')">
 
-				<label v-if="visibility" for="server-password">Server password (private)</label>
+				<label v-if="visibility" for="server-password">{{ $t('blackjack.enterPassword') }}</label>
 				<input  v-if="visibility" type="password"
 						v-model="password"
 						id="server-password"
-						placeholder="Enter the server password here">
+						:placeholder="$t('blackjack.serverPasswordPlaceholder')">
 
 				<label for="max-player" class="rangeselect">{{ $t('blackjack.maxPlayers') }}</label>
 				<input type="range"

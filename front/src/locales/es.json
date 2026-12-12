@@ -30,6 +30,8 @@
     "chats": "Chats",
     "profile": "Perfil",
     "login": "Iniciar sesión",
+    "privacyPolicy": "Política de privacidad",
+    "termsOfService": "Términos del servicio",
     "privacy1": "Política de Privacidad — Only loosers loose",
     "privacy2": "Última actualización: 9 de diciembre de 2026",
     "privacy3": "Esta Política de Privacidad explica qué datos personales recopila el sitio web del casino,",
@@ -352,7 +354,9 @@
     "public": "Pública",
     "private": "Privada",
     "maxPlayers": "Selecciona el número máximo de jugadores",
-    "playerCount": "{count} jugador | {count} jugadores"
+    "playerCount": "{count} jugador | {count} jugadores",
+    "enterPassword": "Introduce la contraseña del servidor",
+    "serverPasswordPlaceholder": "Introduce acqui la contraseña del servidor"
   },
   "blackjackGame": {
     "start": "Empezar",
@@ -368,7 +372,8 @@
     "double": "Doblar",
     "hit": "Pedir",
     "stay": "Plantarse",
-    "split": "Dividir",
+    "split": "Separar",
+    "bettingTime": "Hora des apostar",
     "debug": {
       "dealer": "dealer",
       "playerTurn": "player turn",

@@ -1,64 +1,8 @@
 <script setup>
-import { API_URL, SOCKET, useSocketEvent } from '@/api'
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-
-const nb_notif_friends = ref(0)
-const nb_notif_chats = ref(0)
-const userId = ref(0)
-
-async function me()
-{
-	const response = await fetch(`${API_URL}/users/me`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-	if (!response.ok)
-	{
-		throw new Error(response.status)
-	}
-
-	const user = await response.json()
-	userId.value = user.id
-}
-
-async function count_notif()
-{
-	nb_notif_chats.value = 0
-	nb_notif_friends.value = 0
-	const response = await fetch(`${API_URL}/notification/me`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-	if (!response.ok)
-	{
-		throw new Error(response.status)
-	}
-
-	const notifications = await response.json()
-	for (let i = 0; i < notifications.length; i++)
-	{
-		if (notifications[i].receiverId === userId.value)
-		{
-			switch (notifications[i].type)
-			{
-				case 'message' :
-					nb_notif_chats.value = nb_notif_chats.value + 1
-					break ;
-				case 'friend_request' :
-					nb_notif_friends.value = nb_notif_friends.value + 1
-					break ;
-				case 'invite_request' :
-					nb_notif_friends.value = nb_notif_friends.value + 1
-					nb_notif_chats.value = nb_notif_chats.value + 1
-					break ;
-				default :
-					break ;
-			}
-		}
-	}
-}
+import { ref } from 'vue'
+ 
+const nb_notif_friends = ref(1)
+const nb_notif_chats = ref(4)
 
 const showSNav = ref(false)
 
@@ -69,51 +13,6 @@ function toggleSNav()
 
 const showPrivPolicy = ref(false)
 const showTermOService = ref(false)
-
-
-const onNotification = (notif) => {
-  if (notif.receiverId === userId.value)
-	{
-	  switch (notif.type)
-	  {
-	  	case 'message' :
-	  		nb_notif_chats.value = nb_notif_chats.value + 1
-	  		break ;
-	  	case 'friend_request' :
-	  		nb_notif_friends.value = nb_notif_friends.value + 1
-	  		break ;
-	  	case 'invite_request' :
-	  		nb_notif_friends.value = nb_notif_friends.value + 1
-	  		nb_notif_chats.value = nb_notif_chats.value + 1
-	  		break ;
-	  	default :
-	  		break ;
-	  }
-  }
-}
-
-const onConnect = () => console.log('socket connected', SOCKET.id)
-const onError = (e) => console.log('socket error:', e.message)
-const onAnyLog = (event, ...args) => console.log('socket event:', event, args)
-
-
-onMounted(() => {
-  me()
-  count_notif()
-  if (!SOCKET.connected)
-  {
-    SOCKET.connect()
-  }
-  SOCKET.onAny(onAnyLog)
-})
-
-onBeforeUnmount(() => {
-  SOCKET.offAny(onAnyLog)
-})
-
-useSocketEvent('connect', onConnect)
-useSocketEvent('connect_error', onError)
-useSocketEvent(`notification:new`, onNotification)
 </script>
 
 <template>
@@ -124,24 +23,24 @@ useSocketEvent(`notification:new`, onNotification)
 	<nav :class="{ open: showSNav }">
 		<ul>
 			<li><router-link to="/">
-				<p>Home</p>
+				<p>{{ $t('sideNav.home') }}</p>
 				<div class="home"></div>
 			</router-link></li>
 
-			<li><router-link to="/black_jack">Black Jack</router-link></li>
-			
+			<li><router-link to="/black_jack">{{ $t('sideNav.blackjack') }}</router-link></li>
+
 			<li><router-link to="/friends">
-				<p>Friends</p>
+				<p>{{ $t('sideNav.friends') }}</p>
 				<div class="friends"></div>
 			</router-link></li>
 
 			<li><router-link to="/chats">
-				<p>Chats</p>
+				<p>{{ $t('sideNav.chats') }}</p>
 				<div class="chats"></div>
 			</router-link></li>
 
 			<li><router-link to="/profile">
-				<p>Profile</p>
+				<p>{{ $t('sideNav.profile') }}</p>
 				<div class="profile"></div>
 			</router-link></li>
 		</ul>
@@ -150,14 +49,14 @@ useSocketEvent(`notification:new`, onNotification)
 		<div class="notif_chats" v-if="nb_notif_chats != 0">{{ nb_notif_chats < 10 ? nb_notif_chats : '9+' }}</div>
 
 		<ul class="bottom">
-			<button @click="showPrivPolicy = true">Privacy Policy</button>
-			<button @click="showTermOService = true">Terms of Service</button>
+			<button @click="showPrivPolicy = true">{{ $t('sideNav.privacyPolicy') }}</button>
+			<button @click="showTermOService = true">{{ $t('sideNav.termsOfService') }}</button>
 		</ul>
 	</nav>
 
 	<div v-if="showPrivPolicy" class="overlay">
 		<div class="popup">
-			<button class="close" @click="showPrivPolicy = false">Close</button>
+			<button class="close" @click="showPrivPolicy = false">{{ $t('common.close') }}</button>
 			<h2>{{ $t('sideNav.privacy1') }}</h2>
 			<h3>{{ $t('sideNav.privacy2') }}</h3>
 			<p>
@@ -291,7 +190,7 @@ useSocketEvent(`notification:new`, onNotification)
 
 	<div v-if="showTermOService" class="overlay">
 		<div class="popup">
-			<button class="close" @click="showTermOService = false">Close</button>
+			<button class="close" @click="showTermOService = false">{{ $t('common.close') }}</button>
 
 			<h2>{{ $t('sideNav.cgu1') }}</h2>
 			<p><b>{{ $t('sideNav.cgu2') }}</b></p>
