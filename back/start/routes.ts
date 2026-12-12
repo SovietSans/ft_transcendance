@@ -84,7 +84,7 @@ router.group(() =>
 
 	router.get('/invites', [RoomInviteController, 'index'])
 	router.post('/invites', [RoomInviteController, 'store'])
-	router.post('/invite/:id', [RoomInviteController, 'show'])
+	router.get('/invite/:id', [RoomInviteController, 'show'])
 	router.get('/invite/me', [RoomInviteController, 'me'])
 	router.post('/invite_request', [InviteRequestController, 'store'])
 	router.get('/notification/me', [NotificationsController, 'me'])

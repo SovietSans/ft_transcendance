@@ -173,13 +173,15 @@ async function get_invite_status(invite)
 	})
 	if (!response.ok)
 	{
-		throw new Error(response.status)
+		return 0
 	}
 	const invite_data = await response.json()
 
 	console.log(invite_data.status)
 
-	return invite_data.status
+  if (invite_data.status === 'pending')
+	  return 1
+  return 0
 }
 
 async function sendMessage()
@@ -234,8 +236,11 @@ async function join(invite)
 
 	if (!response.ok)
 	{
-		throw new Error(response.status)
+		location.reload()
+		console.log("no invitation found")
+		return
 	}
+
 	const room_response = await fetch(`${API_URL}/rooms/${data.roomId}`,
 	{
 		method: 'GET',
@@ -261,7 +266,9 @@ async function join(invite)
 
 	if (!join_response.ok)
 	{
-		throw new Error(response.status)
+		location.reload()
+		console.log("has been closed")
+		return
 	}
 
 	const status = await router.push({ name: 'black_jack_game', params: {id : data.roomId}})
@@ -354,7 +361,7 @@ watch(select, async () => {
 
 						
 						<div v-if="msg[1] && msg[2]">
-							<div v-if="get_invite_status(msg[0]) === 'pending'">
+							<div v-if="get_invite_status(msg[0])">
 								<p>{{ select[0] }} sends you an invitation to play</p>
 								
 								<div class="buttons" v-if="msg[1] && msg[2]">
@@ -368,9 +375,11 @@ watch(select, async () => {
 								</div>
 							</div>
 
-							<p class="darkgrayish" v-else>
-								{{ select[0] }} sent you an invitation to play
-							</p>
+              <div class="darkgrayish" v-else>
+							  <p>
+							  	{{ select[0] }} sent you an invitation to play
+							  </p>
+              </div>
 						</div>
 				</div>
 			</div>
