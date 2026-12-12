@@ -8,7 +8,7 @@ export default class Message extends BaseModel {
   declare id: number
 
   @column()
-  declare chatUserId: number
+  declare chatUserId: number | null
 
   @column()
   declare chatId: number
@@ -23,5 +23,5 @@ export default class Message extends BaseModel {
   declare updatedAt: DateTime
 
   @belongsTo(() => ChatUser, { foreignKey: 'chatUserId' })
-  declare chatUser: BelongsTo<typeof ChatUser>
+  declare chatUser: BelongsTo<typeof ChatUser> | null
 }

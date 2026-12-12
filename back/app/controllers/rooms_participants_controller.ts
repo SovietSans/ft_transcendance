@@ -28,7 +28,7 @@ export default class RoomsParticipantsController
 			.preload('user', (user) =>
 			{
 				user
-					.select('id', 'username')
+					.select('id', 'username', 'avatar')	
 					.preload('wallet', (wallet) =>
 					{
 						wallet.select('id', 'balance')
@@ -36,7 +36,7 @@ export default class RoomsParticipantsController
 			})
 
 		return response.ok({participants})
-	}
+	} 
 
 	async store({request, response}: HttpContext)
 	{

@@ -89,13 +89,14 @@ async function signup()
 				'password': spassword.value
 			})
 		})
+		const data = await response.json()
 
 		if (!response.ok)
 		{
+			console.log('error: ', data)
 			throw new Error(response.status)
 		}
 
-		const data = await response.json()
 		router.push('/')
 	}
 	catch(err)

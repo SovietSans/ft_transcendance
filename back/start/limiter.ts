@@ -21,6 +21,8 @@ export const ipThrottle = limiter.define('ip', (ctx) =>
 
 export const loginThrottle = limiter.define('login', (ctx) =>
 {
+	console.log('IP du client :', ctx.request.ip())
+
 	return limiter
 		.allowRequests(5)
 		.every('1 minute')
@@ -29,9 +31,11 @@ export const loginThrottle = limiter.define('login', (ctx) =>
 
 export const signupThrottle = limiter.define('signup', (ctx) =>
 {
+	console.log('IP du client :', ctx.request.ip())
+
 	return limiter
-		.allowRequests(3)
-		.every('1 hour')
+		.allowRequests(10)
+		.every('1 minute')
 		.usingKey(`signup_${ctx.request.ip()}`)
 })
 	

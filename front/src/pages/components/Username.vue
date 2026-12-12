@@ -2,6 +2,7 @@
 import { API_URL } from '@/api'
 import { ref, onMounted } from 'vue'
 import router from '@/router'
+import { getAvatarUrl } from '@/utils/avatar'
 
 const username = ref('')
 const wallet = ref(0)
@@ -24,13 +25,10 @@ async function profile()
 		}
 
 		const data = await response_user.json()
-		// console.log('connected', data)
 
 		username.value = data.username
-		profilePicture.value = (new URL(data.avatar, window.location.origin).href)
+		profilePicture.value = getAvatarUrl(data.avatar)
 
-		console.log('avatr', data.avatar)
-		console.log('pp', profilePicture.value)
 		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
 			method: 'GET',
@@ -65,7 +63,7 @@ onMounted(profile)
 		<router-link to="/profile">
 			<div>
 				<h2>{{ username }}</h2>
-				<p>{{ wallet }}</p>
+				<p>{{ wallet }} ₳</p>
 			</div>
 			<div class="pp" :style="{ backgroundImage: `url(${profilePicture})` }"></div>
 		</router-link>

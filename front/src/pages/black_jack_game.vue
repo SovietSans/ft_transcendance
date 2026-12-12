@@ -4,6 +4,8 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
 
+import { getAvatarUrl } from '@/utils/avatar'
+
 import router from '@/router'
 
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
@@ -15,6 +17,7 @@ const route = useRoute()
 const role = ref('')
 
 const user = ref('')
+const profilePicture = ref('')
 
 const participant = ref('')
 
@@ -91,6 +94,7 @@ async function getRoomParticipants()
 		console.error('Erreur récupération participants:', data)
 		return
 	}
+	console.log('Participants reçus :', data.participants)
 
 	participants.value = data.participants
 	calculatePlayerSlots()
@@ -170,6 +174,8 @@ async function get_friends()
   const friends = await response.json()
   const users = await users_response.json()
 
+  console.log('Utilisateurs reçus :', users)
+
   if (friends.length < 1)
   {
 	return
@@ -180,7 +186,12 @@ async function get_friends()
     {
       if (users[i].id === friends[j].friendId)
       {
-        friendList.value.push([users[i].username, friends[j].friendId])
+        friendList.value.push
+		([
+			users[i].username,
+			friends[j].friendId,
+			getAvatarUrl(users[i].avatar)
+		])
       }
     }
   }
@@ -1049,9 +1060,13 @@ async function me()
 		return
 	}
 
+	console.log('Utilisateur récupéré :', data.user)
+	console.log('Avatar récupéré :', data.user.avatar)
+
 	participant.value = data.participant
 	role.value = data.participant.role
 	user.value = data.user
+	profilePicture.value = getAvatarUrl(data.user.avatar)
 
 	await getRoomParticipants()
 }
@@ -1092,9 +1107,9 @@ onMounted(me)
 			<div class="friends_list">
 				<div class="friend"
 					v-for="friend in friendList"
-					:key="friend">
-					<router-link class="user" to="/users_profile">
-						<div class="pp"></div>
+					:key="friend[1]">
+					<router-link class="user" :to="`/users_profile/${friend[1]}`">
+						<div class="pp" :style="{backgroundImage: `url(${friend[2]})`}"></div>
 						<p>{{ friend[0] }}</p>
 					</router-link>
 					<button class="invite" @click="sendInvite(friend[1])">{{ $t('common.invite') }}</button>
@@ -1131,7 +1146,7 @@ onMounted(me)
 				:class="{ 'lowered': !bettingOpen }">
 				<div class="profile">
 					<router-link to="/profile">
-						<div class="pp"></div>
+						<div class="pp":style="{ backgroundImage: `url(${profilePicture})` }"></div>
 						<div>
 							<h2>{{ playersBySlot[0]?.user?.username }}</h2>
 							<p>{{ playersBySlot[0]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1180,7 +1195,7 @@ onMounted(me)
 		<div class="player2 players" v-if="playersBySlot[1]">
 			<div class="profile">
 				<router-link to="`/users_profile/${playersBySlot[1]?.user?.id}`">
-					<div class="pp"></div>
+					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[1]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[1]?.user?.username }}</h2>
 						<p>{{ playersBySlot[1]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1225,7 +1240,7 @@ onMounted(me)
 		<div class="player3 players" v-if="playersBySlot[2]">
 			<div class="profile">
 				<router-link to="/profile">
-					<div class="pp"></div>
+					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[2]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[2]?.user?.username }}</h2>
 						<p>{{ playersBySlot[2]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1270,7 +1285,7 @@ onMounted(me)
 		<div class="player4 players" v-if="playersBySlot[3]">
 			<div class="profile">
 				<router-link to="/profile">
-					<div class="pp"></div>
+					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[3]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[3]?.user?.username }}</h2>
 						<p>{{ playersBySlot[3]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1315,7 +1330,7 @@ onMounted(me)
 		<div class="player5 players" v-if="playersBySlot[4]">
 			<div class="profile">
 				<router-link to="/profile">
-					<div class="pp"></div>
+					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[4]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[4]?.user?.username }}</h2>
 						<p>{{ playersBySlot[4]?.user?.wallet?.balance ?? 0 }} ₳</p>

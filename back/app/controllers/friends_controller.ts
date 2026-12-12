@@ -158,7 +158,7 @@ export default class FriendsController {
 			.query()
 			.where('username', 'ilike', `%${username}%`)
 			.whereNot('id', me.id)
-			.select('id', 'username')
+			.select('id', 'username', 'avatar')
 
 		return response.ok(users)
 	}

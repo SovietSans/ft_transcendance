@@ -4,6 +4,7 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 import Username from '@/pages/components/Username.vue'
 
 import { ref, onMounted } from 'vue'
+import { getAvatarUrl } from '@/utils/avatar.js'
 
 const userList = ref([])
 const friendList = ref([])
@@ -27,7 +28,7 @@ async function get_invite()
   }
   if (!users_response.ok)
   {
-    throw new Error(users_response.status)in({auth, response, request})
+    throw new Error(users_response.status)//in({auth, response, request})
   }
   const invites = await response.json()
   const users = await users_response.json()
@@ -38,7 +39,14 @@ async function get_invite()
     {
       if (users[i].id === invites[j].fromUserId)
       {
-        invitationList.value.push([invites[j].id, users[i].username, false])
+        invitationList.value.push
+        ([
+          invites[j].id,
+          users[i].username,
+          false,
+          getAvatarUrl(users[i].avatar),
+          users[i].id
+        ])
       }
     }
   }
@@ -83,14 +91,28 @@ async function get_friends()
     {
       if (users[i].id === friends[j].friendId)
       {
-        friendList.value.push([users[i].username, friends[j].id, false])
+        friendList.value.push
+        ([
+          users[i].username,
+          friends[j].id,
+          false,
+          getAvatarUrl(users[i].avatar),
+          users[i].id
+        ])
       }
     }
     for (let j = 0; j < requests.length; j++)
     {
       if (users[i].id === requests[j].userId)
       {
-        invitationList.value.push([requests[j].id, users[i].username, true])
+        invitationList.value.push
+        ([
+          requests[j].id,
+          users[i].username,
+          true,
+          getAvatarUrl(users[i].avatar),
+          users[i].id
+        ])
       }
     }
   }
@@ -118,7 +140,18 @@ async function search_friends()
     return
   }
 
-  userList.value = await response.json()
+  const users = await response.json()
+
+  console.log(users.map(user => ({
+    username: user.username,
+    avatar: user.avatar
+})))
+
+  userList.value = users.map(user =>
+  ({
+      ...user,
+      avatarUrl: getAvatarUrl(user.avatar)
+  }))
 }
 
 async function add_friend(friend)
@@ -306,9 +339,9 @@ async function refuse_friends_request(invitation)
         <div class="lim">
           <div class="friend_list"
              v-for="friend in friendList"
-             :key="friend">
-              <router-link to="/users_profile">
-                <div class="pp"></div>
+             :key="friend[1]">
+              <router-link :to="`/users_profile/${friend[4]}`">
+                <div class="pp" :style="{backgroundImage: `url(${friend[3]})`}"></div>
                 <p>{{ friend[0] }}</p>
               </router-link>
               <div class="buttons">
@@ -333,9 +366,9 @@ async function refuse_friends_request(invitation)
         <div class="lim">
           <div class="username_list"
              v-for="user in userList"
-             :key="user">
-              <router-link to="/users_profile">
-                <div class="pp"></div>
+             :key="user.id">
+              <router-link :to="`/users_profile/${user.id}`">
+                <div class="pp" :style="{ backgroundImage: `url(${user.avatarUrl})` }"></div>
                 <p>{{ user.username }}</p>
               </router-link>
               <button @click="add_friend(user)" class="delete">{{ $t('common.addFriend') }}</button>
@@ -348,9 +381,10 @@ async function refuse_friends_request(invitation)
 
         <div class="lim">
           <div class="invitation_list"
-             v-for="invitation in invitationList">
-               <router-link to="/users_profile">
-                <div class="pp"></div>
+             v-for="invitation in invitationList"
+             :key="invitation[0]">
+               <router-link :to="`/users_profile/${invitation[4]}`">
+                <div class="pp" :style="{ backgroundImage: `url(${invitation[3]})` }"></div>
                 <p>{{ $t(invitation[2] ? 'friends.wantsToBeFriend' : 'friends.invitesToPlay', { name: invitation[1] }) }}</p>
               </router-link>
               <div class="buttons">

@@ -72,7 +72,7 @@ export default class UsersController
 	{
 		const user = auth.user!
 		const chats = await Chat.query()
-							              .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
+		  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
     
 		await user.load('wallet')
 
@@ -83,11 +83,11 @@ export default class UsersController
 
 		await auth.use('web').logout()
 
-	  RealtimeService.leave(user.id, 'notification')
-    for (let i = 0; chats && i < chats.length; i++)
-    {
-      RealtimeService.leave(user.id, `chat:${chats[i]}`)
-    }
+		RealtimeService.leave(user.id, 'notification')
+		for (let i = 0; chats && i < chats.length; i++)
+		{
+			RealtimeService.leave(user.id, `chat:${chats[i].id}`)
+		}
 		await user.delete()
 		return response.ok("user deleted")
 	}

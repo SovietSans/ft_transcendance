@@ -4,6 +4,12 @@ import Side_nav from '@/pages/components/Side_nav.vue'
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { useRouter } from 'vue-router'
+
+import { getAvatarUrl, avatarUrls, avatarChoices } from '@/utils/avatar.js'
+
+const router = useRouter()
+
 const { t, locale } = useI18n()
 
 const username = ref('')
@@ -18,28 +24,33 @@ const confirmPassword = ref('')
 
 const language = ref('english')
 
-const choices = ref([
-    `../images/cards/Spades/Ace_of_Spades.png`,
-    `../images/cards/Spades/Jack_of_Spades.png`,
-    `../images/cards/Hearts/Queen_of_Hearts.png`,
-    `../images/cards/Diamonds/King_of_Diamonds.png`,
-    `../images/cards/Clubs/King_of_Clubs.png`
-])
+const profilePicture = ref('')
 
-const choicesUrl = ref([])
-
-for(let i = 0; i < 5; i++)
+async function changePP(index)
 {
-    choicesUrl.value.push(new URL(choices.value[i], import.meta.url).href)
-}
+	const response = await fetch(`${API_URL}/users/me`,
+	{
+		method: 'PUT',
+		credentials: 'include',
+		headers:
+		{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
+			'avatar': avatarChoices[index]
+		})
+	})
 
-const profilePicture = ref(new URL(choices.value[0], import.meta.url).href)
+	const data = await response.json()
 
-function changePP(index)
-{
-    console.log(choices.value[index])
-    profilePicture.value = choicesUrl.value[index]
+	if (!response.ok)
+	{
+		console.log('error: ', data)
+		return
+	}
 
+    profilePicture.value = getAvatarUrl(avatarChoices[index])
     showPP.value = false;
 }
 
@@ -73,11 +84,10 @@ async function profile()
 
 		username.value = data.username
 		email.value = data.email
-		profilePicture.value = (new URL(data.avatar, API_URL).href)
 		locale.value = data.language
 		language.value = data.language
 
-		console.log('pp', profilePicture.value)
+		profilePicture.value = getAvatarUrl(data.avatar)
 
 		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
 		{
@@ -306,7 +316,7 @@ async function delete_profile()
 	catch(err)
 	{
 		error.value = err.message
-		or('Error:', err)
+		console.log('Error: ', err)
 		return
 	}
 }
@@ -376,7 +386,7 @@ async function delete_profile()
             <h2>change profile picture</h2>
             <div class="choices">
                 <div class="choice"
-                     v-for="(choice, index) in choicesUrl"
+                     v-for="(choice, index) in avatarUrls"
                      :key="index"
                      @click="changePP(index)"
                      :style="{backgroundImage: `url(${choice})`}">
