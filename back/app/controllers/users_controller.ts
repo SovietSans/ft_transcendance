@@ -29,14 +29,35 @@ export default class UsersController
 		await user.load('wallet')
 		return response.ok(user)
 	}
-
+	
 	async store({ request, auth, response }: HttpContext)
 	{
 		const data = await request.validateUsing(createUserValidator)
+
+		const existingUsername = await User.query()
+			.where('username', data.username)
+			.first()
+
+		if (existingUsername)
+			return response.conflict({ message: 'username already used' })
+
+		const existingEmail = await User.query()
+			.where('email', data.email)
+			.first()
+
+		if (existingEmail)
+			return response.conflict({ message: 'email already used' })
+
 		const passwordHash = await hash.make(data.password)
 
-		const user = await User.create({username: data.username, email: data.email, passwordHash})
-		await user.related('wallet').create({balance: 100})
+		const user = await User.create
+		({
+			username: data.username,
+			email: data.email,
+			passwordHash
+		})
+
+		await user.related('wallet').create({ balance: 100 })
 		await auth.use('web').login(user)
 
 		return response.created(user)
@@ -49,23 +70,44 @@ export default class UsersController
 
 		const { password, oldPassword, ...rest } = data
 
+		if (rest.username)
+		{
+			const existingUsername = await User.query()
+				.where('username', rest.username)
+				.whereNot('id', user.id)
+				.first()
+
+			if (existingUsername)
+				return response.conflict({ message: 'username already used' })
+		}
+
+		if (rest.email)
+		{
+			const existingEmail = await User.query()
+				.where('email', rest.email)
+				.whereNot('id', user.id)
+				.first()
+
+			if (existingEmail)
+				return response.conflict({ message: 'email already used' })
+		}
+
 		if (password)
 		{
 			if (!oldPassword)
-			{
-				return response.badRequest("old password required")
-			}
+				return response.badRequest('old password required')
 
 			const isValid = await hash.verify(user.passwordHash, oldPassword)
+
 			if (!isValid)
-			{
-				return response.unauthorized({ message: 'invalide password'})
-			}
+				return response.unauthorized({ message: 'invalide password' })
+
 			user.passwordHash = await hash.make(password)
 		}
 
 		user.merge(rest)
 		await user.save()
+
 		return response.ok(user)
 	}
 
@@ -73,8 +115,8 @@ export default class UsersController
 	{
 		const user = auth.user!
 		const chats = await Chat.query()
-		  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
-    
+			.whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
+
 		await user.load('wallet')
 
 		if (user.wallet)

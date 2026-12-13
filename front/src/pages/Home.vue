@@ -6,7 +6,7 @@ import Title from '@/pages/components/Title.vue'
 </script>
 
 <template>
-    <Side_nav/>
+	<Side_nav/>
 	<Username/>
 	<Title/>
 
@@ -47,14 +47,14 @@ import Title from '@/pages/components/Title.vue'
 				<div class="friend"></div>
 			</div>
 		</div>
-    </main>
+	</main>
 </template>
 
 <style scoped>
 main {
-    margin-left: 155px;
+	margin-left: 155px;
 	margin-top: 100px;
-    margin-right: 40px;
+	margin-right: 40px;
 }
 
 div.sections {
@@ -216,7 +216,7 @@ div.text a {
 
 	padding: 15px;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.text a:hover {
@@ -232,7 +232,7 @@ div.text a:hover {
 	}
 
 	main {
-    	margin: 0;
+		margin: 0;
 	}
 }
 </style>

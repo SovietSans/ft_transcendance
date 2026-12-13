@@ -4,9 +4,7 @@ import Title from '@/pages/components/Title.vue'
 import router from '@/router'
 
 import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
 
 const email = ref('')
 const password = ref('')
@@ -15,109 +13,99 @@ const error = ref(null)
 const showErrorLogin = ref(false)
 const showErrorSignup = ref(false)
 
-async function login()
-{
-	error.value = null
-	showErrorLogin.value = false
-	showErrorSignup.value = false
-
-
-	try
-	{
-		const response = await fetch(`${API_URL}/login`,
-		{
-			method: 'POST',
-			credentials: 'include',
-			headers:
-			{
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify(
-			{
-				'email': email.value,
-				'password': password.value
-			})
-		})
-
-		if (!response.ok)
-		{
-			const errorData = await response.json()
-			throw new Error(errorData.message || 'conexion failed')
-		}
-		const data = await response.json()
-		router.push('/')
-	}
-	catch(err)
-	{
-		error.value = t('common.errors.invalidIdentifier')
-
-		showErrorLogin.value = true
-	}
-}
-
 const susername = ref('')
 const semail = ref('')
 const spassword = ref('')
 const sconfirmpass = ref('')
 
-async function signup()
+async function login()
 {
-	error.value = null
-	showErrorLogin.value = false
-	showErrorSignup.value = false
+    error.value = null
+    showErrorLogin.value = false
+    showErrorSignup.value = false
 
-	try
-	{
-		if (spassword.value !== sconfirmpass.value)
-		{
-			error.value = t('common.errors.passwordMismatch')
-			showErrorSignup.value = true
-			return
-		}
-		const response = await fetch(`${API_URL}/users`, 
-		{
-			method: 'POST', 
-			credentials: 'include',
-			headers:
-			{
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify(
-			{
-				'username': susername.value,
-				'email': semail.value,
-				'password': spassword.value
-			})
-		})
-		const data = await response.json()
+    try
+    {
+        const response = await fetch(`${API_URL}/login`,
+        {
+            method: 'POST',
+            credentials: 'include',
+            headers:
+            {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email.value,
+                password: password.value
+            })
+        })
 
-		if (!response.ok)
-		{
-			console.log('error: ', data)
-			throw new Error(response.status)
-		}
+        if (!response.ok)
+        {
+            if (response.status === 401)
+                throw new Error('errors invalid identifier')
 
-		router.push('/')
-	}
-	catch(err)
-	{
-		if (err.message == 500)
-		{
-			error.value = t('common.errors.invalidIdentifier')
-		}
-		else if (err.message == 422)
-		{
-			error.value = t('login.errors.usernameOrPassword')
-		}
-		else
-		{
-			error.value = t('common.errors.unknown')
-		}
+            throw new Error('errors unknown')
+        }
 
-		showErrorSignup.value = true
-	}
+        router.push('/')
+    }
+    catch (err)
+    {
+        error.value = err.message || 'errors unknown'
+        showErrorLogin.value = true
+    }
 }
 
+async function signup()
+{
+    error.value = null
+    showErrorLogin.value = false
+    showErrorSignup.value = false
+
+    try
+    {
+        if (spassword.value !== sconfirmpass.value)
+        {
+            error.value = 'errors password mismatch'
+            showErrorSignup.value = true
+            return
+        }
+
+        const response = await fetch(`${API_URL}/users`,
+        {
+            method: 'POST',
+            credentials: 'include',
+            headers:
+            {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: susername.value,
+                email: semail.value,
+                password: spassword.value
+            })
+        })
+
+        if (!response.ok)
+        {
+            if (response.status === 409)
+                throw new Error('errors identifier already used')
+
+            if (response.status === 422)
+                throw new Error('errors username or Password')
+
+            throw new Error('errors unknown')
+        }
+
+        router.push('/')
+    }
+    catch (err)
+    {
+        error.value = err.message || 'errors unknown'
+        showErrorSignup.value = true
+    }
+}
 </script>
 
 <template>

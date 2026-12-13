@@ -8,6 +8,7 @@ import { useRouter } from 'vue-router'
 
 import { getAvatarUrl, avatarUrls, avatarChoices } from '@/utils/avatar.js'
 
+
 const router = useRouter()
 
 const { t, locale } = useI18n()
@@ -28,31 +29,33 @@ const profilePicture = ref('')
 
 async function changePP(index)
 {
-	const response = await fetch(`${API_URL}/users/me`,
+	try
 	{
-		method: 'PUT',
-		credentials: 'include',
-		headers:
+		const response = await fetch(`${API_URL}/users/me`,
 		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'avatar': avatarChoices[index]
+			method: 'PUT',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				avatar: avatarChoices[index]
+			})
 		})
-	})
 
-	const data = await response.json()
+		if (!response.ok)
+			throw new Error(t('common.errors.unknown'))
 
-	if (!response.ok)
-	{
-		console.log('error: ', data)
-		return
+		profilePicture.value = getAvatarUrl(avatarChoices[index])
+		showPP.value = false
 	}
-
-    profilePicture.value = getAvatarUrl(avatarChoices[index])
-    showPP.value = false;
+	catch (err)
+	{
+		error.value = err.message || t('common.errors.unknown')
+	}
 }
+
 
 const showPP = ref(false)
 
@@ -62,23 +65,27 @@ const showErrorPassword = ref(false)
 
 const error = ref(null)
 
+
 async function profile()
 {
 	error.value = null
 
 	try
 	{
-		const response_user = await fetch(`${API_URL}/users/me`, 
+		const response_user = await fetch(`${API_URL}/users/me`,
 		{
 			method: 'GET',
 			credentials: 'include',
 		})
 
-		if (!response_user.ok)
+		if (response_user.status === 401)
 		{
 			router.push('/login')
 			return
 		}
+
+		if (!response_user.ok)
+			throw new Error(t('common.errors.unknown'))
 
 		const data = await response_user.json()
 
@@ -86,56 +93,61 @@ async function profile()
 		email.value = data.email
 		locale.value = data.language
 		language.value = data.language
-
 		profilePicture.value = getAvatarUrl(data.avatar)
 
-		const response_wallet = await fetch(`${API_URL}/wallets/me`, 
+		const response_wallet = await fetch(`${API_URL}/wallets/me`,
 		{
 			method: 'GET',
 			credentials: 'include',
 		})
 
 		if (!response_wallet.ok)
-		{
-			const errorData = await response_wallet.json()
-			throw new Error(errorData.message || t('profile.errors.connectionFailed'))
-		}
+			throw new Error(t('profile.errors.connectionFailed'))
 
 		const data2 = await response_wallet.json()
-
 		wallet.value = data2.balance
 	}
 	catch (err)
 	{
-		error.value = err.message
-		return
+		error.value = err.message || t('common.errors.unknown')
 	}
 }
+
 
 onMounted(profile)
 
+
 async function api()
 {
-	const response = await fetch(`${API_URL}/users/api_key`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
+		const response = await fetch(`${API_URL}/users/api_key`,
 		{
-			'Content-Type': 'application/json'
-		},
-	})
-	if (response.ok)
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+		})
+
+		if (!response.ok)
+			throw new Error(t('common.errors.unknown'))
+
+		const data = await response.json()
+		alert(data.apiKey)
+	}
+	catch (err)
 	{
-		const api = await response.json()
-		alert(api.apiKey)
+		error.value = err.message || t('common.errors.unknown')
 	}
 }
+
 
 const showUsername = ref(false)
 
 function closeUsername() {
-    showUsername.value = false
+	showUsername.value = false
 	showErrorUsername.value = false
 	showErrorEmail.value = false
 	showErrorPassword.value = false
@@ -144,7 +156,7 @@ function closeUsername() {
 const showEmail = ref(false)
 
 function closeEmail() {
-    showEmail.value = false
+	showEmail.value = false
 	showErrorUsername.value = false
 	showErrorEmail.value = false
 	showErrorPassword.value = false
@@ -153,11 +165,12 @@ function closeEmail() {
 const showPassword = ref(false)
 
 function closePassword() {
-    showPassword.value = false
+	showPassword.value = false
 	showErrorUsername.value = false
 	showErrorEmail.value = false
 	showErrorPassword.value = false
 }
+
 
 async function change_user(change_password)
 {
@@ -179,6 +192,7 @@ async function change_user(change_password)
 				showErrorPassword.value = true
 				return
 			}
+
 			body.oldPassword = password.value
 			body.password = newPassword.value
 		}
@@ -186,6 +200,7 @@ async function change_user(change_password)
 		{
 			if (newUsername.value)
 				body.username = newUsername.value
+
 			if (newEmail.value)
 				body.email = newEmail.value
 		}
@@ -203,68 +218,75 @@ async function change_user(change_password)
 
 		if (!response.ok)
 		{
-			const errorData = await response.json() // a voir
-			throw new Error(response.status)
-		}
-		location.reload()
-	}
-	catch(err)
-	{
-		if (err.message == 500)
-		{
-			error.value = t('common.errors.invalidIdentifier')
-		}
-		else if (err.message == 422 && change_password)
-		{
-			error.value = t('profile.errors.passwordTooShort')
-		}
-		else if (err.message == 422)
-		{
-			error.value = t('profile.errors.usernameTooLong')
-		}
-		else if (err.message == 401)
-		{
-			error.value = t('profile.errors.wrongPassword')
-		}
-		else
-		{
-			error.value = t('common.errors.unknown')
+			if (response.status === 401)
+				throw new Error(t('profile.errors.wrongPassword'))
+
+			if (response.status === 422)
+			{
+				if (change_password)
+					throw new Error(t('profile.errors.passwordTooShort'))
+
+				throw new Error(t('profile.errors.usernameTooLong'))
+			}
+			if (response.status === 409)
+			{
+				if (newUsername.value)
+					throw new Error(t('profile.errors.usernameAlreadyUsed'))
+
+				if (newEmail.value)
+					throw new Error(t('profile.errors.emailAlreadyUsed'))
+			}
+
+			throw new Error(t('common.errors.unknown'))
 		}
 
-		showErrorUsername.value = true
-		showErrorEmail.value = true
-		showErrorPassword.value = true
+		location.reload()
+	}
+	catch (err)
+	{
+		error.value = err.message || t('common.errors.unknown')
+
+		if (change_password)
+			showErrorPassword.value = true
+		else
+		{
+			showErrorUsername.value = true
+			showErrorEmail.value = true
+		}
 	}
 }
+
+
 
 async function change_lang(params)
 {
-	const response = await fetch(`${API_URL}/users/me`,
+	try
 	{
-		method: 'PUT',
-		credentials: 'include',
-		headers:
+		const response = await fetch(`${API_URL}/users/me`,
 		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'language': params
+			method: 'PUT',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				language: params
+			})
 		})
-	})
 
-	const data = await response.json()
+		if (!response.ok)
+			throw new Error(t('common.errors.unknown'))
 
-	if (!response.ok)
-	{
-		console.log('error: ', data)
-		return
+		locale.value = params
+		language.value = params
 	}
-
-	locale.value = params
-
-	language.value = params
+	catch (err)
+	{
+		error.value = err.message || t('common.errors.unknown')
+	}
 }
+
 
 async function logout()
 {
@@ -370,33 +392,33 @@ async function delete_profile()
 
 
 	<div v-if="showPP" class="overlay">
-        <div class="popup">
-            <h2>change profile picture</h2>
-            <div class="choices">
-                <div class="choice"
-                     v-for="(choice, index) in avatarUrls"
-                     :key="index"
-                     @click="changePP(index)"
-                     :style="{backgroundImage: `url(${choice})`}">
-                </div>
-            </div>
-            <div class="buttons">
-                <button @click="showPP = false" class="close">Give up</button>
-            </div>
-        </div>
-    </div>
+		<div class="popup">
+			<h2>change profile picture</h2>
+			<div class="choices">
+				<div class="choice"
+					 v-for="(choice, index) in avatarUrls"
+					 :key="index"
+					 @click="changePP(index)"
+					 :style="{backgroundImage: `url(${choice})`}">
+				</div>
+			</div>
+			<div class="buttons">
+				<button @click="showPP = false" class="close">Give up</button>
+			</div>
+		</div>
+	</div>
 
 	<div v-if="showUsername" class="overlay">
-        <div class="popup">
-            <h2>{{ $t('profile.changeUsername') }}</h2>
+		<div class="popup">
+			<h2>{{ $t('profile.changeUsername') }}</h2>
 			<p v-if="showErrorUsername">{{ error }}</p>
-            <form @submit.prevent="change_user(false)">
-                <label for="new-username">{{ $t('profile.newUsername') }}</label>
-                <input type="text"
-                       v-model="newUsername"
-                       id="new-username"
-                       :placeholder="$t('profile.newUsernamePlaceholder')"
-                       required>
+			<form @submit.prevent="change_user(false)">
+				<label for="new-username">{{ $t('profile.newUsername') }}</label>
+				<input type="text"
+					   v-model="newUsername"
+					   id="new-username"
+					   :placeholder="$t('profile.newUsernamePlaceholder')"
+					   required>
 
 				<div class="buttons">
 					<button class="close" type="button" @click="closeUsername">
@@ -406,21 +428,21 @@ async function delete_profile()
 						{{ $t('common.confirm') }}
 					</button>
 				</div>
-            </form>
-        </div>
-    </div>
+			</form>
+		</div>
+	</div>
 
-    <div v-if="showEmail" class="overlay">
-        <div class="popup">
-            <h2>{{ $t('profile.changeEmail') }}</h2>
+	<div v-if="showEmail" class="overlay">
+		<div class="popup">
+			<h2>{{ $t('profile.changeEmail') }}</h2>
 			<p v-if="showErrorEmail">{{ error }}</p>
-            <form @submit.prevent="change_user(false)">
-                <label for="new-email">{{ $t('profile.newEmail') }}</label>
-                <input type="email"
-                       v-model="newEmail"
-                       id="new-email"
-                       :placeholder="$t('profile.newEmailPlaceholder')"
-                       required>
+			<form @submit.prevent="change_user(false)">
+				<label for="new-email">{{ $t('profile.newEmail') }}</label>
+				<input type="email"
+					   v-model="newEmail"
+					   id="new-email"
+					   :placeholder="$t('profile.newEmailPlaceholder')"
+					   required>
 
 				<div class="buttons">
 					<button class="close" type="button" @click="closeEmail">
@@ -430,35 +452,35 @@ async function delete_profile()
 						{{ $t('common.confirm') }}
 					</button>
 				</div>
-            </form>
-        </div>
-    </div>
+			</form>
+		</div>
+	</div>
 
 	<div v-if="showPassword" class="overlay">
-        <div class="popup">
-            <h2>{{ $t('profile.changePassword') }}</h2>
+		<div class="popup">
+			<h2>{{ $t('profile.changePassword') }}</h2>
 			<p v-if="showErrorPassword">{{ error }}</p>
-            <form @submit.prevent="change_user(true)">
-                <label for="password">{{ $t('common.password') }}</label>
-                <input type="password"
-                       v-model="password"
-                       id="password"
-                       :placeholder="$t('common.passwordPlaceholder')"
-                       required>
+			<form @submit.prevent="change_user(true)">
+				<label for="password">{{ $t('common.password') }}</label>
+				<input type="password"
+					   v-model="password"
+					   id="password"
+					   :placeholder="$t('common.passwordPlaceholder')"
+					   required>
 
-                <label for="new-password">{{ $t('profile.newPassword') }}</label>
-                <input type="password"
-                       v-model="newPassword"
-                       id="new-password"
-                       :placeholder="$t('profile.newPasswordPlaceholder')"
-                       required>
+				<label for="new-password">{{ $t('profile.newPassword') }}</label>
+				<input type="password"
+					   v-model="newPassword"
+					   id="new-password"
+					   :placeholder="$t('profile.newPasswordPlaceholder')"
+					   required>
 
-                <label for="confirm-new-password">{{ $t('profile.confirmNewPassword') }}</label>
-                <input type="password"
-                       v-model="confirmPassword"
-                       id="confirm-new-password"
-                       :placeholder="$t('profile.confirmNewPasswordPlaceholder')"
-                       required>
+				<label for="confirm-new-password">{{ $t('profile.confirmNewPassword') }}</label>
+				<input type="password"
+					   v-model="confirmPassword"
+					   id="confirm-new-password"
+					   :placeholder="$t('profile.confirmNewPasswordPlaceholder')"
+					   required>
 
 				<div class="buttons">
 					<button class="close" type="button" @click="closePassword">
@@ -468,23 +490,23 @@ async function delete_profile()
 						{{ $t('common.confirm') }}
 					</button>
 				</div>
-            </form>
-        </div>
-    </div>
+			</form>
+		</div>
+	</div>
 
-    <div v-if="showDelete" class="overlay">
-        <div class="popup">
-            <h2 >{{ $t('profile.deleteConfirm') }}</h2>
-            <div class="buttons">
-                <button class="close" @click="showDelete = false">
-                    {{ $t('common.noIDont') }}
-                </button>
-                <button class="delete" @click="delete_profile">
-                    {{ $t('common.yesIDo') }}
-                </button>
-            </div>
-        </div>
-    </div>
+	<div v-if="showDelete" class="overlay">
+		<div class="popup">
+			<h2 >{{ $t('profile.deleteConfirm') }}</h2>
+			<div class="buttons">
+				<button class="close" @click="showDelete = false">
+					{{ $t('common.noIDont') }}
+				</button>
+				<button class="delete" @click="delete_profile">
+					{{ $t('common.yesIDo') }}
+				</button>
+			</div>
+		</div>
+	</div>
 
 </template>
 
@@ -534,12 +556,12 @@ button.pp {
 	background-repeat: no-repeat;
 
 	border: none;
-    cursor: pointer;
+	cursor: pointer;
 
 	width: 120px;
 	height: 120px;
 
-    border-radius: 50%;
+	border-radius: 50%;
 }
 
 h2 {
@@ -563,12 +585,12 @@ button.api {
 	text-align: center;
 
 	font-family: inherit;
-    font-size: inherit;
+	font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 
 	position: absolute;
 	top: 35px;
@@ -600,18 +622,18 @@ div.change button {
 	background-color: #202020;
 	
 	padding: 10px;
-    width: 100%;
+	width: 100%;
 	
 	text-decoration: none;
 	text-align: center;
 
 	font-family: inherit;
-    font-size: inherit;
+	font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.change button:hover {
@@ -620,7 +642,7 @@ div.change button:hover {
 }
 
 div.change button.selected {
-    background-color: #808080;
+	background-color: #808080;
 }
 
 div.change div {
@@ -662,7 +684,7 @@ div.history {
 	margin: 10px;
 	padding: 10px;
 
-    border-radius: 6px;
+	border-radius: 6px;
 
 	display: flex;
 	align-items: flex-end;
@@ -685,7 +707,7 @@ div.lines {
 	min-width: 30px;
 	max-height: 400px;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 
@@ -700,7 +722,7 @@ div.buttons button {
 	display: block;
 	
 	padding: 10px;
-    width: 100%;
+	width: 100%;
 
 	margin-bottom: 10px;
 	
@@ -708,17 +730,17 @@ div.buttons button {
 	text-align: center;
 
 	font-family: inherit;
-    font-size: inherit;
+	font-size: inherit;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.buttons button.close {
-    background-color: #202020;
-    color: white;
+	background-color: #202020;
+	color: white;
 }
 
 div.buttons button.close:hover {
@@ -727,8 +749,8 @@ div.buttons button.close:hover {
 }
 
 div.buttons button.confirm {
-    background-color: white;
-    color: black;
+	background-color: white;
+	color: black;
 }
 
 div.buttons button.confirm:hover {
@@ -749,34 +771,34 @@ div.buttons button.delete:hover {
 
 
 div.overlay {
-    position: fixed;
+	position: fixed;
 
-    top: 0;
-    left: 0;
+	top: 0;
+	left: 0;
 
-    width: 100%;
-    height: 100%;
+	width: 100%;
+	height: 100%;
 
-    background-color: rgba(0, 0, 0, 0.7);
+	background-color: rgba(0, 0, 0, 0.7);
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-    z-index: 1000;
+	z-index: 1000;
 }
 
 div.popup {
-    position: relative;
+	position: relative;
 
-    width: 40%;
+	width: 40%;
 
-    padding: 30px;
+	padding: 30px;
 
-    background-color: #383838;
-    color: white;
+	background-color: #383838;
+	color: white;
 
-    border-radius: 10px;
+	border-radius: 10px;
 }
 
 div.popup h2 {
@@ -785,11 +807,11 @@ div.popup h2 {
 }
 
 div.popup p {
-    text-align: center;
-    font-size: 20px;
-    color: red;
+	text-align: center;
+	font-size: 20px;
+	color: red;
 
-    margin-bottom: 0;
+	margin-bottom: 0;
 }
 
 div.popup form {
@@ -818,28 +840,28 @@ div.popup input {
 }
 
 div.choices {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+	display: flex;
+	justify-content: center;
+	gap: 10px;
 
-    margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 
 div.choice {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 
-    border: none;
-    cursor: pointer;
+	border: none;
+	cursor: pointer;
 
-    width: 100px;
-    height: 100px;
+	width: 100px;
+	height: 100px;
 
-    min-width: 100px;
-    min-height: 100px;
+	min-width: 100px;
+	min-height: 100px;
 
-    border-radius: 50%;
+	border-radius: 50%;
 }
 
 
