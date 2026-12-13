@@ -162,4 +162,27 @@ export default class FriendsController {
 
 		return response.ok(users)
 	}
+
+	async toggleBlock({ auth, params, request, response }: HttpContext)
+	{
+		const user = auth.user!
+		const data = await request.only(['block'])
+
+		if (typeof data.block !== 'boolean')
+			return response.badRequest({ message: 'Invalid block value' })
+
+		const friend = await Friend.query()
+			.where('id', params.id)
+			.where('userId', user.id)
+			.where('status', 'accepted')
+			.first()
+
+		if (!friend)
+			return response.notFound({ message: 'Friendship not found' })
+
+		friend.block = data.block
+		await friend.save()
+
+		return response.ok({ block: friend.block })
+	}
 }

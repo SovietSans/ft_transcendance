@@ -41,6 +41,7 @@ router.get('/', async () => 'API is working!')
 router.post('/login', [SessionController, 'store']).use(loginThrottle)
 router.post('/users', [UsersController, 'store']).use(signupThrottle)
 
+router.get('/session', [SessionController, 'show'])
 
 router.group(() =>
 {
@@ -58,6 +59,7 @@ router.group(() =>
 	router.get('/friends/search', [FriendController, 'search_friends'])
 	router.get('/friends/me', [FriendController, 'me'])
 	router.post('/friends', [FriendController, 'store'])
+	router.put('/friends/:id/block', [FriendController, 'toggleBlock'])
 	router.delete('/friends/:id', [FriendController, 'destroy'])
 	router.get('/friends_request/me', [FriendRequestController, 'me'])
 	router.post('/friends_request', [FriendRequestController, 'store'])

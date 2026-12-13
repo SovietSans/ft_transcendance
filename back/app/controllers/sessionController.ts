@@ -30,4 +30,14 @@ export default class SessionController
 		await auth.use('web').logout()
 		return response.redirect('/login')
 	}
+
+	async show({ auth, response }: HttpContext)
+	{
+		const authenticated = await auth.check()
+
+		return response.ok({
+			authenticated,
+			user: authenticated ? { id: auth.user!.id, username: auth.user!.username } : null,
+		})
+	}
 }

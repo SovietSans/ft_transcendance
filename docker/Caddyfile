@@ -21,12 +21,12 @@ http://:5173 {
     import frontend_proxy
 }
 
-https://{$LAN_HOST} {
+https://{$LAN_HOST}, https://localhost {
     tls internal
     import frontend_proxy
 }
 
-https://{$LAN_HOST}:8443 {
+https://{$LAN_HOST}:8443, https://localhost:8443 {
     tls internal
 
 	handle /socket.io/* {

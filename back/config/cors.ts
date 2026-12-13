@@ -11,6 +11,7 @@ const allowedOrigins = new Set
 ([
   `http://${lanHost}:5173`,
   `https://${lanHost}:8443`,
+  'https://localhost:8443',
 ])
 
 const corsConfig = defineConfig

@@ -7,6 +7,8 @@ import Notification from '#models/notification'
 import User from '#models/user'
 import RealtimeService from '#services/realtime_service'
 
+import Friend from '#models/friend'
+
 export default class MessagesController {
   async index({ response }: HttpContext)
   {
@@ -57,6 +59,43 @@ export default class MessagesController {
     {
       return response.unauthorized("user chat id don't belong to you")
     }
+
+	if (chat.numUser === 2)
+	{
+		const otherChatUser = await ChatUser.query()
+			.where('chatId', chat.id)
+			.whereNot('userId', user.id)
+			.first()
+
+		if (otherChatUser)
+		{
+			const blocked = await Friend.query()
+				.where('block', true)
+				.where((query) =>
+				{
+					query
+						.where((q) =>
+						{
+							q.where('userId', user.id)
+							.where('friendId', otherChatUser.userId)
+						})
+						.orWhere((q) =>
+						{
+							q.where('userId', otherChatUser.userId)
+							.where('friendId', user.id)
+						})
+				})
+				.first()
+
+			if (blocked)
+			{
+				return response.forbidden({
+					code: 'USER_BLOCKED',
+					message: 'Messages are blocked between these users'
+				})
+			}
+		}
+	}
 
     const message = await Message.create({
       chatUserId: user_chat.id,
