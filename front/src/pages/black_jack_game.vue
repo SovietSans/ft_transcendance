@@ -10,7 +10,12 @@ import router from '@/router'
 
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
-
+onMounted(async () =>
+{
+    await me()
+	await get_friends()
+    await getCurrentRound()
+})
 
 const route = useRoute()
 
@@ -55,9 +60,9 @@ const playerScoresSlots =
     player5Scores
 ]
 
-const playerSlots = ref({})
+const playerHandStatuses = ref([])
 
-const playing1Hand = ref(-1)
+const playerSlots = ref({})
 
 const bettingSeconds = ref(0)
 let bettingInterval = null
@@ -136,6 +141,62 @@ function calculatePlayerSlots()
     }
 
     playerSlots.value = slots
+}
+
+async function getCurrentRound()
+{
+    const id = route.params.id
+
+    const response = await fetch(`${API_URL}/round/${id}/current`,
+    {
+        method: 'GET',
+        credentials: 'include',
+    })
+
+    if (response.status === 404)
+    {
+        console.log('Aucun round en cours')
+        return
+    }
+
+    const data = await response.json()
+
+    if (!response.ok)
+    {
+        console.error('Erreur récupération du round :', data)
+        return
+    }
+
+    for (const hands of playerHandsSlots)
+        hands.value = []
+    for (const scores of playerScoresSlots)
+        scores.value = []
+    for (const bets of playerBetsSlots)
+        bets.value = 0
+
+	playerHandStatuses.value = []
+
+    dealerCards.value = data.dealerCards.map(card => cardView(card))
+    dealerValue.value = data.dealerValue
+
+    for (const hand of data.hands)
+    {
+        const slot = getPlayerSlot(
+            hand.userId,
+            participants.value,
+            user.value.id)
+
+        if (!slot)
+            continue
+
+        playerHandsSlots[slot - 1].value.push(hand.cards.map(card => cardView(card)))
+        playerScoresSlots[slot - 1].value.push(hand.value)
+        playerBetsSlots[slot - 1].value += Number(hand.betAmount)
+		if (slot === 1)
+			playerHandStatuses.value.push(hand.status)
+    }
+	playTime.value = data.status !== 'finished'
+        && playerHandStatuses.value.includes('playing')
 }
 
 const playersBySlot = computed(() =>
@@ -220,8 +281,6 @@ async function sendInvite(friend_id)
 	}
 }
 
-onMounted(get_friends)
-
 // ------------ player control (when he play) ------------
 
 function startBettingTimer(endsAt)
@@ -270,6 +329,7 @@ async function AddtoBet(value, event)
 		return
 
 	player1bet.value += value;
+	playerBetsSlots[0].value = player1bet.value
 
 	const image = getComputedStyle(event.currentTarget).backgroundImage
 
@@ -281,7 +341,6 @@ async function AddtoBet(value, event)
 			image: image
 		})
 	}
-
 	scheduleBet()
 }
 
@@ -312,7 +371,6 @@ async function sendBet()
 		return
 	}
 
-	// console.log('Mise register :', player1bet.value)
 }
 
 async function clearBet()
@@ -607,7 +665,10 @@ function cardView(card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
-	return {image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`}
+	return {
+		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`,
+		visible: true
+	}
 }
 
 function syncPlayerHands(hands, serverHands)
@@ -617,12 +678,19 @@ function syncPlayerHands(hands, serverHands)
 
 function clearTable()
 {
-	dealerCards.value = []
+    dealerCards.value = []
+    dealerValue.value = 0
 
-	dealerValue.value = 0
+    for (const hands of playerHandsSlots)
+        hands.value = []
 
-	for (const hands of playerHandsSlots)
-		hands.value = []
+    for (const scores of playerScoresSlots)
+        scores.value = []
+
+    for (const bets of playerBetsSlots)
+        bets.value = 0
+
+    playerHandStatuses.value = []
 }
 
 function stopBetting()
@@ -734,9 +802,6 @@ async function onBlackjackUpdated(data)
 		return
 	}
 
-	console.log('activeindex', data.activeIndex)
-	console.log('action', data.action)
-
 	if (data.action === 'hand_updated' || data.action === 'hand_end')
 	{
 		if (!user.value?.id)
@@ -747,18 +812,12 @@ async function onBlackjackUpdated(data)
 
 		const slot = getPlayerSlot(data.userId, participants.value, user.value.id)
 
-		if (slot === 1)
-		{
-			if (data.isFinished)
-				playing1Hand.value = -1
-			else if (data.activeIndex !== undefined)
-				playing1Hand.value = data.activeIndex
-		}
-		console.log('hand', playing1Hand)
-
 		if (slot !== null && Array.isArray(data.hands))
 		{
 			playerScoresSlots[slot - 1].value = data.hands.map((hand) => hand.value)
+
+			if (slot === 1)
+				playerHandStatuses.value = data.hands.map(hand => hand.status)
 
 			const totalBet = data.hands.reduce((total, hand) => total + Number(hand.betAmount ?? 0), 0)
 
@@ -794,8 +853,6 @@ async function onBlackjackUpdated(data)
 	if (data.action !== 'round_started')
 		return
 
-	playing1Hand.value = data.activeIndex ?? -1
-
 	stopBetting()
 
 	if (!user.value?.id)
@@ -818,10 +875,20 @@ async function onBlackjackUpdated(data)
 		if (slot === null)
 			continue
 
-		playerScoresSlots[slot - 1].value = hand.hands
-        	? hand.hands.map((h) => h.value) : [hand.value]
+		const handIndex = playerHandsSlots[slot - 1].value.length
 
-		await PutPlayersHands(playerHandsSlots[slot - 1].value, slot, 0, hand.cards)
+		playerScoresSlots[slot - 1].value[handIndex] = hand.value
+		playerBetsSlots[slot - 1].value += Number(hand.bet ?? hand.betAmount ?? 0)
+
+		if (slot === 1)
+			playerHandStatuses.value[handIndex] = hand.status
+
+		await PutPlayersHands(
+			playerHandsSlots[slot - 1].value,
+			slot,
+			handIndex,
+			hand.cards
+		)
 	}
 
 	const mine = data.hands.find((h) => Number(h.userId) === Number(user.value.id))
@@ -1078,7 +1145,6 @@ function openInvite()
 	// remplir la liste des amis
 }
 
-onMounted(me)
 </script>
 
 
@@ -1162,9 +1228,17 @@ onMounted(me)
 						class="player1-hand"
 						:class="`player1-hand-${handIndex}`"
 					>
-					<p key="handscore" :class="{playing: handIndex == playing1Hand,
-												finished: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] <= 21,
-												busted: (handIndex < playing1Hand || playing1Hand == -1) && player1Scores[handIndex] > 21}">{{ player1Scores[handIndex] ?? 0 }}</p>
+					<p
+    					key="handscore"
+						:class=
+						"{
+							playing: playerHandStatuses[handIndex] === 'playing',
+							finished: playerHandStatuses[handIndex] !== 'playing' && player1Scores[handIndex] <= 21,
+							busted: player1Scores[handIndex] > 21
+						}"
+					>
+					{{ player1Scores[handIndex] ?? 0 }}
+					</p>
 						<div
 							v-for="(card, index) in hand"
 							:key="index"

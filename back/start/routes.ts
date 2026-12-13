@@ -76,7 +76,7 @@ router.group(() =>
 	router.post('/round/:id/start', [BlackjackRoundController, 'start'])
 	router.post('/round/:id/bet', [BlackjackRoundController, 'bet'])
 	router.get('/round/:id/current', [BlackjackRoundController, 'current'])
-	
+
 	router.post('/hand/:id/hit', [BlackjackHandController, 'hit'])
 	router.post('/hand/:id/double', [BlackjackHandController, 'double'])
 	router.post('/hand/:id/stay', [BlackjackHandController, 'stay'])

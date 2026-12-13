@@ -38,22 +38,8 @@ async function other()
 		return
 	}
 
-	const response2 = await fetch(`${API_URL}/wallets/${userId}`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-
-	const data2 = await response2.json()
-
-	if (!response2.ok)
-	{
-		console.error('Erreur récupération profil :', data2)
-		return
-	}
-
 	username.value = data.username
-	wallet.value = data2.wallet
+	wallet.value = data.wallet.balance
 	profile_picture.value = getAvatarUrl(data.avatar)
 }
 onMounted(other)
@@ -75,7 +61,7 @@ onMounted(other)
                 <p>{{ friend[0] }}</p>
 			<div>
 				<h2>{{ username }}</h2>
-				<h3> {{ wallet }} ₳</h3>
+				<h3> {{ wallet }}₳</h3>
 			</div>
 		</div>
 

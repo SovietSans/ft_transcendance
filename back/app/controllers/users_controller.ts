@@ -26,6 +26,7 @@ export default class UsersController
 		{
 			return response.notFound("user not found")
 		}
+		await user.load('wallet')
 		return response.ok(user)
 	}
 

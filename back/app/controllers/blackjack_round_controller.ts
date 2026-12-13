@@ -59,7 +59,23 @@ export default class BlackjackRoundsController
 			return response.notFound({ message: 'No round found' })
 		}
 
-		return response.ok(round)
+		const isFinished = round.status === 'finished'
+
+		return response.ok
+		({
+			...round.serialize(),
+
+			isFinished,
+
+			dealerValue: handValue(round.dealerCards ?? []),
+
+			hands: round.hands.map((hand) =>
+			({
+				...hand.serialize(),
+				value: handValue(hand.cards ?? []),
+				status: hand.status,
+			})),
+		})
 	}
 
 	async show({ auth, params, response }: HttpContext)
