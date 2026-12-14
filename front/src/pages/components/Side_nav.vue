@@ -1,8 +1,10 @@
 <script setup>
 import { API_URL, SOCKET, useSocketEvent } from '@/api'
 import { ref, onMounted } from 'vue'
-// import { useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 
+
+const router = useRouter()
 
 const nb_notif_friends = ref(0)
 const nb_notif_chats = ref(0)
@@ -10,18 +12,48 @@ const userId = ref(0)
 
 async function me()
 {
-    const response = await fetch(`${API_URL}/users/me`,
+    try
     {
-        method: 'GET',
-        credentials: 'include',
-    })
+        const response = await fetch(`${API_URL}/users/me`,
+        {
+            method: 'GET',
+            credentials: 'include',
+        })
 
-    if (!response.ok)
-        throw new Error(response.status)
+        if (response.status === 401)
+        {
+            router.replace('/login')
+            return false
+        }
 
-    const user = await response.json()
-    userId.value = user.id
+        if (!response.ok)
+            throw new Error(`Failed to get user: ${response.status}`)
+
+        const user = await response.json()
+        userId.value = user.id
+
+        return true
+    }
+    catch (err)
+    {
+        console.error('Session check failed:', err)
+        router.replace('/login')
+        return false
+    }
 }
+
+onMounted(async () =>
+{
+    const connected = await me()
+    await count_notif()
+
+    if (!connected)
+        return
+
+    if (!SOCKET.connected)
+        SOCKET.connect()
+
+})
 
 async function count_notif()
 {
@@ -99,22 +131,6 @@ const onNotification = (notif) =>
 
 const onConnect = () => console.log('socket connected', SOCKET.id)
 const onError = (e) => console.log('socket error:', e.message)
-
-onMounted(async () =>
-{
-    try
-    {
-        await me()
-        await count_notif()
-    }
-    catch (err)
-    {
-        console.error('Side navigation:', err)
-    }
-
-    if (!SOCKET.connected)
-        SOCKET.connect()
-})
 
 useSocketEvent('connect', onConnect)
 useSocketEvent('connect_error', onError)

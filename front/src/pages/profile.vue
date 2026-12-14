@@ -113,9 +113,7 @@ async function profile()
 	}
 }
 
-
 onMounted(profile)
-
 
 async function api()
 {
@@ -239,7 +237,6 @@ async function change_user(change_password)
 
 			throw new Error(t('common.errors.unknown'))
 		}
-
 		location.reload()
 	}
 	catch (err)
@@ -255,8 +252,6 @@ async function change_user(change_password)
 		}
 	}
 }
-
-
 
 async function change_lang(params)
 {
@@ -286,7 +281,6 @@ async function change_lang(params)
 		error.value = err.message || t('common.errors.unknown')
 	}
 }
-
 
 async function logout()
 {
