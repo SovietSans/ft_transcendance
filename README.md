@@ -49,20 +49,48 @@ He also design the beautyfull coins of the blackjack.
 
 ### 1. Prerequisites:
 
-- docker v29.9.0 or above
-- GNU Make 4.3
+You need to install the following tools before getting started.
+
+#### Docker (v29.9.0 or later)
+
+Used to build and run the project's containers.
+
+- Check your version: `docker --version`
+- Installation: https://docs.docker.com/get-docker/
+- Make sure the Docker daemon is running (`docker info` should not return an error).
+- On Linux, add your user to the `docker` group to run commands without `sudo`.
+
+#### GNU Make (v4.3 or later)
+
+Used to run the project's tasks (build, start, stop, etc.) through the `Makefile`.
+
+- Check your version: `make --version`
+- Installation:
+  - Debian/Ubuntu: `sudo apt install make`
+  - macOS: `brew install make` (it is installed as `gmake`)
+  - Windows: use WSL, or install via Chocolatey (`choco install make`)
+
+#### Node.js (v22.23.2 or later)
+
+Used to run the JavaScript/TypeScript tooling and the backend. It includes `npm`.
+
+- Check your version: `node --version`
+- Installation: https://nodejs.org/
+- To manage several Node versions, we recommend [nvm](https://github.com/nvm-sh/nvm): `nvm install 22.23.2 && nvm use 22.23.2`
 
 ### 2. Start the project:
 
 1. copy **env.example**
 2. rename it to **.env** and modify it
-3. **make** and wait
-4. check in the logs with **make logs** to see if backend completely start
-normally you should see **"backend   | [14:03:16.289] INFO (68): started HTTP server on 0.0.0.0:3333"** at the end
+3. For generate the socket secret `openssl rand -base64 48` in a terminal and copy what it returns to the **SECRET_SOCKET** variable
+4. For generate the app keys `cd back && node ace generate:key --show` and copy
+what it returns to the **APP_KEY** variable
+5. `make` and wait
 
 ### 3. Connect to our Website:
 
 - https://**\<your-ip-address>**:8443
+- **make urls** and copy paste the given url to our browser
 
 ## Features:
 
@@ -72,7 +100,7 @@ When you connect to the website for the first time, you are automaticly redirect
 Now if you leave or click on `Log out` on the profile page, you can reconnect at any moment, with your email and password, using the `Log in` section.
 All of your information can be change on your profile page, your username and email have to be unique, when you create your account you start with 100 coins
 
-### Blackjack (multyplayer game)
+### Blackjack (multiplayer game)
 
 After you Signed up, you can access the blackjack, you can create your game or join the game of someone else, click on `Create` to access the personalisation, you can chose between private, witch means it need a password to join, and public, witch means it can be join by anyone, then you set the name, it has to be unique, if you chose private, you have to set the password, and finaly set the maximum number of player, then click on `Create` to start your game.
 You can also click on `Join`, witch show all the game in play, select the one you want to join, if it has a padlock, it's private and it will ask you for the password, if it success you will join the game
@@ -170,6 +198,7 @@ Everything is configured in the `.env` file at the root of the project, created 
 | `make status` | Shows the state of the containers |
 | `make logs` | Shows the logs of the containers |
 | `make stop` | Stops the containers |
+| `make urls` | shows the two different urls to connect to our website |
 | `make clean` | Deletes the containers and the volumes |
 | `make fclean` | Same as `make clean`, and also deletes the images |
 | `make re` | `make fclean`, then `make build` |
@@ -186,7 +215,21 @@ Everything is configured in the `.env` file at the root of the project, created 
 ### Realtime features (Socket.io and redis):
 <!-- Téodoric -->
 
+#### Socket.io
 
+Socket.io is a library for realtime, bidirectional, event-based communication between clients and the server. It uses WebSockets and falls back to HTTP long-polling when WebSockets are unavailable.
+
+- Used for: instant exchange of events and messages between connected clients (e.g. notifications, live updates, chat).
+- Documentation: https://socket.io/docs/v4/
+
+#### Redis
+
+Redis is an in-memory data store system. It runs as a separate service (here, in its own Docker container).
+
+- Used for: the Socket.io Redis adapter, which relays events between several server instances so that every connected client receives them, whichever instance it is connected to.
+- Also usable as a fast cache for temporary data.
+- Check that it is running: `docker compose ps` (or `redis-cli ping`, which should answer `PONG`).
+- Documentation: https://redis.io/docs/
 
 ## Database Schema:
 <!-- ugo -->

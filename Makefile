@@ -4,6 +4,7 @@ COMPOSE = sh docker/compose.sh
 ENV = ./.env
 USERNAME = $(shell whoami)
 HOME = /home/${USERNAME}
+LAN_HOST = $(shell hostname -i)
 
 all: build
 
@@ -25,6 +26,10 @@ logs:
 stop:
 	@${COMPOSE} -f ${COMPOSE_FILE} stop
 
+urls:
+	@echo "Site HTTPS : https://${LAN_HOST}:8443"
+	@echo "API HTTPS  : https://${LAN_HOST}:9443"
+
 clean:
 	@${COMPOSE} down -v
 
@@ -33,4 +38,4 @@ fclean:
 
 re: fclean build
 
-.PHONY: all clean fclean re start stop logs status
+.PHONY: all clean fclean re start stop logs status urls
