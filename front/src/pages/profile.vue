@@ -954,12 +954,25 @@ div.image {
 		font-size: 20px;
 	}
 
+	div.change {
+		flex-direction: column;
+		margin-bottom: 30px;
+	}
+
+	div.buttons {
+		flex-direction: column;
+	}
+
 	div.profile {
 		margin-top: 50px;
 	}
 
 	div.popup {
 		width: 80%;
+	}
+
+	div.choices {
+		overflow-x: auto;
 	}
 }
 </style>

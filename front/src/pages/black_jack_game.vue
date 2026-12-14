@@ -12,9 +12,9 @@ import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
 onMounted(async () =>
 {
-    await me()
+	await me()
 	await get_friends()
-    await getCurrentRound()
+	await getCurrentRound()
 })
 
 const route = useRoute()
@@ -53,11 +53,11 @@ const dealerValue = ref(0)
 
 const playerScoresSlots =
 [
-    player1Scores,
-    player2Scores,
-    player3Scores,
-    player4Scores,
-    player5Scores
+	player1Scores,
+	player2Scores,
+	player3Scores,
+	player4Scores,
+	player5Scores
 ]
 
 const playerHandStatuses = ref([])
@@ -126,85 +126,85 @@ function getPlayerSlot(actorUserId, participants, myUserId)
 
 function calculatePlayerSlots()
 {
-    const slots = {}
+	const slots = {}
 
-    for (const player of participants.value)
-    {
-        if (player.role === 'spectator')
-            continue
+	for (const player of participants.value)
+	{
+		if (player.role === 'spectator')
+			continue
 
-        slots[player.userId] = getPlayerSlot(
-            player.userId,
-            participants.value,
-            user.value.id
-        )
-    }
+		slots[player.userId] = getPlayerSlot(
+			player.userId,
+			participants.value,
+			user.value.id
+		)
+	}
 
-    playerSlots.value = slots
+	playerSlots.value = slots
 }
 
 async function getCurrentRound()
 {
-    const id = route.params.id
+	const id = route.params.id
 
-    const response = await fetch(`${API_URL}/round/${id}/current`,
-    {
-        method: 'GET',
-        credentials: 'include',
-    })
+	const response = await fetch(`${API_URL}/round/${id}/current`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
 
-    if (response.status === 404)
-    {
-        console.log('Aucun round en cours')
-        return
-    }
+	if (response.status === 404)
+	{
+		console.log('Aucun round en cours')
+		return
+	}
 
-    const data = await response.json()
+	const data = await response.json()
 
-    if (!response.ok)
-    {
-        console.error('Erreur récupération du round :', data)
-        return
-    }
+	if (!response.ok)
+	{
+		console.error('Erreur récupération du round :', data)
+		return
+	}
 
-    for (const hands of playerHandsSlots)
-        hands.value = []
-    for (const scores of playerScoresSlots)
-        scores.value = []
-    for (const bets of playerBetsSlots)
-        bets.value = 0
+	for (const hands of playerHandsSlots)
+		hands.value = []
+	for (const scores of playerScoresSlots)
+		scores.value = []
+	for (const bets of playerBetsSlots)
+		bets.value = 0
 
 	playerHandStatuses.value = []
 
-    dealerCards.value = data.dealerCards.map(card => cardView(card))
-    dealerValue.value = data.dealerValue
+	dealerCards.value = data.dealerCards.map(card => cardView(card))
+	dealerValue.value = data.dealerValue
 
-    for (const hand of data.hands)
-    {
-        const slot = getPlayerSlot(
-            hand.userId,
-            participants.value,
-            user.value.id)
+	for (const hand of data.hands)
+	{
+		const slot = getPlayerSlot(
+			hand.userId,
+			participants.value,
+			user.value.id)
 
-        if (!slot)
-            continue
+		if (!slot)
+			continue
 
-        playerHandsSlots[slot - 1].value.push(hand.cards.map(card => cardView(card)))
-        playerScoresSlots[slot - 1].value.push(hand.value)
-        playerBetsSlots[slot - 1].value += Number(hand.betAmount)
+		playerHandsSlots[slot - 1].value.push(hand.cards.map(card => cardView(card)))
+		playerScoresSlots[slot - 1].value.push(hand.value)
+		playerBetsSlots[slot - 1].value += Number(hand.betAmount)
 		if (slot === 1)
 			playerHandStatuses.value.push(hand.status)
-    }
+	}
 	playTime.value = data.status !== 'finished'
-        && playerHandStatuses.value.includes('playing')
+		&& playerHandStatuses.value.includes('playing')
 }
 
 const playersBySlot = computed(() =>
 {
-    return participants.value
-        .filter((player) => player.role !== 'spectator')
-        .sort((a, b) =>
-            (playerSlots.value[a.userId] ?? 99) - (playerSlots.value[b.userId] ?? 99))
+	return participants.value
+		.filter((player) => player.role !== 'spectator')
+		.sort((a, b) =>
+			(playerSlots.value[a.userId] ?? 99) - (playerSlots.value[b.userId] ?? 99))
 })
 
 const showInvite = ref(false)
@@ -215,22 +215,22 @@ async function get_friends()
 {
   const response = await fetch(`${API_URL}/friends/me`, 
   {
-    method: 'GET',
-    credentials: 'include',
+	method: 'GET',
+	credentials: 'include',
   })
   const users_response = await fetch(`${API_URL}/users`,
   {
-    method: 'GET',
-    credentials: 'include',
+	method: 'GET',
+	credentials: 'include',
   })
   
   if (!response.ok)
   {
-    throw new Error(response.status)
+	throw new Error(response.status)
   }
   if (!users_response.ok)
   {
-    throw new Error(users_response.status)
+	throw new Error(users_response.status)
   }
   const friends = await response.json()
   const users = await users_response.json()
@@ -243,18 +243,18 @@ async function get_friends()
   }
   for (let i = 0; i < users.length; i++)
   {
-    for (let j = 0; j < friends.length; j++)
-    {
-      if (users[i].id === friends[j].friendId)
-      {
-        friendList.value.push
+	for (let j = 0; j < friends.length; j++)
+	{
+	  if (users[i].id === friends[j].friendId)
+	  {
+		friendList.value.push
 		([
 			users[i].username,
 			friends[j].friendId,
 			getAvatarUrl(users[i].avatar)
 		])
-      }
-    }
+	  }
+	}
   }
 }
 
@@ -262,18 +262,18 @@ async function sendInvite(friend_id)
 {
 	const response = await fetch(`${API_URL}/invites`,
 	{
-    	method: 'POST',
-    	credentials: 'include',
+		method: 'POST',
+		credentials: 'include',
    		headers:
-    	{
-      		'Content-Type': 'application/json'
-    	},
-    	body: JSON.stringify(
-    	{
+		{
+	  		'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(
+		{
 			'roomId': route.params.id,
 			'fromUserId': user.value.id,
-    		'toUserId': friend_id
-    	})
+			'toUserId': friend_id
+		})
 	})
 	if (!response.ok)
 	{
@@ -491,7 +491,7 @@ const dealerCards = ref([])
 async function DealerTurn(card)
 {
 	while (isAnimating.value)
-	    await new Promise(resolve => setTimeout(resolve, 10))
+		await new Promise(resolve => setTimeout(resolve, 10))
 
 	isAnimating.value = true
 
@@ -557,7 +557,7 @@ async function putDealerCards(cards)
 async function PlayersDrawAnimation(playerHands, playerNum, handIndex)
 {
 	while (isAnimating.value)
-	    await new Promise(resolve => setTimeout(resolve, 10))
+		await new Promise(resolve => setTimeout(resolve, 10))
 
 	isAnimating.value = true
 
@@ -678,19 +678,19 @@ function syncPlayerHands(hands, serverHands)
 
 function clearTable()
 {
-    dealerCards.value = []
-    dealerValue.value = 0
+	dealerCards.value = []
+	dealerValue.value = 0
 
-    for (const hands of playerHandsSlots)
-        hands.value = []
+	for (const hands of playerHandsSlots)
+		hands.value = []
 
-    for (const scores of playerScoresSlots)
-        scores.value = []
+	for (const scores of playerScoresSlots)
+		scores.value = []
 
-    for (const bets of playerBetsSlots)
-        bets.value = 0
+	for (const bets of playerBetsSlots)
+		bets.value = 0
 
-    playerHandStatuses.value = []
+	playerHandStatuses.value = []
 }
 
 function stopBetting()
@@ -1229,11 +1229,11 @@ function openInvite()
 						:class="`player1-hand-${handIndex}`"
 					>
 					<p
-    					key="handscore"
+						key="handscore"
 						:class=
 						"{
 							playing: playerHandStatuses[handIndex] === 'playing',
-							finished: playerHandStatuses[handIndex] !== 'playing' && player1Scores[handIndex] <= 21,
+							finished: playerHandStatuses[handIndex] === 'stay' && player1Scores[handIndex] <= 21,
 							busted: player1Scores[handIndex] > 21
 						}"
 					>
@@ -1632,7 +1632,7 @@ div.friend div.pp {
 	width: 32px;
 	height: 32px;
 
-    border-radius: 50%;
+	border-radius: 50%;
 
 	margin: 0;
 }
@@ -1847,25 +1847,25 @@ div.player1-hand {
 }
 
 div.player1-hand p {
-    margin: 0;
+	margin: 0;
 
-    text-align: center;
+	text-align: center;
 
-    color: white;
-    background-color: #979797;
+	color: white;
+	background-color: #979797;
 
 }
 
 div.player1-hand p.playing {
-    background-color: orange;
+	background-color: orange;
 }
 
 div.player1-hand p.busted {
-    background-color: red;
+	background-color: red;
 }
 
 div.player1-hand p.finished {
-    background-color: rgb(0, 50, 255);
+	background-color: rgb(0, 50, 255);
 }
 
 div.player1 div.player1-card-list {
@@ -1986,12 +1986,12 @@ div.players-hand {
 }
 
 div.players-hand p {
-    margin: 0;
+	margin: 0;
 
-    text-align: center;
+	text-align: center;
 
-    color: white;
-    background-color: #979797;
+	color: white;
+	background-color: #979797;
 
 }
 

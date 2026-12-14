@@ -1,6 +1,8 @@
 <script setup>
 import { API_URL, SOCKET, useSocketEvent } from '@/api'
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted } from 'vue'
+// import { useRoute } from 'vue-router'
+
 
 const nb_notif_friends = ref(0)
 const nb_notif_chats = ref(0)
@@ -181,13 +183,13 @@ useSocketEvent('notification:new', onNotification)
 
         <ul class="bottom">
             <li>
-                <router-link to="/privacy">
+                <router-link to="/privacy" target="_blank">
                     {{ $t('sideNav.privacy1') }}
                 </router-link>
             </li>
 
             <li>
-                <router-link to="/terms">
+                <router-link to="/terms" target="_blank">
                     {{ $t('sideNav.cgu1') }}
                 </router-link>
             </li>
@@ -319,10 +321,6 @@ ul.bottom {
     bottom: 0;
     width: 100%;
     transition: transform 0.3s ease;
-}
-
-ul.bottom a {
-    font-size: 12px;
 }
 
 @media screen and (max-width: 800px) {

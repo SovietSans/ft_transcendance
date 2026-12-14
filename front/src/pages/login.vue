@@ -90,7 +90,7 @@ async function signup()
         if (!response.ok)
         {
             if (response.status === 409)
-                throw new Error('errors identifier already used')
+                throw new Error('errors identifier avalide')
 
             if (response.status === 422)
                 throw new Error('errors username or Password')

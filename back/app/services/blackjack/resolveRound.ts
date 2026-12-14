@@ -12,6 +12,7 @@ import { handValue } from './handValue.js'
 import { isBust } from './isBust.js'
 import { settleHand } from './settleHand.js'
 import RealtimeService from '#services/realtime_service'
+import { isBlackjack } from './isBlackjack.js'
 
 export async function resolveRound(round: BlackjackRounds, trx: TransactionClientContract)
 {
@@ -32,9 +33,10 @@ export async function resolveRound(round: BlackjackRounds, trx: TransactionClien
 
 	let dealerCards: Card[] = round.dealerCards ?? []
 
-	const someoneStillIn = hands.some((h) => !isBust(h.cards ?? []))
+	const allBust = hands.length > 0 && hands.every((h) => isBust(h.cards ?? []))
+	const allBlackjack = hands.length > 0 && hands.every((h) => isBlackjack(h.cards ?? []))
 
-	if (someoneStillIn)
+	if (!allBust || allBlackjack && handValue(dealerCards) === 11)
 	{
 		while (handValue(dealerCards) < 17)
 		{

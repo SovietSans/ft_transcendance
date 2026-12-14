@@ -11,6 +11,7 @@ import { getAvatarUrl } from '@/utils/avatar.js'
 const route = useRoute()
 
 const username = ref('')
+const wallet = ref(0)
 const profile_picture = ref('')
 
 const friend = ref(false)
@@ -35,17 +36,30 @@ async function getProfile()
 
     try
     {
-        const response = await fetch(`${API_URL}/users/${id}`, {
+        const response_users = await fetch(`${API_URL}/users/${id}`,
+        {
             method: 'GET',
             credentials: 'include',
         })
 
-        const data = await response.json()
+        const data = await response_users.json()
 
-        if (!response.ok)
+        if (!response_users.ok)
             throw new Error(data.message || 'Impossible de récupérer le profil')
 
+        const response_wallet = await fetch(`${API_URL}/users/${id}`,
+        {
+            method: 'GET',
+            credentials: 'include',
+        })
+
+        const data2 = await response_wallet.json()
+
+        if (!response_wallet.ok)
+            throw new Error(data2.message || 'Impossible de récupérer le wallet')
+
         username.value = data.username
+        wallet.value = data2.wallet.balance
         profile_picture.value = getAvatarUrl(data.avatar)
     }
     catch (error)
@@ -266,8 +280,9 @@ watch(
                 :style="{ backgroundImage: `url(${profile_picture})` }"
             ></div>
 
-            <div class="profile-info">
+            <div>
                 <h2>{{ username }}</h2>
+                <p>{{ wallet }} ₳</p>
             </div>
         </div>
 
@@ -291,9 +306,7 @@ watch(
                 :disabled="loading"
                 @click="toggleBlock"
             >
-                {{ blocked
-                    ? $t('usersProfile.unblock')
-                    : $t('usersProfile.block') }}
+                {{ blocked ? $t('usersProfile.unblock') : $t('usersProfile.block') }}
             </button>
 
             <button
@@ -344,15 +357,15 @@ watch(
 <style scoped>
 header {
     text-align: center;
-    margin-left: 115px;
-    margin-right: 10px;
+    margin-left: 155px;
+    margin-right: 40px;
     margin-bottom: 30px;
     color: white;
 }
 
 header h1 {
     margin: 0;
-    font-size: 80px;
+    font-size: 100px;
     padding-left: 20px;
     padding-right: 20px;
 }
@@ -361,140 +374,172 @@ header p {
     margin: 0;
 }
 
+
+
 main {
     margin-left: 155px;
     margin-right: 40px;
-    margin-top: 50px;
-    padding: 30px;
-
-    color: white;
     background-color: #383838;
-    border-radius: 8px;
+    color: white;
+
+    padding: 25px;
+
+    border-radius: 6px;
+
+    position: relative;
 }
 
-.profile {
+div.profile {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 10px;
 }
 
-.profile-info h2 {
-    margin: 0;
-    font-size: 30px;
-}
-
-.pp {
-    width: 100px;
-    height: 100px;
-    flex-shrink: 0;
-
+div.pp {
+    background-image: url("../images/profile_picture.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
+    width: 120px;
+    height: 120px;
+
     border-radius: 50%;
 }
 
-.change {
+h2 {
+    margin: 0;
+    margin-left: 7px;
+    font-size: 45px;
+}
+
+h3 {
+    margin: 7px;
+    margin-top: 0;
+    font-size: 20px;
+}
+
+div.change {
+    margin: 10px;
     display: flex;
-    flex-wrap: wrap;
     gap: 10px;
 }
 
-.change button {
-    padding: 10px 15px;
-
-    border: none;
-    border-radius: 6px;
+div.change button {
+    display: block;
+    
+    padding: 10px;
+    width: 100%;
+    
+    text-decoration: none;
+    text-align: center;
 
     font-family: inherit;
     font-size: inherit;
 
+    border: none;
     cursor: pointer;
+
+    border-radius: 6px;
 }
 
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.close {
+div.change button.close {
     background-color: #202020;
     color: white;
 }
 
-.close:hover {
-    background-color: #444444;
+div.change button.close:hover {
+    background-color: #4c4c4c;
+    transition: 0.2s;
 }
 
-.confirm {
-    background-color: rgb(8, 170, 8);
+div.change button.confirm {
+    background-color: white;
+    color: black;
+}
+
+div.change button.confirm:hover {
+    background-color: #979797;
+    transition: 0.2s;
+}
+
+div.change button.delete {
+    background-color: rgb(255, 0, 0);
     color: white;
 }
 
-.confirm:hover {
-    background-color: rgb(1, 120, 1);
-}
-
-.delete {
-    background-color: red;
-    color: white;
-}
-
-.delete:hover {
+div.change button.delete:hover {
     background-color: rgb(170, 1, 1);
+    transition: 0.2s;
 }
 
-.error {
-    color: #ff7777;
-    margin-bottom: 15px;
-}
-
-.overlay {
+div.overlay {
     position: fixed;
-    inset: 0;
-    z-index: 1000;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
 
     background-color: rgba(0, 0, 0, 0.7);
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    z-index: 1000;
 }
 
-.popup {
+div.popup {
+    position: relative;
+
+    width: 40%;
+
+    padding: 30px;
+
     background-color: #383838;
     color: white;
 
-    padding: 30px;
-    border-radius: 8px;
+    border-radius: 10px;
+}
 
-    max-width: 90%;
+div.popup h2 {
     text-align: center;
+    margin-bottom: 20px;
 }
 
-.popup h2 {
-    margin-top: 0;
-    margin-bottom: 25px;
+div.popup div.change {
+    margin: 0;
 }
+
+div.popup div.change button {
+    margin: 0;
+}
+
+
 
 @media screen and (max-width: 800px) {
+    main {
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+
     header {
-        margin: 50px 0 30px;
+        margin-left: 0px;
+        margin-right: 0px;
+        margin-top: 50px;
     }
 
     header h1 {
         font-size: 40px;
     }
 
-    main {
-        margin: 0 10px;
-        padding: 20px;
+    header p {
+        font-size: 20px;
     }
 
-    .profile-info h2 {
-        font-size: 22px;
+    div.change {
+        flex-direction: column;
     }
 }
 </style>
