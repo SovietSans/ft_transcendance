@@ -19,10 +19,7 @@ export default class RoomInvitesController {
 	async show({params, response}: HttpContext)
 	{
 		const invite = await RoomInvite.find(params.id)
-		if (!invite)
-		{
-			return response.notFound("game room not found")
-		}
+
 		return response.ok(invite)
 	}
 
