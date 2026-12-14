@@ -19,7 +19,7 @@ const select = ref(['', 0])
 // first bool: if true == message venant de l'autre sinon de l'utilisateur
 // second bool: if true == invitation a jouer
 const messages = ref([])
-// messages.value.push(["message", <is friend ?>, <is invite ?>])
+// messages.value.push(["message", <is friend ?>, <is invite ?>, <status>])
 
 const msg = ref('')
 const autoScroll = ref(null)
@@ -28,7 +28,8 @@ const onMessage = (msg) => {
 	if (msg.chatUserId !== userId.value)
 	{
 		const data = JSON.parse(msg.message)
-		messages.value.push([data.data, true, data.isInvite]) // [msg, friend msg ?, invite ?]
+    const status = data.isInvite ? 'pending' : 'message'
+		messages.value.push([data.data, true, data.isInvite, status]) // [msg, friend msg ?, invite ?, <status>]
 	}
 }
 
@@ -103,6 +104,32 @@ async function get_chat_user_id()
 	userId.value = user.id
 }
 
+async function get_invite_status(raw_invite)
+{
+  try 
+  {
+	  const data = JSON.parse(raw_invite)
+    const response = await fetch(`${API_URL}/invite/${data.id}`,
+	  {
+	  	method: 'GET',
+	  	credentials: 'include',
+	  })
+    
+	  const invite_data = await response.json()
+    
+    if (invite_data)
+    {
+	    console.log(invite_data.status)
+      return invite_data.status
+    }
+    return 'not found'
+  }
+  catch
+  {
+    return 'not found'
+  }
+}
+
 async function get_messages()
 {
 	const response = await fetch(`${API_URL}/messages/chat`,
@@ -125,16 +152,12 @@ async function get_messages()
 	const message_list = await response.json()
 
 	for (let i = 0; message_list && i < message_list.length; i++)
-		{
+	{
 		const data = JSON.parse(message_list[i].message)
-		if (message_list[i].chatUserId === userId.value)
-		{
-			messages.value.push([data.data, false, data.isInvite,])
-		}
-		else
-		{
-			messages.value.push([data.data, true, data.isInvite,])
-		}
+    const status = data.isInvite ? get_invite_status(data.data) : 'message'
+    const isFriend = message_list[i].chatUserId !== userId.value
+
+		messages.value.push([data.data, isFriend, data.isInvite, status])
 	}
 }
 
@@ -161,27 +184,6 @@ async function get_chat()
 	const chat = await response.json()
 
 	chatId.value = chat.id
-}
-
-async function get_invite_status(invite)
-{
-	const data = JSON.parse(invite)
-	const response = await fetch(`${API_URL}/invite/${data.id}`,
-	{
-		method: 'GET',
-		credentials: 'include',
-	})
-	if (!response.ok)
-	{
-		return 0
-	}
-	const invite_data = await response.json()
-
-	console.log(invite_data.status)
-
-  if (invite_data.status === 'pending')
-	  return 1
-  return 0
 }
 
 async function sendMessage()
@@ -267,7 +269,7 @@ async function join(invite)
 	if (!join_response.ok)
 	{
 		location.reload()
-		console.log("has been closed")
+		console.log("rooms has been closed")
 		return
 	}
 
@@ -361,7 +363,7 @@ watch(select, async () => {
 
 						
 						<div v-if="msg[1] && msg[2]">
-							<div v-if="get_invite_status(msg[0])">
+							<div v-if="msg[3] === 'pending'">
 								<p>{{ select[0] }} sends you an invitation to play</p>
 								
 								<div class="buttons" v-if="msg[1] && msg[2]">
