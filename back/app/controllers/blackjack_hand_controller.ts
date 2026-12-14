@@ -360,6 +360,11 @@ export default class BlackjackHandsController
 			},
 			{ client: trx })
 
+			if (handValue(second.cards ?? []) === 21)
+				second.status = 'stay'
+
+			await second.useTransaction(trx).save()
+
 			let isFinished = false
 
 			if (handValue([cards[0]]) === 11)
@@ -379,17 +384,6 @@ export default class BlackjackHandsController
 				await this.activateNextHand(user.id, round.id, trx)
 			}
 
-			if (handValue([cards[0]]) == 11)
-			{
-				hand.status = 'stay'
-				second.status = 'stay'
-
-				await hand.useTransaction(trx).save()
-				await second.useTransaction(trx).save()
-
-				isFinished = await resolveIfReady(round, trx)
-			}
-			
 			const updatedHands = await BlackjackHands.query({ client: trx })
 				.where('roundId', round.id)
 				.where('userId', user.id)

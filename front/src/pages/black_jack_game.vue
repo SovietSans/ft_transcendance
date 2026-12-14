@@ -17,6 +17,18 @@ onMounted(async () =>
 	await getCurrentRound()
 })
 
+const errorMessage = ref('')
+
+function showError(message)
+{
+    errorMessage.value = message
+}
+
+function clearError()
+{
+    errorMessage.value = ''
+}
+
 const route = useRoute()
 
 const role = ref('')
@@ -1183,6 +1195,10 @@ function openInvite()
 			</div>
 		</div>
 	</div>
+	<div v-if="errorMessage" class="game-error">
+		{{ errorMessage }}
+    	<button @click="clearError">Close</button>
+	</div>
 
 	<div class="board">
 		<div class="timer" v-if="bettingSeconds != 0">
@@ -1212,7 +1228,7 @@ function openInvite()
 				:class="{ 'lowered': !bettingOpen }">
 				<div class="profile">
 					<router-link to="/profile">
-						<div class="pp":style="{ backgroundImage: `url(${profilePicture})` }"></div>
+						<div class="pp" :style="{ backgroundImage: `url(${profilePicture})` }"></div>
 						<div>
 							<h2>{{ playersBySlot[0]?.user?.username }}</h2>
 							<p>{{ playersBySlot[0]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1233,7 +1249,7 @@ function openInvite()
 						:class=
 						"{
 							playing: playerHandStatuses[handIndex] === 'playing',
-							finished: playerHandStatuses[handIndex] === 'stay' && player1Scores[handIndex] <= 21,
+							finished: playerHandStatuses[handIndex] === 'blackjack' || playerHandStatuses[handIndex] === 'stay' && player1Scores[handIndex] <= 21,
 							busted: player1Scores[handIndex] > 21
 						}"
 					>
@@ -1268,8 +1284,8 @@ function openInvite()
 
 		<div class="player2 players" v-if="playersBySlot[1]">
 			<div class="profile">
-				<router-link to="`/users_profile/${playersBySlot[1]?.user?.id}`">
-					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[1]?.user?.avatar)})` }"></div>
+				<router-link :to="`/users_profile/${playersBySlot[1]?.user?.id}`">
+					<div class="pp" :style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[1]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[1]?.user?.username }}</h2>
 						<p>{{ playersBySlot[1]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1313,8 +1329,8 @@ function openInvite()
 
 		<div class="player3 players" v-if="playersBySlot[2]">
 			<div class="profile">
-				<router-link to="/profile">
-					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[2]?.user?.avatar)})` }"></div>
+				<router-link :to="`/users_profile/${playersBySlot[2]?.user?.id}`">
+					<div class="pp" :style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[2]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[2]?.user?.username }}</h2>
 						<p>{{ playersBySlot[2]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1358,8 +1374,8 @@ function openInvite()
 
 		<div class="player4 players" v-if="playersBySlot[3]">
 			<div class="profile">
-				<router-link to="/profile">
-					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[3]?.user?.avatar)})` }"></div>
+				<router-link :to="`/users_profile/${playersBySlot[3]?.user?.id}`">
+					<div class="pp" :style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[3]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[3]?.user?.username }}</h2>
 						<p>{{ playersBySlot[3]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1403,8 +1419,8 @@ function openInvite()
 
 		<div class="player5 players" v-if="playersBySlot[4]">
 			<div class="profile">
-				<router-link to="/profile">
-					<div class="pp":style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[4]?.user?.avatar)})` }"></div>
+				<router-link :to="`/users_profile/${playersBySlot[4]?.user?.id}`">
+					<div class="pp" :style="{ backgroundImage: `url(${getAvatarUrl(playersBySlot[4]?.user?.avatar)})` }"></div>
 					<div>
 						<h2>{{ playersBySlot[4]?.user?.username }}</h2>
 						<p>{{ playersBySlot[4]?.user?.wallet?.balance ?? 0 }} ₳</p>
@@ -1480,6 +1496,36 @@ function openInvite()
 
 
 <style scoped>
+
+div.game-error {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px 18px;
+
+    background-color: #8b0000;
+    color: white;
+
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #00000066;
+}
+
+div.game-error button {
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
 div.auth {
 	position: fixed;
 	right: 10px;

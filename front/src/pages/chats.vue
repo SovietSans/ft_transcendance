@@ -22,13 +22,14 @@ const messages = ref([])
 // messages.value.push(["message", <is friend ?>, <is invite ?>, <status>])
 
 const msg = ref('')
+
 const autoScroll = ref(null)
 
 const onMessage = (msg) => {
 	if (msg.chatUserId !== userId.value)
 	{
 		const data = JSON.parse(msg.message)
-    const status = data.isInvite ? 'pending' : 'message'
+    	const status = data.isInvite ? 'pending' : 'message'
 		messages.value.push([data.data, true, data.isInvite, status]) // [msg, friend msg ?, invite ?, <status>]
 	}
 }
@@ -154,8 +155,8 @@ async function get_messages()
 	for (let i = 0; message_list && i < message_list.length; i++)
 	{
 		const data = JSON.parse(message_list[i].message)
-    const status = data.isInvite ? get_invite_status(data.data) : 'message'
-    const isFriend = message_list[i].chatUserId !== userId.value
+		const status = data.isInvite ? await get_invite_status(data.data) : 'message'
+		const isFriend = message_list[i].chatUserId !== userId.value
 
 		messages.value.push([data.data, isFriend, data.isInvite, status])
 	}
@@ -301,13 +302,15 @@ async function decline(invite)
 	location.reload()
 }
 
-onMounted(() => {
+onMounted(() =>
+{
 	get_friends()
 })
 
 useSocketEvent('message:new', onMessage)
 
-watch(select, async () => {
+watch(select, async () =>
+{
 	if (select.value && select.value[1] !== 0 && select.value[0] !== '')
 	{
 		messages.value = []
@@ -361,7 +364,6 @@ watch(select, async () => {
 							{{ $t('chats.invitationSent') }}
 						</p>
 
-						
 						<div v-if="msg[1] && msg[2]">
 							<div v-if="msg[3] === 'pending'">
 								<p>{{ select[0] }} sends you an invitation to play</p>
@@ -370,7 +372,7 @@ watch(select, async () => {
 									<button @click="join(msg[0])" class="ok">
 										{{ $t('common.join') }}
 									</button>
-		
+
 									<button @click="decline(msg[0])" class="not_ok">
 										{{ $t('common.refuse') }}
 									</button>

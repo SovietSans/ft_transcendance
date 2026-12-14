@@ -57,16 +57,19 @@ export default class RoomInvitesController {
 			return response.notFound('chat user not found')
 		}
 		const invite = await RoomInvite.create(data)
-		const message = await Message.create({'chatId': chat.id, 
-											  'chatUserId': chat_user.id,
-											  'message': JSON.stringify({'isInvite': true, 'data': JSON.stringify(invite.serialize())})})
+		const message = await Message.create
+		({
+			'chatId': chat.id, 
+			'chatUserId': chat_user.id,
+			'message': JSON.stringify({'isInvite': true, 'data': JSON.stringify(invite.serialize())})
+		})
 
 		RealtimeService.emit(`chat:${chat.id}`, 'message:new', message.serialize())
 		const notification = await Notification.create( {'receiverId': to_user.id,
-									'senderId': from_user.id,
-									'type': 'invite_request',
-									'message': '',
-									'requestId': invite.id} )
+			'senderId': from_user.id,
+			'type': 'invite_request',
+			'message': '',
+			'requestId': invite.id} )
 		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
 	
 		return response.created(invite)

@@ -4,24 +4,21 @@ import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import User from '#models/user'
 
 export default class ChatUser extends BaseModel {
-  @column({ isPrimary: true })
-  declare id: number
+	@column({ isPrimary: true })
+	declare id: number
 
-  @column()
-  declare userId: number
+	@column()
+	declare userId: number
 
-  @column()
-  declare chatId: number
+	@column()
+	declare chatId: number
 
-  @column()
-  declare status: string
+	@column.dateTime({ autoCreate: true })
+	declare createdAt: DateTime
 
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
+	@column.dateTime({ autoCreate: true, autoUpdate: true })
+	declare updatedAt: DateTime
 
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime
-
-  @belongsTo(() => User, { foreignKey: 'userId' })
-  declare user: BelongsTo<typeof User>
+	@belongsTo(() => User, { foreignKey: 'userId' })
+	declare user: BelongsTo<typeof User>
 }

@@ -8,7 +8,8 @@ import Chat from '#models/chat'
 import ChatUser from '#models/chat_user'
 import RealtimeService from '#services/realtime_service'
 
-export default class FriendsController {
+export default class FriendsController
+{
 	async index({response}: HttpContext)
 	{
 		const friend = await Friend.all()
@@ -38,13 +39,13 @@ export default class FriendsController {
         }
 
         const existing = await Friend.query()
-                        .whereNot('status', 'refused')
-                        .where((q) =>
-						{
-							q.where((user_1) => user_1.where('user_id', user.id).where('friend_id', friendId))
-							.orWhere((user_2) => user_2.where('user_id', friendId).where('friend_id', user.id))
-        				})
-						.first()
+			.whereNot('status', 'refused')
+			.where((q) =>
+			{
+				q.where((user_1) => user_1.where('user_id', user.id).where('friend_id', friendId))
+				.orWhere((user_2) => user_2.where('user_id', friendId).where('friend_id', user.id))
+			})
+			.first()
 
         if (existing)
         {

@@ -10,7 +10,6 @@ export default class extends BaseSchema
 		{
 			table.increments('id')
 
-			table.integer('author_id').nullable().unsigned()
 			table.integer('user_limit').nullable().unsigned()
 			table.integer('num_user').notNullable().unsigned()
 
