@@ -248,7 +248,7 @@ Redis is an in-memory data store system. It runs as a separate service (here, in
 
 ### Listing and Score
 
-A Major module is worth 2 points and a Minor module is worth 1 point. The subject requires 14 points: our project reaches **16 points**, the 2 extra points can count as a bonus.
+A Major module is worth 2 points and a Minor module is worth 1 point. The subject requires 14 points: our project reaches **19 points**, the 5 extra points can count as a bonus.
 
 | # | Category | Module | Type | Points |
 |---|---|---|---|---|
@@ -256,20 +256,25 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 | 2 | Web | Implement real-time features using WebSockets | Major | 2 |
 | 3 | Web | Allow users to interact with other users | Major | 2 |
 | 4 | Web | Use an ORM for the database | Minor | 1 |
-| 5 | Web | A complete notification system | Minor | 1 |
-| 6 | Accessibility and Internationalization | Support for multiple languages | Minor | 1 |
-| 7 | Gaming and user experience | Implement a complete web-based game | Major | 2 |
-| 8 | Gaming and user experience | Remote players | Major | 2 |
-| 9 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
-| 10 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
-| | | **Total** | **6 Major + 4 Minor** | **16** |
+| 5 | Web | A public API to interact with the database with a secured API key, rate
+            limiting, documentation, and at least 5 endpoints | Major | 2 |
+| 6 | Web | A complete notification system | Minor | 1 |
+| 7 | Accessibility and Internationalization | Support for multiple languages | Minor | 1 |
+| 8 | Accessibility and Internationalization | Support for multiple browser | Minor | 1 |
+| 9 | Gaming and user experience | Implement a complete web-based game | Major | 2 |
+| 10 | Gaming and user experience | Remote players | Major | 2 |
+| 11 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
+| 12 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
+| 13 | Gaming and user experience | Game customization options | Minor | 1 
+| 13 | User Management | Standard user management and authentication | Major | 2 |
+| | | **Total** | **7 Major + 5 Minor** | **19** |
 
 ### Choices Justifications and Implementation ((+names))
 
 **1. Use a framework for both the frontend and backend (Major, 2 points)**
 
 - **Why:** frameworks give us a clear structure, routing and ready-made tools, so we could focus on the features of our website instead of rewriting the basics. Vue 3 is simple to learn, and AdonisJS is a complete TypeScript backend framework with routing, validation, authentication, sessions, an ORM and rate limiting in one ecosystem.
-- **How:** the frontend is a Vue 3 application built with Vite, with Vue Router for the pages and vue-i18n for the translations. The backend is an AdonisJS 6 application in TypeScript, organized in controllers, VineJS validators, middlewares and services, with session authentication and rate limiting.
+- **How:** the frontend is a Vue 3 application built with Vite, with Vue Router for the pages and vue-i18n for the translations. The backend is an AdonisJS 6 application in TypeScript, organized in controllers, VineJS validators, middlewares and services, with session authentication and rate limiting.warn
 - **Who:** Téodoric chose the frameworks, Thomas built the frontend, Ugo and Téodoric built the backend.
 
 **2. Implement real-time features using WebSockets (Major, 2 points)**
@@ -297,19 +302,31 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 - **How:** every table has a Lucid model with its relations (a user has a wallet, transactions, friends, blackjack hands...). The schema is created by migrations, run automatically when the backend starts. Money operations, like bets and payouts, run inside database transactions.
 - **Who:** Ugo.
 
-**5. A complete notification system (Minor, 1 point)**
+**5. A public API to interact with the database with a secured API key, rate limiting, documentation, and at least 5 endpoints (Major, 2 point)**
+
+- **Why:** A COMPLETER
+- **How:**  A COMLETER
+- **Who:** Ugo.
+
+**6. A complete notification system (Minor, 1 point)**
 
 - **Why:** users must know when something concerns them (friend request, game invitation, new message...), even when they are on another page.
 - **How:** notifications are stored in a `notifications` table, with the receiver, the sender, a type and a message. The backend creates one for a friend request, a game invitation and a new chat message, and sends it at once to the receiver with the `notification:new` Socket.IO event. Users get their notifications with `GET /notification/me` and delete them with `DELETE /notification/:id`, and the side navigation shows live counters on the `Friends` and `Chats` icons.
 - **Who:** Téodoric, Thomas.
 
-**6. Support for multiple languages (Minor, 1 point)**
+**7. Support for multiple languages (Minor, 1 point)**
 
 - **Why:** our players do not all speak the same language, so the website should be usable in several languages.
 - **How:** the frontend uses vue-i18n, with one file per language in `front/src/locales/`: English, French and Spanish. Each file is loaded automatically. Every text shown to the user, including the Privacy Policy and the Terms of Service, uses a translation key. English is used when a text is missing. Users choose their language with the language switcher on the profile page: the choice is saved in their account and applied again when they come back.
 - **Who:** Mathis.
 
-**7. Implement a complete web-based game (Major, 2 points)**
+**8. Support for multiple browsers (Minor, 1 point)**
+
+- **Why:** our players do not use the same browser. For accessibility we need to adapt our websie for a lot of browsers
+- **How:** we didn't have to do it ourselves since it worked on many browsers from the beginning
+- **Who:**
+
+**9. Implement a complete web-based game (Major, 2 points)**
 
 - **Why:** blackjack is a classic casino game, with simple and well-known rules. It works well with several players at the same table and with virtual coins.
 - **How:**
@@ -321,7 +338,7 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - The rules and a tutorial are available in the game.
 - **Who:** Ugo (game logic and database), Thomas (game interface), Mathis (backend help and card assets).
 
-**8. Remote players (Major, 2 points)**
+**10. Remote players (Major, 2 points)**
 
 - **Why:** to play together, players must be able to join the same table from different computers.
 - **How:**
@@ -332,7 +349,7 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - Disconnections: Socket.IO reconnects automatically with a new ticket, and after a page reload, the client gets the current round from the server (`GET /round/:id/current`).
 - **Who:** Mathis (local network, Docker and HTTPS), Téodoric (Socket.IO), Ugo (game).
 
-**9. Multiplayer game (more than two players) (Major, 2 points)**
+**11. Multiplayer game (more than two players) (Major, 2 points)**
 
 - **Why:** a blackjack table is naturally shared by several players.
 - **How:**
@@ -342,10 +359,22 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - The dealer plays only when every hand is finished, so the round is resolved in the same way for all the players.
 - **Who:** Ugo, Mathis.
 
-**10. Implement spectator mode for games (Minor, 1 point)**
+**12. Implement spectator mode for games (Minor, 1 point)**
 
 - **Why:** users can watch a table before taking a seat, or keep watching after leaving their seat.
 - **How:** a spectator receives the same real-time updates as the players, but cannot bet. A spectator can become a player if a seat is free, and a player can go back to spectator mode.
+- **Who:** Ugo, Thomas.
+
+**13. Game customization options (Minor, 1 point)**
+
+- **Why:** If the player want to play only with his friends, he can custom the game to play only with them
+- **How:** The host can set a password and a name to the game, The host can also select the maximum number of players for both public and private games
+- **Who:** Ugo, Thomas.
+
+**14. Standard user management and authentication (Major, 2 points)**
+
+- **Why:** users can save their account to prevent losing their data. they can also customize their profile to be unique and select their language.
+- **How:** The player access to his profile from  button in the side nav, then he can change his e-mail adress, password and nickname. He can also select his profile picture between 5 preselecte pictures.
 - **Who:** Ugo, Thomas.
 
 

@@ -107,7 +107,7 @@ async function signup()
 		}
 		else if (err.message == 422)
 		{
-			error.value = t('login.errors.usernameOrPassword')
+			error.value = t('profile.errors.usernameTooLong')
 		}
 		else
 		{

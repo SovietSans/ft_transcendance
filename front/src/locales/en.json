@@ -250,10 +250,7 @@
 		"validEmail": "Enter a valid email",
 		"createPassword": "Create your password",
 		"confirmPassword": "Confirm your password",
-		"confirmPasswordPlaceholder": "Confirm your password here.",
-		"errors": {
-			"usernameOrPassword": "Username too long or password too short"
-		}
+		"confirmPasswordPlaceholder": "Confirm your password here."
 	},
 	"blackjackHeader": {
 		"title": "Black Jack",
@@ -441,7 +438,7 @@
 		},
 		"errors": {
 			"passwordTooShort": "Password too short",
-			"usernameTooLong": "Username too long",
+			"usernameTooLong": "Invalid identifier",
 			"wrongPassword": "Incorrect password",
 			"connectionFailed": "Connection failed",
 			"logoutFailed": "Log out failed",
