@@ -345,6 +345,11 @@ watch(select, async () =>
 		await get_chat()
 		await get_chat_user_id()
 		await get_messages()
+
+		if (autoScroll.value)
+		{
+			autoScroll.value.scrollTop = autoScroll.value.scrollHeight
+		}
 	}
 })
 
