@@ -200,13 +200,13 @@ useSocketEvent('notification:new', onNotification)
         <ul class="bottom">
             <li>
                 <router-link to="/privacy" target="_blank">
-                    {{ $t('sideNav.privacy1') }}
+                    {{ $t('sideNav.privacyPolicy') }}
                 </router-link>
             </li>
 
             <li>
                 <router-link to="/terms" target="_blank">
-                    {{ $t('sideNav.cgu1') }}
+                    {{ $t('sideNav.termsOfService') }}
                 </router-link>
             </li>
         </ul>

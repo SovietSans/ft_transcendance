@@ -17,18 +17,6 @@ onMounted(async () =>
 	await getCurrentRound()
 })
 
-const errorMessage = ref('')
-
-function showError(message)
-{
-    errorMessage.value = message
-}
-
-function clearError()
-{
-    errorMessage.value = ''
-}
-
 const route = useRoute()
 
 const role = ref('')
@@ -1037,6 +1025,8 @@ async function start()
 
 async function hit()
 {
+	if (isAnimating.value)
+		return
 	const id = route.params.id
 	const response = await fetch(`${API_URL}/hand/${id}/hit`,
 	{
@@ -1057,6 +1047,8 @@ async function hit()
 
 async function double()
 {
+	if (isAnimating.value)
+		return
 	const id = route.params.id
 	const response = await fetch(`${API_URL}/hand/${id}/double`,
 	{
@@ -1077,6 +1069,8 @@ async function double()
 
 async function split()
 {
+	if (isAnimating.value)
+		return
 	const id = route.params.id
 	const response = await fetch(`${API_URL}/hand/${id}/split`,
 	{
@@ -1157,7 +1151,7 @@ async function me()
 	<Side_nav_game/>
 
 	<div class="auth">
-		<button class="confirm" @click="start" >{{ $t('blackjackGame.start') }} </button>
+		<button v-if="role === 'host'" class="confirm" @click="start" >{{ $t('blackjackGame.start') }} </button>
 		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >{{ $t('blackjackGame.play') }} </button>
 		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >{{ $t('blackjackGame.spectate') }} </button>
 		<button class="confirm" @click="showInvite = true" >{{ $t('common.invite') }} </button>
@@ -1182,10 +1176,6 @@ async function me()
 				</div>
 			</div>
 		</div>
-	</div>
-	<div v-if="errorMessage" class="game-error">
-		{{ errorMessage }}
-    	<button @click="clearError">Close</button>
 	</div>
 
 	<div class="board">
@@ -1471,10 +1461,10 @@ async function me()
 
 
 	<div v-if="!bettingOpen" class="play">
-		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >{{ $t('blackjackGame.double') }}</button>
-		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >{{ $t('blackjackGame.hit') }}</button>
-		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >{{ $t('blackjackGame.stay') }}</button>
-		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="split" >{{ $t('blackjackGame.split') }}</button>
+		<button :class="{normal: !isAnimating, grayish: isAnimating}" @click="double" >{{ $t('blackjackGame.double') }}</button>
+		<button :class="{normal: !isAnimating, grayish: isAnimating}" @click="hit" >{{ $t('blackjackGame.hit') }}</button>
+		<button :class="{normal: !isAnimating, grayish: isAnimating}" @click="stay" >{{ $t('blackjackGame.stay') }}</button>
+		<button :class="{normal: !isAnimating, grayish: isAnimating}" @click="split" >{{ $t('blackjackGame.split') }}</button>
 	</div>
 </template>
 
