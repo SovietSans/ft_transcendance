@@ -325,6 +325,15 @@ export default class GameRoomsController
 						.where('roomId', room.id)
 						.delete()
 
+					await RealtimeService.emit
+					(
+						`blackjack:${room.id}`,
+						'blackjack:updated',
+						{
+							action: 'room_closed',
+						}
+					)
+
 					await room.useTransaction(trx).delete()
 
 					return { deleted: true as const }
