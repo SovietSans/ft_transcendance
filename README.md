@@ -102,15 +102,15 @@ All of your information can be change on your profile page, your username and em
 
 ### Blackjack (multiplayer game)
 
-After you Signed up, you can access the blackjack, you can create your game or join the game of someone else, click on `Create` to access the personalisation, you can chose between private, witch means it need a password to join, and public, witch means it can be join by anyone, then you set the name, it has to be unique, if you chose private, you have to set the password, and finaly set the maximum number of player, then click on `Create` to start your game.
+After you Signed up, you can access the blackjack, you can create your game or join the game of someone else, click on `Create` to access the personalisation, you can chose between private, witch means it need a password to join, and public, witch means it can be joined by anyone, then you set the name, it has to be unique, if you chose private, you have to set the password, and finaly set the maximum number of player, then click on `Create` to start your game.
 You can also click on `Join`, witch show all the game in play, select the one you want to join, if it has a padlock, it's private and it will ask you for the password, if it success you will join the game
 
 ---
-Inside a game, if you create it you are the **Host**, the host start every round and can close the game, if he leave (or became spectator) the first that join became the host, if there is nobody the game it's closed.
-If you join the game of someone or click on `spectator`, you become a spactator, you dont play, you can just see the game, but if there is room for a player you can click on `play` to become a guest, and you can play.
+Inside a game, if you create it you are the **Host**, the host start every round and can close the game, if he leaves (or become spectator) the first who joined become the host, if there is nobody the game is closed.
+If you join someone's game or click on `spectator`, you become a spectator, you dont play, you can just watch the game, but if there is room for a player you can click on `play` to become a guest, and you can play.
 
 ---
-To play you have to wait for the host to start, when he does, you have 15 seconds to bet bu clicking on the coins of value, at the end of the timer, you bet is locked and you can play. if you have any question you have the rules or tutorial to help you.
+To play you have to wait for the host to start, when he does, you have 15 seconds to bet by clicking on the coins of value, at the end of the timer, your bet is locked and you can play. if you have any question you have the rules and the tutorial to help you.
 
 ---
 you can invite any of your friend in a game, click on `invite` then chose the friend you want to invite, they will receive the invite on your chat with him, if he click on `join` he will automaticly arrive, even if it's private, it won't ask for the password.
