@@ -375,6 +375,7 @@
     "stay": "Plantarse",
     "split": "Separar",
     "bettingTime": "Hora de apostar:",
+    "playingTime": "Hora de jugar:",
     "debug": {
       "dealer": "dealer",
       "playerTurn": "player turn",

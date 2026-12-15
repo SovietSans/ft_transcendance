@@ -374,6 +374,7 @@
     "stay": "Rester",
     "split": "Séparer",
     "bettingTime": "Temps de mise :",
+    "playingTime": "Temps de jouer:",
     "debug": {
       "dealer": "dealer",
       "playerTurn": "player turn",

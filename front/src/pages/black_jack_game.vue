@@ -196,7 +196,7 @@ async function getCurrentRound()
 			playerHandStatuses.value.push(hand.status)
 	}
 	playTime.value = data.status !== 'finished'
-		&& playerHandStatuses.value.includes('playing')
+		&& playerHandStatuses.value.includes('pl')
 }
 
 const playersBySlot = computed(() =>
@@ -893,33 +893,9 @@ async function onBlackjackUpdated(data)
 	}
 
 	const mine = data.hands.find((h) => Number(h.userId) === Number(user.value.id))
-	playTime.value = !data.isFinished && mine?.status === 'playing'
+	playTime.value = !data.isFinished && mine?.status === 'pl'
 
 	await finishRound(data)
-}
-
-function playable()
-{
-	if (playTime.value && !isAnimating.value)
-		return (true)
-	else
-		return (false)
-}
-
-function doublePlayable()
-{
-	if (playable()) // WARNING: add the money check !
-		return (true)
-	else
-		return (false)
-}
-
-function splitPlayable()
-{
-	if (playable()) // WARNING: add the money and cards check !
-		return (true)
-	else
-		return (false)
 }
 
 // ------------ user control ------------
@@ -1187,6 +1163,11 @@ async function me()
 			<h1>{{ bettingSeconds }}</h1>
 		</div>
 
+		<div class="timer" v-if="bettingSeconds != 0" :style="{transform: translateY(80px)}">
+			<h2>{{ $t('blackjackGame.playingTime') }}</h2>
+			<h1>{{ bettingSeconds }}</h1>
+		</div>
+
 		<div class="dealer">
 			<h3>{{ $t('blackjackGame.dealer') }}</h3>
 			<TransitionGroup class="dealer-cards" tag="div" name="dealer-cards-anim">
@@ -1229,7 +1210,7 @@ async function me()
 						key="handscore"
 						:class=
 						"{
-							playing: playerHandStatuses[handIndex] === 'playing',
+							pl: playerHandStatuses[handIndex] === 'pl',
 							finished: playerHandStatuses[handIndex] === 'blackjack' || playerHandStatuses[handIndex] === 'stay' && player1Scores[handIndex] <= 21,
 							busted: player1Scores[handIndex] > 21
 						}"
@@ -1883,7 +1864,7 @@ div.player1-hand p {
 
 }
 
-div.player1-hand p.playing {
+div.player1-hand p.pl {
 	background-color: orange;
 }
 

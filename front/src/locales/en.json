@@ -384,6 +384,7 @@
 		"stay": "Stay",
 		"split": "Split",
 		"bettingTime": "Time to bet:",
+		"playingTime": "Time to play:",
 		"debug": {
 			"dealer": "dealer",
 			"playerTurn": "player turn",
