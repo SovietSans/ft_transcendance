@@ -13,11 +13,14 @@ import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 onMounted(async () =>
 {
 	await me()
+	await get_room()
 	await get_friends()
 	await getCurrentRound()
 })
 
 const route = useRoute()
+
+const carpet = ref()
 
 const role = ref('')
 
@@ -71,6 +74,9 @@ const playTime = ref(false)
 
 let betTimeout = null
 
+const playTimer = ref(0)
+let playInterval = null
+
 useSocketEvent('blackjack:updated', onBlackjackUpdated)
 
 onBeforeUnmount(() =>
@@ -80,7 +86,32 @@ onBeforeUnmount(() =>
 
 	if (betTimeout)
 		clearTimeout(betTimeout)
+
+	if (playInterval)
+		clearInterval(playInterval)
 })
+
+async function get_room()
+{
+	const id = route.params.id
+
+	const response = await fetch(`${API_URL}/rooms/${id}`,
+	{
+		method: 'GET',
+		credentials: 'include',
+	})
+
+	const data = await response.json()
+
+	if (!response.ok)
+	{
+		console.error('Erreur récupération :', data)
+		return
+	}
+	console.log('room reçus :', data.carpet)
+
+	carpet.value = new URL(`../images/${data.carpet}_carpet.webp`,import.meta.url).href
+}
 
 async function getRoomParticipants()
 {
@@ -282,6 +313,42 @@ async function sendInvite(friend_id)
 }
 
 // ------------ player control (when he play) ------------
+
+function startPlayTimer(endsAt)
+{
+	if (playInterval)
+		clearInterval(playInterval)
+
+	const updateTimer = () =>
+	{
+		const remaining = Math.max(
+			0,
+			Math.ceil((new Date(endsAt).getTime() - Date.now()) / 1000)
+		)
+
+		playTimer.value = remaining
+
+		if (remaining <= 0)
+		{
+			clearInterval(playInterval)
+			playInterval = null
+		}
+	}
+
+	updateTimer()
+	playInterval = setInterval(updateTimer, 250)
+}
+
+function stopPlayTimer()
+{
+	if (playInterval)
+	{
+		clearInterval(playInterval)
+		playInterval = null
+	}
+
+	playTimer.value = 0
+}
 
 function startBettingTimer(endsAt)
 {
@@ -718,10 +785,12 @@ function updatePlayTime(data)
 	if (data.isFinished)
 	{
 		playTime.value = false
+		stopPlayTimer()
 		return
 	}
 
-	playTime.value = Number(data.userId) === Number(user.value.id) && data.activeIndex >= 0
+	playTime.value = Number(data.userId) === Number(user.value.id)
+		&& data.activeIndex >= 0
 }
 
 async function finishRound(data)
@@ -856,6 +925,7 @@ async function onBlackjackUpdated(data)
 		return
 
 	stopBetting()
+	startPlayTimer(data.playEndsAt)
 
 	if (!user.value?.id)
 		await me()
@@ -1157,15 +1227,15 @@ async function me()
 		</div>
 	</div>
 
-	<div class="board">
+	<div class="board" :style="{backgroundImage: `url(${carpet})`}">
 		<div class="timer" v-if="bettingSeconds != 0">
 			<h2>{{ $t('blackjackGame.bettingTime') }}</h2>
 			<h1>{{ bettingSeconds }}</h1>
 		</div>
 
-		<div class="timer" v-if="bettingSeconds != 0" :style="{transform: translateY(80px)}">
+		<div :style="{transform: 'translateY(80px)'}" class="timer" v-if="playTimer != 0">
 			<h2>{{ $t('blackjackGame.playingTime') }}</h2>
-			<h1>{{ bettingSeconds }}</h1>
+			<h1>{{ playTimer }}</h1>
 		</div>
 
 		<div class="dealer">
@@ -1210,7 +1280,7 @@ async function me()
 						key="handscore"
 						:class=
 						"{
-							pl: playerHandStatuses[handIndex] === 'pl',
+							playing: playerHandStatuses[handIndex] === 'playing',
 							finished: playerHandStatuses[handIndex] === 'blackjack' || playerHandStatuses[handIndex] === 'stay' && player1Scores[handIndex] <= 21,
 							busted: player1Scores[handIndex] > 21
 						}"
@@ -1460,32 +1530,32 @@ async function me()
 <style scoped>
 
 div.game-error {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2000;
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 2000;
 
-    display: flex;
-    align-items: center;
-    gap: 15px;
+	display: flex;
+	align-items: center;
+	gap: 15px;
 
-    padding: 12px 18px;
+	padding: 12px 18px;
 
-    background-color: #8b0000;
-    color: white;
+	background-color: #8b0000;
+	color: white;
 
-    border-radius: 6px;
-    box-shadow: 0 2px 8px #00000066;
+	border-radius: 6px;
+	box-shadow: 0 2px 8px #00000066;
 }
 
 div.game-error button {
-    padding: 6px 10px;
+	padding: 6px 10px;
 
-    border: none;
-    border-radius: 4px;
+	border: none;
+	border-radius: 4px;
 
-    cursor: pointer;
+	cursor: pointer;
 }
 
 div.auth {
@@ -1864,7 +1934,7 @@ div.player1-hand p {
 
 }
 
-div.player1-hand p.pl {
+div.player1-hand p.playing {
 	background-color: orange;
 }
 

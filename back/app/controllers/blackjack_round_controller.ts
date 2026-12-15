@@ -353,7 +353,6 @@ export default class BlackjackRoundsController
 				roundId: result.roundId,
 				isFinished: result.isFinished,
 				hands: result.hands,
-				// dealer: result.dealer,
 			}
 		)
 	}
@@ -523,5 +522,16 @@ export default class BlackjackRoundsController
 				})
 			}, 15_000)
 		}
+
+		// await RealtimeService.emit
+		// (
+		// 	`blackjack:${roundId}`,
+		// 	'blackjack:updated',
+		// 	{
+		// 		action: 'roud_started',
+		// 		roundId: result.round.id,
+		// 		bettingEndsAt: result.round.bettingEndsAt,
+		// 	}
+		// )
 	}
 }

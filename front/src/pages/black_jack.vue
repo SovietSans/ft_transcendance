@@ -19,6 +19,8 @@ const servChosen = ref(null)
 
 const joinPassword = ref('')
 
+const carpet = ref('green')
+
 async function openJoin()
 {
 	const response = await fetch(`${API_URL}/rooms`,
@@ -100,7 +102,8 @@ async function create_room()
 			'serverName': serverName.value,
 			'password': password.value,
 			'maxPlayers': maxPlayers.value,
-			'visibility': visibility.value
+			'visibility': visibility.value,
+			'carpet': carpet.value,
 		})
 	})
 
@@ -175,8 +178,39 @@ async function create_room()
 						min="1"
 						max="5"
 						class="range">
-				<span>{{ $t('blackjack.playerCount', Number(maxPlayers)) }}</span>
-				
+				<span>{{ $t('blackjack.playerCount', Number(maxPlayers)) }}</span>				
+
+				<div class="carpet">
+					<button type="button"
+							:class="{selected: carpet === 'blue'}"
+							@click="carpet = 'blue'"
+							class="blue">
+						<p>Blue carpet</p>
+						<img src="../images/blue_carpet.webp">
+					</button>
+					<button type="button"
+							:class="{selected: carpet === 'cyan'}"
+							@click="carpet = 'cyan'"
+							class="cyan">
+						<p>Cyan carpet</p>
+						<img src="../images/cyan_carpet.webp">
+					</button>
+					<button type="button"
+							:class="{selected: carpet === 'green'}"
+							@click="carpet = 'green'"
+							class="green">
+						<p>Green carpet</p>
+						<img src="../images/green_carpet.webp">
+					</button>
+					<button type="button"
+							:class="{selected: carpet === 'red'}"
+							@click="carpet = 'red'"
+							class="red">
+						<p>Red carpet</p>
+						<img src="../images/red_carpet.webp">
+					</button>
+				</div>
+
 				<div class="buttons">
 					<button class="close" type="button" @click="showCreate = false">
 						{{ $t('common.giveUp') }}
@@ -481,6 +515,60 @@ div.popup span {
 	margin-left: 10px;
 }
 
+div.carpet {
+    margin: 0 10px 0 10px;
+
+    display: flex;
+    gap: 10px;
+}
+
+div.carpet button {
+    background-color: #202020;
+    color: white;
+
+    display: block;
+    
+    padding: 10px;
+    width: 100%;
+
+    margin-bottom: 20px;
+    
+    text-decoration: none;
+    text-align: center;
+
+    font-family: inherit;
+    font-size: inherit;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+div.carpet button.selected {
+    background-color: white;
+}
+
+div.carpet button:hover {
+    background-color: #4c4c4c;
+}
+
+div.carpet button.selected:hover {
+    background-color: #979797;
+}
+
+div.carpet p {
+    font-size: inherit;
+}
+
+div.carpet button.selected p {
+    color: black;
+}
+
+div.carpet img {
+    width: 50px;
+    height: 30px;
+}
 
 
 div.popup div.serv_list {
@@ -608,5 +696,14 @@ div.buttons button.confirm:hover {
 	div.popup {
 		width: 80%;
 	}
+
+	div.carpet {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    div.carpet button {
+        margin-bottom: 0;
+    }
 }
 </style>

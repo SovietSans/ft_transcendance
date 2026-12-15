@@ -51,6 +51,7 @@ Table game_rooms
 	password_hash varchar [nullable]
 	visibility boolean [not null]
 	max_players integer
+	carpet varchar [note: "red, blue, cyan, greem", default: "green"]
 	status varchar [note: "waiting, betting, in_progress, finished", default: "waiting"]
 	created_at timestamp [default: `now()`]
 	updatedAt timestamp

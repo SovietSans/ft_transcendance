@@ -23,21 +23,22 @@ http://:5173 {
 
 https://{$LAN_HOST}, https://localhost {
     tls internal
-    import frontend_proxy
-}
 
-https://{$LAN_HOST}:8443, https://localhost:8443 {
-    tls internal
-
-	handle /socket.io/* {
+    handle /socket.io/* {
         reverse_proxy rtc:3334
     }
 
-    reverse_proxy https://backend:3333 {
-        header_up Host {http.request.hostport}
-        transport http {
-            tls_trust_pool file /trust/backend/server.crt
-            tls_server_name backend
+    handle_path /backend/* {
+        reverse_proxy https://backend:3333 {
+            header_up Host {http.request.hostport}
+            transport http {
+                tls_trust_pool file /trust/backend/server.crt
+                tls_server_name backend
+            }
         }
+    }
+
+    handle {
+        import frontend_proxy
     }
 }

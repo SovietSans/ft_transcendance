@@ -1,11 +1,10 @@
 import { io } from 'socket.io-client'
 import { onMounted, onBeforeUnmount } from 'vue'
 
-const apiUrl = new URL(window.location.href)
-apiUrl.protocol = 'https:'
-apiUrl.port = '9443'
+export const API_URL = `${window.location.origin}/backend`
 
-export function useSocketEvent(event, handler) {
+export function useSocketEvent(event, handler)
+{
 	const safe = (...args) => {
 		try { handler(...args) }
 		catch (e) { console.error(`socket handler "${event}" failed:`, e) }
@@ -22,16 +21,16 @@ export function useSocketEvent(event, handler) {
 	})
 }
 
-export const API_URL = apiUrl.origin
-
-export const SOCKET = io(`${API_URL}`, {
-  transports: ['websocket'],
-  auth: async (cb) => {
-    const res = await fetch(`${API_URL}/socket/ticket`, {
-      method: 'POST',
-      credentials: 'include',
-    })
-    const { ticket } = await res.json()
-    cb({ ticket })
-  },
+export const SOCKET = io(window.location.origin,
+{
+	transports: ['websocket'],
+	auth: async (cb) => {
+		const res = await fetch(`${API_URL}/socket/ticket`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+		const { ticket } = await res.json()
+		cb({ ticket })
+	},
 })

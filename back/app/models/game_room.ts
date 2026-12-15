@@ -25,6 +25,9 @@ export default class GameRoom extends BaseModel
 	declare maxPlayers: number
 
 	@column()
+	declare carpet: string
+
+	@column()
 	declare status: string
 
 	@column.dateTime({ autoCreate: true })

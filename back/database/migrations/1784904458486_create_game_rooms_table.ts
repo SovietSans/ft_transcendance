@@ -16,6 +16,7 @@ export default class extends BaseSchema
 			table.string('password_hash').nullable()
 			table.boolean('visibility').defaultTo(false)
 			table.integer('max_players')
+			table.enum('carpet', ['red', 'cyan', 'blue', 'green']).notNullable().defaultTo('green')
 			table.enum('status', ['waiting', 'betting', 'in_progress', 'finished']).notNullable().defaultTo('waiting')
 
 			table.timestamp('created_at').notNullable().defaultTo(this.now())

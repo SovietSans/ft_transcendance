@@ -66,6 +66,7 @@ export default class GameRoomsController
 			passwordHash,
 			maxPlayers: data.maxPlayers,
 			visibility: data.visibility,
+			carpet: data.carpet,
 		})
 
 		await RoomParticipant.create({
