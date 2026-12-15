@@ -17,7 +17,7 @@
 		"password": "Password",
 		"passwordPlaceholder": "Enter your password here.",
 		"errors": {
-			"invalidIdentifier": "Invalid identifier",
+			"invalidIdentifier": "Invalid identifiers",
 			"passwordMismatch": "Passwords do not match",
 			"unknown": "Unknown error"
 		}
@@ -438,7 +438,6 @@
 		},
 		"errors": {
 			"passwordTooShort": "Password too short",
-			"usernameTooLong": "Invalid identifier",
 			"wrongPassword": "Incorrect password",
 			"connectionFailed": "Connection failed",
 			"logoutFailed": "Log out failed",

@@ -220,7 +220,7 @@ async function change_user(change_password)
 		}
 		else if (err.message == 422)
 		{
-			error.value = t('profile.errors.usernameTooLong')
+			error.value = t('common.errors.invalidIdentifier')
 		}
 		else if (err.message == 401)
 		{

@@ -34,7 +34,7 @@ On the developement side, he did the entire database, and the entire game part, 
 ### Téodoric TREMEL, Technical Leader / Developer:
 
 **Téodoric**, aka téo, is the **techincal leader**, his job was to research, to find and to choose the tools we needed for the project, he finded the framework for the frontend and the backend, he also finded the database and the real time library (socket.io).
-On the project, he developed the friends systeme, with everything with it like the in game invite, the possibility to block, and the chat in real time.
+On the project, he developed the friends system, with everything with it like the in game invite, the possibility to block, and the chat in real time.
 He also design the beautyfull coins of the blackjack.
 
 ### Mathis REGNIER LEROY, Developer:
@@ -123,7 +123,6 @@ you can invite any of your friend in a game, click on `invite` then chose the fr
 ## Technical Stack:
 
 ### Dockers:
-<!-- Mathis -->
 
 The whole project runs in **Docker**, orchestrated with **Docker Compose**. One command builds and starts every service, and nothing else than Docker has to be installed on the computer.
 
@@ -266,8 +265,8 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 | 11 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
 | 12 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
 | 13 | Gaming and user experience | Game customization options | Minor | 1 
-| 13 | User Management | Standard user management and authentication | Major | 2 |
-| | | **Total** | **7 Major + 5 Minor** | **19** |
+| 14 | User Management | Standard user management and authentication | Major | 2 |
+| | | **Total** | **8 Major + 6 Minor** | **22** |
 
 ### Choices Justifications and Implementation ((+names))
 
@@ -385,22 +384,7 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 ### Team Organization:
 
 ### Management and Communication Tools:
-
-
-
-## Individual Contributions:
-<!-- a verifier par les membre concerner -->
-
-### Thomas PHILIPPE, Frontend
-
-### Ugo BROUARD, Database / Backend / and more:
-
-### Mathis REGNIER LEROY, Dockers / LAN / and more:
-
-he setup the docker and the docker-compose system, he built the LAN multiplayer system and setup the internationalisation for the multilingual support (i18n). He also found the assets and made all the translations. He did some backend especially for the blackjack game.
-
-### Téodoric TREMEL, Dockers / Backend / and more:
-
+- Discord
 
 
 ## Resources:
