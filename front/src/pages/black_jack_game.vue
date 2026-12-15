@@ -1,5 +1,5 @@
 <script setup>
-import { SOCKET, API_URL, FRONT_URL, useSocketEvent } from '@/api'
+import { SOCKET, API_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
 import { useRoute } from 'vue-router'
@@ -639,9 +639,11 @@ async function PlayersDraw(playerHands, playerNum, handIndex, card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
+	const image	= new URL(`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`, import.meta.url).href
+
 	playerHands[handIndex].push
 	({
-		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`
+		image: `url(${image})`
 	})
 
 	await nextTick()
@@ -665,8 +667,9 @@ function cardView(card)
 	const value = `${card[0]}${card[1]}`
 	const suit = card[2]
 
+	const image = new URL(`../images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png`, import.meta.url).href
 	return {
-		image: `url(${FRONT_URL}/src/images/cards/${cardSuits[suit]}/${cardValues[value]}_of_${cardSuits[suit]}.png)`,
+		image: `url(${image})`,
 		visible: true
 	}
 }
