@@ -9,15 +9,13 @@ import { getAvatarUrl } from '@/utils/avatar.js'
 import { ref, nextTick, onMounted, watch } from 'vue'
 
 const friendList = ref([])
-// friendList.value.push(["name", <friend id>])
 
 const userId = ref(0)
 const chatId = ref(0)
 const select = ref(['', 0])
-// const message_send = ref(0)
 
-// first bool: if true == message venant de l'autre sinon de l'utilisateur
-// second bool: if true == invitation a jouer
+const blocked = ref(false)
+
 const messages = ref([])
 // messages.value.push(["message", <is friend ?>, <is invite ?>, <status>])
 
@@ -31,6 +29,11 @@ const onMessage = (msg) => {
 		const data = JSON.parse(msg.message)
     	const status = data.isInvite ? 'pending' : 'message'
 		messages.value.push([data.data, true, data.isInvite, status]) // [msg, friend msg ?, invite ?, <status>]
+	}
+
+	if (autoScroll.value)
+	{
+		autoScroll.value.scrollTop = autoScroll.value.scrollHeight
 	}
 }
 
@@ -160,6 +163,13 @@ async function get_messages()
 
 		messages.value.push([data.data, isFriend, data.isInvite, status])
 	}
+
+	await nextTick()
+
+	if (autoScroll.value)
+	{
+		autoScroll.value.scrollTop = autoScroll.value.scrollHeight
+	}
 }
 
 async function get_chat()
@@ -189,6 +199,8 @@ async function get_chat()
 
 async function sendMessage()
 {
+	if (!select.value || select.value[1] === 0|| select.value[0] === '' || msg.value === '')
+		return
 	messages.value.push([msg.value, false, false])
 	const response = await fetch(`${API_URL}/messages`,
 	{
@@ -208,8 +220,16 @@ async function sendMessage()
 	msg.value = '';
 	if (!response.ok)
 	{
+		if (response.status === 403)
+		{
+			blocked.value = true
+			messages.value.pop()
+			return
+		}
 		throw new Error(response.status)
 	}
+
+	blocked.value = false
 
 	await nextTick()
 
@@ -313,6 +333,7 @@ watch(select, async () =>
 {
 	if (select.value && select.value[1] !== 0 && select.value[0] !== '')
 	{
+		blocked.value = false
 		messages.value = []
 		await get_chat()
 		await get_chat_user_id()
@@ -353,6 +374,8 @@ watch(select, async () =>
 				<p>{{ select[0] }}</p>
 			</router-link>
 
+			<p v-if="blocked" class="error">This chat has been block by someone.</p>
+
 			<div class="messages" ref="autoScroll">
 				<div class="message"
 					v-for="(msg, index) in messages"
@@ -379,12 +402,12 @@ watch(select, async () =>
 								</div>
 							</div>
 
-              <div class="darkgrayish" v-else>
-							  <p>
+						<div class="darkgrayish" v-else>
+							<p>
 							  	{{ select[0] }} sent you an invitation to play
-							  </p>
-              </div>
+							</p>
 						</div>
+					</div>
 				</div>
 			</div>
 
@@ -534,6 +557,11 @@ a.user div.pp {
 a.user p {
 	font-size: 20px;
 	padding-top: 4px;
+}
+
+div.chat p.error {
+	color: red;
+	margin-bottom: 5px;
 }
 
 div.messages {
