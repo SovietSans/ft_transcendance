@@ -102,15 +102,15 @@ All of your information can be change on your profile page, your username and em
 
 ### Blackjack (multiplayer game)
 
-After you Signed up, you can access the blackjack, you can create your game or join the game of someone else, click on `Create` to access the personalisation, you can chose between private, witch means it need a password to join, and public, witch means it can be join by anyone, then you set the name, it has to be unique, if you chose private, you have to set the password, and finaly set the maximum number of player, then click on `Create` to start your game.
+After you Signed up, you can access the blackjack, you can create your game or join the game of someone else, click on `Create` to access the personalisation, you can chose between private, witch means it need a password to join, and public, witch means it can be joined by anyone, then you set the name, it has to be unique, if you chose private, you have to set the password, and finaly set the maximum number of player, then click on `Create` to start your game.
 You can also click on `Join`, witch show all the game in play, select the one you want to join, if it has a padlock, it's private and it will ask you for the password, if it success you will join the game
 
 ---
-Inside a game, if you create it you are the **Host**, the host start every round and can close the game, if he leave (or became spectator) the first that join became the host, if there is nobody the game it's closed.
-If you join the game of someone or click on `spectator`, you become a spactator, you dont play, you can just see the game, but if there is room for a player you can click on `play` to become a guest, and you can play.
+Inside a game, if you create it you are the **Host**, the host start every round and can close the game, if he leaves (or become spectator) the first who joined become the host, if there is nobody the game is closed.
+If you join someone's game or click on `spectator`, you become a spectator, you dont play, you can just watch the game, but if there is room for a player you can click on `play` to become a guest, and you can play.
 
 ---
-To play you have to wait for the host to start, when he does, you have 15 seconds to bet bu clicking on the coins of value, at the end of the timer, you bet is locked and you can play. if you have any question you have the rules or tutorial to help you.
+To play you have to wait for the host to start, when he does, you have 15 seconds to bet by clicking on the coins of value, at the end of the timer, your bet is locked and you can play. if you have any question you have the rules and the tutorial to help you.
 
 ---
 you can invite any of your friend in a game, click on `invite` then chose the friend you want to invite, they will receive the invite on your chat with him, if he click on `join` he will automaticly arrive, even if it's private, it won't ask for the password.
@@ -135,6 +135,8 @@ The whole project runs in **Docker**, orchestrated with **Docker Compose**. One 
 | `backend` | `back/Dockerfile` (`node:22-alpine`) | At startup, it runs the database migrations and builds the app. |
 | `frontend` | `front/Dockerfile` (`node:22-alpine`) | The Vue 3 website, served by Vite in HTTPS |
 | `https` | `caddy:2-alpine` | The reverse proxy, the only entry point from outside. |
+| `rtc` | `rtc/Dockerfile` (`node:22-alpine`) | The Socket.IO server, for the real-time features. |
+| `redis` | `redis:7-alpine` | Carries the real-time commands from the backend to `rtc`, and is used by the Socket.IO Redis adapter. |
 
 **Network and ports:**
 
@@ -143,12 +145,12 @@ Only Caddy opens ports on the computer (PostgreSQL also opens port 5432, but onl
 
 | Port | Leads to |
 |---|---|
-| `8443` | The website, in HTTPS |
-| `9443` | The API in HTTPS, and Socket.IO on `/socket.io/` |
+| `8443` | The website, in HTTPS. The API and Socket.IO are also reached through it, under `/backend/` |
+| `9443` | Direct access to the API in HTTPS, and to Socket.IO on `/socket.io/`. It only listens on `127.0.0.1`, so only the host computer can use it |
 | `8080` | A redirection to the website in HTTPS |
 | `5173` | The website, in HTTP |
 
-The frontend finds the API by itself: it takes the address the website was opened with, and uses port `9443`.
+The frontend finds the API by itself: it takes the address the website was opened with, and calls `https://<address>:8443/backend/`. Caddy removes `/backend` from the path, then sends the request to the backend, or to `rtc` for `/backend/socket.io/`. This way, the other computers of the network can play, but they never connect directly to the backend: only the host computer can use port `9443`.
 
 **HTTPS and certificates:**
 
@@ -164,7 +166,7 @@ The website can be played by several computers on the same local network.
 ```
 Site HTTP : http://<LAN_IP>:5173
 Site HTTPS : https://<LAN_IP>:8443
-API HTTPS : https://<LAN_IP>:9443
+API HTTPS : https://localhost:9443
 ```
 
 The other players only have to open `https://<LAN_IP>:8443` in their browser.
@@ -246,7 +248,105 @@ Redis is an in-memory data store system. It runs as a separate service (here, in
 
 ### Listing and Score
 
-### Choices Justifications and Implementation ((+names))
+A Major module is worth 2 points and a Minor module is worth 1 point. The subject requires 14 points: our project reaches **16 points**, the 2 extra points can count as a bonus.
+
+| # | Category | Module | Type | Points |
+|---|---|---|---|---|
+| 1 | Web | Use a framework for both the frontend and backend | Major | 2 |
+| 2 | Web | Implement real-time features using WebSockets | Major | 2 |
+| 3 | Web | Allow users to interact with other users | Major | 2 |
+| 4 | Web | Use an ORM for the database | Minor | 1 |
+| 5 | Web | A complete notification system | Minor | 1 |
+| 6 | Accessibility and Internationalization | Support for multiple languages | Minor | 1 |
+| 7 | Gaming and user experience | Implement a complete web-based game | Major | 2 |
+| 8 | Gaming and user experience | Remote players | Major | 2 |
+| 9 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
+| 10 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
+| | | **Total** | **6 Major + 4 Minor** | **16** |
+
+### Choices Justifications and Implementation
+
+**1. Use a framework for both the frontend and backend (Major, 2 points)**
+
+- **Why:** frameworks give us a clear structure, routing and ready-made tools, so we could focus on the features of our website instead of rewriting the basics. Vue 3 is simple to learn, and AdonisJS is a complete TypeScript backend framework with routing, validation, authentication, sessions, an ORM and rate limiting in one ecosystem.
+- **How:** the frontend is a Vue 3 application built with Vite, with Vue Router for the pages and vue-i18n for the translations. The backend is an AdonisJS 6 application in TypeScript, organized in controllers, VineJS validators, middlewares and services, with session authentication and rate limiting.
+- **Who:** Téodoric chose the frameworks, Thomas built the frontend, Ugo and Téodoric built the backend.
+
+**2. Implement real-time features using WebSockets (Major, 2 points)**
+
+- **Why:** chat messages and blackjack actions must appear instantly for every player, without reloading the page.
+- **How:**
+  - A dedicated service, `rtc`, runs a Socket.IO server. After an action, the backend publishes a command on Redis (send an event to a room, or make a user join or leave a room), and `rtc` executes it. The Socket.IO Redis adapter broadcasts the events.
+  - Each socket is authenticated with a ticket: a token signed with a secret shared by the backend and `rtc`, valid for 60 seconds. It lists the rooms the user can join: their personal room, their chats and their blackjack tables.
+  - After a disconnection, Socket.IO reconnects automatically and asks the backend for a new ticket.
+- **Who:** Téodoric (Socket.IO, Redis and chat), Ugo (game events).
+
+**3. Allow users to interact with other users (Major, 2 points)**
+
+- **Why:** blackjack is more fun with friends: users need to find each other, talk, and invite each other to a table.
+- **How:**
+  - **Friends:** users can search other users by username, send friend requests, accept or refuse them, see their friends list and remove a friend.
+  - **Chat:** friends get a private chat. Messages are stored in the database and sent in real time.
+  - **Profiles:** each user has a profile page, and can open the profile of other users.
+  - **Block:** from the profile of another user, a user can block or unblock them. A blocked user cannot send them messages anymore.
+- **Who:** Téodoric (friends system and chat), Thomas (pages and interface).
+
+**4. Use an ORM for the database (Minor, 1 point)**
+
+- **Why:** an ORM gives us models, relations and migrations, and protects the database against SQL injection. Lucid is the official ORM of AdonisJS, so it works directly with its validation and authentication.
+- **How:** every table has a Lucid model with its relations (a user has a wallet, transactions, friends, blackjack hands...). The schema is created by migrations, run automatically when the backend starts. Money operations, like bets and payouts, run inside database transactions.
+- **Who:** Ugo.
+
+**5. A complete notification system (Minor, 1 point)**
+
+- **Why:** users must know when something concerns them (friend request, game invitation, new message...), even when they are on another page.
+- **How:** notifications are stored in a `notifications` table, with the receiver, the sender, a type and a message. The backend creates one for a friend request, a game invitation and a new chat message, and sends it at once to the receiver with the `notification:new` Socket.IO event. Users get their notifications with `GET /notification/me` and delete them with `DELETE /notification/:id`, and the side navigation shows live counters on the `Friends` and `Chats` icons.
+- **Who:** Téodoric, Thomas.
+
+**6. Support for multiple languages (Minor, 1 point)**
+
+- **Why:** our players do not all speak the same language, so the website should be usable in several languages.
+- **How:** the frontend uses vue-i18n, with one file per language in `front/src/locales/`: English, French and Spanish. Each file is loaded automatically. Every text shown to the user, including the Privacy Policy and the Terms of Service, uses a translation key. English is used when a text is missing. Users choose their language with the language switcher on the profile page: the choice is saved in their account and applied again when they come back.
+- **Who:** Mathis.
+
+**7. Implement a complete web-based game (Major, 2 points)**
+
+- **Why:** blackjack is a classic casino game, with simple and well-known rules. It works well with several players at the same table and with virtual coins.
+- **How:**
+  - The whole game logic runs on the backend, so players cannot cheat from their browser.
+  - Cards are drawn with `crypto.randomInt`, like with an infinite number of decks. The dealer stands from 17.
+  - Players can hit, stand, double and split.
+  - Payouts: a blackjack pays 2.5 times the bet, a win pays 2 times the bet, and a draw gives the bet back.
+  - Each user has a wallet of virtual coins, with 100 coins at signup.
+  - The rules and a tutorial are available in the game.
+- **Who:** Ugo (game logic and database), Thomas (game interface), Mathis (backend help and card assets).
+
+**8. Remote players (Major, 2 points)**
+
+- **Why:** to play together, players must be able to join the same table from different computers.
+- **How:**
+  - The website is served on the local network through Caddy, in HTTPS. Players open the address shown when the project starts.
+  - Their browsers reach the API and Socket.IO through the same address, under `/backend/`. Only the host computer can connect directly to the backend.
+  - The state of the game is kept on the server, so every player sees the same table.
+  - Actions are sent to the API, and their result is sent to all the players with Socket.IO.
+  - Disconnections: Socket.IO reconnects automatically with a new ticket, and after a page reload, the client gets the current round from the server (`GET /round/:id/current`).
+- **Who:** Mathis (local network, Docker and HTTPS), Téodoric (Socket.IO), Ugo (game).
+
+**9. Multiplayer game (more than two players) (Major, 2 points)**
+
+- **Why:** a blackjack table is naturally shared by several players.
+- **How:**
+  - A table accepts up to 5 players, a number chosen by the host when creating it.
+  - All the players bet during the same betting phase, then play their hands against the same dealer.
+  - Each action updates the table for everyone with the `blackjack:updated` event.
+  - The dealer plays only when every hand is finished, so the round is resolved in the same way for all the players.
+- **Who:** Ugo, Mathis.
+
+**10. Implement spectator mode for games (Minor, 1 point)**
+
+- **Why:** users can watch a table before taking a seat, or keep watching after leaving their seat.
+- **How:** a spectator receives the same real-time updates as the players, but cannot bet. A spectator can become a player if a seat is free, and a player can go back to spectator mode.
+- **Who:** Ugo, Thomas.
 
 
 
@@ -268,9 +368,14 @@ Redis is an in-memory data store system. It runs as a separate service (here, in
 
 ### Mathis REGNIER LEROY, Dockers / LAN / and more:
 
+he setup the docker and the docker-compose system, he built the LAN multiplayer system and setup the internationalisation for the multilingual support (i18n). He also found the assets and made all the translations. He did some backend especially for the blackjack game.
+
 ### Téodoric TREMEL, Dockers / Backend / and more:
 
 
 
 ## Resources:
 <!-- tout le monde -->
+https://caddyserver.com/docs/
+https://hub.docker.com/
+https://www.wanadevdigital.fr/948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/

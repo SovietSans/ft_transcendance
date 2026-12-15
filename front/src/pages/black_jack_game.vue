@@ -1190,7 +1190,7 @@ async function me()
 
 	<div class="board">
 		<div class="timer" v-if="bettingSeconds != 0">
-			<h2>Time to bet:</h2>
+			<h2>{{ $t('blackjackGame.bettingTime') }}</h2>
 			<h1>{{ bettingSeconds }}</h1>
 		</div>
 
@@ -1474,7 +1474,7 @@ async function me()
 		<button :class="{normal: doublePlayable(), grayish: !doublePlayable()}" @click="double" >{{ $t('blackjackGame.double') }}</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="hit" >{{ $t('blackjackGame.hit') }}</button>
 		<button :class="{normal: playable(), grayish: !playable()}" @click="stay" >{{ $t('blackjackGame.stay') }}</button>
-		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="split" >Split</button>
+		<button :class="{normal: splitPlayable(), grayish: !splitPlayable()}" @click="split" >{{ $t('blackjackGame.split') }}</button>
 	</div>
 </template>
 

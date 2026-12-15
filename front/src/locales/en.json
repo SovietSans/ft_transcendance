@@ -29,7 +29,9 @@
 		"chats": "Chats",
 		"profile": "Profile",
 		"login": "Log in",
-		"privacy1": "Privacy Policy",
+		"privacyPolicy": "Privacy Policy",
+		"termsOfService": "Terms of Service",
+		"privacy1": "Privacy Policy — Only losers loose",
 		"privacy2": "Last updated: December 9, 2026",
 		"privacy3": "This Privacy Policy explains what personal data the casino website collects,",
 		"privacy4": "why it is collected, how long it is retained, and what rights you have.",
@@ -37,7 +39,7 @@
 		"privacy6": "and the French Data Protection Act (Loi Informatique et Libertés).",
 		"privacy7": "It supplements the Terms and Conditions of Use.",
 		"privacy8": "1. Data Controller",
-		"privacy9": "Only loosers loose is a student project developed as part of the 42 school's curriculum (ft_transcendence project).",
+		"privacy9": "Only losers loose is a student project developed as part of the 42 school's curriculum (ft_transcendence project).",
 		"privacy10": "Data controller: Thomas PHILIPPE, Ugo BROUARD, Téodoric TREMEL, Mathis REGNIER LEROY",
 		"privacy11": "2. Data Collected",
 		"privacy12": "Account:",
@@ -221,8 +223,9 @@
 		"cgu80": "If you believe you may have a gambling problem, you can contact Joueurs Info Service at 09 74 75 13 13 (standard-rate call in France).",
 
 		"cgu81": "Article 13 — Applicable Law",
-		"cgu82": "These Terms and Conditions are governed by French law.",
-
+		"cgu82": "These Terms and Conditions are governed by French law."
+	},
+	"title": {
 		"heading": "Only losers lose",
 		"line1": "Welcome to our Blackjack website,",
 		"line2": "where you can try to beat our honest croupier",
@@ -360,7 +363,10 @@
 		"public": "Public",
 		"private": "Private",
 		"maxPlayers": "Select the maximum number of players",
-		"playerCount": "{count} player | {count} players"
+		"playerCount": "{count} player | {count} players",
+		"enterPassword": "Type the server's password",
+		"serverPasswordPlaceholder": "Type the server's password here",
+		"joinPrivate": "Join {name} (private)"
 	},
 	"blackjackGame": {
 		"start": "Start",
@@ -377,6 +383,7 @@
 		"hit": "Hit",
 		"stay": "Stay",
 		"split": "Split",
+		"bettingTime": "Time to bet:",
 		"debug": {
 			"dealer": "dealer",
 			"playerTurn": "player turn",
@@ -448,6 +455,7 @@
 		"block": "Block",
 		"unblock": "Unblock",
 		"removeFriend": "Remove friend",
-		"removeConfirm": "Do you really want to remove this friend?"
+		"removeConfirm": "Do you really want to remove this friend?",
+		"lastBets": "Last 20 bets:"
 	}
 }

@@ -162,11 +162,11 @@ async function create_room()
 					   id="server-name"
 					   :placeholder="$t('blackjack.serverNamePlaceholder')">
 
-				<label v-if="visibility" for="server-password">Server password (private)</label>
+				<label v-if="visibility" for="server-password">{{ $t('blackjack.enterPassword') }}</label>
 				<input  v-if="visibility" type="password"
 						v-model="password"
 						id="server-password"
-						placeholder="Enter the server password here">
+						:placeholder="$t('blackjack.serverPasswordPlaceholder')">
 
 				<label for="max-player" class="rangeselect">{{ $t('blackjack.maxPlayers') }}</label>
 				<input type="range"
@@ -217,20 +217,20 @@ async function create_room()
 
 	<div v-if="showPassword" class="overlay">
 		<div class="popup">
-			<h2>Join {{ servChosen[0] }} (private)</h2>
+			<h2>{{ $t('blackjack.joinPrivate', { name: servChosen[0] }) }}</h2>
 			<form @submit.prevent="">
-				<label for="server-join-password">Enter the server password</label>
+				<label for="server-join-password">{{ $t('blackjack.enterPassword') }}</label>
 				<input type="password"
 						v-model="joinPassword"
 						id="server-join-password"
-						placeholder="Enter the server password here">
+						:placeholder="$t('blackjack.serverPasswordPlaceholder')">
 	
 				<div class="buttons">
 					<button class="close" type="button" @click="showPassword = false">
-						close
+						{{ $t('common.close') }}
 					</button>
 					<button class="confirm" type="submit" @click="join(servChosen)">
-						Join
+						{{ $t('common.join') }}
 					</button>
 				</div>
 			</form>

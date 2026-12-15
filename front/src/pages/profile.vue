@@ -386,21 +386,21 @@ async function delete_profile()
 
 
 	<div v-if="showPP" class="overlay">
-		<div class="popup">
-			<h2>change profile picture</h2>
-			<div class="choices">
-				<div class="choice"
-					 v-for="(choice, index) in avatarUrls"
-					 :key="index"
-					 @click="changePP(index)"
-					 :style="{backgroundImage: `url(${choice})`}">
-				</div>
-			</div>
-			<div class="buttons">
-				<button @click="showPP = false" class="close">Give up</button>
-			</div>
-		</div>
-	</div>
+        <div class="popup">
+            <h2>{{ $t('profile.changePicture') }}</h2>
+            <div class="choices">
+                <div class="choice"
+                     v-for="(choice, index) in avatarUrls"
+                     :key="index"
+                     @click="changePP(index)"
+                     :style="{backgroundImage: `url(${choice})`}">
+                </div>
+            </div>
+            <div class="buttons">
+                <button @click="showPP = false" class="close">{{ $t('common.giveUp') }}</button>
+            </div>
+        </div>
+    </div>
 
 	<div v-if="showUsername" class="overlay">
 		<div class="popup">

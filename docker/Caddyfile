@@ -1,3 +1,4 @@
+
 {
     auto_https disable_redirects
     default_sni {$LAN_HOST}
@@ -13,23 +14,8 @@
     }
 }
 
-http://:80 {
-    redir https://{$LAN_HOST}:8443{uri} 308
-}
-
-http://:5173 {
-    import frontend_proxy
-}
-
-https://{$LAN_HOST}, https://localhost {
-    tls internal
-    import frontend_proxy
-}
-
-https://{$LAN_HOST}:8443, https://localhost:8443 {
-    tls internal
-
-	handle /socket.io/* {
+(backend_proxy) {
+    handle /socket.io/* {
         reverse_proxy rtc:3334
     }
 
@@ -41,3 +27,35 @@ https://{$LAN_HOST}:8443, https://localhost:8443 {
         }
     }
 }
+
+http://:80 {
+    redir https://{$LAN_HOST}:8443{uri} 308
+}
+
+http://:5173 {
+    import frontend_proxy
+}
+
+https://{$LAN_HOST} {
+    tls internal
+
+    handle /backend/* {
+        uri strip_prefix /backend
+        import backend_proxy
+    }
+
+    handle {
+        import frontend_proxy
+    }
+}
+
+https://{$LAN_HOST}:8443 {
+    tls internal
+    import backend_proxy
+}
+
+https://localhost:8443 {
+    tls internal
+    import backend_proxy
+}
+
