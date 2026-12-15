@@ -292,6 +292,72 @@ export default class BlackjackRoundsController
 		return response.ok(result)
 	}
 
+	private async finishPlayTime(roundId: number)
+	{
+		const existingRound = await BlackjackRounds.find(roundId)
+
+		if (!existingRound)
+			return
+
+		const result = await db.transaction(async (trx) =>
+		{
+			const room = await GameRoom.query({ client: trx })
+				.where('id', existingRound.roomId)
+				.forUpdate()
+				.first()
+
+			const round = await BlackjackRounds.query({ client: trx })
+				.where('id', roundId)
+				.forUpdate()
+				.first()
+
+			if (!room || !round || round.status !== 'in_progress')
+				return null
+
+			await BlackjackHands.query({ client: trx })
+				.where('roundId', round.id)
+				.whereIn('status', ['playing', 'waiting'])
+				.update({ status: 'stay' })
+
+			const isFinished = await resolveIfReady(round, trx)
+
+			const hands = await BlackjackHands.query({ client: trx })
+				.where('roundId', round.id)
+				.orderBy('userId', 'asc')
+				.orderBy('handNumber', 'asc')
+
+			return {
+				roundId: round.id,
+				isFinished,
+				hands: hands.map((hand) =>
+				({
+					...hand.serialize(),
+					value: handValue(hand.cards ?? []),
+				})),
+				dealer:
+				{
+					cards: round.dealerCards,
+					value: handValue(round.dealerCards ?? []),
+				},
+			}
+		})
+
+		if (!result)
+			return
+
+		await RealtimeService.emit(
+			`blackjack:${existingRound.roomId}`,
+			'blackjack:updated',
+			{
+				action: 'hand_end',
+				roundId: result.roundId,
+				isFinished: result.isFinished,
+				hands: result.hands,
+				// dealer: result.dealer,
+			}
+		)
+	}
+
 	private async finishBetting(roundId: number)
 	{
 		const existingRound = await BlackjackRounds.find(roundId)
@@ -384,6 +450,8 @@ export default class BlackjackRoundsController
 			round.status = 'in_progress'
 			room.status = 'in_progress'
 
+			const playEndsAt = DateTime.now().plus({ minutes: 1 })
+
 			const resolved = await resolveIfReady(round, trx)
 
 			if (!resolved)
@@ -395,6 +463,8 @@ export default class BlackjackRoundsController
 			const activeIndex = activeHands.findIndex((hand) => hand.status === 'playing')
 
 			return {
+				playEndsAt,
+				resolved,
 				cancelled: false,
 				roundId: round.id,
 				activeIndex,
@@ -436,10 +506,22 @@ export default class BlackjackRoundsController
 			'blackjack:updated',
 			{
 				action: 'round_started',
+				playEndsAt: result.playEndsAt,
 				roundId: result.roundId,
 				dealer: result.dealer,
 				hands: result.hands,
 				activeIndex: result.activeIndex,
 			})
+		
+		if (!result.resolved)
+		{
+			setTimeout(() =>
+			{
+				this.finishPlayTime(result.roundId).catch((error) =>
+				{
+					console.error('Error finishing play time:', error)
+				})
+			}, 15_000)
+		}
 	}
 }

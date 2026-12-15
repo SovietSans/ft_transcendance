@@ -836,9 +836,6 @@ async function onBlackjackUpdated(data)
 			playerBetsSlots[slot - 1].value = totalBet
 		}
 
-		if (slot !== null)
-			await applyHandChange(data, slot)
-
 		if (data.action === 'hand_end')
 		{
 			if (Array.isArray(data.dealer?.cards))
@@ -847,8 +844,10 @@ async function onBlackjackUpdated(data)
 				await putDealerCards(data.dealer.cards)
 			}
 
-			dealerValue.value = data.dealer.value
+			dealerValue.value = data.dealer?.value ?? 0
 		}
+		else if (slot !== null)
+			await applyHandChange(data, slot)
 
 		updatePlayTime(data)
 		await finishRound(data)
@@ -899,8 +898,7 @@ async function onBlackjackUpdated(data)
 			playerHandsSlots[slot - 1].value,
 			slot,
 			handIndex,
-			hand.cards
-		)
+			hand.cards)
 	}
 
 	const mine = data.hands.find((h) => Number(h.userId) === Number(user.value.id))
@@ -1039,9 +1037,6 @@ async function start()
 
 async function hit()
 {
-	// if (!playable())
-	// 	return
-
 	const id = route.params.id
 	const response = await fetch(`${API_URL}/hand/${id}/hit`,
 	{
@@ -1150,13 +1145,6 @@ async function me()
 	await getRoomParticipants()
 }
 
-function openInvite()
-{
-	showInvite.value = true
-
-	// remplir la liste des amis
-}
-
 </script>
 
 
@@ -1172,7 +1160,7 @@ function openInvite()
 		<button class="confirm" @click="start" >{{ $t('blackjackGame.start') }} </button>
 		<button v-if="role === 'spectator'" class="confirm" @click="becomeGuest" >{{ $t('blackjackGame.play') }} </button>
 		<button v-if="role === 'guest' || role === 'host'" class="close" @click="becomeSpectator" >{{ $t('blackjackGame.spectate') }} </button>
-		<button class="confirm" @click="openInvite" >{{ $t('common.invite') }} </button>
+		<button class="confirm" @click="showInvite = true" >{{ $t('common.invite') }} </button>
 		<button class="close" @click="leave" >{{ $t('common.leave') }} </button>
 		<button v-if="role === 'host'" class="delete" @click="close_game" >{{ $t('blackjackGame.closeGame') }} </button>
 	</div>
