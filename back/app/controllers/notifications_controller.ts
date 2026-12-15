@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import Notification from '#models/notification'
 import User from '#models/user'
 import RealtimeService from '#services/realtime_service'
+import Friend from '#models/friend'
 
 export default class NotificationsController {
 	async index({response}: HttpContext)
@@ -87,6 +88,34 @@ export default class NotificationsController {
 		return response.ok("notification destroy")
 	}
 
+	async destroy_invite({auth, response}: HttpContext)
+	{
+		const user = auth.user!
+		const notifs = await Notification.query()
+					.where('type', 'invite_request')
+					.where('receiver_id', user.id)
+		for (let i = 0; i < notifs.length; i++)
+		{
+			await notifs[i].delete()
+		}
+		return response.ok("invite notification destroy")
+	}
+
+	async destroy_friend({auth, response}: HttpContext)
+	{
+		const user = auth.user!
+		const notifs = await Notification.query()
+					.whereIn('request_id', Friend.query().select('id')
+											.where('friendId', user.id)
+											.whereNot('status', 'pending'))
+					.where('receiver_id', user.id)
+		for (let i = 0; i < notifs.length; i++)
+		{
+			await notifs[i].delete()
+		}
+		return response.ok("friend notification destroy")
+	}
+	
 	async me({auth, response}: HttpContext)
 	{
 		const user = auth.user!

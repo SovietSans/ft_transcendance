@@ -49,6 +49,11 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
+	const destroy_response = await fetch(`${API_URL}/notification/friend`,
+	{
+		method: 'DELETE',
+		credentials: 'include',
+	})
 	
 	if (!response.ok)
 	{
@@ -58,13 +63,15 @@ async function get_friends()
 	{
 		throw new Error(users_response.status)
 	}
+	if (!destroy_response.ok)
+	{
+		throw new Error(destroy_response.status)
+	}
 	const friends = await response.json()
 	const users = await users_response.json()
 
 	if (friends.length < 1)
-	{
 		return
-	}
 
 	for (let i = 0; i < users.length; i++)
 	{

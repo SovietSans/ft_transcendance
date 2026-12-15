@@ -5,6 +5,7 @@ import Username from '@/pages/components/User.vue'
 
 import { ref, onMounted } from 'vue'
 import { getAvatarUrl } from '@/utils/avatar.js'
+import router from '@/router'
 
 const userList = ref([])
 const friendList = ref([])
@@ -22,6 +23,11 @@ async function get_invite()
 		method: 'GET',
 		credentials: 'include',
 	})
+	const destroy_response = await fetch(`${API_URL}/notification/invite`,
+	{
+		method: 'DELETE',
+		credentials: 'include',
+	})
 	if (!response.ok)
 	{
 		throw new Error(response.status)
@@ -29,6 +35,10 @@ async function get_invite()
 	if (!users_response.ok)
 	{
 		throw new Error(users_response.status)//in({auth, response, request})
+	}
+	if (!destroy_response.ok)
+	{
+		throw new Error(destroy_response.status)
 	}
 	const invites = await response.json()
 	const users = await users_response.json()
@@ -69,6 +79,11 @@ async function get_friends()
 		method: 'GET',
 		credentials: 'include',
 	})
+	const destroy_response = await fetch(`${API_URL}/notification/friend`,
+	{
+		method: 'DELETE',
+		credentials: 'include',
+	})
 	if (!response.ok)
 	{
 		throw new Error(response.status)
@@ -80,6 +95,10 @@ async function get_friends()
 	if (!request_response.ok)
 	{
 		throw new Error(request_response.status)
+	}
+	if (!destroy_response.ok)
+	{
+		throw new Error(destroy_response.status)
 	}
 	const friends = await response.json()
 	const users = await users_response.json()
@@ -251,7 +270,6 @@ async function join(invitation)
 	{
 		location.reload()
 		console.log("no rooms found")
-		// console.log(`room id: ${data.roomId}`)
 		return
 	}
 
