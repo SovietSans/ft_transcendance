@@ -23,7 +23,7 @@ export LAN_HOST
 USER=${USER:-$(id -un)}
 export USER
 
-printf 'Site HTTP : http://%s:5173\nSite HTTPS : https://%s:8443\nAPI HTTPS : https://localhost:9443\n' "$LAN_HOST" "$LAN_HOST"
+printf 'Site HTTP : http://%s:5173\nSite HTTPS : https://%s:8443\nAPI HTTPS : https://%s:9443\n' "$LAN_HOST" "$LAN_HOST" "$LAN_HOST"
 
 if [ "$#" -eq 0 ]; then
     set -- up -d --build --force-recreate

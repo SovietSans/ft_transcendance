@@ -128,48 +128,17 @@ services:
         networks:
             - transcendence
 
-  https:
-    image: caddy:2-alpine
-    ports:
-      - "8080:80"
-      - "8443:443"
-      - "127.0.0.1:9443:8443"
-      - "5173:5173"
-    environment:
-      LAN_HOST: ${LAN_HOST:-localhost}
-    volumes:
-      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./docker/start-proxy.sh:/start-proxy.sh:ro
-      - backend_cert:/trust/backend:ro
-      - frontend_cert:/trust/frontend:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    entrypoint: ["sh", "/start-proxy.sh"]
-    depends_on:
-      - frontend
-      - backend
-      - rtc
-    restart: unless-stopped
-    networks:
-      - transcendence
-
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    networks:
-      - transcendence
-
-  rtc:
-    build: ./rtc
-    environment:
-      REDIS_URL: redis://redis:6379
-      SOCKET_SECRET: ${SOCKET_SECRET}
-      API_URL: ${LAN_HOST:-localhost}
-    restart: unless-stopped
-    depends_on:
-      - redis
-    networks:
-      - transcendence
+    rtc:
+        build: ./rtc
+        environment:
+            REDIS_URL: redis://redis:6379
+            SOCKET_SECRET: ${SOCKET_SECRET}
+            API_URL: ${LAN_HOST:-localhost}
+        restart: unless-stopped
+        depends_on:
+            - redis
+        networks:
+            - transcendence
 
 volumes:
     backend_cert:
