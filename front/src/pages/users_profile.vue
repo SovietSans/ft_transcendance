@@ -69,7 +69,7 @@ onMounted(other)
 			<button v-else class="delete" @click="showDelete = true">{{ $t('usersProfile.removeFriend') }}</button>
 		</div>
 
-		<h2>Last 20 bets:</h2>
+		<h2>{{ $t('usersProfile.lastBets') }}</h2>
 		<div class="history">
 			<div class="rounds"
 				v-for="(round, index) in rounds"

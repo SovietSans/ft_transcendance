@@ -356,7 +356,8 @@
     "maxPlayers": "Selecciona el número máximo de jugadores",
     "playerCount": "{count} jugador | {count} jugadores",
     "enterPassword": "Introduce la contraseña del servidor",
-    "serverPasswordPlaceholder": "Introduce acqui la contraseña del servidor"
+    "serverPasswordPlaceholder": "Introduce aquí la contraseña del servidor",
+    "joinPrivate": "Unirse a {name} (privado)"
   },
   "blackjackGame": {
     "start": "Empezar",
@@ -373,7 +374,7 @@
     "hit": "Pedir",
     "stay": "Plantarse",
     "split": "Separar",
-    "bettingTime": "Hora des apostar",
+    "bettingTime": "Hora de apostar:",
     "debug": {
       "dealer": "dealer",
       "playerTurn": "player turn",
@@ -421,7 +422,7 @@
     "newEmail": "Nuevo correo electrónico",
     "newEmailPlaceholder": "Introduce aquí tu nuevo correo electrónico",
     "newPassword": "Nueva contraseña",
-    "newPasswordPlaceholder": "Introduce aquí tu nuevo contraseña",
+    "newPasswordPlaceholder": "Introduce aquí tu nueva contraseña",
     "confirmNewPassword": "Confirma la nueva contraseña",
     "confirmNewPasswordPlaceholder": "Confirma aquí tu nueva contraseña",
     "deleteConfirm": "¿Seguro que quieres eliminar tu perfil?",
@@ -445,6 +446,7 @@
     "block": "Bloquear",
     "unblock": "Desbloquear",
     "removeFriend": "Eliminar amigo",
-    "removeConfirm": "¿Seguro que quieres eliminar a esta persona de tus amigos?"
+    "removeConfirm": "¿Seguro que quieres eliminar a esta persona de tus amigos?",
+    "lastBets": "Últimas 20 apuestas:"
   }
 }

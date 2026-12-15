@@ -35,7 +35,7 @@ function toggleSNav()
 	<div v-if="showTuto" class="overlay">
         <div class="popup">
             <button class="close" @click="showTuto = false">
-                Close
+                {{ $t('common.close') }}
             </button>
 
 			<h2>{{ $t('blackjackSideNav.tutorialText0') }}</h2>
@@ -119,7 +119,7 @@ function toggleSNav()
 	<div v-if="showRules" class="overlay">
         <div class="popup">
             <button class="close" @click="showRules = false">
-                Close
+                {{ $t('common.close') }}
             </button>
 			<h2>{{ $t('blackjackSideNav.rulesText1') }}</h2>
 

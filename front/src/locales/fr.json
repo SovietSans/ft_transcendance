@@ -355,7 +355,8 @@
     "maxPlayers": "Choisissez le nombre maximum de joueurs",
     "playerCount": "{count} joueur | {count} joueurs",
     "enterPassword": "Entrez le mot de passe du serveur",
-    "serverPasswordPlaceholder": "Entrez ici le mot de passe du serveur"
+    "serverPasswordPlaceholder": "Entrez ici le mot de passe du serveur",
+    "joinPrivate": "Rejoindre {name} (privé)"
   },
   "blackjackGame": {
     "start": "Lancer",
@@ -444,6 +445,7 @@
     "block": "Bloquer",
     "unblock": "Débloquer",
     "removeFriend": "Retirer des amis",
-    "removeConfirm": "Voulez-vous vraiment retirer cette personne de vos amis ?"
+    "removeConfirm": "Voulez-vous vraiment retirer cette personne de vos amis ?",
+    "lastBets": "20 dernières mises :"
   }
 }

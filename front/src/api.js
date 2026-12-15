@@ -3,8 +3,7 @@ import { onMounted, onBeforeUnmount } from 'vue'
 
 const apiUrl = new URL(window.location.href)
 apiUrl.protocol = 'https:'
-apiUrl.hostname = 'localhost'
-apiUrl.port = '9443'
+apiUrl.port = '8443'
 
 export function useSocketEvent(event, handler) {
 	const safe = (...args) => {
@@ -23,9 +22,10 @@ export function useSocketEvent(event, handler) {
 	})
 }
 
-export const API_URL = apiUrl.origin
+export const API_URL = `${apiUrl.origin}/backend`
 
-export const SOCKET = io(`${API_URL}`, {
+export const SOCKET = io(apiUrl.origin, {
+  path: '/backend/socket.io',
   transports: ['websocket'],
   auth: async (cb) => {
     const res = await fetch(`${API_URL}/socket/ticket`, {
