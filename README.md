@@ -468,8 +468,7 @@ for the docker and proxy:
 - https://hub.docker.com/
 
 for the language traduction:
-- https://www.wanadevdigital.fr/
-- 948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/
+- https://www.wanadevdigital.fr/948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/
 
 for the backend (adonisJS):
 - https://adonisjs.com/
