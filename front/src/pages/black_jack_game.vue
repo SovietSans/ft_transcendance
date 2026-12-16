@@ -1338,7 +1338,7 @@ async function me()
 			<h1>{{ bettingSeconds }}</h1>
 		</div>
 
-		<div :style="{transform: 'translateY(80px)'}" class="timer" v-if="playTimer != 0">
+		<div :style="{transform: 'translate(-50%, 80px)'}" class="timer" v-if="playTimer != 0">
 			<h2>{{ $t('blackjackGame.playingTime') }}</h2>
 			<h1>{{ playTimer }}</h1>
 		</div>

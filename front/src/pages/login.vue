@@ -178,9 +178,13 @@ async function signup()
 
 				<button type="submit">{{ $t('login.signUp') }}</button>
 			</form>
-		
 		</div>
 	</div>
+
+	<p class="footer">By signing up or logging in you accept our
+		<router-link to="/privacy" target="_blank">Privacy Policy</router-link> and
+		<router-link to="/terms" target="_blank">Therm of Service</router-link>.
+	</p>
 </template>
 
 <style scoped>
@@ -268,6 +272,12 @@ button {
 
 	border-radius: 6px;
 	border: none;
+}
+
+p.footer {
+    color: white;
+
+    text-decoration: none;
 }
 
 @media screen and (max-width: 800px) {
