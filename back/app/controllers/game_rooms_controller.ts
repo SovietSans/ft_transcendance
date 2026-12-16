@@ -12,7 +12,7 @@ import {createGameRoomValidator} from '#validators/createGameRoom'
 
 export default class GameRoomsController
 {
-	async index({ response }: HttpContext) 
+	async index({ response }: HttpContext)
 	{
 		const rooms = await GameRoom.query()
 			.where('status', 'waiting')
@@ -36,13 +36,32 @@ export default class GameRoomsController
 		return response.ok(list)
 	}
 
-	async show({params, response}: HttpContext)
+	async show({ auth, params, response }: HttpContext)
 	{
 		const room = await GameRoom.find(params.id)
+
 		if (!room)
+			return response.notFound('game room not found')
+
+		if (room.visibility)
 		{
-			return response.notFound("game room not found")
+			const user = auth.user!
+
+			const participant = await RoomParticipant.query()
+				.where('roomId', room.id)
+				.where('userId', user.id)
+				.first()
+
+			const pendingInvite = await RoomInvite.query()
+				.where('roomId', room.id)
+				.where('toUserId', user.id)
+				.where('status', 'pending')
+				.first()
+
+			if (!participant && !pendingInvite)
+				return response.forbidden('You are not invited to this private room')
 		}
+
 		return response.ok(room)
 	}
 

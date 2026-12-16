@@ -403,7 +403,7 @@ export default class BlackjackRoundsController
 
 				if (!wallet || Number(wallet.balance) < bet || bet == 0)
 				{
-					hand.status = 'not_playing'
+					hand.status = 'stay'
 					await hand.useTransaction(trx).save()
 					continue
 				}
@@ -486,7 +486,10 @@ export default class BlackjackRoundsController
 		})
 
 		if ('error' in result)
+		{
+			console.error('finishBetting failed', result.error)
 			return
+		}
 
 		if (result.cancelled)
 		{

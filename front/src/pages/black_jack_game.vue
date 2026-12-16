@@ -487,10 +487,8 @@ async function clearBet()
 			return
 
 		player1bet.value = 0
-
 		player1Coins.value = []
-
-		scheduleBet()
+		playerBetsSlots[0].value = 0
 
 		if (betTimeout)
 		{

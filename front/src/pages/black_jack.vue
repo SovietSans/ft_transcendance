@@ -56,11 +56,11 @@ async function join(list)
 	})
 
 	if (!response.ok)
-{
-    const data = await response.json()
-    console.error('Room join failed:', data)
-    return
-}
+	{
+		const data = await response.json()
+		console.error('Room join failed:', data)
+		return
+	}
 	router.push(`Black_jack_game/${list.id}`)
 }
 

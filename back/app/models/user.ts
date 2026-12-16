@@ -17,7 +17,7 @@ export default class User extends BaseModel
 	@column({serializeAs: null})
 	declare passwordHash: string
 
-	@column()
+	@column({serializeAs: null})
 	declare apiKeyPrefix: string
 
 	@column({serializeAs: null})

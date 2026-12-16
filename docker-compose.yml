@@ -99,7 +99,6 @@ services:
         ports:
             - "8080:80"
             - "8443:443"
-            - "5173:5173"
         environment:
             LAN_HOST: ${LAN_HOST:-localhost}
         volumes:
