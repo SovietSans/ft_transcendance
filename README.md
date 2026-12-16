@@ -290,13 +290,22 @@ In this example:
 This example demonstrates how Vue.js combines reactive data and simple directives to create interactive interfaces with very little code.
 
 ### Backend:
-<!-- Ugo et Téodoric -->
+
+The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured, TypeScript-first web framework for Node.js. It includes the main building blocks out of the box, so few extra dependencies are needed.
+
+- Language: TypeScript, with first-class support and no extra setup to start coding.
+- Built-in features: routing, controllers, validation, authentication, ORM (Lucid), middleware, and the `ace` command-line tool.
+- Requires: Node.js 20 or later (see the prerequisites above).
+- Useful commands:
+  - `node ace serve --hmr`: start the development server with hot reload
+  - `node ace build`: compile the project for production
+  - `node ace list`: list all available commands
+- Documentation: https://docs.adonisjs.com/
 
 ### Database:
 <!-- Ugo -->
 
 ### Realtime features (Socket.io and redis):
-<!-- Téodoric -->
 
 #### Socket.io
 
@@ -452,6 +461,7 @@ for the frontend:
 
 for the frontend framework (VueJS + Vite):
 - https://www.youtube.com/watch?v=Kt2E8nblvXU
+- https://vuejs.org/guide/
 
 for the docker and proxy:
 - https://caddyserver.com/docs/
@@ -460,3 +470,7 @@ for the docker and proxy:
 for the language traduction:
 - https://www.wanadevdigital.fr/
 - 948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/
+
+for the backend (adonisJS):
+- https://adonisjs.com/
+- https://stackoverflow.com/
