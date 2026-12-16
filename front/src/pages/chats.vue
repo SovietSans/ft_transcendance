@@ -26,7 +26,7 @@ const autoScroll = ref(null)
 // const isWriting = ref(false)
 
 const onMessage = (msg) => {
-	if (msg.chatUserId !== userId.value)
+	if (msg.chatUserId !== userId.value && msg.chatId === chatId.value)
 	{
 		const data = JSON.parse(msg.message)
 		const status = data.isInvite ? 'pending' : 'message'
