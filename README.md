@@ -1,4 +1,4 @@
-*This project has been created as partof the 42 curriculum by thphilip, ugbrouar, maregnie, ttremel.*
+*This project has been created as part of the 42 curriculum by thphilip, ugbrouar, maregnie, ttremel.*
 
 # Ft_transcendence
 
@@ -6,17 +6,17 @@
 
 ### Transcendence (aka Trans.):
 
-**ft_transcendence** is a project macking part of the last level of the 42 curriculum, it's the biggest project in the common core and can be consider as the **final boss**.
-The objectifs are to create, in teams of 4 or 5 students, a secured website with a account systeme, features and more, storing everything in a database, we are free to do whatever we want on our website, as long as we have enough modules set in the subject.
+**ft_transcendence** is a project making part of the last level of the 42 curriculum, it's the biggest project in the common core and can be consider as the **final boss**.
+The objectivs are to create, in teams of 4 or 5 students, a secured website with a account system, features and more, storing everything in a database, we are free to do whatever we want on our website, as long as we have enough modules set in the subject.
 the project aim to teach team work on a big project, forcing good communication, tasks repartition and organisation.
-Technically, it aim to teach dockers, database, frontend and backend and more depending on the modules we chose.
+Technically, it aim to teach docker, database, frontend and backend and more depending on the modules we chose.
 
-### Only loosers loose:
+### Only losers lose:
 
-**Only loosers loose** is a very good name for our website. It's a simple **blackjack**, following the classic rules, you can bet whatever you want, you can double and split, the only thing we didn't implement is the insurance systeme.
-We design a complete website, with a frontend, a backend, and a database, all that using a docker systeme. it contains a signup/login systeme, a almost complete blackjack where you can create or join a game and play, and a friends and in real time chat feature.
+**Only losers lose** is a very good name for our website. It's a simple **blackjack**, following the classic rules, you can bet whatever you want, you can double and split, the only thing we didn't implement is the insurance system.
+We design a complete website, with a frontend, a backend, and a database, all that using a docker system. it contains a signup/login system, a almost complete blackjack where you can create or join a game and play, and a friends and in real time chat feature.
 
-## Team Informations:
+## Team Information :
 
 ### Thomas PHILIPPE, Project Owner / Developer:
 
@@ -26,20 +26,18 @@ Thomas presence is still usefull cause he is, like everyone, a developers, he wa
 ### Ugo BROUARD, Project Manager / Developer:
 
 **Ugo**, as **manager**, took charge—like a human resources manager—of the entire organization, albeit tedious but essential, of meetings and work sessions; he monitored the progress of the project as well as any potential blockages and, above all, ensured communication within the team.
-He fulfilled his mission very well.
+He fulfilled his mission well.
 On the development side, he designed the entire database as well as all the game logic, user management and security management, working closely with Thomas to ensure connection with the user interface (frontend).
 
 ### Téodoric TREMEL, Technical Leader / Developer:
 
-**Téodoric**, aka téo, is the **techincal leader**, his job was to research, to find and to choose the tools we needed for the project, he finded the framework for the frontend and the backend, he also finded the database and the real time library (socket.io).
-On the project, he developed the friends systeme, with everything with it like the in game invite, the possibility to block, and the chat in real time.
-He also design the beautyfull coins of the blackjack.
+**Téodoric**, aka téo, is the **technical leader**, his job was to research, to find and to choose the tools we needed for the project, he finded the framework for the frontend and the backend, he also finded the database and the real time library (socket.io).
+On the project, he developed the friends system, with everything with it like the in game invite, the possibility to block, and the chat in real time.
+He also design the beautiful coins of the blackjack.
 
 ### Mathis REGNIER LEROY, Developer:
 
 **Mathis**, is a simple **developer**, he setup the docker and the docker-compose system, he built the LAN multiplayer system and setup the internationalisation for the multilingual support (i18n). He also found the assets and made all the translations. He did some backend especially for the blackjack game.
-
-
 
 
 ## Instruction to start the project:
@@ -55,6 +53,7 @@ Used to build and run the project's containers.
 - Check your version: `docker --version`
 - Installation: https://docs.docker.com/get-docker/
 - Make sure the Docker daemon is running (`docker info` should not return an error).
+- Docker Compose v2 is also required (docker compose version).
 - On Linux, add your user to the `docker` group to run commands without `sudo`.
 
 #### GNU Make (v4.3 or later)
@@ -75,14 +74,25 @@ Used to run the JavaScript/TypeScript tooling and the backend. It includes `npm`
 - Installation: https://nodejs.org/
 - To manage several Node versions, we recommend [nvm](https://github.com/nvm-sh/nvm): `nvm install 22.23.2 && nvm use 22.23.2`
 
+#### OpenSSL
+
+Used to generate secure random secrets and HTTPS certificates.
+
+- Check your version: `openssl version`
+- Installation:
+    - Debian/Ubuntu: `sudo apt install openssl`
+    - macOS: usually already installed.
+    - Windows: available through WSL or an OpenSSL installation.
+
 ### 2. Start the project:
 
-1. copy **env.example**
-2. rename it to **.env** and modify it
-3. For generate the socket secret `openssl rand -base64 48` in a terminal and copy what it returns to the **SECRET_SOCKET** variable
-4. For generate the app keys `cd back && node ace generate:key --show` and copy
+1. copy **env.example** with: `cp .env.example .env` in a terminal
+2. modify it: APP_KEY and SOCKET_SECRET
+3. For generate the socket secret `openssl rand -base64 48` in a terminal and copy what it returns to the **SOCKET_SECRET** variable
+4. For generate the app keys `cd back && npm install &&node ace generate:key --show` and copy
 what it returns to the **APP_KEY** variable
-5. `make` and wait
+5. `cd ..`
+6. `make` and wait
 
 **Makefile commands:**
 
@@ -98,21 +108,35 @@ what it returns to the **APP_KEY** variable
 | `make fclean` | Same as `make clean`, and also deletes the images |
 | `make re` | `make fclean`, then `make build` |
 
-### 3. Connect to our Website:
+ ### 3. Log in to our website:
 
-You can connect to our Website after you make, the link to our site is given, you juste have to paste it a browser, the browser our website is made for (tested) are **Chrome** and **Brave**, but it may work on other website.
-any other users can connect to it even if they are on an other computer by using the same link.
+After starting the project, available URLs are displayed in the terminal.
 
-You can also use (on the computer you start the project) use local host. We use the port 8443 for the front, foor the back, add /backend (it can be access only by a connected user on the same computer you start the project), here is a list of the links:
-- https://**\<your-ip-address>**:8443 (front anywhere)
-- https://**\<your-ip-address>**:8443/backend/ (back on the computer of the project)
-- https://localhost:8443 (front on the computer of the project)
+The site has been tested on Google Chrome and Brave, but it can also work on other browsers except firefox.
+
+Local access:
+
+On the computer running the project, you can access the website using:
+
+https://localhost:8443
+
+LAN Access:
+
+Other users connected to the same local network can access the website using the LAN IP address of the computer running the project:
+
+https://'your-ip-address':8443
+
+The API is also accessible via the reverse proxy using the following URL:
+
+https://'your-ip-address':8443/backend/
+
+The website and its API are therefore accessible by other computers on the local network. The backend itself is not directly exposed on a separate port.
 
 ## Features:
 
 ### Account (create and change)
 
-When you connect to the website for the first time, you are automaticly redirected to the signup page, here you have to put your username, it can be seen by everyone and it will be use by other user to add you to their friend list, Next you have to put your email (you can put a fake one it will not be used), and finaly you have to put your password and confirm it, don't forget it cause it's the only way to connect to your account, and finaly click on `Sign up` to confirm the creation of your account.
+When you connect to the website for the first time, you are automatically redirected to the signup page, here you have to put your username, it can be seen by everyone and it will be use by other user to add you to their friend list, Next you have to put your email (you can use a fake one, it’s used for identification, not to send emails), and finaly you have to put your password and confirm it, don't forget it cause it's the only way to connect to your account, and finaly click on `Sign up` to confirm the creation of your account.
 Now if you leave or click on `Log out` on the profile page, you can reconnect at any moment, with your email and password, using the `Log in` section.
 All of your information can be change on your profile page, your username and email have to be unique, when you create your account you start with 100 coins
 
@@ -129,17 +153,37 @@ If you join someone's game or click on `spectator`, you become a spectator, you 
 To play you have to wait for the host to start, when he does, you have 15 seconds to bet by clicking on the coins of value, at the end of the timer, your bet is locked and you can play. if you have any question you have the rules and the tutorial to help you.
 
 ---
-you can invite any of your friend in a game, click on `invite` then chose the friend you want to invite, they will receive the invite on your chat with him, if he click on `join` he will automaticly arrive, even if it's private, it won't ask for the password.
+you can invite any of your friend in a game, click on `invite` then chose the friend you want to invite, they will receive the invite on your chat with him, if he click on `join` he will automatically arrive, even if it's private, it won't ask for the password.
 
-### Friends and Chats (and other users profile)
 
+### Friends and chats (and other user profiles)
+
+Users can interact with each other through the friends system and real-time chat.
+
+**Profiles:**
+- View your own profile and edit your personal information.
+- Visit other users' profiles to see their public information.
+- Access other users' profiles from the friends list or other parts of the site.
+
+**Friends:**
+- Search other users by their username.
+- Send, accept or decline friend requests.
+- View the friends list.
+- Delete friends.
+- Block or unblock other users from their profile.
+
+**Live chat:**
+- Send and receive private messages instantly.
+- Messages are stored in the database, so conversations are preserved between sessions.
+- Display notifications when receiving new messages.
+- Invite friends to a blackjack game directly via chat. They can join the party using the invitation without entering its password.
 
 
 ## Technical Stack:
 
-### Dockers:
+### Docker:
 
-The whole project runs in **Docker**, orchestrated with **Docker Compose**. One command builds and starts every service, and nothing else than Docker has to be installed on the computer.
+The whole project runs in **Docker**, orchestrated with **Docker Compose**. One command builds and starts every service.
 
 **Services:**
 
@@ -159,12 +203,17 @@ Only Caddy opens ports on the computer (PostgreSQL also opens port 5432, but onl
 
 | Port | Leads to |
 |---|---|
-| `8443` | The website, in HTTPS. The API and Socket.IO are also reached through it, under `/backend/` |
-| `9443` | Direct access to the API in HTTPS, and to Socket.IO on `/socket.io/`. It only listens on `127.0.0.1`, so only the host computer can use it |
-| `8080` | A redirection to the website in HTTPS |
-| `5173` | The website, in HTTP |
+| `8443` | Main entry point in HTTPS. Serves the website and forwards API requests (`/backend/`) and Socket.IO connections (`/socket.io/`) through Caddy. |
+| `8080` | Redirects HTTP requests to the HTTPS website on port `8443`. |
+| `5432` | PostgreSQL database. Only accessible from the host machine through `127.0.0.1`. |
 
-The frontend finds the API by itself: it takes the address the website was opened with, and calls `https://<address>:8443/backend/`. Caddy removes `/backend` from the path, then sends the request to the backend, or to `rtc` for `/backend/socket.io/`. This way, the other computers of the network can play, but they never connect directly to the backend: only the host computer can use port `9443`.
+
+The frontend automatically builds the API URL using the address from which the website was opened.
+It sends API requests to https://<address>:8443/backend/.
+
+Caddy removes the /backend prefix and forwards these requests to the backend service. Socket.IO connections are handled separately through /socket.io/ and forwarded to the rtc service.
+
+This allows other computers on the local network to use the application through Caddy, without exposing the backend or RTC services directly on the host machine.
 
 **HTTPS and certificates:**
 
@@ -178,9 +227,8 @@ The website can be played by several computers on the same local network.
 `docker/compose.sh`, used by the Makefile, finds the LAN IP address of the computer (or takes `LAN_HOST` from the `.env` file), gives it to the containers, and shows the addresses to use:
 
 ```
-Site HTTP : http://<LAN_IP>:5173
 Site HTTPS : https://<LAN_IP>:8443
-API HTTPS : https://localhost:9443
+Site HTTPS (local): https://localhost:8443
 ```
 
 The other players only have to open `https://<LAN_IP>:8443` in their browser.
@@ -199,7 +247,7 @@ The database and the certificates of Caddy are stored in `/home/<USER>/data/`, s
 **Configuration:**
 
 Everything is configured in the `.env` file at the root of the project, created from `.env.example`:
-- `USER`: your 42 login, used for the data folders and the certificates;
+- `USER`: your username, used for the data folders and the certificates;
 - `APP_KEY`: the secret key of AdonisJS;
 - `SOCKET_SECRET`: the secret shared by the backend and `rtc` to sign the real time tickets;
 - `DB_*`: the connection to PostgreSQL;
@@ -315,6 +363,7 @@ The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured,
   - `node ace list`: list all available commands
 - Documentation: https://docs.adonisjs.com/
 
+
 ### Database:
 
 
@@ -376,6 +425,19 @@ Redis is an in-memory data store system. It runs as a separate service (here, in
 - Check that it is running: `docker compose ps` (or `redis-cli ping`, which should answer `PONG`).
 - Documentation: https://redis.io/docs/
 
+## AI Usage
+
+During the development of this project, we used AI tools such as ChatGPT or Claude as an assistance tool.
+
+AI was mainly used for:
+
+- **Understanding:** getting explanations about technologies, programming concepts and documentation.
+- **Debugging:** understanding error messages and investigating problems in our code.
+- **Development assistance:** discussing possible solutions and implementation approaches when we encountered difficulties.
+- **Documentation:** improving the wording, structure and clarity of our README.
+
+AI was used as a support tool, not as a replacement for our own work. We reviewed the suggestions, adapted them to our project and tested the resulting code ourselves.
+
 ## Database Schema:
 
 ### Visual representation:
@@ -406,7 +468,7 @@ While the table **game_rooms, blackjack_rounds and blackjack_hands** store all t
 
 ### Listing and Score
 
-A Major module is worth 2 points and a Minor module is worth 1 point. The subject requires 14 points: our project reaches **16 points**, the 2 extra points can count as a bonus.
+A Major module is worth 2 points and a Minor module is worth 1 point. The subject requires 14 points: our project reaches **22 points**.
 
 | # | Category | Module | Type | Points |
 |---|---|---|---|---|
@@ -455,13 +517,13 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 
 **4. Use an ORM for the database (Minor, 1 point)**
 
-- **Why:** an ORM gives us models, relations and migrations, and protects the database against SQL injection. Lucid is the official ORM of AdonisJS, so it works directly with its validation and authentication.
+- **Why:** an ORM gives us models, relationships and migrations, and protects the database against certain SQL injections. Lucid is the official ORM of AdonisJS, so it works directly with its validation and authentication.
 - **How:** every table has a Lucid model with its relations (a user has a wallet, transactions, friends, blackjack hands...). The schema is created by migrations, run automatically when the backend starts. Money operations, like bets and payouts, run inside database with controllers and secure transactions.
 - **Who:** Ugo.
 
-**5. A public API to interact with the database with a secured API key**
+**5. A public API to interact with the database with a secured API key (major, 2 point)**
 - **Why:** to be able to connect from the terminal, to interact with the site will keeping an identity (with the command `curl`)
-- **How:** the API use an API_KEY to be able to connect to the website without using cookies, via a different securisation systeme to protect the routes.
+- **How:** the API use an API_KEY to be able to connect to the website without using cookies, via a different securisation system to protect the routes.
 - **Who:** Ugo (backend and database)
 
 **6. A complete notification system (Minor, 1 point)**
@@ -476,7 +538,16 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 - **How:** the frontend uses vue-i18n, with one file per language in `front/src/locales/`: English, French and Spanish. Each file is loaded automatically. Every text shown to the user, including the Privacy Policy and the Terms of Service, uses a translation key. English is used when a text is missing. Users choose their language with the language switcher on the profile page: the choice is saved in their account and applied again when they come back.
 - **Who:** Mathis.
 
-**8. Implement a complete web-based game (Major, 2 points)**
+**8. Support for multiple browsers (Minor, 1 point)**
+
+- **Why:** Users should be able to access our website regardless of the browser they use.
+- **How:** We tested the website on Google Chrome and Brave to make sure its features and interface work correctly on both browsers.
+
+un des deux a choisir
+- **Who:** automatically managed by the frameworks.
+- **Who:** The whole team (browser testing and compatibility fixes).
+
+**9. Implement a complete web-based game (Major, 2 points)**
 
 - **Why:** blackjack is a classic casino game, with simple and well-known rules. It works well with several players at the same table and with virtual coins.
 - **How:**
@@ -488,18 +559,19 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - The rules and a tutorial are available in the game.
 - **Who:** Ugo (game logic backend and database), Thomas (game interface).
 
-**9. Remote players (Major, 2 points)**
+**10. Remote players (Major, 2 points)**
 
 - **Why:** to play together, players must be able to join the same table from different computers.
 - **How:**
   - The website is served on the local network through Caddy, in HTTPS. Players open the address shown when the project starts.
-  - Their browsers reach the API and Socket.IO through the same address, under `/backend/`. Only the host computer can connect directly to the backend.
+  - Their browsers reach the API and Socket.IO through the same address, under `/backend/`.
+  - The backend and RTC services are not directly exposed on host ports. Clients access them through Caddy, which forwards API and Socket.IO requests to the appropriate services.
   - The state of the game is kept on the server, so every player sees the same table.
   - Actions are sent to the API, and their result is sent to all the players with Socket.IO.
   - Disconnections: Socket.IO reconnects automatically with a new ticket, and after a page reload, the client gets the current round from the server (`GET /round/:id/current`).
 - **Who:** Mathis (local network, Docker and HTTPS), Téodoric (Socket.IO), Ugo (game, Socket.IO).
 
-**10. Multiplayer game (more than two players) (Major, 2 points)**
+**11. Multiplayer game (more than two players) (Major, 2 points)**
 
 - **Why:** a blackjack table is naturally shared by several players.
 - **How:**
@@ -509,21 +581,75 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - The dealer plays only when every hand is finished or time is up, so the round is resolved in the same way for all the players.
 - **Who:** Ugo (game logic backend and database), Thomas (game interface), Mathis (LAN).
 
-**11. Implement spectator mode for games (Minor, 1 point)**
+**12. Implement spectator mode for games (Minor, 1 point)**
 
 - **Why:** users can watch a table before taking a seat, or keep watching after leaving their seat.
 - **How:** a spectator receives the same real-time updates as the players, but cannot bet. A spectator can become a player if a seat is free, and a player can go back to spectator mode.
 - **Who:** Ugo (backend and database).
 
-**12. Standard user management and authentication**
+**13. Game customization options (Minor, 1 point)**
 
-- **Why:** every good website have his user authentication systeme, it was an evidence to set it up.
+- **Why:** Players should be able to customize their game rooms to suit their preferences before starting a blackjack game.
+- **How:** When creating a game, the host can choose its name, set it as public or private, define a password for private games, and select the maximum number of players allowed at the table as well as the color of the game carpet.
+- **Who:** Ugo (backend and database), Thomas (frontend and interface).
+
+**14. Standard user management and authentication (major, 2 points)**
+
+- **Why:** every good website have his user authentication system, it was an evidence to set it up.
 - **How:**
   - if you aren't loged in you are sent to the sign up/log in page where you have to put your information.
   - when you are loged in you can change your information in the profile section.
-  - all the user can see your profile, it will be use for freinds and games.
-  - a cookie is created went you log in, it's link to your account, to prevent identity theft.
+  - all the user can see your profile, it will be use for friends and games.
+  - A cookie is created when you log in, it is linked to your account and helps keep your authentication.
 - **Who:** Ugo (backend and database)
+
+
+
+## Individual contributions
+
+### Thomas PHILIPPE
+
+Thomas contributed to the overall development of the project.
+
+His main contributions include:
+
+- **Frontend:** designed and developed the site interface, including pages, layouts, components, and styling.
+- **User interface:** implemented interactions and navigation between different pages.
+- **Blackjack:** created the game interface and its animations.
+- **Integration:** allowed to connect the different parts of the application and ensured that the frontend worked correctly with the backend, including on mobile devices.
+- **Testing and Debugging:** helped identify and troubleshoot issues during development.
+
+
+### Ugo BROUARD
+
+Ugo was responsible for a significant part of the project’s development, in particular the backend and database. He also played an important role in the management and organization of the project.
+
+His main contributions include:
+
+- **Database:** designed and implemented the complete database structure including tables, relationships, migrations, and data organization.
+- **Backend:** developed much of the backend including controllers, business logic, database interactions, and API endpoints.
+- **Blackjack:** has implemented the logic of the game, such as game management, player actions, bets, hands and winnings. He also worked on the synchronization of the multiplayer game using the tools developed by the team.
+- **User management:** worked on account management, authentication, and security.
+- **Project management:** coordinated the team’s work, organized tasks, and monitored the project’s progress.
+- **Frontend Integration:** helped connect the frontend features to the backend and ensure proper data exchange.
+
+
+### Téodoric TREMEL
+
+- **Technical research:** researched and selected the main technologies used in the project, especially the backend framework.
+- **Friends System:** has developed the friend system, including friend requests and notifications.
+- **Real-time chat:** implemented the real-time chat system using Socket.IO.
+- **Game Invitations:** has developed the feature that allows users to invite their friends to blackjack games.
+- **Visual Assets:** designed the blackjack coin’s assets.
+
+
+### Mathis REGNIER LEROY
+
+- **Docker:** configured Docker and Docker Compose for the project.
+- **Multiplayer LAN:** implemented the local network configuration, allowing players to connect from different computers.
+- **Internationalization:** configured the i18n system to support multiple languages.
+- **Visual Assets and Translations:** gathered visual resources and worked on the website translations.
+- **Testing and Debugging:** helped identify and troubleshoot issues during development.
 
 
 
@@ -531,12 +657,12 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 
 ### Team Organization:
 
-Our organisation was simple, we started by giving every on a task and when he finished, he does an other one. Sometimes we do meatings to get the advancement of everyone, who want to do what thing and so on, we use a simple communication systeme called Discord, and because we do a programmation projet, we obviously use Github, it allow a team to work on the same projet and provide a lot of usefull tools and concepts.
+Our organisation was simple, we started by giving every on a task and when he finished, he does an other one. Sometimes we do meatings to get the advancement of everyone, who want to do what thing and so on, we use a simple communication system called Discord, and because we do a programmation projet, we obviously use Github, it allow a team to work on the same projet and provide a lot of usefull tools and concepts. we also used Teldraw, which is a free collaborative whiteboard web application.
 
 
 
-## Resources:
-<!-- tout le monde -->
+## Resources:Information  
+
 for the frontend:
 - https://www.youtube.com/watch?v=6hCGTJCo_Uo
 - https://www.youtube.com/playlist?list=PLMS9Cy4Enq5JAzNgWPK96HnkE_U7Ol3im
@@ -555,3 +681,20 @@ for the language traduction:
 for the backend (adonisJS):
 - https://adonisjs.com/
 - https://stackoverflow.com/
+
+**Ugo**:
+- for data base:
+  - https://dbdiagram.io/home
+
+- for back:
+  - https://www.w3schools.com/vue/vue_http.php
+  - https://v5-docs.adonisjs.com/reference/validator/rules/trim
+  - https://docs.adonisjs.com/guides/security/hashing
+  - https://docs.adonisjs.com/guides/auth/session-guard
+  - https://docs.adonisjs.com/guides/basics/session
+  - https://lucid.adonisjs.com/docs/introduction
+
+- socket.io:
+  - https://socket.io/docs/v4/
+
+
