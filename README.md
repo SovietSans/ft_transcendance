@@ -16,8 +16,6 @@ Technically, it aim to teach dockers, database, frontend and backend and more de
 **Only loosers loose** is a very good name for our website. It's a simple **blackjack**, following the classic rules, you can bet whatever you want, you can double and split, the only thing we didn't implement is the insurance systeme.
 We design a complete website, with a frontend, a backend, and a database, all that using a docker systeme. it contains a signup/login systeme, a almost complete blackjack where you can create or join a game and play, and a friends and in real time chat feature.
 
-
-
 ## Team Informations:
 
 ### Thomas PHILIPPE, Project Owner / Developer:
@@ -317,7 +315,47 @@ The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured,
 - Documentation: https://docs.adonisjs.com/
 
 ### Database:
-<!-- Ugo -->
+
+
+#### What is a Database?
+
+A database is an organized collection of data stored electronically. It allows applications to store, retrieve, update, and delete information efficiently.
+
+Databases are used to manage information in a structured way, making it easier to access and maintain data while ensuring consistency.
+
+In our project, the database stores information such as user accounts, wallets, friendships, game rooms, blackjack games, and chat messages.
+
+#### What is PostgreSQL?
+
+**PostgreSQL** is a free and open-source relational database management system (RDBMS). It uses SQL (Structured Query Language) to create, manage, and interact with data.
+
+Unlike a simple collection of files, PostgreSQL organizes information into tables made up of rows and columns. Each table represents a type of information, and relationships between tables allow data to be connected.
+
+#### PostgreSQL
+
+PostgreSQL is based on a relational model:
+
+- **Tables:** Organize data into different categories, such as users, wallets, or game rooms.
+- **Rows:** Represent individual records stored in a table.
+- **Columns:** Define the properties of each record, such as an ID, username, or email.
+- **Primary Keys:** Uniquely identify each record in a table.
+- **Foreign Keys:** Create relationships between tables by referencing records in other tables.
+- **SQL Queries:** Allow applications to insert, retrieve, update, and delete data.
+
+PostgreSQL also supports transactions, which allow multiple database operations to be executed as a single unit. If an operation fails, the transaction can be rolled back to prevent inconsistent data.
+
+#### Advantages of PostgreSQL
+
+We chose PostgreSQL for our project because it offers several advantages:
+
+- **Reliability:** Helps maintain data integrity and consistency.
+- **Relational structure:** Makes it easy to organize and connect different types of data.
+- **Transactions:** Ensures that multiple operations succeed or fail together.
+- **Security:** Provides user permissions and access control.
+- **Performance:** Efficiently handles complex queries and large amounts of data.
+- **Open-source:** Free to use, with a large community and extensive documentation.
+
+PostgreSQL is well suited to our project because it allows us to manage relationships between users, wallets, friendships, game rooms, blackjack games, and chat messages in a reliable and structured way.
 
 ### Realtime features (Socket.io and redis):
 
@@ -338,15 +376,30 @@ Redis is an in-memory data store system. It runs as a separate service (here, in
 - Documentation: https://redis.io/docs/
 
 ## Database Schema:
-<!-- ugo -->
 
 ### Visual representation:
 
+// image
+
+https://dbdiagram.io/d/6a58d64c067336e1de8e5eb6
+
 ### Tables and Connections:
+
+Those block are the Tables, in blue you got their name and under, in rows, you have there variables and their type. Between those table you have links called foreign keys, that are use to make the connection between them.
 
 ### Key Fields and Data Types:
 
+All of those Tables have their use, for example, the table **users** is use to make and store every account with:
+- a username and email
+- a password stored hashed
+- their api_key hashed for the most part
+- and profile parameters (language or avatar).
 
+While the table **game_rooms, blackjack_rounds and blackjack_hands** store all the information relative to a game like:
+- the style and parameter set by the host,
+- the current status of the game and the rounds,
+- the players and their bets/hands,
+- and the dealer and his cards.
 
 ## Modules
 
@@ -370,7 +423,7 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 | 12 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
 | 13 | Gaming and user experience | Game customization options | Minor | 1 |
 | 14 | User Management | Standard user management and authentication | Major | 2 |
-| | | **Total** | **8 Major + 6 Minor** | **22** |
+
 
 ### Choices Justifications and Implementation
 
@@ -394,42 +447,47 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 - **Why:** blackjack is more fun with friends: users need to find each other, talk, and invite each other to a table.
 - **How:**
   - **Friends:** users can search other users by username, send friend requests, accept or refuse them, see their friends list and remove a friend.
-  - **Chat:** friends get a private chat. Messages are stored in the database and sent in real time.
-  - **Profiles:** each user has a profile page, and can open the profile of other users.
+  - **Chat:** Messages are stored in the database and sent in real time.
+  - **Profiles:** each user has a profile page with, and can open the profile of other users.
   - **Block:** from the profile of another user, a user can block or unblock them. A blocked user cannot send them messages anymore.
-- **Who:** Téodoric (friends system and chat), Thomas (pages and interface).
+- **Who:** Téodoric (friends system and chat), Thomas (pages and interface), Ugo (interaction users profile).
 
 **4. Use an ORM for the database (Minor, 1 point)**
 
 - **Why:** an ORM gives us models, relations and migrations, and protects the database against SQL injection. Lucid is the official ORM of AdonisJS, so it works directly with its validation and authentication.
-- **How:** every table has a Lucid model with its relations (a user has a wallet, transactions, friends, blackjack hands...). The schema is created by migrations, run automatically when the backend starts. Money operations, like bets and payouts, run inside database transactions.
+- **How:** every table has a Lucid model with its relations (a user has a wallet, transactions, friends, blackjack hands...). The schema is created by migrations, run automatically when the backend starts. Money operations, like bets and payouts, run inside database with controllers and secure transactions.
 - **Who:** Ugo.
 
-**5. A complete notification system (Minor, 1 point)**
+**5. A public API to interact with the database with a secured API key**
+- **Why:** to be able to connect from the terminal, to interact with the site will keeping an identity (with the command `curl`)
+- **How:** the API use an API_KEY to be able to connect to the website without using cookies, via a different securisation systeme to protect the routes.
+- **Who:** Ugo (backend and database)
+
+**6. A complete notification system (Minor, 1 point)**
 
 - **Why:** users must know when something concerns them (friend request, game invitation, new message...), even when they are on another page.
 - **How:** notifications are stored in a `notifications` table, with the receiver, the sender, a type and a message. The backend creates one for a friend request, a game invitation and a new chat message, and sends it at once to the receiver with the `notification:new` Socket.IO event. Users get their notifications with `GET /notification/me` and delete them with `DELETE /notification/:id`, and the side navigation shows live counters on the `Friends` and `Chats` icons.
-- **Who:** Téodoric, Thomas.
+- **Who:** Téodoric (backend and database), Thomas (frontend).
 
-**6. Support for multiple languages (Minor, 1 point)**
+**7. Support for multiple languages (Minor, 1 point)**
 
 - **Why:** our players do not all speak the same language, so the website should be usable in several languages.
 - **How:** the frontend uses vue-i18n, with one file per language in `front/src/locales/`: English, French and Spanish. Each file is loaded automatically. Every text shown to the user, including the Privacy Policy and the Terms of Service, uses a translation key. English is used when a text is missing. Users choose their language with the language switcher on the profile page: the choice is saved in their account and applied again when they come back.
 - **Who:** Mathis.
 
-**7. Implement a complete web-based game (Major, 2 points)**
+**8. Implement a complete web-based game (Major, 2 points)**
 
 - **Why:** blackjack is a classic casino game, with simple and well-known rules. It works well with several players at the same table and with virtual coins.
 - **How:**
   - The whole game logic runs on the backend, so players cannot cheat from their browser.
-  - Cards are drawn with `crypto.randomInt`, like with an infinite number of decks. The dealer stands from 17.
+  - Cards are drawn with `crypto.randomInt`, with an infinite number of decks. The dealer stands from 17.
   - Players can hit, stand, double and split.
   - Payouts: a blackjack pays 2.5 times the bet, a win pays 2 times the bet, and a draw gives the bet back.
   - Each user has a wallet of virtual coins, with 100 coins at signup.
   - The rules and a tutorial are available in the game.
-- **Who:** Ugo (game logic and database), Thomas (game interface), Mathis (backend help and card assets).
+- **Who:** Ugo (game logic backend and database), Thomas (game interface).
 
-**8. Remote players (Major, 2 points)**
+**9. Remote players (Major, 2 points)**
 
 - **Why:** to play together, players must be able to join the same table from different computers.
 - **How:**
@@ -438,28 +496,37 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
   - The state of the game is kept on the server, so every player sees the same table.
   - Actions are sent to the API, and their result is sent to all the players with Socket.IO.
   - Disconnections: Socket.IO reconnects automatically with a new ticket, and after a page reload, the client gets the current round from the server (`GET /round/:id/current`).
-- **Who:** Mathis (local network, Docker and HTTPS), Téodoric (Socket.IO), Ugo (game).
+- **Who:** Mathis (local network, Docker and HTTPS), Téodoric (Socket.IO), Ugo (game, Socket.IO).
 
-**9. Multiplayer game (more than two players) (Major, 2 points)**
+**10. Multiplayer game (more than two players) (Major, 2 points)**
 
 - **Why:** a blackjack table is naturally shared by several players.
 - **How:**
   - A table accepts up to 5 players, a number chosen by the host when creating it.
   - All the players bet during the same betting phase, then play their hands against the same dealer.
   - Each action updates the table for everyone with the `blackjack:updated` event.
-  - The dealer plays only when every hand is finished, so the round is resolved in the same way for all the players.
-- **Who:** Ugo, Mathis.
+  - The dealer plays only when every hand is finished or time is up, so the round is resolved in the same way for all the players.
+- **Who:** Ugo (game logic backend and database), Thomas (game interface), Mathis (LAN).
 
-**10. Implement spectator mode for games (Minor, 1 point)**
+**11. Implement spectator mode for games (Minor, 1 point)**
 
 - **Why:** users can watch a table before taking a seat, or keep watching after leaving their seat.
 - **How:** a spectator receives the same real-time updates as the players, but cannot bet. A spectator can become a player if a seat is free, and a player can go back to spectator mode.
-- **Who:** Ugo, Thomas.
+- **Who:** Ugo (backend and database).
+
+**12. Standard user management and authentication**
+
+- **Why:** every good website have his user authentication systeme, it was an evidence to set it up.
+- **How:**
+  - if you aren't loged in you are sent to the sign up/log in page where you have to put your information.
+  - when you are loged in you can change your information in the profile section.
+  - all the user can see your profile, it will be use for freinds and games.
+  - a cookie is created went you log in, it's link to your account, to prevent identity theft.
+- **Who:** Ugo (backend and database)
 
 
 
 ## Project Management:
-<!-- thomas et ugo -->
 
 ### Team Organization:
 
