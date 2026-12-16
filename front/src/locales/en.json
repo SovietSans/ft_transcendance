@@ -261,7 +261,9 @@
 			"passwordMismatch": "The passwords do not match.",
 			"serverUnavailable": "Unable to contact the server. Check your connection.",
 			"unknown": "An unexpected error occurred. Please try again later."
-   		}
+   		},
+	"footer": "Al iniciar sesión o crear una cuenta, aceptas nuestro",
+	"and": "y nuestro"
 	},
 
 	"blackjackHeader": {

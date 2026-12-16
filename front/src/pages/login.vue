@@ -181,10 +181,10 @@ async function signup()
 		</div>
 	</div>
 
-	<p class="footer">By signing up or logging in you accept our
-		<router-link to="/privacy" target="_blank">Privacy Policy</router-link> and
-		<router-link to="/terms" target="_blank">Therm of Service</router-link>.
-	</p>
+	<p class="footer">{{ $t('login.footer') }}
+        <router-link to="/privacy" target="_blank">{{ $t('sideNav.privacyPolicy') }}</router-link> {{ $t('login.and') }}
+        <router-link to="/terms" target="_blank">{{ $t('sideNav.termsOfService') }}</router-link>.
+    </p>
 </template>
 
 <style scoped>

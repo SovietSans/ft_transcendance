@@ -250,7 +250,9 @@
 			"passwordMismatch": "Les mots de passe ne correspondent pas.",
 			"serverUnavailable": "Impossible de contacter le serveur. Vérifie ta connexion.",
 			"unknown": "Une erreur inattendue est survenue. Réessaie plus tard."
-		}
+		},
+    "footer": "En vous connectant ou en créant un compte, vous acceptez notre",
+    "and": "et nos"
 	},
 
   "blackjackHeader": {

@@ -115,7 +115,6 @@ async function create_room()
 	}
 	else
 	{
-		console.log('room created', data)
 		router.push({ name: 'black_jack_game', params: {id : data.id}})
 	}
 }

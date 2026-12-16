@@ -630,9 +630,9 @@ async function DealerTurn(card)
 	
 	const x = targetCenterX - pileCenterX
 	const y = targetCenterY - pileCenterY
-	
+
 	Draw.value.style.opacity = '1'
-	
+
 	await Draw.value.animate
 	(
 		[
@@ -646,11 +646,14 @@ async function DealerTurn(card)
 		}
 	).finished.then(() =>
 	{
-		dealerCards.value[dealerCards.value.length - 1].visible = true
+		const lastCard = dealerCards.value.at(-1)
+
+		if (lastCard)
+			lastCard.visible = true
 
 		Draw.value.style.opacity = '0'
 		Draw.value.style.transform = 'translate(0, 0)'
-		
+
 		isAnimating.value = false
 	})
 }

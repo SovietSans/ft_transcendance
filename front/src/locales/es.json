@@ -244,7 +244,7 @@
 		"confirmPassword": "Confirma tu contraseña",
 		"confirmPasswordPlaceholder": "Confirma tu contraseña aquí.",
 		"errors":
-		{
+    {
 			"invalidIdentifier": "Identificador no disponible.",
 			"invalidLoginData": "Los datos de inicio de sesión no son válidos.",
 			"invalidSignupData": "Identificador no válido; el nombre de usuario debe tener entre 1 y 15 caracteres, el correo electrónico debe ser válido y la contraseña debe tener al menos 8 caracteres.",
@@ -253,7 +253,9 @@
 			"unknown": "Se ha producido un error inesperado. Inténtalo de nuevo más tarde.",
       "usernameAlreadyUsed": "Nombre de usuario no disponible",
       "emailAlreadyUsed": "Dirección de correo electrónico no disponible"
-    	}
+    },
+    "footer": "By signing up or logging in you accept our",
+    "and": "and"
 	},
 
   "blackjackHeader": {

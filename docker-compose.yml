@@ -5,9 +5,9 @@ services:
         container_name: postgres
         restart: unless-stopped
         environment:
-            POSTGRES_USER: postgres
-            POSTGRES_PASSWORD: postgres
-            POSTGRES_DB: adonis
+            POSTGRES_USER: ${DB_USER}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_DATABASE}
         ports:
             - "127.0.0.1:5432:5432"
         volumes:
@@ -15,7 +15,7 @@ services:
         networks:
             - transcendence
         healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_DATABASE}"]
             interval: 5s
             timeout: 5s
             retries: 5

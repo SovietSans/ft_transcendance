@@ -25,8 +25,9 @@ Thomas presence is still usefull cause he is, like everyone, a developers, he wa
 
 ### Ugo BROUARD, Project Manager / Developer:
 
-**Ugo**, the **manager**, had to do, like a human resources, all the tiresome but important organization of meetings and sessions, tracks the progress and blockers, and the most important, the team communication, he did his job pretty well.
-On the developement side, he did the entire database, and the entire game part, he worked a lot with Thomas to connect it with the frontend.
+**Ugo**, as **manager**, took charge—like a human resources manager—of the entire organization, albeit tedious but essential, of meetings and work sessions; he monitored the progress of the project as well as any potential blockages and, above all, ensured communication within the team.
+He fulfilled his mission very well.
+On the development side, he designed the entire database as well as all the game logic, user management and security management, working closely with Thomas to ensure connection with the user interface (frontend).
 
 ### Téodoric TREMEL, Technical Leader / Developer:
 
