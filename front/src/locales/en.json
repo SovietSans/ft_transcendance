@@ -257,7 +257,7 @@
 		{
 			"invalidIdentifier": "Invalid identifier.",
 			"invalidLoginData": "The login information is invalid.",
-			"invalidSignupData": "The username is too long or the password is too short.",
+			"invalidSignupData": "Invalid Identifier, username must be between 1 or 15 characters, email must be valid and password must be at least 8 characters",
 			"passwordMismatch": "The passwords do not match.",
 			"serverUnavailable": "Unable to contact the server. Check your connection.",
 			"unknown": "An unexpected error occurred. Please try again later."
@@ -451,7 +451,7 @@
 		},
 		"errors": {
 			"passwordTooShort": "Password too short",
-			"usernameTooLong": "Username too long",
+			"usernameTooLong": "Invalid change",
 			"wrongPassword": "Incorrect password",
 			"connectionFailed": "Connection failed",
 			"logoutFailed": "Log out failed",

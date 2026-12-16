@@ -247,7 +247,7 @@
 		{
 			"invalidIdentifier": "Identificador no disponible.",
 			"invalidLoginData": "Los datos de inicio de sesión no son válidos.",
-			"invalidSignupData": "El nombre de usuario es demasiado largo o la contraseña es demasiado corta.",
+			"invalidSignupData": "Identificador no válido; el nombre de usuario debe tener entre 1 y 15 caracteres, el correo electrónico debe ser válido y la contraseña debe tener al menos 8 caracteres.",
 			"passwordMismatch": "Las contraseñas no coinciden.",
 			"serverUnavailable": "No se puede contactar con el servidor.",
 			"unknown": "Se ha producido un error inesperado. Inténtalo de nuevo más tarde."
@@ -442,7 +442,7 @@
     },
     "errors": {
       "passwordTooShort": "Contraseña demasiado corta",
-      "usernameTooLong": "Nombre de usuario demasiado largo",
+      "usernameTooLong": "Cambio no válido",
       "wrongPassword": "Contraseña incorrecta",
       "connectionFailed": "Error de conexión",
       "logoutFailed": "Error al cerrar sesión",

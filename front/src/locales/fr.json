@@ -246,7 +246,7 @@
 		{
 			"invalidIdentifier": "Identifiant invalide.",
 			"invalidLoginData": "Les informations de connexion sont invalides.",
-			"invalidSignupData": "Le nom d'utilisateur est trop long ou le mot de passe est trop court.",
+			"invalidSignupData": "Identifiant invalide : le nom d'utilisateur doit comporter entre 1 et 15 caractères, l'adresse e-mail doit être valide et le mot de passe doit contenir au moins 8 caractères.",
 			"passwordMismatch": "Les mots de passe ne correspondent pas.",
 			"serverUnavailable": "Impossible de contacter le serveur. Vérifie ta connexion.",
 			"unknown": "Une erreur inattendue est survenue. Réessaie plus tard."
@@ -441,7 +441,7 @@
     },
     "errors": {
       "passwordTooShort": "Mot de passe trop court",
-      "usernameTooLong": "Nom d'utilisateur trop long",
+      "usernameTooLong": "Changement invalid",
       "wrongPassword": "Mot de passe incorrect",
       "connectionFailed": "Échec de la connexion",
       "logoutFailed": "Échec de la déconnexion",
