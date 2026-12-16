@@ -291,6 +291,20 @@ This example demonstrates how Vue.js combines reactive data and simple directive
 
 ### Backend:
 
+
+The **backend** is the server-side part of an application. It runs behind the scenes and powers everything users interact with on the frontend: it receives requests, applies the business rules, reads and writes data, and sends back responses.
+
+A good Backend should be:
+- **Secure:** validate and sanitize all input, hash passwords, protect against common attacks (SQL injection, XSS, CSRF), use HTTPS, and keep secrets out of the code.
+- **Reliable:** handle errors cleanly, return clear status codes and messages, and keep logs so problems can be traced.
+- **Performant:** respond quickly, use efficient database queries and caching where it makes sense.
+- **Scalable:** handle growing traffic, ideally by staying stateless so several instances can run in parallel.
+- **Maintainable:** use a clear structure and consistent conventions, keep the code readable, and separate responsibilities (routes, controllers, services, models).
+- **Tested:** cover critical logic with unit and integration tests.
+- **Documented:** describe endpoints, environment variables and setup steps so new contributors can get started quickly.
+- **Observable:** provide logging, monitoring and health checks to detect issues early.
+
+#### AdonisJS v6
 The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured, TypeScript-first web framework for Node.js. It includes the main building blocks out of the box, so few extra dependencies are needed.
 
 - Language: TypeScript, with first-class support and no extra setup to start coding.
