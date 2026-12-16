@@ -7,6 +7,7 @@ import { addFriendValidator } from '#validators/addFriend'
 import Chat from '#models/chat'
 import ChatUser from '#models/chat_user'
 import RealtimeService from '#services/realtime_service'
+import Message from '#models/message'
 
 export default class FriendsController
 {
@@ -109,7 +110,11 @@ export default class FriendsController
 
 					await chat_users[i].delete()
 				}
-
+				await Notification.query()
+						.whereIn('requestId', Message.query().select('id')
+									.where('chatId', friend_chat.id))
+						.where('type', 'message')
+						.delete()
 				await friend_chat.delete()
 			}
 
@@ -118,6 +123,7 @@ export default class FriendsController
 
 		await Notification.query()
 			.where('requestId', friend.id)
+			.where('type', 'friend_request')
 			.delete()
 
 		await friend.delete()

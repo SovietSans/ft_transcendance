@@ -121,6 +121,7 @@ export default class NotificationsController
 					.whereIn('request_id', Friend.query().select('id')
 											.where('friendId', user.id)
 											.whereNot('status', 'pending'))
+					.where('type', 'friend_request')
 					.where('receiver_id', user.id)
 		for (let i = 0; i < notifs.length; i++)
 		{
