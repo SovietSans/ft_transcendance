@@ -184,28 +184,28 @@ async function create_room()
 							:class="{selected: carpet === 'blue'}"
 							@click="carpet = 'blue'"
 							class="blue">
-						<p>Blue carpet</p>
+						<p>{{ $t('blackjack.blueCarpet') }}</p>
 						<img src="../images/blue_carpet.webp">
 					</button>
 					<button type="button"
 							:class="{selected: carpet === 'cyan'}"
 							@click="carpet = 'cyan'"
 							class="cyan">
-						<p>Cyan carpet</p>
+						<p>{{ $t('blackjack.cyanCarpet') }}</p>
 						<img src="../images/cyan_carpet.webp">
 					</button>
 					<button type="button"
 							:class="{selected: carpet === 'green'}"
 							@click="carpet = 'green'"
 							class="green">
-						<p>Green carpet</p>
+						<p>{{ $t('blackjack.greenCarpet') }}</p>
 						<img src="../images/green_carpet.webp">
 					</button>
 					<button type="button"
 							:class="{selected: carpet === 'red'}"
 							@click="carpet = 'red'"
 							class="red">
-						<p>Red carpet</p>
+						<p>{{ $t('blackjack.redCarpet') }}</p>
 						<img src="../images/red_carpet.webp">
 					</button>
 				</div>

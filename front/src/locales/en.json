@@ -365,7 +365,7 @@
 		"create": "Create",
 		"createDesc": "Create your own public or private game.",
 		"joinDesc": "Join the game you want, with friends or strangers",
-		"nameInUse": "Name already in use",
+		"nameInUse": "Name already in use (or invalid password)",
 		"serverName": "Server name",
 		"serverNamePlaceholder": "Enter the server's name here",
 		"visibility": "Server visibility",
@@ -375,7 +375,11 @@
 		"playerCount": "{count} player | {count} players",
 		"enterPassword": "Type the server's password",
 		"serverPasswordPlaceholder": "Type the server's password here",
-		"joinPrivate": "Join {name} (private)"
+		"joinPrivate": "Join {name} (private)",
+		"blueCarpet" : "blue carpet",
+		"cyanCarpet" : "cyan carpet",
+		"redCarpet" : "red carpet",
+		"greenCarpet" : "green carpet"
 	},
 	"blackjackGame": {
 		"start": "Start",
@@ -455,7 +459,9 @@
 			"wrongPassword": "Incorrect password",
 			"connectionFailed": "Connection failed",
 			"logoutFailed": "Log out failed",
-			"deletionFailed": "Account deletion failed"
+			"deletionFailed": "Account deletion failed",
+			"usernameAlreadyUsed": "Username already used",
+			"emailAlreadyUsed": "Email already used"
 		}
 	},
 	"usersProfile": {

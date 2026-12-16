@@ -355,7 +355,7 @@
     "create": "Créer",
     "createDesc": "Créez votre propre partie publique ou privée.",
     "joinDesc": "Rejoignez la partie de votre choix, entre amis ou avec des inconnus",
-    "nameInUse": "Ce nom est déjà utilisé",
+    "nameInUse": "Ce nom est déjà utilisé (ou mot de passe invalide)",
     "serverName": "Nom du serveur",
     "serverNamePlaceholder": "Entrez le nom du serveur ici",
     "visibility": "Visibilité du serveur",
@@ -365,7 +365,11 @@
     "playerCount": "{count} joueur | {count} joueurs",
     "enterPassword": "Entrez le mot de passe du serveur",
     "serverPasswordPlaceholder": "Entrez ici le mot de passe du serveur",
-    "joinPrivate": "Rejoindre {name} (privé)"
+    "joinPrivate": "Rejoindre {name} (privé)",
+		"blueCarpet" : "tapis bleu",
+		"cyanCarpet" : "tapis cyan",
+		"redCarpet" : "tapis rouge",
+		"greenCarpet" : "tapis vert"
   },
   "blackjackGame": {
     "start": "Lancer",
@@ -441,11 +445,13 @@
     },
     "errors": {
       "passwordTooShort": "Mot de passe trop court",
-      "usernameTooLong": "Changement invalid",
+      "usernameTooLong": "Changement invalide",
       "wrongPassword": "Mot de passe incorrect",
       "connectionFailed": "Échec de la connexion",
       "logoutFailed": "Échec de la déconnexion",
-      "deletionFailed": "Échec de la suppression du compte"
+      "deletionFailed": "Échec de la suppression du compte",
+      "usernameAlreadyUsed": "Nom d'utilisateur non disponible",
+      "emailAlreadyUsed": "Email non disponible"
     }
   },
   "usersProfile": {

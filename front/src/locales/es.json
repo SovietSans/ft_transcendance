@@ -250,7 +250,9 @@
 			"invalidSignupData": "Identificador no válido; el nombre de usuario debe tener entre 1 y 15 caracteres, el correo electrónico debe ser válido y la contraseña debe tener al menos 8 caracteres.",
 			"passwordMismatch": "Las contraseñas no coinciden.",
 			"serverUnavailable": "No se puede contactar con el servidor.",
-			"unknown": "Se ha producido un error inesperado. Inténtalo de nuevo más tarde."
+			"unknown": "Se ha producido un error inesperado. Inténtalo de nuevo más tarde.",
+      "usernameAlreadyUsed": "Nombre de usuario no disponible",
+      "emailAlreadyUsed": "Dirección de correo electrónico no disponible"
     	}
 	},
 
@@ -356,7 +358,7 @@
     "create": "Crear",
     "createDesc": "Crea tu propia partida pública o privada.",
     "joinDesc": "Únete a la partida que quieras, con amigos o desconocidos",
-    "nameInUse": "Ese nombre ya está en uso",
+    "nameInUse": "Ese nombre ya está en uso (o la contraseña no es válida)",
     "serverName": "Nombre del servidor",
     "serverNamePlaceholder": "Introduce aquí el nombre del servidor",
     "visibility": "Visibilidad del servidor",
@@ -366,7 +368,11 @@
     "playerCount": "{count} jugador | {count} jugadores",
     "enterPassword": "Introduce la contraseña del servidor",
     "serverPasswordPlaceholder": "Introduce aquí la contraseña del servidor",
-    "joinPrivate": "Unirse a {name} (privado)"
+    "joinPrivate": "Unirse a {name} (privado)",
+		"blueCarpet" : "alfombra azul",
+		"cyanCarpet" : "alfombra cian",
+		"redCarpet" : "alfombra roja",
+		"greenCarpet" : "alfombra verde"
   },
   "blackjackGame": {
     "start": "Empezar",
