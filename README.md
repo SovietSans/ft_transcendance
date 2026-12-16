@@ -256,13 +256,17 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 | 2 | Web | Implement real-time features using WebSockets | Major | 2 |
 | 3 | Web | Allow users to interact with other users | Major | 2 |
 | 4 | Web | Use an ORM for the database | Minor | 1 |
-| 5 | Web | A complete notification system | Minor | 1 |
-| 6 | Accessibility and Internationalization | Support for multiple languages | Minor | 1 |
-| 7 | Gaming and user experience | Implement a complete web-based game | Major | 2 |
-| 8 | Gaming and user experience | Remote players | Major | 2 |
-| 9 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
-| 10 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
-| | | **Total** | **6 Major + 4 Minor** | **16** |
+| 5 | Web | A public API to interact with the database with a secured API key, rate limiting, documentation, and at least 5 endpoints | Major | 2 |
+| 6 | Web | A complete notification system | Minor | 1 |
+| 7 | Accessibility and Internationalization | Support for multiple languages | Minor | 1 |
+| 8 | Accessibility and Internationalization | Support for multiple browsers | Minor | 1 |
+| 9 | Gaming and user experience | Implement a complete web-based game | Major | 2 |
+| 10 | Gaming and user experience | Remote players | Major | 2 |
+| 11 | Gaming and user experience | Multiplayer game (more than two players) | Major | 2 |
+| 12 | Gaming and user experience | Implement spectator mode for games | Minor | 1 |
+| 13 | Gaming and user experience | Game customization options | Minor | 1 |
+| 14 | User Management | Standard user management and authentication | Major | 2 |
+| | | **Total** | **8 Major + 6 Minor** | **22** |
 
 ### Choices Justifications and Implementation
 
