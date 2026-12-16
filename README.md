@@ -19,7 +19,6 @@ We design a complete website, with a frontend, a backend, and a database, all th
 
 
 ## Team Informations:
-<!-- a verifier par les membre concerner -->
 
 ### Thomas PHILIPPE, Project Owner / Developer:
 
@@ -45,7 +44,6 @@ He also design the beautyfull coins of the blackjack.
 
 
 ## Instruction to start the project:
-<!-- Ugo ou Téodoric -->
 
 ### 1. Prerequisites:
 
@@ -87,10 +85,29 @@ Used to run the JavaScript/TypeScript tooling and the backend. It includes `npm`
 what it returns to the **APP_KEY** variable
 5. `make` and wait
 
+**Makefile commands:**
+
+| Command | Action |
+|---|---|
+| `make` or `make build` | Creates the data folders, then builds and starts all the containers in the background |
+| `make start` | Starts the containers without rebuilding them, with the logs in the terminal |
+| `make status` | Shows the state of the containers |
+| `make logs` | Shows the logs of the containers |
+| `make stop` | Stops the containers |
+| `make urls` | shows the two different urls to connect to our website |
+| `make clean` | Deletes the containers and the volumes |
+| `make fclean` | Same as `make clean`, and also deletes the images |
+| `make re` | `make fclean`, then `make build` |
+
 ### 3. Connect to our Website:
 
-- https://**\<your-ip-address>**:8443
-- **make urls** and copy paste the given url to our browser
+You can connect to our Website after you make, the link to our site is given, you juste have to paste it a browser, the browser our website is made for (tested) are **Chrome** and **Brave**, but it may work on other website.
+any other users can connect to it even if they are on an other computer by using the same link.
+
+You can also use (on the computer you start the project) use local host. We use the port 8443 for the front, foor the back, add /backend (it can be access only by a connected user on the same computer you start the project), here is a list of the links:
+- https://**\<your-ip-address>**:8443 (front anywhere)
+- https://**\<your-ip-address>**:8443/backend/ (back on the computer of the project)
+- https://localhost:8443 (front on the computer of the project)
 
 ## Features:
 
@@ -116,14 +133,12 @@ To play you have to wait for the host to start, when he does, you have 15 second
 you can invite any of your friend in a game, click on `invite` then chose the friend you want to invite, they will receive the invite on your chat with him, if he click on `join` he will automaticly arrive, even if it's private, it won't ask for the password.
 
 ### Friends and Chats (and other users profile)
-<!-- Thomas -->
 
 
 
 ## Technical Stack:
 
 ### Dockers:
-<!-- Mathis -->
 
 The whole project runs in **Docker**, orchestrated with **Docker Compose**. One command builds and starts every service, and nothing else than Docker has to be installed on the computer.
 
@@ -191,22 +206,88 @@ Everything is configured in the `.env` file at the root of the project, created 
 - `DB_*`: the connection to PostgreSQL;
 - `LAN_HOST` (optional): the IP address to use, if it is not found automatically.
 
-**Makefile commands:**
-
-| Command | Action |
-|---|---|
-| `make` or `make build` | Creates the data folders, then builds and starts all the containers in the background |
-| `make start` | Starts the containers without rebuilding them, with the logs in the terminal |
-| `make status` | Shows the state of the containers |
-| `make logs` | Shows the logs of the containers |
-| `make stop` | Stops the containers |
-| `make urls` | shows the two different urls to connect to our website |
-| `make clean` | Deletes the containers and the volumes |
-| `make fclean` | Same as `make clean`, and also deletes the images |
-| `make re` | `make fclean`, then `make build` |
-
 ### Frontend:
-<!-- Thomas -->
+
+The **frontend** is the part of an application that users can see and interact with. It is responsible for displaying information, managing user interactions, and providing a clear and easy-to-use interface.
+
+It connects the user to the application's features by displaying data received from the backend and allowing users to interact with it through buttons, forms, menus, and other interface elements.
+
+A good frontend should be:
+- **User-friendly:** easy to understand and navigate.
+- **Dynamic:** able to update its content when data changes.
+- **Responsive:** able to adapt to different screen sizes.
+- **Maintainable:** organised in a way that makes future changes easier.
+
+#### Vue.js
+
+The frontend of this project was developed using **[Vue.js](https://vuejs.org/)**, a JavaScript framework designed to build modern and dynamic user interfaces.
+
+Vue.js is based on a component system. Each component represents a part of the interface and can contain its own HTML structure, JavaScript logic, and CSS styles. This makes the application easier to organise, reuse, and maintain.
+
+Vue.js also provides a reactive system: when the application's data changes, the interface is automatically updated. This avoids having to manually modify HTML elements and makes the development of interactive applications much easier.
+
+The project uses **[Vite](https://vite.dev/)** alongside Vue.js. Vite is a lightweight development tool that provides a fast local development server and handles the application build for production.
+
+Vue.js uses several features to make interface development easier:
+
+- **Single File Components (`.vue`):** Each component is stored in a `.vue` file, which groups its HTML (`template`), JavaScript (`script`) and CSS (`style`).
+- **Reactive variables (`ref`):** Allow us to store data that can change over time. When a reactive variable changes, Vue automatically updates the interface.
+- **`v-for`:** Allows us to loop through a list of data and automatically display an element for each item.
+- **`v-if`:** Allows us to display or hide elements depending on a condition.
+
+Here is an example combining these concepts:
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+// Reactive variables
+const users = ref([
+	{ id: 1, name: 'Alice', online: true },
+	{ id: 2, name: 'Bob', online: false },
+	{ id: 3, name: 'Charlie', online: true }
+])
+
+const showUsers = ref(true)
+
+// Function to toggle the user list
+function toggleUsers() {
+	showUsers.value = !showUsers.value
+}
+</script>
+
+<template>
+	<div>
+		<h2>User list</h2>
+
+		<button @click="toggleUsers">
+			Toggle users
+		</button>
+
+		<ul v-if="showUsers">
+			<li v-for="user in users" :key="user.id">
+				{{ user.name }}
+
+				<span v-if="user.online">
+					- Online
+				</span>
+				<span v-else>
+					- Offline
+				</span>
+			</li>
+		</ul>
+	</div>
+</template>
+```
+
+In this example:
+- `ref()` creates reactive variables to store the user list and control its visibility.
+- `v-for` loops through the users and creates a list item for each one.
+- `v-if` and `v-else` display the user's status depending on whether they are online or offline.
+- `@click` detects a button click and calls the `toggleUsers()` function.
+- When `showUsers` changes, Vue automatically updates the interface without requiring any direct DOM manipulation.
+
+This example demonstrates how Vue.js combines reactive data and simple directives to create interactive interfaces with very little code.
 
 ### Backend:
 <!-- Ugo et Téodoric -->
@@ -359,27 +440,23 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 
 ### Team Organization:
 
-### Management and Communication Tools:
-
-
-
-## Individual Contributions:
-<!-- a verifier par les membre concerner -->
-
-### Thomas PHILIPPE, Frontend
-
-### Ugo BROUARD, Database / Backend / and more:
-
-### Mathis REGNIER LEROY, Dockers / LAN / and more:
-
-he setup the docker and the docker-compose system, he built the LAN multiplayer system and setup the internationalisation for the multilingual support (i18n). He also found the assets and made all the translations. He did some backend especially for the blackjack game.
-
-### Téodoric TREMEL, Dockers / Backend / and more:
+Our organisation was simple, we started by giving every on a task and when he finished, he does an other one. Sometimes we do meatings to get the advancement of everyone, who want to do what thing and so on, we use a simple communication systeme called Discord, and because we do a programmation projet, we obviously use Github, it allow a team to work on the same projet and provide a lot of usefull tools and concepts.
 
 
 
 ## Resources:
 <!-- tout le monde -->
-https://caddyserver.com/docs/
-https://hub.docker.com/
-https://www.wanadevdigital.fr/948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/
+for the frontend:
+- https://www.youtube.com/watch?v=6hCGTJCo_Uo
+- https://www.youtube.com/playlist?list=PLMS9Cy4Enq5JAzNgWPK96HnkE_U7Ol3im
+
+for the frontend framework (VueJS + Vite):
+- https://www.youtube.com/watch?v=Kt2E8nblvXU
+
+for the docker and proxy:
+- https://caddyserver.com/docs/
+- https://hub.docker.com/
+
+for the language traduction:
+- https://www.wanadevdigital.fr/
+- 948-maitriser-la-traduction-i18n-dans-un-projet-web-partie-1-configurer-proprement/
