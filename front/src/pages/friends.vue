@@ -55,7 +55,8 @@ async function get_invite()
 					users[i].username,
 					false,
 					getAvatarUrl(users[i].avatar),
-					users[i].id
+					users[i].id,
+					invites[j].roomId,
 				])
 			}
 		}
@@ -237,60 +238,46 @@ async function accept(invitation)
 	location.reload()
 }
 
+
 async function join(invitation)
 {
-	const response = await fetch(`${API_URL}/invite_request`, 
-	{
-		method: 'POST', 
-		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'requestId' : invitation[0],
-			'status' : 'accepted'
-		})
-	})
-	if (!response.ok)
-	{
-		throw new Error(response.status)
-	}
+    const roomId = invitation[5]
 
-	const invite = await response.json()
+    const room_response = await fetch(`${API_URL}/rooms/${roomId}`,
+    {
+        method: 'GET',
+        credentials: 'include'
+    })
 
-	const room_response = await fetch(`${API_URL}/rooms/${invite.roomId}`,
-	{
-		method: 'GET',
-		credentials: 'include'
-	})
+    if (!room_response.ok)
+    {
+        console.error('Room not found')
+        return
+    }
 
-	if (!room_response.ok)
-	{
-		location.reload()
-		console.log("no rooms found")
-		return
-	}
+    const join_response = await fetch(`${API_URL}/rooms/${roomId}/join`,
+    {
+        method: 'POST',
+        credentials: 'include',
+        headers:
+        {
+            'Content-Type': 'application/json'
+        },
+    })
 
-	const join_response = await fetch(`${API_URL}/rooms/${invite.roomId}/join`, 
-	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-	})
+    if (!join_response.ok)
+    {
+        const errorData = await join_response.json()
+        console.error('Room join failed:', errorData)
+        return
+    }
 
-	if (!join_response.ok)
-	{
-		throw new Error(response.status)
-	}
-
-	const status = await router.push({ name: 'black_jack_game', params: {id : invite.roomId}})
-	console.log(status)
+    await router.push({
+        name: 'black_jack_game',
+        params: { id: roomId }
+    })
 }
+
 
 async function refuse_invite(invitation)
 {

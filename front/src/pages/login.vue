@@ -20,92 +20,102 @@ const sconfirmpass = ref('')
 
 async function login()
 {
-    error.value = null
-    showErrorLogin.value = false
-    showErrorSignup.value = false
+	error.value = null
+	showErrorLogin.value = false
+	showErrorSignup.value = false
 
-    try
-    {
-        const response = await fetch(`${API_URL}/login`,
-        {
-            method: 'POST',
-            credentials: 'include',
-            headers:
-            {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                email: email.value,
-                password: password.value
-            })
-        })
+	try
+	{
+		const response = await fetch(`${API_URL}/login`,
+		{
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				email: email.value,
+				password: password.value
+			})
+		})
 
-        if (!response.ok)
-        {
-            if (response.status === 401)
-                throw new Error('errors invalid identifier')
+		if (!response.ok)
+		{
+			if (response.status === 401)
+				throw new Error('login.errors.invalidIdentifier')
 
-            throw new Error('errors unknown')
-        }
+			if (response.status === 422)
+				throw new Error('login.errors.invalidLoginData')
 
-        router.push('/')
-    }
-    catch (err)
-    {
-        error.value = err.message || 'errors unknown'
-        showErrorLogin.value = true
-    }
+			throw new Error('login.errors.unknown')
+		}
+
+		await router.push('/')
+	}
+	catch (err)
+	{
+		error.value = err.message === 'Failed to fetch'
+			? 'login.errors.serverUnavailable'
+			: (err.message || 'login.errors.unknown')
+
+		showErrorLogin.value = true
+	}
 }
 
 async function signup()
 {
-    error.value = null
-    showErrorLogin.value = false
-    showErrorSignup.value = false
+	error.value = null
+	showErrorLogin.value = false
+	showErrorSignup.value = false
 
-    try
-    {
-        if (spassword.value !== sconfirmpass.value)
-        {
-            error.value = 'errors password mismatch'
-            showErrorSignup.value = true
-            return
-        }
+	try
+	{
+		if (spassword.value !== sconfirmpass.value)
+		{
+			error.value = 'login.errors.passwordMismatch'
+			showErrorSignup.value = true
+			return
+		}
 
-        const response = await fetch(`${API_URL}/users`,
-        {
-            method: 'POST',
-            credentials: 'include',
-            headers:
-            {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                username: susername.value,
-                email: semail.value,
-                password: spassword.value
-            })
-        })
+		const response = await fetch(`${API_URL}/users`,
+		{
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				username: susername.value,
+				email: semail.value,
+				password: spassword.value
+			})
+		})
 
-        if (!response.ok)
-        {
-            if (response.status === 409)
-                throw new Error('errors identifier avalide')
+		if (!response.ok)
+		{
+			if (response.status === 409)
+				throw new Error('login.errors.invalidIdentifier')
 
-            if (response.status === 422)
-                throw new Error('errors username or Password')
+			if (response.status === 422)
+				throw new Error('login.errors.invalidSignupData')
 
-            throw new Error('errors unknown')
-        }
+			throw new Error('login.errors.unknown')
+		}
 
-        router.push('/')
-    }
-    catch (err)
-    {
-        error.value = err.message || 'errors unknown'
-        showErrorSignup.value = true
-    }
+		await router.push('/')
+	}
+	catch (err)
+	{
+		error.value = err.message === 'Failed to fetch'
+			? 'login.errors.serverUnavailable'
+			: (err.message || 'login.errors.unknown')
+
+		showErrorSignup.value = true
+	}
 }
+
 </script>
 
 <template>
@@ -113,7 +123,7 @@ async function signup()
 	<div class="container">
 		<div class="login">
 			<h2>{{ $t('login.logIn') }}</h2>
-			<p v-if="showErrorLogin">{{ error }}</p>
+			<p v-if="showErrorLogin">{{ $t(error) }}</p>
 			<form @submit.prevent="login">
 				<label for="login-email">{{ $t('login.email') }}</label>
 				<input type="email"
@@ -136,7 +146,7 @@ async function signup()
 
 		<div class="signup">
 			<h2>{{ $t('login.signUp') }}</h2>
-			<p v-if="showErrorSignup">{{ error }}</p>
+			<p v-if="showErrorSignup">{{ $t(error) }}</p>
 			<form @submit.prevent="signup">
 				<label for="signup-username">{{ $t('login.createUsername') }}</label>
 				<input type="text"
@@ -189,10 +199,10 @@ div.login {
 	padding: 20px;
 	padding-top: 0;
 
-    width: 100%;
+	width: 100%;
 	height: 100%;
 
-    border-radius: 6px;
+	border-radius: 6px;
 }
 
 div.signup {
@@ -201,7 +211,7 @@ div.signup {
 	padding: 20px;
 	padding-top: 0;
 	
-    width: 100%;
+	width: 100%;
 	height: 100%;
 
 	border-radius: 6px;
@@ -219,11 +229,11 @@ h2 {
 }
 
 p {
-    text-align: center;
-    font-size: 20px;
-    color: red;
+	text-align: center;
+	font-size: 20px;
+	color: red;
 
-    margin-bottom: 0;
+	margin-bottom: 0;
 }
 
 label {

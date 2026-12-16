@@ -8,27 +8,48 @@ import RealtimeService from '#services/realtime_service'
 import Chat from '#models/chat'
 import ChatUser from '#models/chat_user'
 
-export default class RoomInvitesController {
-	async index({response}: HttpContext)
+export default class RoomInvitesController
+{
+	async index({ auth, response }: HttpContext)
 	{
-		const invite = await RoomInvite.all()
+		const user = auth.user!
+
+		const invites = await RoomInvite.query()
+			.where('fromUserId', user.id)
+			.orWhere('toUserId', user.id)
+
+		return response.ok(invites)
+	}
+
+	async show({ auth, params, response }: HttpContext)
+	{
+		const user = auth.user!
+
+		const invite = await RoomInvite.query()
+			.where('id', params.id)
+			.where((query) =>
+			{
+				query
+					.where('fromUserId', user.id)
+					.orWhere('toUserId', user.id)
+			})
+			.first()
+
+		if (!invite)
+			return response.notFound("room invite not found")
 
 		return response.ok(invite)
 	}
 
-	async show({params, response}: HttpContext)
+	async store({auth, request, response}: HttpContext)
 	{
-		const invite = await RoomInvite.find(params.id)
-
-		return response.ok(invite)
-	}
-
-	async store({request, response}: HttpContext)
-	{
-		const data = await request.only(['roomId', 'fromUserId', 'toUserId'])
+		const data = await request.only(['roomId', 'toUserId'])
+		const from_user = auth.user!
 		const game_room = await GameRoom.find(data.roomId)
-		const from_user = await User.find(data.fromUserId)
 		const to_user = await User.find(data.toUserId)
+
+		if (from_user.id === to_user?.id)
+			return response.badRequest("you cannot invite yourself")
 
 		if (!game_room)
 		{
@@ -56,7 +77,14 @@ export default class RoomInvitesController {
 		{
 			return response.notFound('chat user not found')
 		}
-		const invite = await RoomInvite.create(data)
+
+		const invite = await RoomInvite.create
+		({
+			roomId: data.roomId,
+			fromUserId: from_user.id,
+			toUserId: data.toUserId,
+		})
+
 		const message = await Message.create
 		({
 			'chatId': chat.id, 
@@ -75,41 +103,51 @@ export default class RoomInvitesController {
 		return response.created(invite)
 	}
   
-	async update({ params, request, response }: HttpContext)
+	async update({ auth, params, request, response }: HttpContext)
 	{
-		const invite = await RoomInvite.find(params.id)
-		if (!invite)
-		{
-			return response.notFound("room invite not found")
-		}
-  
-		const data = await request.only(['roomId', 'fromUserId', 'toUserId'])
-		const game_room = await GameRoom.find(data.roomId)
-		const from_user = await User.find(data.fromUserId)
-		const to_user = await User.find(data.toUserId)
+		const user = auth.user!
 
-		if (!game_room)
-		{
-			return response.notFound("game room not found")
-		}
-		if (!from_user || !to_user)
-		{
-			return response.notFound("users not found")
-		}
-		invite.merge(data)
+		const invite = await RoomInvite.query()
+			.where('id', params.id)
+			.where((query) =>
+			{
+				query
+					.where('fromUserId', user.id)
+					.orWhere('toUserId', user.id)
+			})
+			.first()
+
+		if (!invite)
+			return response.notFound("room invite not found")
+
+		const data = await request.only(['status'])
+
+		if (!['pending', 'accepted', 'declined'].includes(data.status))
+			return response.badRequest("invalid invitation status")
+
+		invite.status = data.status
 		await invite.save()
-  
+
 		return response.ok(invite)
 	}
 
-	async destroy({params, response}: HttpContext)
+	async destroy({ auth, params, response }: HttpContext)
 	{
-		const invite = await RoomInvite.find(params.id)
+		const user = auth.user!
+
+		const invite = await RoomInvite.query()
+			.where('id', params.id)
+			.where((query) =>
+			{
+				query
+					.where('fromUserId', user.id)
+					.orWhere('toUserId', user.id)
+			})
+			.first()
 
 		if (!invite)
-		{
 			return response.notFound("room invite not found")
-		}
+
 		await invite.delete()
 
 		return response.ok("room invite destroy")
@@ -118,10 +156,11 @@ export default class RoomInvitesController {
 	async me({ auth, response }: HttpContext)
 	{
 		const user = auth.user!
-		const invite = await RoomInvite.query()
-									   .where('toUserId', user.id)
-									   .where('status', 'pending')
-		
-		return response.ok(invite)
+
+		const invites = await RoomInvite.query()
+			.where('toUserId', user.id)
+			.where('status', 'pending')
+
+		return response.ok(invites)
 	}
 }

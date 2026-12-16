@@ -2,20 +2,24 @@
 import { SOCKET, API_URL, useSocketEvent } from '@/api'
 import Side_nav from '@/pages/components/Side_nav.vue'
 import Side_nav_game from '@/pages/black_jack-comp/Side_nav_bj.vue'
+
 import { useRoute } from 'vue-router'
+import router from '@/router'
 
 import { getAvatarUrl } from '@/utils/avatar'
-
-import router from '@/router'
 
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
 onMounted(async () =>
 {
-	await me()
-	await get_room()
-	await get_friends()
-	await getCurrentRound()
+    const loggedIn = await me()
+
+    if (!loggedIn)
+        return
+
+    await get_room()
+    await get_friends()
+    await getCurrentRound()
 })
 
 const route = useRoute()
@@ -93,53 +97,65 @@ onBeforeUnmount(() =>
 
 async function get_room()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}`,
+	try
 	{
-		method: 'GET',
-		credentials: 'include',
-	})
+		const id = route.params.id
 
-	const data = await response.json()
+		const response = await fetch(`${API_URL}/rooms/${id}`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
 
-	if (!response.ok)
-	{
-		console.error('Erreur récupération :', data)
-		return
+		const data = await response.json()
+
+		if (!response.ok)
+		{
+			console.error('Error recover room: ', data)
+			return
+		}
+
+		carpet.value = new URL(`../images/${data.carpet}_carpet.webp`,import.meta.url).href
 	}
-	console.log('room reçus :', data.carpet)
-
-	carpet.value = new URL(`../images/${data.carpet}_carpet.webp`,import.meta.url).href
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function getRoomParticipants()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}/participant`,
+	try
 	{
-		method: 'GET',
-		credentials: 'include',
-	})
+		const id = route.params.id
 
-	const data = await response.json()
+		const response = await fetch(`${API_URL}/rooms/${id}/participant`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
 
-	if (!response.ok)
-	{
-		console.error('Erreur récupération participants:', data)
-		return
+		const data = await response.json()
+
+		if (!response.ok)
+		{
+			console.error('Error recover participants: ', data)
+			return
+		}
+
+		participants.value = data.participants
+		calculatePlayerSlots()
 	}
-	console.log('Participants reçus :', data.participants)
-
-	participants.value = data.participants
-	calculatePlayerSlots()
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 function getPlayerSlot(actorUserId, participants, myUserId)
 {
 	const players = participants.filter((p) => p.role !== 'spectator')
-
+	
 	const actorIndex = players.findIndex(
 		(p) => Number(p.userId) === Number(actorUserId))
 
@@ -176,58 +192,62 @@ function calculatePlayerSlots()
 
 async function getCurrentRound()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/round/${id}/current`,
+	try
 	{
-		method: 'GET',
-		credentials: 'include',
-	})
+		const id = route.params.id
+		
+		const response = await fetch(`${API_URL}/round/${id}/current`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
 
-	if (response.status === 404)
-	{
-		console.log('Aucun round en cours')
-		return
-	}
+		if (response.status === 404)
+			return
+		
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('Error recover round: ', data)
+			return
+		}
+		
+		for (const hands of playerHandsSlots)
+			hands.value = []
+		for (const scores of playerScoresSlots)
+			scores.value = []
+		for (const bets of playerBetsSlots)
+			bets.value = 0
 
-	const data = await response.json()
+		playerHandStatuses.value = []
 
-	if (!response.ok)
-	{
-		console.error('Erreur récupération du round :', data)
-		return
-	}
+		dealerCards.value = data.dealerCards.map(card => cardView(card))
+		dealerValue.value = data.dealerValue
 
-	for (const hands of playerHandsSlots)
-		hands.value = []
-	for (const scores of playerScoresSlots)
-		scores.value = []
-	for (const bets of playerBetsSlots)
-		bets.value = 0
-
-	playerHandStatuses.value = []
-
-	dealerCards.value = data.dealerCards.map(card => cardView(card))
-	dealerValue.value = data.dealerValue
-
-	for (const hand of data.hands)
-	{
-		const slot = getPlayerSlot(
+		for (const hand of data.hands)
+		{
+			const slot = getPlayerSlot(
 			hand.userId,
 			participants.value,
 			user.value.id)
-
-		if (!slot)
+			
+			if (!slot)
 			continue
-
-		playerHandsSlots[slot - 1].value.push(hand.cards.map(card => cardView(card)))
-		playerScoresSlots[slot - 1].value.push(hand.value)
-		playerBetsSlots[slot - 1].value += Number(hand.betAmount)
-		if (slot === 1)
+				
+			playerHandsSlots[slot - 1].value.push(hand.cards.map(card => cardView(card)))
+			playerScoresSlots[slot - 1].value.push(hand.value)
+			playerBetsSlots[slot - 1].value += Number(hand.betAmount)
+			if (slot === 1)
 			playerHandStatuses.value.push(hand.status)
+		}
+
+		playTime.value = data.status !== 'finished' && playerHandStatuses.value.includes('playing')
 	}
-	playTime.value = data.status !== 'finished'
-		&& playerHandStatuses.value.includes('pl')
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 const playersBySlot = computed(() =>
@@ -244,71 +264,83 @@ const friendList = ref ([])
 
 async function get_friends()
 {
-  const response = await fetch(`${API_URL}/friends/me`, 
-  {
-	method: 'GET',
-	credentials: 'include',
-  })
-  const users_response = await fetch(`${API_URL}/users`,
-  {
-	method: 'GET',
-	credentials: 'include',
-  })
-  
-  if (!response.ok)
-  {
-	throw new Error(response.status)
-  }
-  if (!users_response.ok)
-  {
-	throw new Error(users_response.status)
-  }
-  const friends = await response.json()
-  const users = await users_response.json()
-
-  console.log('Utilisateurs reçus :', users)
-
-  if (friends.length < 1)
-  {
-	return
-  }
-  for (let i = 0; i < users.length; i++)
-  {
-	for (let j = 0; j < friends.length; j++)
+	try
 	{
-	  if (users[i].id === friends[j].friendId)
-	  {
-		friendList.value.push
-		([
-			users[i].username,
-			friends[j].friendId,
-			getAvatarUrl(users[i].avatar)
-		])
-	  }
+		friendList.value = []
+
+		const response = await fetch(`${API_URL}/friends/me`, 
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
+
+		if (!response.ok)
+			throw new Error(`Frends request failed: ${response.status}`)
+
+		const users_response = await fetch(`${API_URL}/users`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
+
+		if (!users_response.ok)
+			throw new Error(`Users request failed: ${users_response.status}`)
+		
+		const friends = await response.json()
+		const users = await users_response.json()
+
+		for (let i = 0; i < users.length; i++)
+		{
+			for (let j = 0; j < friends.length; j++)
+			{
+				if (users[i].id === friends[j].friendId)
+				{
+					friendList.value.push
+					([
+						users[i].username,
+						friends[j].friendId,
+						getAvatarUrl(users[i].avatar)
+					])
+				}
+			}
+		}
 	}
-  }
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function sendInvite(friend_id)
 {
-	const response = await fetch(`${API_URL}/invites`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-   		headers:
+		const response = await fetch(`${API_URL}/invites`,
 		{
-	  		'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'roomId': route.params.id,
-			'fromUserId': user.value.id,
-			'toUserId': friend_id
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(
+			{
+				'roomId': route.params.id,
+				'fromUserId': user.value.id,
+				'toUserId': friend_id,
+			})
 		})
-	})
-	if (!response.ok)
+
+		const data = await response.json()
+
+		if (!response.ok)
+		{
+			console.error('Sending of invitation failed: ', data)
+		}
+	}
+	catch(error)
 	{
-		throw new Error(response.status)
+		console.error('network error: ', error)
 	}
 }
 
@@ -413,95 +445,107 @@ async function AddtoBet(value, event)
 
 async function sendBet()
 {
-	if (!bettingOpen.value)
-		return
-
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/round/${id}/bet`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
+		if (!bettingOpen.value)
+			return
+
+		const id = route.params.id
+
+		const response = await fetch(`${API_URL}/round/${id}/bet`,
 		{
-			'Content-Type': 'application/json'
-		},
-			body: JSON.stringify({
-			bet: player1bet.value
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify
+			({
+				bet: player1bet.value,
+			})
 		})
-	})
 
-	const data = await response.json()
+		const data = await response.json()
 
-	if (!response.ok) {
-		console.error('Erreur register bet :', data)
-		return
+		if (!response.ok) {
+			console.error('Error register bet: ', data)
+			return
+		}
 	}
-
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function clearBet()
 {
-	if (!bettingOpen.value)
-		return
-
-	player1bet.value = 0
-
-	player1Coins.value = []
-
-	scheduleBet()
-
-	if (betTimeout)
+	try
 	{
-		clearTimeout(betTimeout)
-		betTimeout = null
-	}
+		if (!bettingOpen.value)
+			return
 
-	const id = route.params.id
+		player1bet.value = 0
 
-	const response = await fetch(`${API_URL}/round/${id}/bet`,
-	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
+		player1Coins.value = []
+
+		scheduleBet()
+
+		if (betTimeout)
 		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify
-		({
-			bet: 0
+			clearTimeout(betTimeout)
+			betTimeout = null
+		}
+
+		const id = route.params.id
+		
+		const response = await fetch(`${API_URL}/round/${id}/bet`,
+		{
+			method: 'POST',
+			credentials: 'include',
+			headers:
+			{
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify
+			({
+				bet: 0
+			})
 		})
-	})
 
-	const data = await response.json()
+		const data = await response.json()
 
-	if (!response.ok)
-	{
-		console.error('Erreur clear bet :', data)
-		return
+		if (!response.ok)
+		{
+			console.error('Error clear bet: ', data)
+			return
+		}
 	}
-
-	console.log('bet abort')
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 function getCoinPosition(index, radius)
 {
-		if (index === 0)
-		{
-				return { left: '0px', top: '10px' }
-		}
+	if (index === 0)
+	{
+		return { left: '0px', top: '10px' }
+	}
+	
+	const angle = 22.5 + (index - 1) * 60
 
-		const angle = 22.5 + (index - 1) * 60
+	const radians = angle * Math.PI / 180
 
-		const radians = angle * Math.PI / 180
+	const x = Math.sin(radians) * radius
+	const y = -Math.cos(radians) * radius
 
-		const x = Math.sin(radians) * radius
-		const y = -Math.cos(radians) * radius
-
-		return {
-				left: `${x}px`,
-				top: `${y + 10}px`
-		}
+	return {
+			left: `${x}px`,
+			top: `${y + 10}px`
+	}
 }
 
 const player1bet = ref(0)
@@ -853,6 +897,7 @@ async function onBlackjackUpdated(data)
 		player1bet.value = 0
 		player1Coins.value = []
 		playTime.value = false
+		stopPlayTimer()
 		startBettingTimer(data.bettingEndsAt)
 
 		return
@@ -925,7 +970,11 @@ async function onBlackjackUpdated(data)
 		return
 
 	stopBetting()
-	startPlayTimer(data.playEndsAt)
+
+	if (data.isFinished)
+		stopPlayTimer()
+	else
+		startPlayTimer(data.playEndsAt)
 
 	if (!user.value?.id)
 		await me()
@@ -963,7 +1012,7 @@ async function onBlackjackUpdated(data)
 	}
 
 	const mine = data.hands.find((h) => Number(h.userId) === Number(user.value.id))
-	playTime.value = !data.isFinished && mine?.status === 'pl'
+	playTime.value = !data.isFinished && mine?.status === 'playing'
 
 	await finishRound(data)
 }
@@ -972,222 +1021,278 @@ async function onBlackjackUpdated(data)
 
 async function close_game()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}`,
+	try
 	{
-		method: 'DELETE',
-		credentials: 'include',
-	})
+		const id = route.params.id
 
-	if (!response.ok)
-	{
-		console.error('delete failed')
-		return
+		const response = await fetch(`${API_URL}/rooms/${id}`,
+		{
+			method: 'DELETE',
+			credentials: 'include',
+		})
+		
+		if (!response.ok)
+		{
+			console.error('delete failed')
+			return
+		}
+		router.push('/black_jack')
 	}
-	router.push('/black_jack')
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function leave()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}/leave`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
+		const id = route.params.id
 
-	if (!response.ok)
-	{
-		console.error('fail leave')
-		return
+		const response = await fetch(`${API_URL}/rooms/${id}/leave`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+		
+		if (!response.ok)
+		{
+			const data = await response.json()
+			console.error('fail leave: ', data)
+			return
+		}
+		router.push('/black_jack')
 	}
-	router.push('/black_jack')
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
-
 
 async function becomeGuest()
 {
-	const id = route.params.id
-
-	const response = await fetch(`${API_URL}/rooms/${id}/becomeGuest`,
-
+	try
 	{
+		const id = route.params.id
+
+		const response = await fetch(`${API_URL}/rooms/${id}/becomeGuest`,
+		{
 			method: 'POST',
 			credentials: 'include',
-	})
-
-	const data = await response.json()
-
-	if (!response.ok)
-	{
-		console.error('error:', data)
-		return
+		})
+		
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('Error become guest: ', data)
+			return
+		}
+		
+		role.value = data.participant.role
+		participant.value = data.participant
+		await getRoomParticipants()
 	}
-
-	console.log(data)
-	role.value = data.participant.role
-	participant.value = data.participant
-	await getRoomParticipants()
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function becomeSpectator()
 {
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/rooms/${id}/becomeSpectator`,
+	try
 	{
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/rooms/${id}/becomeSpectator`,
+		{
 			method: 'POST',
 			credentials: 'include',
-	})
+		})
 
-	const data = await response.json()
+		const data = await response.json()
 
-	if (!response.ok)
-	{
-		console.log('error: ', data)
-		return
+		if (!response.ok)
+		{
+			console.error('Error become spectator: ', data)
+			return
+		}
+		role.value = data.participant.role
+		await getRoomParticipants()
 	}
-	role.value = data.participant.role
-	await getRoomParticipants()
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function start()
 {
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/round/${id}/start`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
-
-	const data = await response.json()
-
-	if (!response.ok)
-	{
-		console.log('error', data)
-		return
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/round/${id}/start`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+		
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('Error start: ', data)
+			return
+		}
 	}
-
-	console.log('game cree', data)
+	catch(error)
+	{
+		console.error('network error: ', error)
+	}
 }
 
 async function hit()
 {
 	if (isAnimating.value)
 		return
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/hand/${id}/hit`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
-
-	const data = await response.json()
-
-	if (!response.ok)
-	{
-		console.log(data)
-		return
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/hand/${id}/hit`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+		
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('Hit request failed: ', data)
+			return
+		}
 	}
-
-	console.log('hit: ', data)
+	catch(error)
+	{
+		console.error('Hit network error:', error)
+	}
 }
 
 async function double()
 {
 	if (isAnimating.value)
 		return
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/hand/${id}/double`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
-
-	const data = await response.json()
-
-	if (!response.ok)
-	{
-		console.log(data)
-		return
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/hand/${id}/double`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
+		
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('Double request failed', data)
+			return
+		}
 	}
-
-	console.log('double: ', data)
+	catch (error)
+	{
+		console.error('Double network error:', error)
+	}
 }
 
 async function split()
 {
 	if (isAnimating.value)
 		return
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/hand/${id}/split`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/hand/${id}/split`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
 
-	const data = await response.json()	
-	console.log(data)
+		const data = await response.json()	
 
-	if (!response.ok)
-	{
-		console.log(data)
-		return
+		if (!response.ok)
+		{
+			console.error('Split failed request', data)
+			return
+		}
 	}
-
-	console.log('split: ', data)
+	catch(error)
+	{
+		console.error('Split network error:', error)
+	}
 }
 
 async function stay()
 {
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/hand/${id}/stay`,
+	try
 	{
-		method: 'POST',
-		credentials: 'include',
-	})
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/hand/${id}/stay`,
+		{
+			method: 'POST',
+			credentials: 'include',
+		})
 
-	const data = await response.json()
-	console.log(data)
+		const data = await response.json()
 
-	if (!response.ok)
-	{
-		console.log(data)
-		return
+		if (!response.ok)
+		{
+			console.error('Stay request failed', data)
+			return
+		}
 	}
-
-	console.log('stay: ', data)
+	catch(error)
+	{
+		console.error('Stay network error:', error)
+	}
 }
 
 async function me()
 {
-	const id = route.params.id
-	const response = await fetch(`${API_URL}/rooms/${id}/me`,
+	try
 	{
-		method: 'GET',
-		credentials: 'include',
-	})
+		const id = route.params.id
+		const response = await fetch(`${API_URL}/rooms/${id}/me`,
+		{
+			method: 'GET',
+			credentials: 'include',
+		})
 
-	const data = await response.json()
+		const data = await response.json()
+		
+		if (!response.ok)
+		{
+			console.error('recover users failed: ', data)
+			router.replace('/login')
+			return false
+		}
 
-	if (!response.ok)
-	{
-		console.log('error', data)
-		return
+		participant.value = data.participant
+		role.value = data.participant.role
+		user.value = data.user
+		profilePicture.value = getAvatarUrl(data.user.avatar)
+		
+		await getRoomParticipants()
 	}
-
-	console.log('Utilisateur récupéré :', data.user)
-	console.log('Avatar récupéré :', data.user.avatar)
-
-	participant.value = data.participant
-	role.value = data.participant.role
-	user.value = data.user
-	profilePicture.value = getAvatarUrl(data.user.avatar)
-
-	await getRoomParticipants()
+	catch(error)
+	{
+		console.error('recover user network error:', error)
+		return false
+	}
+	return true
 }
-
+	
 </script>
 
 

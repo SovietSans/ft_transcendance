@@ -38,15 +38,12 @@ export default class UsersController
 			.where('username', data.username)
 			.first()
 
-		if (existingUsername)
-			return response.conflict({ message: 'username already used' })
-
 		const existingEmail = await User.query()
 			.where('email', data.email)
 			.first()
 
-		if (existingEmail)
-			return response.conflict({ message: 'email already used' })
+		if (existingUsername || existingEmail)
+			return response.conflict({ message: 'invalid identifier' })
 
 		const passwordHash = await hash.make(data.password)
 

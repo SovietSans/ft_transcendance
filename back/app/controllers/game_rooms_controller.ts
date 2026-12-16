@@ -5,6 +5,7 @@ import RealtimeService from '#services/realtime_service'
 
 import GameRoom from '#models/game_room'
 import RoomParticipant from '#models/room_participant'
+import RoomInvite from '#models/room_invite'
 
 import {createGameRoomValidator} from '#validators/createGameRoom'
 
@@ -102,9 +103,9 @@ export default class GameRoomsController
 		await RealtimeService.emit(
 			`blackjack:${room.id}`,
 			'blackjack:updated',
-        	{
+			{
 				action: 'room_closed',
-        	})
+			})
 
 		await room.delete()
 
@@ -128,24 +129,28 @@ export default class GameRoomsController
 			.first()
 
 		if (alreadyJoined)
-		{
 			return response.conflict("you already joined this room")
-		}
+
+		const pendingInvite = await RoomInvite.query()
+			.where('roomId', room.id)
+			.where('toUserId', user.id)
+			.where('status', 'pending')
+			.first()
 
 		if (room.visibility)
 		{
-			if (!room.passwordHash || !data.password)
+			if (!pendingInvite)
 			{
-				return response.unauthorized({message: 'Invalid password'})
-			}
+				if (!room.passwordHash || !data.password)
+					return response.unauthorized({ message: 'Invalid password' })
 
-			const isValid = await hash.verify(
-				room.passwordHash,
-				data.password)
+				const isValid = await hash.verify(
+					room.passwordHash,
+					data.password
+				)
 
-			if (!isValid)
-			{
-				return response.unauthorized({message: 'Invalid password'}) 
+				if (!isValid)
+					return response.unauthorized({ message: 'Invalid password' })
 			}
 		}
 
@@ -154,6 +159,12 @@ export default class GameRoomsController
 			roomId: room.id,
 			userId: user.id,
 		})
+
+		if (pendingInvite)
+		{
+			pendingInvite.status = 'accepted'
+			await pendingInvite.save()
+		}
 
 		await RealtimeService.join(user.id, `blackjack:${room.id}`)
 
@@ -177,6 +188,9 @@ export default class GameRoomsController
 				.where('id', params.id)
 				.forUpdate()
 				.firstOrFail()
+
+			if (room.status === 'in_progress' || room.status === 'betting')
+				return { error: 'game_in_progress' as const }
 
 			const me = await RoomParticipant.query({ client: trx })
 				.where('roomId', room.id)
@@ -208,8 +222,11 @@ export default class GameRoomsController
 			await room.save()
 			await next.save()
 
-		    return room.id
+			return room.id
 		})
+
+		if (typeof result === 'object' && result !== null && 'error' in result)
+			return response.conflict({message: 'You cannot leave during a game'})
 
 		if (result !== undefined)
 		{
@@ -296,6 +313,9 @@ export default class GameRoomsController
 				return { error: 'room not found' as const }
 			}
 
+			if (room.status === 'in_progress' || room.status === 'betting')
+				return { error: 'game_in_progress' as const }
+
 			const participant = await RoomParticipant.query({ client: trx })
 				.where('roomId', room.id)
 				.where('userId', user.id)
@@ -361,14 +381,13 @@ export default class GameRoomsController
 		if ('error' in result)
 		{
 			if (result.error === 'room not found')
-			{
 				return response.notFound({ message: 'Room not found' })
-			}
 
 			if (result.error === 'participant not found')
-			{
 				return response.notFound({ message: 'Participant not found' })
-			}
+
+			if (result.error === 'game_in_progress')
+				return response.conflict({ message: 'You cannot become a spectator during a game' })
 
 			return response.badRequest({message: 'Only the host or a guest can become a spectator',})
 		}

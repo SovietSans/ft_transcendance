@@ -23,11 +23,13 @@ const msg = ref('')
 
 const autoScroll = ref(null)
 
+// const isWriting = ref(false)
+
 const onMessage = (msg) => {
 	if (msg.chatUserId !== userId.value)
 	{
 		const data = JSON.parse(msg.message)
-    	const status = data.isInvite ? 'pending' : 'message'
+		const status = data.isInvite ? 'pending' : 'message'
 		messages.value.push([data.data, true, data.isInvite, status]) // [msg, friend msg ?, invite ?, <status>]
 	}
 
@@ -36,6 +38,20 @@ const onMessage = (msg) => {
 		autoScroll.value.scrollTop = autoScroll.value.scrollHeight
 	}
 }
+
+// watch(msg, () =>
+// {
+// 	if (msg.value !== '')
+// 	{
+// 		isWriting.value = true //autre user
+
+// 	}
+// 	else
+// 	{
+// 		isWriting.value = false // autre user
+
+// 	}
+// })
 
 async function get_friends()
 {
@@ -120,24 +136,24 @@ async function get_invite_status(raw_invite)
   try 
   {
 	  const data = JSON.parse(raw_invite)
-    const response = await fetch(`${API_URL}/invite/${data.id}`,
+	const response = await fetch(`${API_URL}/invite/${data.id}`,
 	  {
 	  	method: 'GET',
 	  	credentials: 'include',
 	  })
-    
+		
 	  const invite_data = await response.json()
-    
-    if (invite_data)
-    {
-	    console.log(invite_data.status)
-      return invite_data.status
-    }
-    return 'not found'
+		
+	if (invite_data)
+	{
+		console.log(invite_data.status)
+	  return invite_data.status
+	}
+	return 'not found'
   }
   catch
   {
-    return 'not found'
+	return 'not found'
   }
 }
 
@@ -246,64 +262,46 @@ async function sendMessage()
 	}
 }
 
+
 async function join(invite)
 {
-	const data = JSON.parse(invite)
-	const response = await fetch(`${API_URL}/invite_request`,
-	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(
-		{
-			'requestId': data.id,
-			'status': 'accepted'
-		})
-	})
+    const data = JSON.parse(invite)
 
-	if (!response.ok)
-	{
-		location.reload()
-		console.log("no invitation found")
-		return
-	}
+    const room_response = await fetch(`${API_URL}/rooms/${data.roomId}`,
+    {
+        method: 'GET',
+        credentials: 'include'
+    })
 
-	const room_response = await fetch(`${API_URL}/rooms/${data.roomId}`,
-	{
-		method: 'GET',
-		credentials: 'include'
-	})
+    if (!room_response.ok)
+    {
+        console.error('Room not found')
+        return
+    }
 
-	if (!room_response.ok)
-	{
-		location.reload()
-		console.log("no rooms found")
-		return
-	}
+    const join_response = await fetch(`${API_URL}/rooms/${data.roomId}/join`,
+    {
+        method: 'POST',
+        credentials: 'include',
+        headers:
+        {
+            'Content-Type': 'application/json'
+        },
+    })
 
-	const join_response = await fetch(`${API_URL}/rooms/${data.roomId}/join`, 
-	{
-		method: 'POST',
-		credentials: 'include',
-		headers:
-		{
-			'Content-Type': 'application/json'
-		},
-	})
+    if (!join_response.ok)
+    {
+        const errorData = await join_response.json()
+        console.error('Room join failed:', errorData)
+        return
+    }
 
-	if (!join_response.ok)
-	{
-		location.reload()
-		console.log("rooms has been closed")
-		return
-	}
-
-	const status = await router.push({ name: 'black_jack_game', params: {id : data.roomId}})
-	console.log(status)
+    await router.push({
+        name: 'black_jack_game',
+        params: { id: data.roomId }
+    })
 }
+
 
 async function decline(invite)
 {
@@ -422,6 +420,8 @@ watch(select, async () =>
 					</div>
 				</div>
 			</div>
+
+			<!-- <p class="writing" v-if="isWriting"> {{ select[0] }} is writing...</p> -->
 
 			<form @submit.prevent="sendMessage">
 				<input
@@ -700,6 +700,10 @@ form button {
 	background-color: #202020;
 	color: white;
 }
+
+/* p.writing {
+	position: absolute;
+} */
 
 
 

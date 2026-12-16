@@ -240,7 +240,9 @@
 		"friendsText": "Search, add, accept and make new friends, chat with them or play together with in-game invites.",
 		"friendsLink": "< Search friends"
 	},
-	"login": {
+
+	"login":
+	{
 		"logIn": "Log in",
 		"signUp": "Sign up",
 		"email": "Email",
@@ -251,10 +253,17 @@
 		"createPassword": "Create your password",
 		"confirmPassword": "Confirm your password",
 		"confirmPasswordPlaceholder": "Confirm your password here.",
-		"errors": {
-			"usernameOrPassword": "Username too long or password too short"
-		}
+		"errors":
+		{
+			"invalidIdentifier": "Invalid identifier.",
+			"invalidLoginData": "The login information is invalid.",
+			"invalidSignupData": "The username is too long or the password is too short.",
+			"passwordMismatch": "The passwords do not match.",
+			"serverUnavailable": "Unable to contact the server. Check your connection.",
+			"unknown": "An unexpected error occurred. Please try again later."
+   		}
 	},
+
 	"blackjackHeader": {
 		"title": "Black Jack",
 		"goal": "The goal is to beat the dealer by getting as close as possible to 21 without busting."

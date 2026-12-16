@@ -10,143 +10,129 @@ import RealtimeService from '#services/realtime_service'
 
 export default class FriendsController
 {
-	async index({response}: HttpContext)
+	async store({ auth, request, response }: HttpContext)
 	{
-		const friend = await Friend.all()
+		const { friendId } = await request.validateUsing(addFriendValidator)
+		const user = auth.user!
 
-		return response.ok(friend)
-	}
+		if (friendId === user.id)
+			return response.badRequest({ message: 'Cannot add yourself' })
 
-	async show({params, response}: HttpContext)
-	{
-		const friend = await Friend.find(params.id)
-		if (!friend)
-		{
-			return response.notFound("friend not found")
-		}
-		return response.ok(friend)
-	}
+		const user_friend = await User.find(friendId)
 
-	async store({auth, request, response}: HttpContext)// il faudrai peut etre mettre sa dans une transaction pour eviter des erreur potentiel
-    {
-        const {friendId} = await request.validateUsing(addFriendValidator)
-        const user = auth.user!
-        const user_friend = await User.find(friendId)
+		if (!user_friend)
+			return response.notFound('User not found')
 
-        if (!user || !user_friend)
-        {
-            return response.notFound("users not found")
-        }
-
-        const existing = await Friend.query()
+		const existing = await Friend.query()
 			.whereNot('status', 'refused')
-			.where((q) =>
+			.where((query) =>
 			{
-				q.where((user_1) => user_1.where('user_id', user.id).where('friend_id', friendId))
-				.orWhere((user_2) => user_2.where('user_id', friendId).where('friend_id', user.id))
+				query.where((q) =>
+				{
+					q.where('userId', user.id)
+					q.where('friendId', friendId)
+				})
+				.orWhere((q) =>
+				{
+					q.where('userId', friendId)
+					q.where('friendId', user.id)
+				})
 			})
 			.first()
 
-        if (existing)
-        {
-            return response.conflict({ message: 'friend request already exists' })
-        }
+		if (existing)
+			return response.conflict({ message: 'Friend request already exists' })
 
-        const friend = await Friend.create
-        ({
-            userId: user.id,
-            friendId: user_friend.id,
-            status: 'pending',
-        })
-        
-        const notification = await Notification.create
-        ({
-            'receiverId': user_friend.id,
-            'senderId': user.id,
-            'type': 'friend_request',
-            'message': '',
-			'requestId': friend.id
-        })
+		const friend = await Friend.create({
+			userId: user.id,
+			friendId: user_friend.id,
+			status: 'pending'
+		})
 
-		RealtimeService.emit(`user:${notification.receiverId}`, `notification:new`, notification.serialize())
+		const notification = await Notification.create({
+			receiverId: user_friend.id,
+			senderId: user.id,
+			type: 'friend_request',
+			message: '',
+			requestId: friend.id
+		})
 
-        return response.created(friend)
-    }
-	
-	async update({ params, request, response }: HttpContext)
-	{
-		const friend = await Friend.find(params.id)
-		if (!friend)
-		{
-			return response.notFound("friend not found")
-		}
-	
-		const data = request.only(['userId', 'friendId'])
-		const user = await User.find(data.userId)
-		const user_friend = await User.find(data.friendId)
+		RealtimeService.emit(
+			`user:${notification.receiverId}`,
+			'notification:new',
+			notification.serialize()
+		)
 
-		if (!user || !user_friend)
-		{
-			return response.notFound("users not found")
-		}
-		friend.merge(data)
-		await friend.save()
-	
-		return response.ok(friend)
+		return response.created(friend)
 	}
 
-	async destroy({auth, params, response}: HttpContext)
+	async destroy({ auth, params, response }: HttpContext)
 	{
-		const user = auth.user! 
+		const user = auth.user!
 		const friend = await Friend.find(params.id)
 
-		if (!friend || !user)
-		{
-			return response.notFound("friend not found")
-		}
+		if (!friend)
+			return response.notFound('Friend not found')
 
 		if (friend.userId !== user.id && friend.friendId !== user.id)
-		{
-    		return response.forbidden({ message: 'Not your friendship' })
-		}
+			return response.forbidden({ message: 'Not your friendship' })
 
 		const other_friend = await Friend.query()
-			  .where('userId', friend.friendId)
-			  .where('friendId', friend.userId)
-			  .where('status', 'accepted')
-			  .first()
-		
+			.where('userId', friend.friendId)
+			.where('friendId', friend.userId)
+			.where('status', 'accepted')
+			.first()
+
 		if (other_friend)
 		{
 			const friend_chat = await Chat.query()
-			  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', user.id))
-			  .whereIn('id', ChatUser.query().select('chat_id').where('user_id', other_friend.userId))
-			  .where('num_user', 2)
-			  .first()
+				.whereIn('id', ChatUser.query()
+					.select('chatId')
+					.where('userId', user.id))
+				.whereIn('id', ChatUser.query()
+					.select('chatId')
+					.where('userId', other_friend.userId))
+				.where('num_user', 2)
+				.first()
+
 			if (friend_chat)
 			{
-				const chat_users = await ChatUser.query().where('chat_id', friend_chat.id)
-				for (let i = 0; chat_users && i < chat_users.length; i++)
+				const chat_users = await ChatUser.query()
+					.where('chatId', friend_chat.id)
+
+				for (let i = 0; i < chat_users.length; i++)
 				{
-    				await RealtimeService.leave(chat_users[i].id, `chat:${friend_chat.id}`)
+					await RealtimeService.leave(
+						chat_users[i].id,
+						`chat:${friend_chat.id}`
+					)
+
 					await chat_users[i].delete()
 				}
+
+				await friend_chat.delete()
 			}
-			await friend_chat?.delete()
-			await other_friend?.delete()
+
+			await other_friend.delete()
 		}
+
+		await Notification.query()
+			.where('requestId', friend.id)
+			.delete()
+
 		await friend.delete()
 
-		return response.ok("friend destroy")
+		return response.ok('Friend destroy')
 	}
-	
+
 	async me({ auth, response }: HttpContext)
 	{
 		const user = auth.user!
+
 		const friends = await Friend.query()
-									.where('userId', user.id)
-									.where('status', 'accepted')
-		
+			.where('userId', user.id)
+			.where('status', 'accepted')
+
 		return response.ok(friends)
 	}
 
@@ -155,8 +141,7 @@ export default class FriendsController
 		const { username } = await request.validateUsing(SearchFriendsValidator)
 		const me = auth.user!
 
-		const users = await User
-			.query()
+		const users = await User.query()
 			.where('username', 'ilike', `%${username}%`)
 			.whereNot('id', me.id)
 			.select('id', 'username', 'avatar')

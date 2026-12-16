@@ -150,7 +150,7 @@ export default class BlackjackRoundsController
 				roomId: room.id,
 				dealerCards: [],
 				status: 'betting',
-				bettingEndsAt: DateTime.now().plus({ seconds: 5 }),
+				bettingEndsAt: DateTime.now().plus({ seconds: 15 }),
 			},
 			{ client: trx })
 
@@ -189,7 +189,7 @@ export default class BlackjackRoundsController
 			{
 				console.error('Error finishing betting:', error)
 			})
-		}, 5_000)
+		}, 15_000)
 
 		return response.created
 		({
@@ -510,8 +510,9 @@ export default class BlackjackRoundsController
 				dealer: result.dealer,
 				hands: result.hands,
 				activeIndex: result.activeIndex,
+				isFinished: result.resolved,
 			})
-		
+
 		if (!result.resolved)
 		{
 			setTimeout(() =>
@@ -520,18 +521,7 @@ export default class BlackjackRoundsController
 				{
 					console.error('Error finishing play time:', error)
 				})
-			}, 15_000)
+			}, 60_000)
 		}
-
-		// await RealtimeService.emit
-		// (
-		// 	`blackjack:${roundId}`,
-		// 	'blackjack:updated',
-		// 	{
-		// 		action: 'roud_started',
-		// 		roundId: result.round.id,
-		// 		bettingEndsAt: result.round.bettingEndsAt,
-		// 	}
-		// )
 	}
 }

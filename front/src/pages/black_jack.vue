@@ -56,27 +56,26 @@ async function join(list)
 	})
 
 	if (!response.ok)
-	{
-		const data = response.json()
-		console.error('error:', data)
-		return
-	}
+{
+    const data = await response.json()
+    console.error('Room join failed:', data)
+    return
+}
 	router.push(`Black_jack_game/${list.id}`)
 }
 
-function checkjoin(list)
+function checkjoin()
 {
-	if (!servChosen.value)
-	{
-		return
-	}
-	if (!servChosen.value.visibility)
-	{
-		join(list)
-		return
-	}
+    if (!servChosen.value)
+        return
 
-	showPassword.value = true
+    if (!servChosen.value.visibility)
+    {
+        join(servChosen.value)
+        return
+    }
+
+    showPassword.value = true
 }
 
 const showErrorCreate = ref(false)
@@ -242,7 +241,7 @@ async function create_room()
 				<button class="close" type="button" @click="showJoin = false">
 					{{ $t('common.close') }}
 				</button>
-				<button class="confirm" type="submit" @click="checkjoin(servChosen)">
+				<button class="confirm" type="submit" @click="checkjoin">
 					{{ $t('common.join') }}
 				</button>
 			</div>

@@ -111,7 +111,7 @@ export default class BlackjackHandsController
 			if (handValue(hand.cards) == 21)
 				hand.status = 'stay'
 
-			await hand.save()
+			await hand.useTransaction(trx).save()
 
 			if (hand.status !== 'playing')
 				await this.activateNextHand(user.id, round.id, trx)
@@ -294,6 +294,7 @@ export default class BlackjackHandsController
 				.where('id', params.id)
 				.forUpdate()
 				.first()
+
 			if (!room)
 				return { error: 'room not found' as const }
 
@@ -376,13 +377,13 @@ export default class BlackjackHandsController
 				await second.useTransaction(trx).save()
 
 				await this.activateNextHand(user.id, round.id, trx)
-
-				isFinished = await resolveIfReady(round, trx)
 			}
 			else if (hand.status !== 'playing')
 			{
 				await this.activateNextHand(user.id, round.id, trx)
 			}
+
+			isFinished = await resolveIfReady(round, trx)
 
 			const updatedHands = await BlackjackHands.query({ client: trx })
 				.where('roundId', round.id)

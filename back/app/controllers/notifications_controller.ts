@@ -4,21 +4,30 @@ import User from '#models/user'
 import RealtimeService from '#services/realtime_service'
 import Friend from '#models/friend'
 
-export default class NotificationsController {
-	async index({response}: HttpContext)
+export default class NotificationsController
+{
+	async index({ auth, response }: HttpContext)
 	{
-		const notification = await Notification.all()
+		const user = auth.user!
 
-		return response.ok(notification)
+		const notifications = await Notification.query()
+			.where('receiverId', user.id)
+
+		return response.ok(notifications)
 	}
 
-	async show({params, response}: HttpContext)
+	async show({ auth, params, response }: HttpContext)
 	{
-		const notification = await Notification.find(params.id)
+		const user = auth.user!
+
+		const notification = await Notification.query()
+			.where('id', params.id)
+			.where('receiverId', user.id)
+			.first()
+
 		if (!notification)
-		{
 			return response.notFound("notification not found")
-		}
+
 		return response.ok(notification)
 	}
 
@@ -45,44 +54,48 @@ export default class NotificationsController {
 		return response.created(notification)
 	}
   
-	async update({ params, request, response }: HttpContext)
-	{
-		const notification = await Notification.find(params.id)
-		if (!notification)
-		{
-			return response.notFound("notification not found")
-		}
+	// async update({ params, request, response }: HttpContext)
+	// {
+	// 	const notification = await Notification.find(params.id)
+	// 	if (!notification)
+	// 	{
+	// 		return response.notFound("notification not found")
+	// 	}
   
-		const data = request.only(['receiverId', 'senderId', 'message', 'type'])
-		const receiver = await User.find(data.receiverId)
+	// 	const data = request.only(['receiverId', 'senderId', 'message', 'type'])
+	// 	const receiver = await User.find(data.receiverId)
 
-		if (!receiver)
-		{
-			return response.notFound("user receiver not found")
-		}
-		if (data.senderId)
-		{
-			const sender = await User.find(data.senderId)
-			if (!sender)
-			{
-				return response.notFound("user sender not found")
-			}
-		}
+	// 	if (!receiver)
+	// 	{
+	// 		return response.notFound("user receiver not found")
+	// 	}
+	// 	if (data.senderId)
+	// 	{
+	// 		const sender = await User.find(data.senderId)
+	// 		if (!sender)
+	// 		{
+	// 			return response.notFound("user sender not found")
+	// 		}
+	// 	}
 
-		notification.merge(data)
-		await notification.save()
+	// 	notification.merge(data)
+	// 	await notification.save()
   
-		return response.ok(notification)
-	}
+	// 	return response.ok(notification)
+	// }
 
-	async destroy({params, response}: HttpContext)
+	async destroy({ auth, params, response }: HttpContext)
 	{
-		const notification = await Notification.find(params.id)
+		const user = auth.user!
+
+		const notification = await Notification.query()
+			.where('id', params.id)
+			.where('receiverId', user.id)
+			.first()
 
 		if (!notification)
-		{
 			return response.notFound("notification not found")
-		}
+
 		await notification.delete()
 
 		return response.ok("notification destroy")

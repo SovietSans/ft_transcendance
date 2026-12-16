@@ -229,21 +229,30 @@
     "friendsText": "Cherchez, ajoutez, acceptez et faites-vous de nouveaux amis, discutez avec eux ou jouez ensemble grâce aux invitations en jeu.",
     "friendsLink": "< Chercher des amis"
   },
-  "login": {
-    "logIn": "Se connecter",
-    "signUp": "S'inscrire",
-    "email": "E-mail",
-    "emailPlaceholder": "Entrez votre e-mail ici.",
-    "createUsername": "Créez votre nom d'utilisateur",
-    "usernamePlaceholder": "Entrez votre nom d'utilisateur ici.",
-    "validEmail": "Entrez un e-mail valide",
-    "createPassword": "Créez votre mot de passe",
-    "confirmPassword": "Confirmez votre mot de passe",
-    "confirmPasswordPlaceholder": "Confirmez votre mot de passe ici.",
-    "errors": {
-      "usernameOrPassword": "Nom d'utilisateur trop long ou mot de passe trop court"
-    }
-  },
+
+	"login":
+	{
+		"logIn": "Se connecter",
+		"signUp": "S'inscrire",
+		"email": "E-mail",
+		"emailPlaceholder": "Entrez votre e-mail ici.",
+		"createUsername": "Créez votre nom d'utilisateur",
+		"usernamePlaceholder": "Entrez votre nom d'utilisateur ici.",
+		"validEmail": "Entrez un e-mail valide",
+		"createPassword": "Créez votre mot de passe",
+		"confirmPassword": "Confirmez votre mot de passe",
+		"confirmPasswordPlaceholder": "Confirmez votre mot de passe ici.",
+		"errors":
+		{
+			"invalidIdentifier": "Identifiant invalide.",
+			"invalidLoginData": "Les informations de connexion sont invalides.",
+			"invalidSignupData": "Le nom d'utilisateur est trop long ou le mot de passe est trop court.",
+			"passwordMismatch": "Les mots de passe ne correspondent pas.",
+			"serverUnavailable": "Impossible de contacter le serveur. Vérifie ta connexion.",
+			"unknown": "Une erreur inattendue est survenue. Réessaie plus tard."
+		}
+	},
+
   "blackjackHeader": {
     "title": "Black Jack",
     "goal": "Le but est de battre le croupier en s'approchant le plus possible de 21 sans le dépasser."
