@@ -366,6 +366,8 @@ The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured,
 
 ### Database:
 
+<img width="1804" height="1592" alt="db_diagram" src="https://github.com/user-attachments/assets/be112a7c-e443-46b7-9989-9a852bc6e016" />
+
 
 #### What is a Database?
 
