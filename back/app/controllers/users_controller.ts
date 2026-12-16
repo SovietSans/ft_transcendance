@@ -23,11 +23,17 @@ export default class UsersController
 	{
 		const user = await User.find(params.id)
 		if (!user)
-		{
 			return response.notFound("user not found")
-		}
+
 		await user.load('wallet')
-		return response.ok(user)
+
+		return response.ok
+		({
+			id: user.id,
+			username: user.username,
+			avatar: user.avatar,
+			wallet: user.wallet ? {balance: user.wallet.balance} : null
+		})
 	}
 	
 	async store({ request, auth, response }: HttpContext)

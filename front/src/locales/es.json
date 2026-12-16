@@ -405,7 +405,8 @@
     "subtitle": "Chatea con tus amigos, invítalos o bloquéalos",
     "invitationSent": "Has enviado una invitación para jugar",
     "messagePlaceholder": "Enviar un mensaje...",
-    "send": "Enviar"
+    "send": "Enviar",
+    "block": "Este chat ha sido bloqueado por alguien."
   },
   "friends": {
     "title": "Amigos",

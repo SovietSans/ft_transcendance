@@ -384,7 +384,7 @@ watch(select, async () =>
 				<p>{{ select[0] }}</p>
 			</router-link>
 
-			<p v-if="blocked" class="error">This chat has been block by someone.</p>
+			<p v-if="blocked" class="error">{{ $t('chats.block') }}</p>
 
 			<div class="messages" ref="autoScroll">
 				<div class="message"

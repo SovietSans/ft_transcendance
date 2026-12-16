@@ -21,7 +21,7 @@ export async function resolveRound(round: BlackjackRounds, trx: TransactionClien
 
 	const hands = await BlackjackHands.query({ client: trx })
 		.where('roundId', round.id)
-		.whereNot('betAmount', '>', 0)
+		.where('betAmount', '>', 0)
 		.orderBy('userId', 'asc')
 
 		const handsCountByUser = new Map<number, number>()

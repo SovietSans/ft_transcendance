@@ -402,7 +402,8 @@
     "subtitle": "Discutez avec vos amis, invitez-les ou bloquez-les",
     "invitationSent": "Vous avez envoyé une invitation à jouer",
     "messagePlaceholder": "Envoyer un message...",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "block": "Cette discussion a été bloquée par quelqu'un."
   },
   "friends": {
     "title": "Amis",

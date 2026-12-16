@@ -47,19 +47,8 @@ async function getProfile()
         if (!response_users.ok)
             throw new Error(data.message || 'Impossible de récupérer le profil')
 
-        const response_wallet = await fetch(`${API_URL}/users/${id}`,
-        {
-            method: 'GET',
-            credentials: 'include',
-        })
-
-        const data2 = await response_wallet.json()
-
-        if (!response_wallet.ok)
-            throw new Error(data2.message || 'Impossible de récupérer le wallet')
-
         username.value = data.username
-        wallet.value = data2.wallet.balance
+        wallet.value = data.wallet.balance
         profile_picture.value = getAvatarUrl(data.avatar)
     }
     catch (error)

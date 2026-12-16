@@ -412,7 +412,8 @@
 		"subtitle": "Chat, invite or block your friends",
 		"invitationSent": "You sent an invitation to play",
 		"messagePlaceholder": "Send a message...",
-		"send": "Send"
+		"send": "Send",
+		"block": "This chat has been block by someone."
 	},
 	"friends": {
 		"title": "Friends",
