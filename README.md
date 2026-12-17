@@ -368,6 +368,9 @@ The backend is built with [AdonisJS](https://adonisjs.com/) v6, a full-featured,
 
 <img width="1804" height="1592" alt="db_diagram" src="https://github.com/user-attachments/assets/be112a7c-e443-46b7-9989-9a852bc6e016" />
 
+**diagram**
+
+https://dbdiagram.io/d/6a58d64c067336e1de8e5eb6
 
 #### What is a Database?
 
@@ -377,11 +380,19 @@ Databases are used to manage information in a structured way, making it easier t
 
 In our project, the database stores information such as user accounts, wallets, friendships, game rooms, blackjack games, and chat messages.
 
-#### What is PostgreSQL?
-
-**PostgreSQL** is a free and open-source relational database management system (RDBMS). It uses SQL (Structured Query Language) to create, manage, and interact with data.
-
 Unlike a simple collection of files, PostgreSQL organizes information into tables made up of rows and columns. Each table represents a type of information, and relationships between tables allow data to be connected.
+
+All of those Tables have their use, for example, the table **users** is use to make and store every account with:
+- a username and email
+- a password stored hashed
+- their api_key hashed for the most part
+- and profile parameters (language or avatar).
+
+While the table **game_rooms, blackjack_rounds and blackjack_hands** store all the information relative to a game like:
+- the style and parameter set by the host,
+- the current status of the game and the rounds,
+- the players and their bets/hands,
+- and the dealer and his cards.
 
 #### PostgreSQL
 
@@ -440,31 +451,6 @@ AI was mainly used for:
 
 AI was used as a support tool, not as a replacement for our own work. We reviewed the suggestions, adapted them to our project and tested the resulting code ourselves.
 
-## Database Schema:
-
-### Visual representation:
-
-// image
-
-https://dbdiagram.io/d/6a58d64c067336e1de8e5eb6
-
-### Tables and Connections:
-
-Those block are the Tables, in blue you got their name and under, in rows, you have there variables and their type. Between those table you have links called foreign keys, that are use to make the connection between them.
-
-### Key Fields and Data Types:
-
-All of those Tables have their use, for example, the table **users** is use to make and store every account with:
-- a username and email
-- a password stored hashed
-- their api_key hashed for the most part
-- and profile parameters (language or avatar).
-
-While the table **game_rooms, blackjack_rounds and blackjack_hands** store all the information relative to a game like:
-- the style and parameter set by the host,
-- the current status of the game and the rounds,
-- the players and their bets/hands,
-- and the dealer and his cards.
 
 ## Modules
 
@@ -544,9 +530,6 @@ A Major module is worth 2 points and a Minor module is worth 1 point. The subjec
 
 - **Why:** Users should be able to access our website regardless of the browser they use.
 - **How:** We tested the website on Google Chrome and Brave to make sure its features and interface work correctly on both browsers.
-
-un des deux a choisir
-- **Who:** automatically managed by the frameworks.
 - **Who:** The whole team (browser testing and compatibility fixes).
 
 **9. Implement a complete web-based game (Major, 2 points)**
@@ -654,6 +637,10 @@ His main contributions include:
 - **Testing and Debugging:** helped identify and troubleshoot issues during development.
 
 
+#### challenges faced
+
+We didn’t encounter any major problems other than having our eyes bigger than our stomach, but the solution was easy to find: reducing our ambitions by making choices for a more feasible project that remains clean.
+
 
 ## Project Management:
 
@@ -684,11 +671,10 @@ for the backend (adonisJS):
 - https://adonisjs.com/
 - https://stackoverflow.com/
 
-**Ugo**:
 - for data base:
   - https://dbdiagram.io/home
 
-- for back:
+- for backend:
   - https://www.w3schools.com/vue/vue_http.php
   - https://v5-docs.adonisjs.com/reference/validator/rules/trim
   - https://docs.adonisjs.com/guides/security/hashing
